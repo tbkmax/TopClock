@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Clock frontend window controls",
-  "windows": ["main", "clock-*", "menu", "settings", "palette"],
+  "windows": ["main", "clock-*", "menu", "settings", "palette", "todo-editor"],
   "permissions": [
     "core:default",
     "core:event:allow-emit-to",

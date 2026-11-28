@@ -1,5 +1,7 @@
 # Settings page architecture
 
+[settings.js](../settings.js) owns a Todo store alongside the existing add-on host. The Todo instance editor provides a configurable future display range (default two weeks), add/edit/complete/undo/delete controls, and an archive disclosure; task records are never included in Settings drafts. The open archive refreshes after task changes and on minute changes from the existing [preview clock](../settings-preview.js), which also ages completed rows out of the active list. The shared row's modifier-only flag saves through the existing settings queue and uses the shared switch appearance.
+
 The Clock tab in [settings.html](../../../settings.html) edits `default_transparency_percent`, `show_only_on_hour`, and `show_on_half_hour` through the existing preview and save queue in [settings.js](../settings.js). The half-hour control appears when hourly display is enabled; its saved choice remains available if hourly display is switched off and on again. [settings-preview.js](../settings-preview.js) previews baseline transparency while keeping the styling preview visible outside scheduled minutes. The desktop clock uses the [shared visibility policy](../../doc/architecture.md).
 
 This folder owns the Settings webview's Alpine component. [settings.js](../settings.js) is the page composition root used by [settings.html](../../../settings.html). The [parent frontend architecture](../../doc/architecture.md) describes the clock, menu, palette, and add-on boundaries.

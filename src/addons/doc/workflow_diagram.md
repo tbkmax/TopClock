@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+For a checkbox click, the clock or Settings chooses complete versus uncomplete from `completed_at_ms`, then [todo-store.js](../todo-store.js) applies the committed snapshot unless a newer event arrived. Settings Delete uses the same store path; its open archive is queried again after a mutation.
+
+The Todo definition contributes one Add action to the existing menu and palette host. The adapter opens the focused editor; create, edit, and complete commands then publish a native task snapshot to each webview. The clock filters rows by enabled state and modifier before layout, while Todo's pure display function handles due range and ordering.
+
 ## Regression test workflow
 
 ```mermaid

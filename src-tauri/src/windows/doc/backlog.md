@@ -1,5 +1,9 @@
 # Window and tray backlog
 
+## Todo live acceptance
+
+- Verify editor focus from menu and palette, Escape/cancel, repeated opens, and that closing it does not affect tray or clock click-through.
+
 ## Live window acceptance
 
 - **Title:** Verify menu, Settings, tray, and topmost behavior after regrouping.

@@ -1,5 +1,9 @@
 # Mouse palette frontend backlog
 
+## Todo live acceptance
+
+- Verify that palette release opens a focused Todo editor and that selecting Todo's switch does not leave the palette visible or intercept later clicks.
+
 The localization import move is complete. Existing live palette checks below still cover language layout and modifier release behavior.
 
 ## Live radial interaction acceptance

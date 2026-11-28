@@ -1,5 +1,7 @@
 # Rust application architecture
 
+[lib.rs](../lib.rs) opens a separate Todo SQLite connection at startup and registers create, update, complete, uncomplete, archive, and delete commands. [state.rs](../state.rs) owns its mutex independently of the Counter database and JSON settings. `AddonInstance.modifier_only` is legacy-safe and task data never enters `settings.json`.
+
 The [config model](../config/model.rs) now carries baseline transparency and hourly/half-hourly display preferences. Rust validates and broadcasts them through the existing settings path; [the frontend visibility policy](../../../src/doc/architecture.md) computes content opacity per clock from local time and modifier/proximity state. The native windows stay visible and keep their click-through and position behavior.
 
 A confirmed Counter Reset now clears all `counter_event` and `counter_run` rows in [counter_db.rs](../addons/counter_db.rs), while its singleton state row remains zero and stopped. Existing schema v1 files upgrade to v2 for a latest-Reset retry marker. Reset remains separate from JSON settings, Timer, and Progress state.

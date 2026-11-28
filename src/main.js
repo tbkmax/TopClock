@@ -10,17 +10,22 @@ import { clockContentOpacity } from './clock-visibility.js';
 import { displayAddon } from './addons/model.js';
 import { displayLayout } from './addons/layout.js';
 import { createAddonHost } from './addons/host.js';
+import { createTodoStore } from './addons/todo-store.js';
+import { addonVisible } from './addons/visibility.js';
 import { markCountdownCompletion, progressBarStyle } from './addons/builtins/progress-display.js';
 import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
 import './style.css';
 import './text-glow.css';
 import './addons/builtins/progress.css';
+import './addons/builtins/todo.css';
 
 const appWindow = getCurrentWindow();
 let resizeQueue = Promise.resolve();
 let isFirstResize = true;
 let lastMainRightOffset = 0;
 let lastMainTopOffset = 0;
+const todoTextCanvas = document.createElement('canvas');
+const todoTextContext = todoTextCanvas.getContext('2d');
 
 window.Alpine = Alpine;
 
@@ -30,6 +35,9 @@ Alpine.data('clockApp', () => ({
     addonPreviousNumbers: {},
     addonNumberActiveUntil: {},
     addonHost: null,
+    todoStore: null,
+    selectedTodoId: null,
+    todoVisibleLimit: Number.MAX_SAFE_INTEGER,
     get timerSession() { return this.addonHost?.snapshot.timerSession ?? null; },
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
@@ -57,12 +65,14 @@ Alpine.data('clockApp', () => ({
             getSettings: () => this.settings,
             onChange: () => this.updateClock(),
         });
+        this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => this.updateClock() });
         this.systemLocale = await invoke('get_system_locale').catch(() => navigator.language || 'en');
         this.syncLanguage();
         this.updateClock();
         this.clockInterval = setInterval(() => this.updateClock(), 200);
         this.loadSettings();
         this.addonHost.start().catch(console.error);
+        this.todoStore.start().catch(console.error);
         this.$nextTick(() => {
             new ResizeObserver(() => this.scheduleResize()).observe(this.$refs.clockContainer);
             this.scheduleResize();
@@ -71,6 +81,7 @@ Alpine.data('clockApp', () => ({
         await Promise.all([
             listen('ctrl-state', (event) => {
                 this.isCtrlHeld = event.payload;
+                if (!event.payload) this.selectedTodoId = null;
             }),
             listen('proximity', (event) => {
                 this.isNear = event.payload;
@@ -96,6 +107,7 @@ Alpine.data('clockApp', () => ({
             const modifierKey = this.settings?.shortcuts?.interaction_modifier || 'Ctrl';
             const expectedKey = modifierKey === 'Ctrl' ? 'Control' : modifierKey;
             if (event.key === expectedKey) this.isCtrlHeld = false;
+            if (event.key === expectedKey) this.selectedTodoId = null;
         });
         window.addEventListener('contextmenu', (event) => event.preventDefault());
         window.addEventListener('mousemove', (event) => this.handleMouseMove(event));
@@ -105,6 +117,7 @@ Alpine.data('clockApp', () => ({
 
     destroy() {
         this.addonHost?.dispose();
+        this.todoStore?.dispose();
         clearInterval(this.clockInterval);
     },
 
@@ -157,6 +170,10 @@ Alpine.data('clockApp', () => ({
                 // Measure inside the queue, after Alpine has applied the latest state.
                 // Offset sizes exclude the clock's pressed transform.
                 const container = this.$refs.clockContainer;
+                if (this.fitTodoToScreen(container)) {
+                    this.$nextTick(() => this.scheduleResize());
+                    return;
+                }
                 const layout = clockWindowLayout(container.offsetWidth, container.offsetHeight);
                 const { width, height } = layout;
                 const oldSize = await appWindow.outerSize();
@@ -198,10 +215,10 @@ Alpine.data('clockApp', () => ({
         this.parts = result.parts;
         this.previousNumbers = result.numbers;
         this.numberActiveUntil = result.activeUntil;
-        this.renderedAddons = (this.settings?.addons || []).filter((addon) => addon.enabled).map((addon) => {
+        this.renderedAddons = (this.settings?.addons || []).filter((addon) => addonVisible(addon, this.isCtrlHeld)).map((addon) => {
             const display = displayAddon(addon, now, this.settings, {
                 timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
-                counterSession: this.counterSession, language: this.language,
+                counterSession: this.counterSession, todos: this.todoStore?.snapshot.tasks || [], language: this.language,
             });
             markCountdownCompletion(display, addon, this.progressPreviousPercent, this.progressCompletionUntil, now.getTime());
             if (display.parts) {
@@ -216,6 +233,64 @@ Alpine.data('clockApp', () => ({
 
     renderedLayout() { return displayLayout(this.renderedAddons, this.settings?.addon_pairs); },
     addonActions(addon, role) { return this.addonHost?.actionsFor(addon, role) || []; },
+    fitTodoToScreen(container) {
+        const maxWidth = `${Math.max(180, Math.floor(screen.availWidth * .8))}px`;
+        if (document.documentElement.style.getPropertyValue('--todo-panel-max-width') !== maxWidth) {
+            document.documentElement.style.setProperty('--todo-panel-max-width', maxWidth);
+        }
+        const list = container.querySelector('.todo-panel-list');
+        if (!list) return false;
+        const total = this.renderedAddons.find((addon) => addon.kind === 'todo')?.todos?.length || 0;
+        const rows = [...list.querySelectorAll('.todo-item')];
+        const baseHeight = Math.max(30, rows.length ? Math.min(...rows.map((row) => row.offsetHeight)) : 30);
+        const otherHeight = container.offsetHeight - list.offsetHeight;
+        const available = screen.availHeight - 32 - otherHeight - 28;
+        let limit = 0;
+        let used = 0;
+        while (limit < total) {
+            const height = rows[limit]?.offsetHeight || baseHeight;
+            if (limit > 0 && used + height > available) break;
+            used += height;
+            limit++;
+        }
+        limit = Math.max(1, limit);
+        if (limit === this.todoVisibleLimit) return false;
+        this.todoVisibleLimit = limit;
+        return true;
+    },
+    visibleTodoRows(addon) {
+        const tasks = addon.todos || [];
+        const rows = tasks.slice(0, this.todoVisibleLimit);
+        const selected = tasks.findIndex((task) => task.id === this.selectedTodoId);
+        if (selected >= this.todoVisibleLimit && rows.length) rows[rows.length - 1] = tasks[selected];
+        return rows;
+    },
+    todoNameFontSize(name, addon) {
+        const base = Math.max(12, (this.settings?.font_size || 42) * (addon.effective_size_percent ?? addon.size_percent) / 100);
+        if (!todoTextContext) return `${base}px`;
+        todoTextContext.font = `${base}px Inter, "Segoe UI", sans-serif`;
+        const width = todoTextContext.measureText(name).width;
+        const room = Math.max(100, Math.floor(screen.availWidth * .8) - 70);
+        return `${Math.max(12, Math.min(base, Math.floor(base * room / Math.max(width, 1))))}px`;
+    },
+    async toggleTodo(task) {
+        if (!this.isCtrlHeld) return;
+        try {
+            if (task.completed_at_ms != null) await this.todoStore.uncomplete(task.id);
+            else await this.todoStore.complete(task.id);
+            this.selectedTodoId = null;
+        }
+        catch (error) { console.error(error); }
+    },
+    openTodoSettings() { if (this.isCtrlHeld) invoke('open_settings').catch(console.error); },
+    openTodoCard(id) {
+        if (this.isCtrlHeld) this.selectedTodoId = this.selectedTodoId === id ? null : id;
+    },
+    async editTodo(id) {
+        if (!this.isCtrlHeld) return;
+        try { await this.todoStore.openEditor(id); }
+        catch (error) { console.error(error); }
+    },
     addonClick(addon) {
         if (this.dragStarted) { this.dragStarted = false; return; }
         if (!this.isCtrlHeld) return;

@@ -1,6 +1,7 @@
+use crate::addons::todo::TodoEditorRequest;
 use crate::{displays::save_current_position, platform::startup, state::ClockState};
 use std::{fs, sync::Arc};
-use tauri::Manager;
+use tauri::{Emitter, Manager};
 
 pub(crate) fn show_settings(app: &tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("settings") {
@@ -13,6 +14,52 @@ pub(crate) fn show_settings(app: &tauri::AppHandle) {
 #[tauri::command]
 pub(crate) fn open_settings(app: tauri::AppHandle) {
     show_settings(&app);
+}
+
+#[tauri::command]
+pub(crate) fn open_todo_editor(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, Arc<ClockState>>,
+    id: Option<String>,
+) -> Result<(), String> {
+    let task = id
+        .as_deref()
+        .map(|id| state.todo_db.lock().unwrap().active(id))
+        .transpose()?;
+    let request = TodoEditorRequest { task };
+    let window = app
+        .get_webview_window("todo-editor")
+        .ok_or("Todo editor is unavailable")?;
+    window.show().map_err(|error| error.to_string())?;
+    window.unminimize().map_err(|error| error.to_string())?;
+    window.set_focus().map_err(|error| error.to_string())?;
+    *state.todo_editor_request.lock().unwrap() = Some(request.clone());
+    app.emit_to("todo-editor", "todo-editor-open", request)
+        .map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+pub(crate) fn get_todo_editor_request(
+    window: tauri::WebviewWindow,
+    state: tauri::State<'_, Arc<ClockState>>,
+) -> Result<Option<TodoEditorRequest>, String> {
+    if window.label() != "todo-editor" {
+        return Err("Only the Todo editor can read its request".into());
+    }
+    Ok(state.todo_editor_request.lock().unwrap().clone())
+}
+
+#[tauri::command]
+pub(crate) fn hide_todo_editor(
+    window: tauri::WebviewWindow,
+    state: tauri::State<'_, Arc<ClockState>>,
+) -> Result<(), String> {
+    if window.label() != "todo-editor" {
+        return Err("Only the Todo editor can hide itself".into());
+    }
+    window.hide().map_err(|error| error.to_string())?;
+    *state.todo_editor_request.lock().unwrap() = None;
+    Ok(())
 }
 
 #[tauri::command]

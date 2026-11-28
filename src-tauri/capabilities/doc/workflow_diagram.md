@@ -1,5 +1,7 @@
 # Capability workflow
 
+The menu and palette invoke the native editor command, which focuses the hidden WebView. The editor's core command and event access passes through the shared capability entry; Rust, not frontend window geometry APIs, controls show and hide.
+
 This directory holds JSON configuration, not classes, so no class diagram applies.
 
 ```mermaid

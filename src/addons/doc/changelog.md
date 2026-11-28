@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-11-25 - Add Todo undo and delete routing
+
+- Added store commands for undo and single-task deletion while retaining the existing event-backed task snapshot and separate archive query.
+
+### 2026-11-25 - Add Todo List
+
+- Registered Todo and its quick-add action, added an event-backed task snapshot, and made modifier-only visibility a reusable per-instance policy. Existing add-ons default to their prior visibility.
+
 ### 2026-11-19 - Anchor Counter snapshots in each webview
 
 - The shared add-on state now attaches a local monotonic receipt time to running Counter snapshots, and the native adapter sends an action UUID. Existing command/event names and menu roles remain compatible. No user action is required.

@@ -1,0 +1,11 @@
+* { box-sizing: border-box; } body { margin: 0; background: #111215; color: #f5f5f5; font: 14px Inter, 'Segoe UI', sans-serif; }
+.todo-editor { padding: 20px 24px; height: 100vh; overflow-y: auto; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+header, footer { display: flex; align-items: center; justify-content: space-between; } header { font-size: 21px; font-weight: 700; margin-bottom: 14px; }
+header button { background: transparent; color: #bbb; border: 0; font-size: 28px; cursor: pointer; }
+form { display: flex; flex-direction: column; gap: 11px; } form > label { display: flex; flex-direction: column; gap: 5px; } form > label > span, legend { font-size: 12px; color: #c7c7c7; }
+input[type=text], input[type=date], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #45464a; border-radius: 8px; background: #202125; color: white; font: inherit; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #faff69; outline-offset: 1px; }
+textarea { resize: vertical; min-height: 66px; } fieldset { display: flex; gap: 4px; flex-wrap: wrap; border: 0; padding: 0; margin: 0; } legend { margin-bottom: 7px; }
+.day-chip input { position: absolute; opacity: 0; }.day-chip span { display: inline-block; border: 1px solid #48494b; border-radius: 6px; padding: 6px 8px; cursor: pointer; }.day-chip input:checked + span { color: #111; background: #faff69; border-color: #faff69; }
+footer { margin-top: 4px; gap: 12px; } footer span { font-size: 11px; color: #999; } footer button { border: 0; border-radius: 8px; padding: 11px 18px; background: #faff69; color: #111; font-weight: 700; cursor: pointer; }
+footer button:disabled { opacity: .5; }.editor-error { color: #f87171; margin: 0; font-size: 12px; }

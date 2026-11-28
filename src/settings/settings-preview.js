@@ -43,6 +43,12 @@ export const createPreviewMethods = (getPreviewClock) => ({
     updatePreview() {
         if (!getPreviewClock()?.running) return;
         const now = new Date();
+        this.todoNowMs = now.getTime();
+        const archiveMinute = Math.floor(this.todoNowMs / 60_000);
+        if (this.todoArchiveOpen && this.todoArchiveMinute !== archiveMinute) {
+            this.todoArchiveMinute = archiveMinute;
+            this.refreshTodoArchive();
+        }
         const result = markChangedNumbers(
             timeParts(now, this.settings),
             this.previousPreviewNumbers,
@@ -56,7 +62,7 @@ export const createPreviewMethods = (getPreviewClock) => ({
             .map((addon) => {
                 const display = displayAddon(addon, now, this.settings, {
                     timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
-                    counterSession: this.counterSession, language: this.language,
+                    counterSession: this.counterSession, todos: this.todoTasks, language: this.language,
                 });
                 markCountdownCompletion(display, addon, this.progressPreviousPercent, this.progressCompletionUntil, now.getTime());
                 return display;

@@ -9,7 +9,7 @@ export function createAddon(kind, now = new Date()) {
     const definition = getAddonDefinition(kind);
     if (!definition) throw new Error('Unknown add-on type');
     return {
-        id: crypto.randomUUID(), kind, enabled: true, placement: 'below', size_percent: 30,
+        id: crypto.randomUUID(), kind, enabled: true, modifier_only: kind === 'todo', placement: 'below', size_percent: kind === 'todo' ? 35 : 30,
         options: definition.createOptions({ now }),
     };
 }
@@ -19,7 +19,7 @@ export function addonName(addon) {
 }
 
 export function displayAddon(addon, now, settings, {
-    timerSession = null, progressTimerSessions = {}, counterSession = null, language = 'en',
+    timerSession = null, progressTimerSessions = {}, counterSession = null, todos = [], language = 'en',
 } = {}) {
     const definition = getAddonDefinition(addon.kind);
     const base = {
@@ -30,7 +30,7 @@ export function displayAddon(addon, now, settings, {
     return definition ? {
         ...base, ...definition.display(addon, {
             now, settings, session: timerSession, language,
-            progressSessions: progressTimerSessions, counterSession,
+            progressSessions: progressTimerSessions, counterSession, todos,
         }),
     } : base;
 }

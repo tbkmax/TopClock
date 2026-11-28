@@ -1,5 +1,9 @@
 # Frontend add-on host backlog
 
+## Todo live acceptance
+
+- Verify menu and palette Add Todo routing, cross-window complete/undo/delete snapshots, and archive refresh in live WebViews, especially editor focus and stale action handling. Existing host tests cover registry and pure visibility but cannot prove native window activation.
+
 - [ ] Verify a running Counter snapshot stays in sync between clock, Settings preview, and a second display through sleep/resume and an OS clock correction. Check that a confirmed Stop displays the database's frozen result and that repeated action IDs do not create a second run. Automated frontend and Rust tests cover the calculation and deduplication separately; WebView delivery timing remains a live check.
 
 The add-on test-file split is complete. New built-in add-ons can add a matching file in [tests/](../tests/) without updating the npm script. The live WebView checks below remain open.

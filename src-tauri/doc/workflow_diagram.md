@@ -1,5 +1,7 @@
 # Tauri package workflow
 
+At startup Tauri opens or upgrades the Todo database before creating webviews. A menu or palette quick-add action shows the editor window; its command commits task changes and broadcasts to all webviews. Complete, uncomplete, and single-occurrence delete use the same broadcast path. The editor hides after a successful save.
+
 The Clock tab broadcasts transparency and display schedule drafts through the existing settings event path. Rust persists accepted values; each clock webview updates content opacity while its native window remains available to the existing input and display monitors. Menu and palette window lifecycles remain separate.
 
 An existing v1 Counter database is upgraded to v2 before webviews start. Reset then clears Counter history transactionally while retaining the singleton zero state and its latest retry marker.

@@ -1,5 +1,9 @@
 # Window and tray workflow
 
+The Add Todo action asks Rust to show/focus the editor and sends an optional task payload. The editor submits to the Todo command and asks Rust to hide it. Menu dismissal and palette release retain their existing lifecycle.
+
+The editor subscribes to `todo-editor-open` before reading `get_todo_editor_request`; the saved request covers a cold WebView. A newer event takes precedence over a late request read.
+
 The menu and tray route actions into existing commands. See the [parent workflow](../../doc/workflow_diagram.md) for startup and display reconciliation.
 
 ## Runtime relationships

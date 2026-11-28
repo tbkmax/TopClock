@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add Todo</title></head>
+<body><main class="todo-editor" x-data="todoEditor" @keydown.escape.window="close()">
+    <header><span x-text="t(editingId ? 'addons.todoEdit' : 'addons.todoAdd')"></span><button type="button" @click="close()" :aria-label="t('app.closeSettings')">×</button></header>
+    <form @submit.prevent="save()">
+        <label><span x-text="t('addons.todoName')"></span><input x-ref="name" type="text" maxlength="160" x-model="input.name" required :placeholder="t('addons.todoNamePlaceholder')" autofocus></label>
+        <label><span x-text="t('addons.todoDue')"></span><input type="date" x-model="input.due_date"></label>
+        <label><span x-text="t('addons.todoRepeat')"></span><select x-model="input.repeat_kind"><option value="none" x-text="t('addons.todoRepeatnone')"></option><option value="daily" x-text="t('addons.todoRepeatdaily')"></option><option value="weekly" x-text="t('addons.todoRepeatweekly')"></option><option value="monthly" x-text="t('addons.todoRepeatmonthly')"></option></select></label>
+        <fieldset x-show="input.repeat_kind === 'daily' || input.repeat_kind === 'weekly'"><legend x-text="t('addons.todoRepeatDays')"></legend>
+            <template x-for="(day, index) in days" :key="index"><label class="day-chip"><input type="checkbox" :checked="input.repeat_days.includes(index)" @change="toggleDay(index)"><span x-text="day"></span></label></template>
+        </fieldset>
+        <label><span x-text="t('addons.todoDescriptionField')"></span><textarea x-model="input.description" rows="3" maxlength="4000"></textarea></label>
+        <p class="editor-error" x-show="error" x-text="error"></p>
+        <footer><span x-text="t('addons.todoEnterHint')"></span><button type="submit" :disabled="busy" x-text="t(editingId ? 'addons.todoSave' : 'addons.todoAdd')"></button></footer>
+    </form>
+</main><script type="module" src="/src/todo-editor.js"></script></body></html>

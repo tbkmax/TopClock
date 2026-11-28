@@ -1,5 +1,7 @@
 # Rust workflows
 
+Startup upgrades and opens `todo.db`, then creates the editor and clock webviews. Todo create, update, complete, uncomplete, and delete commands serialize through the Todo mutex, commit in SQLite, and emit `todos-changed`; archive reads remain separate. Settings changes continue through the JSON transaction. Input monitoring and position restore retain their existing paths.
+
 Clock visibility preferences follow the [configuration save workflow](../config/doc/workflow_diagram.md). The native clock monitor continues to emit modifier and proximity events for visible windows; the frontend applies the saved content opacity. Neither menu nor palette window uses the clock container opacity.
 
 Counter Reset is a destructive database transaction in [counter_db.rs](../addons/counter_db.rs): it deletes all Counter events and runs, zeros the singleton state, and commits before `counter-state-changed`. Confirmation is required by [counter.rs](../addons/counter.rs) and the database action validator; rejection or failed commit leaves the old data intact.

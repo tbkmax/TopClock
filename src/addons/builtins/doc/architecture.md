@@ -1,5 +1,7 @@
 # Built-in add-on definitions
 
+[todo.js](../todo.js) defines the singleton Todo List, its configurable `horizon_weeks` option (two weeks by default, bounded to a 16-bit nonnegative count), menu Add action, and pure due-date display ordering. Overdue, undated, today, and later tasks sort in that order; recently completed rows follow them for three minutes. [todo.css](../todo.css) styles a content-sized clock panel up to the available screen width, with a dark translucent background only in modifier-only mode. It has no clock-list scrollbar; [main.js](../../../main.js) caps visible rows by screen height.
+
 [counter.js](../counter.js) accepts a transient `received_at_perf_ms` anchor from the parent [add-on state](../../state.js). For native snapshots it calculates running elapsed time from `performance.now()`; direct pure formatter calls without that anchor retain the explicit wall-time argument. The field is view-local and never saved. The native [Counter database](../../../../src-tauri/src/addons/counter_db.rs) determines accepted Stop values and history.
 
 Date, Region clock, and Progress now import shared translation and weekday functions from [i18n/index.js](../../../i18n/index.js). Their formatting rules and saved options are unchanged; the [localization architecture](../../../i18n/doc/architecture.md) owns the bundled messages.

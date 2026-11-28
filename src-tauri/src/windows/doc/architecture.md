@@ -1,5 +1,9 @@
 # Window and tray architecture
 
+[window_commands.rs](../window_commands.rs) opens and focuses the preconfigured Todo editor, optionally loading one active task for editing. Only that WebView can invoke its hide command. The menu, tray, and Settings window behavior remains under their existing commands.
+
+The pending editor request is retained in [ClockState](../../state.rs) so a first show cannot lose its add/edit payload before the hidden WebView registers an event listener. Hiding the editor clears that request.
+
 This folder owns the separate clock menu, Settings window commands, tray actions, and topmost recovery. The [Rust application architecture](../../doc/architecture.md) describes their startup wiring and shared state.
 
 | File | Responsibility |

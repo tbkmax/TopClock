@@ -1,5 +1,9 @@
 # Frontend backlog
 
+## Todo live acceptance
+
+- Live Windows acceptance remains: check Todo modifier reveal, complete/undo checkbox and detail-card clicks, quick-add focus from menu and palette, long names, the screen-height remainder link, clock resize and position restore, and a second display with a disposable profile.
+
 ## Clock visibility live acceptance
 
 - [ ] **Title:** Verify Clock visibility in running Windows builds.

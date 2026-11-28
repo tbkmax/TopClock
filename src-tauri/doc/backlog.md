@@ -1,5 +1,9 @@
 # Tauri package backlog
 
+## Todo live acceptance
+
+- Verify a packaged build includes `todo-editor.html`, opens and focuses it from menu/palette, migrates an existing Todo database, and keeps it in the expected redirected app config folder. Test an archived undo after restart.
+
 The [frontend Clock visibility acceptance](../../src/doc/backlog.md#clock-visibility-live-acceptance) covers running direct and installed package checks, including restart, tray access while the content is hidden, and click-through.
 
 - [ ] Verify the v1-to-v2 Counter database migration in a disposable packaged profile and confirm Reset leaves both history tables empty after restart. Unit migration tests pass; packaged AppData and downgrade behavior still need live verification.

@@ -1,4 +1,6 @@
 use crate::addons::counter_db::CounterDatabase;
+use crate::addons::todo::TodoDatabase;
+use crate::addons::todo::TodoEditorRequest;
 use crate::config::model::PersistedConfig;
 use crate::displays::ActiveDisplay;
 use crate::windows::menu_window::MenuRequest;
@@ -13,6 +15,8 @@ pub(crate) struct ClockState {
     pub(crate) menu_request: Mutex<Option<MenuRequest>>,
     pub(crate) config: Mutex<PersistedConfig>,
     pub(crate) counter_db: Mutex<CounterDatabase>,
+    pub(crate) todo_db: Mutex<TodoDatabase>,
+    pub(crate) todo_editor_request: Mutex<Option<TodoEditorRequest>>,
     pub(crate) settings_path: PathBuf,
     pub(crate) hotkey_errors: Mutex<Vec<String>>,
     pub(crate) active_displays: Mutex<HashMap<String, ActiveDisplay>>,
@@ -26,12 +30,15 @@ impl ClockState {
         config: PersistedConfig,
         settings_path: PathBuf,
         counter_db: CounterDatabase,
+        todo_db: TodoDatabase,
     ) -> Self {
         Self {
             menu_open: Mutex::new(HashSet::new()),
             menu_request: Mutex::new(None),
             config: Mutex::new(config),
             counter_db: Mutex::new(counter_db),
+            todo_db: Mutex::new(todo_db),
+            todo_editor_request: Mutex::new(None),
             settings_path,
             hotkey_errors: Mutex::new(Vec::new()),
             active_displays: Mutex::new(HashMap::new()),

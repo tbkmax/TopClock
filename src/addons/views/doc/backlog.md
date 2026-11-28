@@ -1,5 +1,9 @@
 # Bundled view backlog
 
+## Todo live acceptance
+
+- Inspect Todo row fitting, keyboard focus, detail-card growth, archive disclosure and deletion, and the per-add-on switch in the fixed Settings window and on small displays.
+
 Check the three paired-card controls in live Settings at 760 × 650: both member switches must remain clickable and keyboard accessible, and the Combined thumb must show on when either member is on with no middle position. Check either lone member in the clock and preview at small and large shared sizes. The [combined add-on checklist](../../../doc/backlog.md#combined-add-on-live-acceptance) owns the full Windows acceptance.
 
 The static-key conversion is complete. Existing live Settings checks below still need to confirm newly inserted fragments and language switching in WebView2.

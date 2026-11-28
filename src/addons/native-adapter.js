@@ -16,6 +16,7 @@ export const nativeAddonAdapter = {
         if (addon.kind === 'counter') return invoke('counter_action', {
             action, confirmedReset, actionId: globalThis.crypto?.randomUUID?.(),
         });
+        if (addon.kind === 'todo' && action === 'add') return invoke('open_todo_editor');
         return Promise.reject(new Error('Add-on has no native actions'));
     },
     menuChoice(addon, choice, confirmation) {

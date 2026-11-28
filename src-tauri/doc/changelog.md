@@ -1,5 +1,13 @@
 # Tauri package changelog
 
+### 2026-11-25 - Upgrade Todo occurrence storage
+
+- Existing Todo databases migrate automatically to schema v2 for repeat-safe undo and deletion. No user action is required; earlier builds cannot open the upgraded Todo database.
+
+### 2026-11-25 - Add Todo List
+
+- Bundled a focused Todo editor page and separate Todo SQLite database. Existing clock, menu, palette, Settings, and Counter database configurations remain compatible.
+
 ### 2026-11-19 - Carry Clock visibility preferences
 
 - The packaged app accepts three new optional Clock settings fields for baseline transparency and hourly/half-hourly display. No Tauri window or capability definition changed.

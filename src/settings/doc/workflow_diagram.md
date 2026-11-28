@@ -1,5 +1,7 @@
 # Settings workflows
 
+Changing the horizon or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
+
 ## Clock visibility controls
 
 The transparency slider and two schedule switches edit the Settings draft, broadcast `clock-settings-preview`, and enter the existing debounced `update_settings` queue. Rust validates and saves the three fields, then emits `clock-settings-changed`; each clock reevaluates opacity on its next tick. The preview applies baseline transparency only so appearance remains editable while the desktop schedule is hidden. Save failure follows the rollback flow below.

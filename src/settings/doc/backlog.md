@@ -1,5 +1,9 @@
 # Settings page backlog
 
+## Todo live acceptance
+
+- Live-check Settings Todo add/edit/complete/undo/delete, archive open/close and automatic refresh after three minutes, configurable week horizon including values beyond one year, failed-save recovery, and paired add-ons with independent modifier-only flags.
+
 The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-live-acceptance) covers the new Settings controls, including slider accessibility, half-hour switch appearance, draft preview, save failure recovery, and restart persistence in a running WebView.
 
 - [ ] Verify the Counter Reset warning, Cancel, Confirm, and resulting zero display in a live Windows Settings window. Inspect history deletion after Confirm and preservation after Cancel or a native error. Automated Rust tests cover deletion, while modal layout and cross-webview refresh remain open.

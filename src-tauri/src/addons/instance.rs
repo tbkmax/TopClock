@@ -8,6 +8,8 @@ pub(crate) struct AddonInstance {
     pub(crate) id: String,
     pub(crate) kind: String,
     pub(crate) enabled: bool,
+    #[serde(default)]
+    pub(crate) modifier_only: bool,
     pub(crate) placement: String,
     pub(crate) size_percent: u8,
     pub(crate) options: Value,

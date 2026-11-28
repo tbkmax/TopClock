@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-11-25 - Refine Todo Settings
+
+- Added undo and confirmed single-task deletion to active and archived Todo rows. The archive now toggles closed, the week field matches other dark numeric inputs, and the modifier-only control uses the shared switch appearance.
+
+### 2026-11-25 - Add Todo List
+
+- Added Todo Settings controls and a per-add-on modifier-only switch. Todo content uses native SQLite commands and events, while appearance preferences continue through the existing settings save path.
+
 ### Changed
 
 #### 2026-11-19 - Add Clock visibility controls

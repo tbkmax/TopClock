@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+The Todo clock row uses content width until the screen-width cap, then [main.js](../../../main.js) reduces a long task name's font size before ellipsis. The clock list itself never scrolls; the page limits rendered rows and offers a Settings link for the remainder. Settings task lists retain a thin themed scrollbar.
+
+Todo display receives a native task snapshot and local time, filters future dates through the configured week horizon while retaining overdue and undated tasks, then supplies colored due indicators and recent completed rows. Recurrence and durable completion are native responsibilities.
+
 For a running native Counter snapshot, [state.js](../../state.js) records receipt time and [counter.js](../counter.js) advances the visible balance from that monotonic anchor. A native Stop replaces the estimate with the committed database balance. No history query or graph is rendered in this folder.
 
 Date and Progress weekday rendering, and Region clock labels, still call the shared localization functions. Their import path is now [i18n/index.js](../../../i18n/index.js); the workflows below keep their existing data and native boundaries.

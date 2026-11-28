@@ -1,5 +1,9 @@
 # Rust application backlog
 
+## Todo live acceptance
+
+- Run live Windows checks for task persistence and undo after restart, single-occurrence deletion, editor focus, modifier click-through, tray Settings/Quit, and clock position restore on one and multiple displays.
+
 The [frontend Clock visibility acceptance](../../../src/doc/backlog.md#clock-visibility-live-acceptance) covers modifier reveal, click-through recovery, menu and palette actions, multi-display behavior, tray controls, and position restore in a running Windows app.
 
 - [ ] **Verify destructive Reset live:** In a disposable profile, count up and down, confirm Reset in Settings, and inspect `topclock.db` to ensure both history tables are empty and Counter shows zero and stopped across all webviews. Cancel Reset and force a database failure to confirm history remains. Rust tests cover transaction behavior and the v1-to-v2 schema upgrade; live WebView and file-failure behavior remain unverified.

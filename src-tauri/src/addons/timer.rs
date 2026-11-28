@@ -6,6 +6,7 @@ pub(crate) fn legacy_timer() -> AddonInstance {
         id: "timer".into(),
         kind: "timer".into(),
         enabled: true,
+        modifier_only: false,
         placement: "below".into(),
         size_percent: 30,
         options: serde_json::json!({"mode":"countdown","duration_seconds":300}),

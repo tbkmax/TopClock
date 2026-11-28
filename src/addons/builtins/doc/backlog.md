@@ -1,5 +1,9 @@
 # Built-in definitions backlog
 
+## Todo live acceptance
+
+- Check long translated task names, high task counts and the remainder link on small displays, dark panel contrast, and reduced-transparency styling in a running clock. Pure display tests cover ordering and the three-minute cutoff.
+
 Check the Counter formatter against a live Windows wall-clock adjustment and sleep/resume. The new unit case covers wall-clock correction while running, but a WebView check must confirm the displayed Stop result and direction glow stay aligned with the native database.
 
 The localization import move is complete. Existing visual and native checks below still cover weekday and Region labels in supported languages.

@@ -3,12 +3,13 @@ import { regionClockAddon } from './builtins/region-clock.js';
 import { timerAddon } from './builtins/timer.js';
 import { progressAddon } from './builtins/progress.js';
 import { counterAddon } from './builtins/counter.js';
+import { todoAddon } from './builtins/todo.js';
 
 /** @typedef {{kind:string, label:string, labelKey:string, description:string, maxInstances:number,
  * viewKey:string, settingsViewKey:string, detailsViewKey?:string, createOptions:function, describe:function,
  * display:function, actions:function, editor:object}} AddonDefinition */
-const definitions = [dateAddon, regionClockAddon, timerAddon, progressAddon, counterAddon];
-const knownActions = new Set(['toggle', 'reset', 'start_positive', 'start_negative', 'stop']);
+const definitions = [dateAddon, regionClockAddon, timerAddon, progressAddon, counterAddon, todoAddon];
+const knownActions = new Set(['toggle', 'reset', 'start_positive', 'start_negative', 'stop', 'add']);
 const kinds = new Set();
 for (const definition of definitions) {
     if (kinds.has(definition.kind) || !definition.viewKey || !definition.settingsViewKey

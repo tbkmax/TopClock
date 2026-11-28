@@ -1,5 +1,7 @@
 # Tauri package architecture
 
+[tauri.conf.json](../tauri.conf.json) declares a hidden focused `todo-editor` window, and the package adds a fifth Vite entry. Todo task data is stored in a separate `todo.db` beside `settings.json`; its schema upgrades from v1 to v2 on startup to track the sole repeat-generating occurrence and monthly anchor day. The existing `topclock.db` Counter schema is untouched. The bundled `chrono` dependency handles local calendar recurrence.
+
 The package keeps its existing clock, menu, Settings, and palette windows. New shared visibility preferences are saved by [native configuration](../src/config/doc/architecture.md) and applied only to the [frontend clock content](../../src/doc/architecture.md); no window configuration or capability changes are needed.
 
 The Counter schema now supports a v1-to-v2 migration for destructive Reset. The database retains its singleton state row and latest Reset ID, while Reset deletes all Counter event and run rows. This schema upgrade is handled locally in [counter_db.rs](../src/addons/counter_db.rs).

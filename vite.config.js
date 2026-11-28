@@ -12,6 +12,7 @@ export default defineConfig({
                 settings: resolve(import.meta.dirname, 'settings.html'),
                 menu: resolve(import.meta.dirname, 'menu.html'),
                 palette: resolve(import.meta.dirname, 'palette.html'),
+                todoEditor: resolve(import.meta.dirname, 'todo-editor.html'),
             },
         },
     },

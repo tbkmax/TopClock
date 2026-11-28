@@ -1,5 +1,11 @@
 # Frontend architecture
 
+The clock Todo panel in [main.js](../main.js) measures available screen height before resizing the native window and limits rendered rows to fit; a remainder button opens Settings. An expanded detail row stays among the visible rows when the limit contracts. Panel width follows task text up to a screen-based cap, with smaller text for exceptionally long names. The existing clock digit anchor and native click-through remain in use. [todo-editor.css](../todo-editor.css) uses the Settings scrollbar treatment when a repeating form needs more height.
+
+The fifth Vite page, [todo-editor.html](../../todo-editor.html), uses [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css) for the focused Todo add/edit form. [main.js](../main.js) renders Todo rows from the event-backed [add-on store](../addons/todo-store.js); the existing native Interaction Modifier still controls clock input. Per-instance modifier-only visibility collapses hidden rows before the clock window is resized, and the clock digit anchor is retained.
+
+The Todo editor reads a native pending request after subscribing to its open event, so a cold hidden WebView can still load an edit payload. An event received during that read wins over its older result.
+
 The desktop clock uses [clock-visibility.js](../clock-visibility.js) as one content-opacity policy for its digits and add-ons. [main.js](../main.js) supplies local time, proximity, modifier state, and shared saved settings; [index.html](../../index.html) applies the result to the clock container without removing it from layout. Baseline transparency defaults to 0%; the optional schedule shows the container during minute 00 and optionally minute 30 of each local hour. The Interaction Modifier reveals it at full opacity. Menu and palette are separate windows, so they remain available. Native click-through, window reconciliation, and saved position are unchanged.
 
 Settings' existing Counter Reset confirmation now uses [bundled translations](../i18n/messages.js) that explain history deletion. The frontend still dispatches the same confirmed action; the native [Counter database](../../src-tauri/src/addons/counter_db.rs) performs the deletion.

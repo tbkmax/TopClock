@@ -41,6 +41,16 @@ pub fn run() {
             addons::counter::counter_action,
             addons::counter::get_counter_state,
             addons::counter::get_counter_history,
+            addons::todo::get_todos,
+            addons::todo::get_todo_archive,
+            addons::todo::create_todo,
+            addons::todo::update_todo,
+            addons::todo::complete_todo,
+            addons::todo::uncomplete_todo,
+            addons::todo::delete_todo,
+            windows::window_commands::open_todo_editor,
+            windows::window_commands::get_todo_editor_request,
+            windows::window_commands::hide_todo_editor,
             config::commands::get_hotkey_errors,
             displays::positions::get_displays,
             displays::positions::reset_clock_positions,
@@ -66,7 +76,10 @@ pub fn run() {
                 counter_disabled,
             )
             .map_err(std::io::Error::other)?;
-            let state = Arc::new(ClockState::new(config, settings_path, counter_db));
+            let todo_db =
+                addons::todo::TodoDatabase::open(&settings_path.with_file_name("todo.db"))
+                    .map_err(std::io::Error::other)?;
+            let state = Arc::new(ClockState::new(config, settings_path, counter_db, todo_db));
             if let Err(error) =
                 config::store::save_config(&state.settings_path, &state.config.lock().unwrap())
             {

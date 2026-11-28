@@ -1,5 +1,9 @@
 # Frontend workflows
 
+After a Todo snapshot changes, [main.js](../main.js) measures visible rows and the rest of the clock stack, then resizes the window. If all rows exceed the available screen height, it renders a count and Settings link in place of the excess rows. The clock checkbox dispatches complete or uncomplete according to the occurrence state; the separate task-name button still opens details.
+
+Todo quick-add goes from the clock menu or mouse palette to the focused editor, then `create_todo` commits in SQLite and broadcasts `todos-changed`. Clock and Settings webviews update their local task snapshots. Holding the Interaction Modifier enables the Todo checkbox and detail card; releasing it restores native click-through.
+
 ## Clock content visibility
 
 ```mermaid

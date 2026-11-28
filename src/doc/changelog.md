@@ -1,5 +1,13 @@
 # Frontend changelog
 
+### 2026-11-25 - Refine Todo clock and editor
+
+- Todo rows can be marked not done again. The clock panel grows with task text, reduces very long names, and replaces excess rows with a Settings link without a scrollbar or heading. The editor form now fits its default window height and styles its scrollbar when extra fields require it.
+
+### 2026-11-25 - Add Todo List
+
+- Added a focused Todo editor page, clock list interactions, and shared modifier-only add-on visibility. Task data is received from native events; existing clock positioning and click-through rules remain.
+
 ### 2026-11-19 - Add clock visibility policy
 
 - Clock and add-ons now share baseline transparency and an optional one-minute hourly or half-hourly display schedule. Holding the Interaction Modifier reveals them fully; proximity fade remains available. Menu, palette, native window lifecycle, and click-through are unchanged.

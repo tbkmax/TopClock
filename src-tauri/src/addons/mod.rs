@@ -9,6 +9,7 @@ mod registry;
 pub(crate) mod runtime;
 mod session;
 mod timer;
+pub(crate) mod todo;
 
 pub(crate) use actions::{
     apply_action, apply_progress_preset, apply_timer_menu_change, ActionTarget, TimerMenuChange,
@@ -42,6 +43,25 @@ mod tests {
         addons.pop();
         addons[0].options = serde_json::json!({"mode":"countdown","duration_seconds":0});
         assert!(!valid_addons(&addons));
+    }
+
+    #[test]
+    fn todo_visibility_defaults_and_horizon_are_legacy_safe() {
+        let mut todo = legacy_timer();
+        todo.id = "todo".into();
+        todo.kind = "todo".into();
+        todo.options = serde_json::json!({"horizon_weeks": 2});
+        assert!(valid_addons(&[todo.clone()]));
+        let mut serialized = serde_json::to_value(&todo).unwrap();
+        serialized.as_object_mut().unwrap().remove("modifier_only");
+        let restored: AddonInstance = serde_json::from_value(serialized).unwrap();
+        assert!(!restored.modifier_only);
+        todo.modifier_only = true;
+        assert!(valid_addons(&[todo.clone()]));
+        todo.options = serde_json::json!({"horizon_weeks": 65535});
+        assert!(valid_addons(&[todo.clone()]));
+        todo.options = serde_json::json!({"horizon_weeks": 65536});
+        assert!(!valid_addons(&[todo]));
     }
 
     #[test]
@@ -297,7 +317,7 @@ mod tests {
         let fixture: serde_json::Value =
             serde_json::from_str(include_str!("../../../src/addons/contracts.json")).unwrap();
         let entries = fixture.as_object().unwrap();
-        assert_eq!(entries.len(), 5);
+        assert_eq!(entries.len(), 6);
         for (kind, actions) in entries {
             assert!(registry::AddonKind::from_str(kind).is_some());
             let mut session = TimerSession::default();
@@ -307,6 +327,7 @@ mod tests {
                     "timer" => timer::apply_action(&mut session, action, 1_000, "countdown", 5),
                     "progress" => progress::apply_action(&mut session, action, 1_000, 5),
                     "counter" => counter_db::validate_action(action, true),
+                    "todo" if action == "add" => Ok(()),
                     _ => panic!("Unexpected actions for {kind}"),
                 };
                 assert!(result.is_ok());

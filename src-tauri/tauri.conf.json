@@ -59,6 +59,19 @@
         "visible": false
       },
       {
+        "label": "todo-editor",
+        "create": false,
+        "title": "Add Todo",
+        "url": "todo-editor.html",
+        "width": 430,
+        "height": 480,
+        "resizable": false,
+        "maximizable": false,
+        "decorations": false,
+        "center": true,
+        "visible": false
+      },
+      {
         "label": "palette",
         "create": false,
         "title": "TopClock Mouse Palette",

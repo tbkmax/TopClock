@@ -8,6 +8,7 @@ import { colonAnimations, numberAnimations } from '../clock-animations.js';
 import { addonCatalog, addonName, availableTimeZones } from '../addons/model.js';
 import { getAddonDefinition } from '../addons/registry.js';
 import { createAddonHost } from '../addons/host.js';
+import { createTodoStore } from '../addons/todo-store.js';
 import { DEFAULT_HALO_INTENSITY_PERCENT, haloIntensityPercent } from '../addons/builtins/signed-balance-appearance.js';
 import { createTimeZoneOptions, regionZonePicker } from '../addons/builtins/region-picker.js';
 import { languageOptions, localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
@@ -22,6 +23,7 @@ import { readAddonSessions } from './settings-recovery.js';
 import './settings.css';
 import '../text-glow.css';
 import '../addons/builtins/progress.css';
+import '../addons/builtins/todo.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
@@ -78,6 +80,12 @@ Alpine.data('settingsApp', () => ({
     previewParts: [],
     previewAddons: [],
     addonHost: null,
+    todoStore: null,
+    todoArchive: [],
+    todoArchiveOpen: false,
+    todoArchiveMinute: -1,
+    todoArchiveRequest: 0,
+    todoNowMs: Date.now(),
     get timerSession() { return this.addonHost?.snapshot.timerSession ?? null; },
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
@@ -152,6 +160,11 @@ Alpine.data('settingsApp', () => ({
             beforeAction: () => this.saveController.flush(),
         });
         await this.addonHost.start();
+        this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => {
+            this.updatePreview();
+            if (this.todoArchiveOpen) this.refreshTodoArchive();
+        } });
+        await this.todoStore.start();
         this.hotkeyErrors = await invoke('get_hotkey_errors');
         this.appVersion = await getVersion().catch(() => '0.0.0');
         this.isPackaged = await invoke('is_packaged').catch((error) => {
@@ -195,11 +208,44 @@ Alpine.data('settingsApp', () => ({
     destroy() {
         this.disposeEvents?.();
         this.addonHost?.dispose();
+        this.todoStore?.dispose();
         this.stopRecording();
     },
 
     addonActions(addon, role = 'settings-button') {
         return this.addonHost?.actionsFor(addon, role) || [];
+    },
+    get todoTasks() { return (this.todoStore?.snapshot.tasks || []).filter((task) =>
+        task.completed_at_ms == null || this.todoNowMs - task.completed_at_ms < 180_000); },
+    async openTodoEditor(id = null) { try { await this.todoStore.openEditor(id); } catch (error) { this.error = String(error); } },
+    async toggleTodo(task) {
+        try {
+            if (task.completed_at_ms != null) await this.todoStore.uncomplete(task.id);
+            else await this.todoStore.complete(task.id);
+            this.todoNowMs = Date.now();
+            if (this.todoArchiveOpen) await this.refreshTodoArchive();
+        } catch (error) { this.error = String(error); }
+    },
+    async deleteTodo(task) {
+        if (!window.confirm(this.t('addons.todoDeleteConfirm', { name: task.name }))) return;
+        try {
+            await this.todoStore.delete(task.id);
+            if (this.todoArchiveOpen) await this.refreshTodoArchive();
+        } catch (error) { this.error = String(error); }
+    },
+    async refreshTodoArchive() {
+        const request = ++this.todoArchiveRequest;
+        try {
+            const tasks = await this.todoStore.archive();
+            if (request === this.todoArchiveRequest) this.todoArchive = tasks;
+        }
+        catch (error) { this.error = String(error); }
+    },
+    async toggleTodoArchive() {
+        this.todoArchiveOpen = !this.todoArchiveOpen;
+        if (!this.todoArchiveOpen) return;
+        this.todoArchiveMinute = Math.floor(Date.now() / 60_000);
+        await this.refreshTodoArchive();
     },
     async runAddonAction(addon, action) {
         try {

@@ -20,7 +20,7 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
         }
     }
     assert.throws(() => composeAddonFragments('<!-- addon-view:unknown -->'), /Invalid add-on view slot/);
-    assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter']);
+    assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter', 'todo']);
 });
 
 test('bundled definitions keep the native kind and action fixture', () => {

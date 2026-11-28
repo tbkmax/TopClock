@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) now includes Todo editor, recurrence, due-range, archive, undo, delete confirmation, overflow count, due-state, and modifier-only labels in English, Simplified Chinese, Traditional Chinese, and Japanese. The focused Todo editor uses the same language resolver as the other bundled pages and updates after settings changes.
+
 The Clock tab's baseline transparency and hourly/half-hourly visibility controls have stable keys in [messages.js](../messages.js) for all four bundled languages. The visibility policy itself is language-independent; see the [parent frontend architecture](../../doc/architecture.md).
 
 This folder owns bundled frontend text for the clock, Settings, menu, palette, and add-on views. See the [parent frontend architecture](../../doc/architecture.md) for those pages and the separate Rust tray translations.

@@ -1,5 +1,9 @@
 # Frontend add-on host architecture
 
+[todo-store.js](../todo-store.js) exposes complete, uncomplete, and delete commands through the same revision-guarded snapshot path. A task mutation emits one `todos-changed` snapshot across webviews; the archive is a separate query refreshed while open in Settings. Task recurrence remains owned by native SQLite.
+
+[visibility.js](../visibility.js) applies the saved per-instance `modifier_only` rule to every add-on; absent fields remain false. [todo-store.js](../todo-store.js) subscribes to `todos-changed` and rejects stale read or command responses. The fixed registry adds a singleton Todo definition while the existing pair allowlist excludes it. Todo task records remain separate from `AddonInstance` options.
+
 The [native adapter](../native-adapter.js) now supplies a UUID on each Counter action while retaining the `counter_action` command and `counter-state-changed` event. [state.js](../state.js) adds a transient `performance.now()` anchor to running snapshots in each webview. That field never enters saved settings; Rust's [Counter database](../../../src-tauri/src/addons/counter_db.rs) remains the accepted balance and history source.
 
 Add-on regression tests live in [tests/](../tests/). Shared files cover the registry, runtime routing, and layout; one file per built-in add-on covers its behavior. The folder contains only tests, so [repository guidance](../../../AGENTS.md) exempts it from its own `doc/` folder. [package.json](../../../package.json) uses Node test discovery to include future `*.test.js` files automatically.

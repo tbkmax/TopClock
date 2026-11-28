@@ -1,5 +1,13 @@
 # Frontend localization changelog
 
+### 2026-11-25 - Label new Todo actions
+
+- Added translated undo, delete, archive-close, empty-archive, and remaining-task labels in all four supported languages.
+
+### 2026-11-25 - Add Todo List
+
+- Added bundled Todo and modifier-only labels for all four supported languages, including the focused editor and weekday choices.
+
 ### Changed
 
 #### 2026-11-19 - Translate Clock visibility controls

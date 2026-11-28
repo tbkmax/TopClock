@@ -1,12 +1,12 @@
 # Repository guidance for agents
 
-This is a Windows desktop clock. Vite builds four Alpine.js pages; Tauri 2 and Rust own the native windows, tray, settings persistence, and Windows input behavior. Read [README.md](README.md), then the nearest `doc/` directory before changing code. Source and configuration are authoritative if a document is stale.
+This is a Windows desktop clock. Vite builds five Alpine.js pages; Tauri 2 and Rust own the native windows, tray, settings persistence, and Windows input behavior. Read [README.md](README.md), then the nearest `doc/` directory before changing code. Source and configuration are authoritative if a document is stale.
 
 ## Find the right code
 
 | Area | Responsibility |
 | --- | --- |
-| `index.html`, `settings.html`, `menu.html`, `palette.html`, `vite.config.js` | Page entry points and Vite build |
+| `index.html`, `settings.html`, `menu.html`, `palette.html`, `todo-editor.html`, `vite.config.js` | Page entry points and Vite build |
 | `src/` | Clock and settings UI, styling, Tauri calls and events |
 | `src-tauri/` | Tauri package, window configuration, capabilities and build setup |
 | `src-tauri/src/` | Rust commands, persistent configuration, tray, click-through and pointer monitor |

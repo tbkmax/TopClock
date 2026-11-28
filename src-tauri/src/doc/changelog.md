@@ -1,5 +1,13 @@
 # Rust application changelog
 
+### 2026-11-25 - Route Todo undo and delete
+
+- Registered native commands for undo and single-occurrence deletion. Existing Todo data migrates automatically before webviews start; clock input and position behavior are unchanged.
+
+### 2026-11-25 - Add Todo List
+
+- Added native Todo state, commands, and startup wiring beside the existing Counter and settings stores. The Interaction Modifier and click-through monitor are unchanged.
+
 ### 2026-11-19 - Persist frontend Clock visibility choices
 
 - Rust now defaults, validates, saves, and broadcasts the new transparency and display schedule fields through the existing Settings path. Native window visibility, input monitoring, and click-through are unchanged.

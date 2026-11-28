@@ -1,5 +1,7 @@
 # Mouse palette frontend architecture
 
+The palette receives Todo's Add action from the existing add-on host. It keeps its nonfocusable radial window and dispatches that action only after hiding; the native command opens the separate focused Todo editor. The existing per-add-on switch branch includes Todo.
+
 [palette.js](../palette.js) now imports the same [shared localization runtime](../../i18n/doc/architecture.md) from its new folder. Its event and action handling are unchanged.
 
 This folder owns the frontend of the optional mouse palette. [palette.js](../palette.js) runs in [palette.html](../../../palette.html), listens to native open/move/release/cancel events, and uses the existing [add-on host](../../addons/host.js) to read current menu entries, switch rows, sessions, and action routing. The palette has no `AddonInstance`, type definition, or separate timer state. Its General enable switch and Shortcuts key selector are in [settings.html](../../../settings.html); [native validation](../../../src-tauri/src/config/model.rs) owns the saved fields.

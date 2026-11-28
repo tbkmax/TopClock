@@ -1,5 +1,13 @@
 # Built-in definitions changelog
 
+### 2026-11-25 - Fit Todo text and lists
+
+- Removed the fixed clock Todo width and clock-list scrollbar. Long names shrink toward a readable minimum; Settings number and list controls now use the existing dark styling.
+
+### 2026-11-25 - Add Todo List
+
+- Added the Todo definition, configurable due horizon, task ordering, due colors, and clock/Settings styles. Todo remains standalone and defaults to modifier-only display.
+
 ### 2026-11-19 - Use a monotonic Counter display anchor
 
 - Running Counter text now advances from each webview's receipt-time anchor after native snapshots, avoiding a display drift from later wall-clock changes. Stopped values remain exact native results. The format and signed colors are unchanged.

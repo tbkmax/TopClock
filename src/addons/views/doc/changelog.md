@@ -1,5 +1,13 @@
 # Bundled view changelog
 
+### 2026-11-25 - Revise Todo controls
+
+- Added undo and per-task Delete to Settings and archive, made the archive disclosure close on a second click, and replaced the native modifier checkbox with the shared switch treatment. The clock list no longer shows a heading or scrollbar.
+
+### 2026-11-25 - Add Todo List
+
+- Added standalone Todo clock and Settings fragments, a preview summary, and a shared modifier-only switch on every add-on card. Runtime task text remains bound as text.
+
 ### 2026-11-17 - Keep the Combined group switch binary
 
 - The paired Settings card now shows Combined on whenever either member is enabled, with no middle thumb position. Each member still has its own switch; the clock and preview row fragments are unchanged.

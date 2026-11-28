@@ -1,5 +1,7 @@
 # Native add-on workflows
 
+A create/edit validates name, description, due date, recurrence, and weekdays before SQLite writes. Complete updates one occurrence and inserts a successor in one transaction only if that occurrence holds `recurrence_head`. Uncomplete clears its completion timestamp without removing any successor or restoring the head; delete removes only the selected row. Mutations broadcast the current task list. Archive membership is computed from the three-minute completion timestamp, so restart does not reset it. Schema v1 upgrades in a transaction by marking the newest row per series and carrying the first due-date day as its monthly anchor.
+
 ## Counter state and normal quit
 
 A confirmed Reset follows the same command boundary but deletes all `counter_event` and `counter_run` rows in one SQLite transaction. It zeros and stops the singleton `counter_state` row, increments its reset epoch, and stores only the latest Reset action ID for retry protection. A rejected or failed Reset leaves state and history intact. The action emits the existing state event only after commit.

@@ -22,3 +22,7 @@
 
 ### FIX7: in setting page left top, replace to icon of this app
 -[ ] fix
+
+### FIX8: crash when pressing alt for open palette
+- [ ] let program when left crash log that provide helpful information
+- [ ] fix this crash issues, which 

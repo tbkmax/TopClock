@@ -1,5 +1,13 @@
 # Native add-on changelog
 
+### 2026-11-25 - Keep generated repeats when undoing
+
+- Todo completion can be undone, including from archive, without deleting later occurrences. Only the current recurrence head creates a successor. Deleting one occurrence preserves the others; deleting the active head stops future repeats. Existing Todo databases upgrade automatically to v2; an older build cannot read them afterward.
+
+### 2026-11-25 - Add Todo List
+
+- Added Todo SQLite persistence, recurrence, archive queries, and native validation. The Counter database and Timer/Progress sessions remain separate.
+
 ### 2026-11-19 - Move Counter balance and history into SQLite
 
 - Counter actions now commit signed state, identified transitions, and measured intervals in `topclock.db`. First launch imports the last JSON balance once without inventing past intervals. Reset deletes all existing Counter runs and events and leaves a zeroed state; the latest Reset ID remains in state for retry protection. Normal Quit stores the final run; an unclean restart keeps the last checkpoint and records recovery. Existing Counter controls and events remain. Downgrading to an older binary does not expose the database balance.

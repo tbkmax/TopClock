@@ -7,6 +7,7 @@
     </div>
     <div class="addon-instance-details" :id="`addon-details-${addon.id}`" x-show="expanded" x-transition.opacity.duration.150ms x-cloak>
         <div class="addon-instance-controls">
+            <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
             <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
         </div>
         <!-- addon-view:settings-types -->

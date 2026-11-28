@@ -1,5 +1,9 @@
 # Capabilities changelog
 
+### 2026-11-25 - Add Todo List
+
+- Allowed the focused Todo editor WebView under the shared default capability. No additional permission category was added.
+
 ### 2026-11-16 - Update palette ownership references
 
 - Capability documentation now points to the palette page and native monitor outside the add-on modules. Window permissions remain unchanged.

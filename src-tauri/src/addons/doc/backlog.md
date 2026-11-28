@@ -1,5 +1,9 @@
 # Native add-on backlog
 
+## Todo live acceptance
+
+- Live-check task transactions during restart, an archived undo after a successor has been edited, deletion of an active recurrence head and archived ancestor, calendar rollover, simultaneous clock/Settings views, and a controlled Todo database write failure. Unit tests cover v1 migration, recurrence, undo, deletion, and durable rows.
+
 - [ ] **Live Counter database acceptance:** With a disposable config directory, verify Count up/down, Stop, direction switch, Reset, removal/re-add, explicit disable, and each Quit path. Compare the clock, Settings preview, and a second display; inspect the resulting runs and recovery reasons. Force a JSON save failure and a database commit failure to check rollback and startup reconciliation. The Rust unit tests cover schema import, duplicate IDs, signed intervals, one-open-run enforcement, Reset deletion, schema upgrade, and rollback, while actual Windows/WebView timing and crash windows remain unverified. This is release priority because it protects existing balances.
 
 - [ ] **Guard future queued actions across Reset:** Reset intentionally deletes old event IDs along with history. Before any web sync or queued retry feature is added, require an expected reset epoch or state version so a delayed pre-Reset action cannot create a new run. The current local UI sends commands immediately and does not queue retries; this is a future protocol safeguard.

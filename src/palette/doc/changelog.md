@@ -1,5 +1,9 @@
 # Mouse palette frontend changelog
 
+### 2026-11-25 - Add Todo List
+
+- The palette now exposes the registered Todo quick-add action and Todo visibility switch through its existing host tree, without changing its input monitor.
+
 ### 2026-11-17 - Show full selected labels inside the window
 
 - Paired switches use a compact chain mark in sectors instead of spelling out Combined there. The current full label appears in a bounded, wrapping readout at the top or bottom of the palette window, so long Japanese and other labels can be read without extending past the window. Selection and native action routing are unchanged.

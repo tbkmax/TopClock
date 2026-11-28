@@ -1,0 +1,21 @@
+<template x-if="addon.kind === 'todo'"><div class="todo-panel" :class="{ 'todo-panel-glass': addon.modifier_only }" @mousedown.stop @click.stop>
+    <div class="todo-panel-list" x-show="addon.todos?.length">
+        <template x-for="task in visibleTodoRows(addon)" :key="task.id">
+            <div class="todo-item" :class="{ 'todo-item-complete': task.completed_at_ms != null }">
+                <button type="button" class="todo-check" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" @click.stop="toggleTodo(task)" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
+                <button type="button" class="todo-name" @click.stop="openTodoCard(task.id)" x-text="task.name" :style="{ fontSize: todoNameFontSize(task.name, addon) }" :title="task.name" :aria-label="task.completed_at_ms != null ? t('addons.todoCompleted', { name: task.name }) : task.name"></button>
+                <span class="todo-due-dot" role="img" :class="`todo-due-${task.dueColor}`" :title="task.due_date || t('addons.todoNoDue')" :aria-label="t(`addons.todoDue${task.dueColor}`)"></span>
+                <div class="todo-detail" x-show="selectedTodoId === task.id" x-cloak>
+                    <strong x-text="task.name"></strong>
+                    <p x-show="task.description" x-text="task.description"></p>
+                    <small x-text="task.due_date || t('addons.todoNoDue')"></small>
+                    <small x-show="task.repeat_kind !== 'none'" x-text="t(`addons.todoRepeat${task.repeat_kind}`)"></small>
+                    <small x-show="task.repeat_days?.length" x-text="(task.repeat_days || []).map((day) => t(`addons.todoDay${day}`)).join(', ')"></small>
+                    <button type="button" x-show="task.completed_at_ms == null" @click.stop="editTodo(task.id)" x-text="t('addons.editSettings')"></button>
+                </div>
+            </div>
+        </template>
+    </div>
+    <button type="button" class="todo-more" x-show="(addon.todos?.length || 0) > todoVisibleLimit" @click.stop="openTodoSettings()" x-text="t('addons.todoMore', { count: addon.todos.length - todoVisibleLimit })"></button>
+    <div class="todo-empty" x-show="!addon.todos?.length" x-text="t('addons.todoEmpty')"></div>
+</div></template>
