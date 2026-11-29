@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { fitSectorLabel, pageNodes, paletteTree, pendingPaletteChoice, ringAndIndex } from './palette-model.js';
+import { fitSectorLabel, pageNodes, paletteTree, pendingPaletteChoice, ringAndIndex, sectorPath } from './palette-model.js';
 
 const t = (key) => key;
 const timer = {
@@ -40,6 +40,16 @@ const pointer = { x: 100, y: 0, center_x: 0, center_y: 0 };
 assert.deepEqual(ringAndIndex(pointer, [{}, {}, {}, {}]), { ring: 0, index: 1, distance: 100 });
 assert.equal(ringAndIndex({ ...pointer, x: 0, y: 0 }, [{}]), null);
 assert.equal(ringAndIndex({ ...pointer, x: 340 }, [{}]), null);
+assert.deepEqual(ringAndIndex({ ...pointer, x: 193 }, nodes[2].children),
+    { ring: 1, index: 0, distance: 193 });
+assert.deepEqual(ringAndIndex({ ...pointer, x: 0, y: -193 }, nodes[2].children),
+    { ring: 1, index: 0, distance: 193 });
+
+const singleSector = sectorPath(0, 0, 148, 238, 0, 1);
+assert.equal((singleSector.match(/\bA /g) || []).length, 4);
+assert.equal((singleSector.match(/A 238 238 0 0 1 /g) || []).length, 2);
+assert.equal((singleSector.match(/A 148 148 0 0 0 /g) || []).length, 2);
+assert.equal((sectorPath(0, 0, 148, 238, 0, 2).match(/\bA /g) || []).length, 2);
 
 const measure = (value) => Array.from(value).length * 8;
 const combinedLabel = fitSectorLabel('Date+Counter', 58, 148, 8, measure);

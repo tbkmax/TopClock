@@ -1,5 +1,9 @@
 # Mouse palette frontend changelog
 
+### 2026-11-28 - Show a sole add-on switch ring
+
+- Fixed the second palette ring when exactly one add-on is configured. Its complete circular sector now appears behind the label and remains selectable from any angle. No saved settings or native input behavior changed.
+
 ### 2026-11-25 - Add Todo List
 
 - The palette now exposes the registered Todo quick-add action and Todo visibility switch through its existing host tree, without changing its input monitor.

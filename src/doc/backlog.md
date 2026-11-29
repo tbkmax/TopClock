@@ -1,5 +1,9 @@
 # Frontend backlog
 
+## Todo shadow and detail contrast acceptance
+
+An isolated Windows dev screenshot confirmed the full shadow and opaque expanded detail card over a bright patterned desktop; the outer black panel remained translucent. Still check bright and dark desktops at screen edges, collapsed and expanded states, and packaged mixed-DPI rendering. The menu shadow uses the same unchanged recipe.
+
 ## Todo panel live acceptance
 
 Verify Ctrl reveal and repeated release, task complete/detail/edit, clear-slot placement, side fallback when an adjacent add-on blocks the slot, screen-edge fitting, multi-display DPI, and position restore on a packaged Windows build. Confirm the clock and other add-ons do not resize or move when Todo alone appears. A two-clock dev run verified inline placement, detail expansion, and completion/undo against the isolated Todo database.

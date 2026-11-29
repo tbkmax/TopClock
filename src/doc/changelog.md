@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-11-28 - Keep Todo shadow inside its window
+
+- Shared the menu's bounded shadow with Todo, preventing its longer blur from reaching the transparent WebView edge. Made only Todo's detail card opaque charcoal; the outer black glass remains translucent.
+
 ### 2026-11-28 - Restore Todo slot placement and task clicks
 
 - The panel surface now accepts pointer input for task details and completion. The clock reports adjacent row edges so the panel stays at its above/below slot when space is clear.

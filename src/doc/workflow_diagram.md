@@ -16,7 +16,7 @@ sequenceDiagram
     Menu->>Native: Request bounds for the complete painted surface
 ```
 
-The host's padding is reserved inside the transparent native window for the popup shadow. [floating-surface.css](../floating-surface.css) owns the shared inset token; [menu.css](../menu.css) applies it, and [menu.js](../menu.js) measures the resulting computed pixels. The native menu still clamps oversized requests to its display.
+The host's padding is reserved inside the transparent native window for the popup shadow. [floating-surface.css](../floating-surface.css) owns a shared 18px inset and a 12px shadow that fits within it; both menu and Todo use that recipe. [menu.js](../menu.js) and [addon-panel.js](../addon-panel.js) measure their resulting computed host padding. The native windows still clamp oversized requests to their displays. Todo's expanded detail uses a solid charcoal fill so desktop brightness cannot show through its text area.
 
 After a Todo snapshot changes, [addon-panel.js](../addon-panel.js) updates its hidden surface and reports its content plus shadow inset to `set_addon_panel_size`. The clock reports Todo's configured slot center and the bounding add-on rows. The native panel follows its clock, occupies that slot when clear, and moves beside the clock only when the slot or screen edge blocks it. A show event triggers the dropdown reveal after the content has rendered. With the modifier held, the panel surface accepts clicks: the checkbox dispatches complete or uncomplete, and the task-name button opens details.
 

@@ -72,6 +72,15 @@ export function sectorPath(cx, cy, inner, outer, index, count) {
     const end = -Math.PI / 2 + 2 * Math.PI * (index + 1) / count;
     const polar = (radius, angle) => [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
     const [x1, y1] = polar(outer, start);
+    if (count === 1) {
+        const [outerMidX, outerMidY] = polar(outer, start + Math.PI);
+        const [innerX, innerY] = polar(inner, start);
+        const [innerMidX, innerMidY] = polar(inner, start + Math.PI);
+        return `M ${x1} ${y1} A ${outer} ${outer} 0 0 1 ${outerMidX} ${outerMidY}`
+            + ` A ${outer} ${outer} 0 0 1 ${x1} ${y1} L ${innerX} ${innerY}`
+            + ` A ${inner} ${inner} 0 0 0 ${innerMidX} ${innerMidY}`
+            + ` A ${inner} ${inner} 0 0 0 ${innerX} ${innerY} Z`;
+    }
     const [x2, y2] = polar(outer, end);
     const [x3, y3] = polar(inner, end);
     const [x4, y4] = polar(inner, start);

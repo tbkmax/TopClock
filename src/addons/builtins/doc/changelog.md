@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-11-28 - Bound Todo shadow and solidify details
+
+- Todo now uses the shared menu-sized shadow inside the native paint inset. The expanded detail card is opaque charcoal; the black outer panel keeps its existing transparency.
+
 ### 2026-11-25 - Fit Todo text and lists
 
 - Removed the fixed clock Todo width and clock-list scrollbar. Long names shrink toward a readable minimum; Settings number and list controls now use the existing dark styling.
