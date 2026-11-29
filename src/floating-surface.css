@@ -1,0 +1,2 @@
+/* Window hosts reserve paint space outside surfaces with blurred shadows. */
+:root { --floating-surface-inset: 18px; }

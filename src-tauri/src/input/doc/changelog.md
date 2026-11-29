@@ -1,5 +1,15 @@
 # Native input changelog
 
+### 2026-11-28 - Follow the Todo panel without saving transient moves
+
+- The clock monitor now syncs each optional Todo panel and sends modifier state to it. It no longer saves every clock move after a 400 ms settling delay.
+
+### Added
+
+#### 2026-11-28 - Record palette lifecycle breadcrumbs
+
+- Alt and other configured palette keys now leave bounded local open, cancel, release, and show-failure stages for crash investigation. Pointer movement and Todo content are not recorded; input remains available if logging fails.
+
 ### Changed
 
 #### 2026-11-17 - Group input modules and add folder documentation

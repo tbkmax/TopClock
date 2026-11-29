@@ -1,5 +1,13 @@
 # Tauri package changelog
 
+### 2026-11-28 - Keep Todo in its clear slot
+
+- The native panel uses clock-reported neighboring row bounds to prefer the configured above/below slot, with a side fallback when space is blocked. Its capability and saved clock position are unchanged.
+
+### 2026-11-28 - Add following Todo panel capability
+
+- Added a dedicated Tauri capability without frontend window geometry writes and bundled the panel page. Native code creates panels per enabled display.
+
 ### 2026-11-25 - Upgrade Todo occurrence storage
 
 - Existing Todo databases migrate automatically to schema v2 for repeat-safe undo and deletion. No user action is required; earlier builds cannot open the upgraded Todo database.

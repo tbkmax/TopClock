@@ -1,5 +1,7 @@
 # Window and tray architecture
 
+`addon_panel.rs` holds a registered kind/page list, so a future add-on can use the same native lifecycle, measured sizing, modifier behavior, and display fitting without adding another window manager. Layout readiness is keyed by panel label, keeping panels independent.
+
 [window_commands.rs](../window_commands.rs) opens and focuses the preconfigured Todo editor, optionally loading one active task for editing. Only that WebView can invoke its hide command. The menu, tray, and Settings window behavior remains under their existing commands.
 
 The pending editor request is retained in [ClockState](../../state.rs) so a first show cannot lose its add/edit payload before the hidden WebView registers an event listener. Hiding the editor clears that request.
@@ -8,12 +10,13 @@ This folder owns the separate clock menu, Settings window commands, tray actions
 
 | File | Responsibility |
 | --- | --- |
+| [addon_panel.rs](../addon_panel.rs) | Hidden per-clock Todo panel lifecycle, content sizing, display-edge fitting, and click-through |
 | [menu_window.rs](../menu_window.rs) | Menu request state, anchor/display fitting, show and close commands |
 | [window_commands.rs](../window_commands.rs) | Settings visibility, folder/release actions, and common quit path |
 | [tray.rs](../tray.rs) | Tray construction, Settings/Quit actions, and language refresh |
 | [topmost.rs](../topmost.rs) | Native topmost recovery for visible clock HWNDs |
 | [mod.rs](../mod.rs) | Module declarations |
 
-Menu requests are transient in `ClockState`; the saved settings and positions live in [configuration](../../config/doc/architecture.md). The menu window is separate from clock windows and is fitted within a display without moving its clock anchor. `window_commands::quit_app` checkpoints Counter through [add-ons](../../addons/doc/architecture.md), saves clock positions through [displays](../../displays/doc/architecture.md), then exits. The tray uses that same quit path. The [input monitor](../../input/doc/architecture.md) calls topmost recovery and observes menu dismissal.
+Menu requests and panel layout are transient in `ClockState`; saved settings and positions live in [configuration](../../config/doc/architecture.md). [addon_panel.rs](../addon_panel.rs) creates one hidden Todo panel for each enabled clock, fits its measured surface in the configured slot when clear, and uses a side fallback when an adjacent row or display edge blocks that slot. It toggles native click-through with the configured modifier and never saves or changes clock geometry. `window_commands::quit_app` checkpoints Counter through [add-ons](../../addons/doc/architecture.md), then exits. Positions are saved by explicit drag/layout paths in [displays](../../displays/doc/architecture.md). The [input monitor](../../input/doc/architecture.md) calls topmost recovery and observes menu dismissal.
 
 Windows handles and Tauri Webviews are local OS boundaries. Opening the release page is restricted to direct builds; packaged builds use the Store update commands in [platform](../../platform/doc/architecture.md). No new window capability or command name was introduced by this grouping.

@@ -1,5 +1,22 @@
 # Rust application backlog
 
+## Following panel live acceptance
+
+Verify per-display Todo panel reveal, screen fitting, click-through, settings order with an adjacent add-on, and clock position restore in a packaged Windows build. Simulate a long modifier hold and display reconnection on mixed-DPI monitors. The isolated two-clock development profile verified inline placement, detail expansion, and complete/undo.
+
+## FIX8 native crash reproduction
+
+- **Title:** Reproduce the Alt palette crash with a newly built executable.
+- **Problem or opportunity:** Available Windows Error Reporting records point to a release executable built before the Todo commit and contain no stack trace.
+- **Desired outcome:** Identify the failing build and operation before changing native palette or WebView behavior.
+- **Scope:** [palette input](../input/palette.rs), [local diagnostics](../diagnostics.rs), and Windows Application events.
+- **Acceptance criteria:** Record the executable build time or hash, trigger Alt open and release repeatedly in a disposable profile, retain the relevant log stages and Windows event code, and distinguish host exit from WebView exit. Keep task contents out of shared reports.
+- **Dependencies and risks:** Requires an interactive Windows desktop and a newly built candidate; text breadcrumbs cannot identify the instruction that raised a native access violation.
+- **Verification:** Run `npm run tauri:dev`, exercise palette opening and cancellation, and compare `topclock.log` with Windows events and the existing [long-run diagnostic script](../../../scripts/doc/architecture.md#runtime-diagnostics).
+- **Priority:** High because a native crash interrupts the app and the historical report does not establish its current cause.
+
+An isolated debug build on 2026-11-28 survived nine synthetic Alt open/release cycles with an empty add-on list and eight more with Todo enabled and one task named “TopClock Fix8.” The diagnostic log recorded each open and release, and no new Windows Application crash event appeared during that run. This short synthetic-input check does not cover physical input, a packaged release build, longer use, or mixed-DPI displays.
+
 ## Todo live acceptance
 
 - Run live Windows checks for task persistence and undo after restart, single-occurrence deletion, editor focus, modifier click-through, tray Settings/Quit, and clock position restore on one and multiple displays.

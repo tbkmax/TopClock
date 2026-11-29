@@ -1,6 +1,7 @@
 use crate::{
-    addons::runtime as timer, config::model::ClockPosition, config::store::save_config,
-    state::ClockState, windows::topmost,
+    addons::runtime as timer,
+    state::ClockState,
+    windows::{addon_panel, topmost},
 };
 use std::{
     sync::Arc,
@@ -108,8 +109,6 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
         let hwnd = hwnd_raw as HWND;
         let mut last_ctrl = None;
         let mut last_near = None;
-        let mut last_position = window.outer_position().ok();
-        let mut position_changed_at = None;
         let mut last_topmost_refresh: Option<Instant> = None;
         let mut menu_dismissal = MenuDismissal::default();
 
@@ -132,6 +131,7 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
             timer::normalize_finished_timer(&window, &state);
             timer::normalize_finished_progress_timers(&window, &state);
             if !window.is_visible().unwrap_or(false) {
+                addon_panel::sync_for_clock(&window, &state, false);
                 menu_dismissal.update(false, mouse_buttons(), false, 0, hwnd_raw, 0);
                 last_topmost_refresh = None;
                 thread::sleep(Duration::from_millis(30));
@@ -161,6 +161,7 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
                 }
             }
             let ctrl = unsafe { GetAsyncKeyState(modifier_vk) as u16 & 0x8000 != 0 };
+            addon_panel::sync_for_clock(&window, &state, ctrl);
             let buttons = mouse_buttons();
             let foreground = unsafe { GetForegroundWindow() } as isize;
             let mut cursor = POINT { x: 0, y: 0 };
@@ -196,15 +197,14 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
 
             if last_ctrl != Some(ctrl) {
                 let _ = window.emit_to(window.label(), "ctrl-state", ctrl);
+                for label in addon_panel::panel_labels(window.label()) {
+                    let _ = window.emit_to(&label, "ctrl-state", ctrl);
+                }
                 last_ctrl = Some(ctrl);
             }
 
             if cursor_valid {
                 if let Some((position, size)) = geometry {
-                    if last_position != Some(position) {
-                        last_position = Some(position);
-                        position_changed_at = Some(Instant::now());
-                    }
                     let right = position.x + size.width as i32;
                     let bottom = position.y + size.height as i32;
                     let dx = if cursor.x < position.x {
@@ -227,29 +227,6 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
                         last_near = Some(near);
                     }
                 }
-            }
-
-            if position_changed_at
-                .is_some_and(|changed_at| changed_at.elapsed() >= Duration::from_millis(400))
-            {
-                if let Some(position) = last_position {
-                    let active = state.active_displays.lock().unwrap();
-                    if let Some((id, display)) = active
-                        .iter()
-                        .find(|(_, display)| display.label == window.label())
-                    {
-                        let mut config = state.config.lock().unwrap();
-                        config.displays.entry(id.clone()).or_default().position =
-                            Some(ClockPosition {
-                                x: position.x - display.bounds.x,
-                                y: position.y - display.bounds.y,
-                            });
-                        if let Err(error) = save_config(&state.settings_path, &config) {
-                            eprintln!("Unable to save clock position: {error}");
-                        }
-                    }
-                }
-                position_changed_at = None;
             }
 
             thread::sleep(Duration::from_millis(30));

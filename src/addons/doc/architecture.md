@@ -1,5 +1,7 @@
 # Frontend add-on host architecture
 
+Todo keeps its registry definition, settings order, and event-backed snapshot in this folder. [addon-panel.js](../../addon-panel.js) now consumes that snapshot in a separate WebView; [main.js](../../main.js) excludes Todo from its rendered clock rows. The bundled Todo fragment is shared through the fixed build-time view composer. Other add-ons keep the existing host and row layout.
+
 [todo-store.js](../todo-store.js) exposes complete, uncomplete, and delete commands through the same revision-guarded snapshot path. A task mutation emits one `todos-changed` snapshot across webviews; the archive is a separate query refreshed while open in Settings. Task recurrence remains owned by native SQLite.
 
 [visibility.js](../visibility.js) applies the saved per-instance `modifier_only` rule to every add-on; absent fields remain false. [todo-store.js](../todo-store.js) subscribes to `todos-changed` and rejects stale read or command responses. The fixed registry adds a singleton Todo definition while the existing pair allowlist excludes it. Todo task records remain separate from `AddonInstance` options.

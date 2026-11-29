@@ -1,0 +1,9 @@
+[x-cloak] { display: none !important; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: Inter, 'Segoe UI', sans-serif; }
+#app { width: max-content; height: max-content; padding: var(--floating-surface-inset); pointer-events: none; }
+.panel-surface { width: max-content; max-width: var(--todo-panel-max-width); pointer-events: auto; opacity: 0; transform: translateY(-8px) scaleY(.96); transform-origin: top; transition: opacity 160ms ease, transform 200ms cubic-bezier(.2,.8,.2,1); }
+.panel-open .panel-surface { opacity: 1; transform: translateY(0) scaleY(1); }
+.todo-panel { font-size: var(--todo-font-size, 18px); max-width: var(--todo-panel-max-width); }
+.todo-panel-list { max-height: calc(var(--todo-panel-max-height) - 45px); overflow-y: auto; }
+@media (prefers-reduced-motion: reduce) { .panel-surface { transition: none; transform: none; } }

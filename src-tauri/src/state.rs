@@ -3,7 +3,7 @@ use crate::addons::todo::TodoDatabase;
 use crate::addons::todo::TodoEditorRequest;
 use crate::config::model::PersistedConfig;
 use crate::displays::ActiveDisplay;
-use crate::windows::menu_window::MenuRequest;
+use crate::windows::{addon_panel::PanelLayout, menu_window::MenuRequest};
 use std::{
     collections::{HashMap, HashSet},
     path::PathBuf,
@@ -13,6 +13,7 @@ use std::{
 pub(crate) struct ClockState {
     pub(crate) menu_open: Mutex<HashSet<String>>,
     pub(crate) menu_request: Mutex<Option<MenuRequest>>,
+    pub(crate) panel_layouts: Mutex<HashMap<String, PanelLayout>>,
     pub(crate) config: Mutex<PersistedConfig>,
     pub(crate) counter_db: Mutex<CounterDatabase>,
     pub(crate) todo_db: Mutex<TodoDatabase>,
@@ -35,6 +36,7 @@ impl ClockState {
         Self {
             menu_open: Mutex::new(HashSet::new()),
             menu_request: Mutex::new(None),
+            panel_layouts: Mutex::new(HashMap::new()),
             config: Mutex::new(config),
             counter_db: Mutex::new(counter_db),
             todo_db: Mutex::new(todo_db),

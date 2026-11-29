@@ -1,6 +1,4 @@
-use super::{
-    discovery::enumerate_displays, geometry::centered_position, ActiveDisplay, DisplayInfo,
-};
+use super::{discovery::enumerate_displays, geometry::centered_position, DisplayInfo};
 use crate::{
     config::model::{ClockPosition, DisplayPreference},
     config::store::save_config,
@@ -99,38 +97,24 @@ pub(crate) fn set_display_enabled(
     }
     Ok(())
 }
-pub(crate) fn save_current_position(app: &tauri::AppHandle) {
-    let state = app.state::<Arc<ClockState>>();
-    let active = state.active_displays.lock().unwrap().clone();
+#[tauri::command]
+pub(crate) fn save_clock_position(
+    window: WebviewWindow,
+    state: tauri::State<'_, Arc<ClockState>>,
+) -> Result<(), String> {
+    if window.label() != "main" && !window.label().starts_with("clock-") {
+        return Err("Only a clock can save its position".into());
+    }
+    let active = state.active_displays.lock().unwrap();
+    let (id, display) = active
+        .iter()
+        .find(|(_, display)| display.label == window.label())
+        .ok_or("Clock display is unavailable")?;
+    let position = window.outer_position().map_err(|error| error.to_string())?;
     let mut config = state.config.lock().unwrap();
-    for (id, display) in active {
-        if let Some(window) = app.get_webview_window(&display.label) {
-            if let Ok(position) = window.outer_position() {
-                config.displays.entry(id).or_default().position = Some(ClockPosition {
-                    x: position.x - display.bounds.x,
-                    y: position.y - display.bounds.y,
-                });
-            }
-        }
-    }
-    if let Err(error) = save_config(&state.settings_path, &config) {
-        eprintln!("Unable to save clock positions: {error}");
-    }
-}
-pub(super) fn save_display_position(
-    state: &ClockState,
-    id: &str,
-    display: &ActiveDisplay,
-    window: &WebviewWindow,
-) {
-    if let Ok(position) = window.outer_position() {
-        let mut config = state.config.lock().unwrap();
-        config.displays.entry(id.to_string()).or_default().position = Some(ClockPosition {
-            x: position.x - display.bounds.x,
-            y: position.y - display.bounds.y,
-        });
-        if let Err(error) = save_config(&state.settings_path, &config) {
-            eprintln!("Unable to save display position: {error}");
-        }
-    }
+    config.displays.entry(id.clone()).or_default().position = Some(ClockPosition {
+        x: position.x - display.bounds.x,
+        y: position.y - display.bounds.y,
+    });
+    save_config(&state.settings_path, &config)
 }

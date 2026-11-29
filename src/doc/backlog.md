@@ -1,8 +1,23 @@
 # Frontend backlog
 
+## Todo panel live acceptance
+
+Verify Ctrl reveal and repeated release, task complete/detail/edit, clear-slot placement, side fallback when an adjacent add-on blocks the slot, screen-edge fitting, multi-display DPI, and position restore on a packaged Windows build. Confirm the clock and other add-ons do not resize or move when Todo alone appears. A two-clock dev run verified inline placement, detail expansion, and completion/undo against the isolated Todo database.
+
+## Floating surface live acceptance
+
+- **Title:** Check the menu's full shadow on each display edge.
+- **Problem or opportunity:** The shared paint inset is measured in the WebView, but automated builds cannot verify transparent-window compositing or scroll clipping.
+- **Desired outcome:** Menu and expanded submenus show their full shadow while staying inside the screen.
+- **Scope:** [surface inset](../floating-surface.css), [measurement](../floating-surface.js), [menu](../menu.js), and [native menu fitting](../../src-tauri/src/windows/menu_window.rs).
+- **Acceptance criteria:** Open and expand the menu at all display edges, with short and long add-on names and enough rows to scroll. Confirm pointer access, focus, click-through, and clock position remain correct on standard and mixed DPI displays. Confirm dragging an add-on does not move the clock, while dragging the digits does.
+- **Dependencies and risks:** Needs physical Windows/WebView checks; a display too small for the entire menu uses the existing scroll behavior.
+- **Verification:** Run `npm run tauri:dev` with a disposable profile and repeat in a packaged build.
+- **Priority:** Medium because clipping is visual but the sizing path also affects interaction bounds.
+
 ## Todo live acceptance
 
-- Live Windows acceptance remains: check Todo modifier reveal, complete/undo checkbox and detail-card clicks, quick-add focus from menu and palette, long names, the screen-height remainder link, clock resize and position restore, and a second display with a disposable profile.
+- Live Windows acceptance remains: check Todo modifier reveal and dropdown transition, complete/undo checkbox and detail-card clicks, quick-add focus from menu and palette, long names and panel scroll, unchanged clock bounds, position restore, and a second display with a disposable profile.
 
 ## Clock visibility live acceptance
 

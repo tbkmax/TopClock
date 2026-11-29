@@ -1,8 +1,26 @@
 # Frontend workflows
 
-After a Todo snapshot changes, [main.js](../main.js) measures visible rows and the rest of the clock stack, then resizes the window. If all rows exceed the available screen height, it renders a count and Settings link in place of the excess rows. The clock checkbox dispatches complete or uncomplete according to the occurrence state; the separate task-name button still opens details.
+Clock position drag begins on the digits element in [index.html](../../index.html); add-on rows do not start that drag. [main.js](../main.js) serializes pointer moves and saves the final position after release. Settled layout changes save their native window offset only after the modifier is up. Native position persistence is described in the [display workflow](../../src-tauri/src/displays/doc/workflow_diagram.md).
 
-Todo quick-add goes from the clock menu or mouse palette to the focused editor, then `create_todo` commits in SQLite and broadcasts `todos-changed`. Clock and Settings webviews update their local task snapshots. Holding the Interaction Modifier enables the Todo checkbox and detail card; releasing it restores native click-through.
+## Floating surface measurement
+
+```mermaid
+sequenceDiagram
+    participant Menu as menu.js
+    participant Helper as floating-surface.js
+    participant CSS as menu host padding
+    participant Native as show_clock_menu
+    Menu->>Helper: Surface element and host element
+    Helper->>CSS: Read computed padding on all four sides
+    Helper-->>Menu: Content size plus paint inset
+    Menu->>Native: Request bounds for the complete painted surface
+```
+
+The host's padding is reserved inside the transparent native window for the popup shadow. [floating-surface.css](../floating-surface.css) owns the shared inset token; [menu.css](../menu.css) applies it, and [menu.js](../menu.js) measures the resulting computed pixels. The native menu still clamps oversized requests to its display.
+
+After a Todo snapshot changes, [addon-panel.js](../addon-panel.js) updates its hidden surface and reports its content plus shadow inset to `set_addon_panel_size`. The clock reports Todo's configured slot center and the bounding add-on rows. The native panel follows its clock, occupies that slot when clear, and moves beside the clock only when the slot or screen edge blocks it. A show event triggers the dropdown reveal after the content has rendered. With the modifier held, the panel surface accepts clicks: the checkbox dispatches complete or uncomplete, and the task-name button opens details.
+
+Todo quick-add goes from the clock menu or mouse palette to the focused editor, then `create_todo` commits in SQLite and broadcasts `todos-changed`. Panel and Settings webviews update their local task snapshots. Holding the Interaction Modifier enables panel input; releasing it restores native click-through and hides a modifier-only panel.
 
 ## Clock content visibility
 

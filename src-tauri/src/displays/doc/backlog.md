@@ -1,5 +1,9 @@
 # Display backlog
 
+## Following panel and anchor acceptance
+
+Check display disable/reconnect, clock drag, reset positions, restart restore, and mixed-DPI panel fitting with physical monitors. Verify a long Ctrl hold never persists a temporary modifier-only clock layout.
+
 ## Live display acceptance
 
 - **Title:** Verify display reconciliation and position restore on Windows.

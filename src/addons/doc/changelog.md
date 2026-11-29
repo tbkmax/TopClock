@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-11-28 - Move Todo display into a following panel
+
+- Kept Todo's registry and snapshot path while moving its visible clock display to the separate add-on panel. Clock rows now exclude the Todo instance.
+
 ### 2026-11-25 - Add Todo undo and delete routing
 
 - Added store commands for undo and single-task deletion while retaining the existing event-backed task snapshot and separate archive query.

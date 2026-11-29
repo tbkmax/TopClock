@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-11-28 - Compose Todo into a side panel
+
+- The Todo fragment now supports the dedicated panel page and uses its glass surface for both modifier-only and persistent display. Long lists scroll inside screen bounds.
+
 ### 2026-11-25 - Revise Todo controls
 
 - Added undo and per-task Delete to Settings and archive, made the archive disclosure close on a second click, and replaced the native modifier checkbox with the shared switch treatment. The clock list no longer shows a heading or scrollbar.

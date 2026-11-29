@@ -1,5 +1,17 @@
 # Rust application changelog
 
+### 2026-11-28 - Fit Todo in its slot before using the side
+
+- The clock supplies neighboring row bounds to the panel positioning command. Native fitting now prefers inline placement and tests fallback when an add-on blocks it.
+
+### 2026-11-28 - Add following Todo panel and stable position path
+
+- Created per-clock hidden Todo panels with native screen fitting and modifier click-through. Position saves now come from a completed clock digit drag or settled unmodified layout instead of the input poll, disconnect, or quit path.
+
+### 2026-11-28 - Keep bounded local crash breadcrumbs
+
+- TopClock now writes process lifecycle, panic location, and palette-stage breadcrumbs to a rotating log beside Settings. Logs omit Todo content and pointer coordinates. A native access violation may leave only the preceding stage; no user action is required.
+
 ### 2026-11-25 - Route Todo undo and delete
 
 - Registered native commands for undo and single-occurrence deletion. Existing Todo data migrates automatically before webviews start; clock input and position behavior are unchanged.

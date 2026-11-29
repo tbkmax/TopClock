@@ -1,5 +1,9 @@
 # Bundled view backlog
 
+## Side panel visual acceptance
+
+Check long task names, expanded details, remainder link, scroll, and reduced-motion rendering near every screen edge.
+
 ## Todo live acceptance
 
 - Inspect Todo row fitting, keyboard focus, detail-card growth, archive disclosure and deletion, and the per-add-on switch in the fixed Settings window and on small displays.

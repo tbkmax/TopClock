@@ -1,5 +1,9 @@
 # Capabilities changelog
 
+### 2026-11-28 - Isolate following add-on panel permissions
+
+- Added `addon-panel.json` with core access for the new Todo panel and kept it out of the clock windows' geometry-write capability.
+
 ### 2026-11-25 - Add Todo List
 
 - Allowed the focused Todo editor WebView under the shared default capability. No additional permission category was added.

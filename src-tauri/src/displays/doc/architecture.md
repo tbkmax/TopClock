@@ -1,5 +1,7 @@
 # Display architecture
 
+The display manager now creates or removes a following Todo panel with each enabled clock. [addon_panel.rs](../../windows/addon_panel.rs) owns its separate geometry and display fitting. [positions.rs](../positions.rs) exposes `save_clock_position` for a completed digit drag or settled unmodified clock layout; the input poll, display removal, and quit path no longer save arbitrary transient window corners. Reset positions remains an explicit Settings action.
+
 This folder owns monitor identity, display-relative positions, display Tauri commands, and clock-window reconciliation. The [Rust application architecture](../../doc/architecture.md) covers startup and shared state.
 
 | File | Responsibility |

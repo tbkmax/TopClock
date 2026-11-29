@@ -1,5 +1,9 @@
 # Tauri package backlog
 
+## Following panel package acceptance
+
+Verify the panel capability, transparency, focus behavior, Ctrl reveal and task clicks, inline placement and side fallback in a packaged Windows build, including mixed DPI and display reconnects. The isolated direct development build verified inline placement and complete/undo clicks on two clocks.
+
 ## Todo live acceptance
 
 - Verify a packaged build includes `todo-editor.html`, opens and focuses it from menu/palette, migrates an existing Todo database, and keeps it in the expected redirected app config folder. Test an archived undo after restart.

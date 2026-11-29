@@ -1,5 +1,6 @@
 mod addons;
 mod config;
+mod diagnostics;
 mod displays;
 mod input;
 mod platform;
@@ -10,12 +11,15 @@ use std::sync::Arc;
 use tauri::Manager;
 
 pub fn run() {
+    diagnostics::install_panic_hook();
     platform::webview_runtime::ensure_available();
     std::env::set_var("WEBVIEW2_DEFAULT_BACKGROUND_COLOR", "0");
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             windows::menu_window::open_clock_menu,
             windows::menu_window::open_palette_confirmation,
+            windows::addon_panel::set_addon_panel_anchor,
+            windows::addon_panel::set_addon_panel_size,
             input::palette::show_palette_error,
             input::palette::toggle_palette_settings,
             windows::menu_window::get_clock_menu_request,
@@ -54,6 +58,7 @@ pub fn run() {
             config::commands::get_hotkey_errors,
             displays::positions::get_displays,
             displays::positions::reset_clock_positions,
+            displays::positions::save_clock_position,
             displays::positions::set_display_enabled,
             platform::startup::get_startup_enabled,
             platform::startup::set_startup_enabled,
@@ -64,6 +69,7 @@ pub fn run() {
         ])
         .setup(|app| {
             let settings_path = app.path().app_config_dir()?.join("settings.json");
+            diagnostics::init(&settings_path);
             let config = config::store::load_config(&settings_path);
             let counter_disabled = config
                 .settings
@@ -104,11 +110,15 @@ pub fn run() {
                 app.handle().clone(),
                 app.state::<Arc<ClockState>>().inner().clone(),
             );
+            diagnostics::record("setup-complete");
             Ok(())
         })
         .build(tauri::generate_context!())
         .expect("clock failed to start")
         .run(|app, event| {
+            if let tauri::RunEvent::Exit = event {
+                diagnostics::record("process-exit");
+            }
             if let tauri::RunEvent::ExitRequested { api, .. } = event {
                 if let Err(error) = addons::stop_on_quit(app) {
                     eprintln!("Unable to save Counter before exiting: {error}");

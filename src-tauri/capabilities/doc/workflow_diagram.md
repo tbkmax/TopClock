@@ -1,5 +1,7 @@
 # Capability workflow
 
+When Todo is enabled, the display manager creates `addon-panel-todo-{clock-label}`. Tauri matches it to `addon-panel.json`, allowing its page to read settings and Todo snapshots and report content size. The page has no frontend window positioning permission; Rust handles native show/hide and screen fitting. A registered future panel kind can use the same native lifecycle and positioning path.
+
 The menu and palette invoke the native editor command, which focuses the hidden WebView. The editor's core command and event access passes through the shared capability entry; Rust, not frontend window geometry APIs, controls show and hide.
 
 This directory holds JSON configuration, not classes, so no class diagram applies.

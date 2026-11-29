@@ -1,5 +1,9 @@
 # Window and tray backlog
 
+## Following panel live acceptance
+
+Verify panel reveal, click-through, shadow paint, clear-slot alignment, side fallback around adjacent rows, screen-edge fitting, and cleanup on Todo disable or display removal. A two-clock dev run confirmed clear-slot placement and task click actions; packaged and mixed-DPI checks remain.
+
 ## Todo live acceptance
 
 - Verify editor focus from menu and palette, Escape/cancel, repeated opens, and that closing it does not affect tray or clock click-through.

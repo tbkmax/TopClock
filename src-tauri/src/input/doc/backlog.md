@@ -1,5 +1,11 @@
 # Native input backlog
 
+## Following panel input acceptance
+
+Check repeated Ctrl presses, panel task clicks, click-through on release, digit-only clock dragging, and interaction with palette and menu on a live desktop.
+
+The [FIX8 native crash reproduction](../../doc/backlog.md#fix8-native-crash-reproduction) must use a new executable and compare its palette breadcrumbs with Windows event records. The existing live pass-through acceptance below remains open.
+
 ## Live pass-through acceptance
 
 - **Title:** Verify the grouped native input modules in an interactive session.

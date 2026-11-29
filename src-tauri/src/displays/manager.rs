@@ -1,12 +1,12 @@
 use super::{
-    discovery::enumerate_displays, geometry::position_on_display, positions::save_display_position,
-    ActiveDisplay, DisplayInfo,
+    discovery::enumerate_displays, geometry::position_on_display, ActiveDisplay, DisplayInfo,
 };
 use crate::{
     config::model::ClockPosition,
     config::store::save_config,
     input::interaction::{set_click_through, start_monitor},
     state::ClockState,
+    windows::addon_panel,
 };
 use std::{
     sync::{atomic::Ordering, Arc},
@@ -24,6 +24,7 @@ pub(crate) fn reconcile_displays(
     if displays.is_empty() {
         let active = std::mem::take(&mut *state.active_displays.lock().unwrap());
         for display in active.values() {
+            addon_panel::remove_for_clock(app, state, &display.label);
             if let Some(window) = app.get_webview_window(&display.label) {
                 if display.label == "main" {
                     let _ = window.hide();
@@ -69,10 +70,8 @@ pub(crate) fn reconcile_displays(
             .iter()
             .any(|display| display.id == id && display.enabled)
         {
+            addon_panel::remove_for_clock(app, state, &old.label);
             if let Some(window) = app.get_webview_window(&old.label) {
-                if displays.iter().any(|display| display.id == id) {
-                    save_display_position(state, &id, &old, &window);
-                }
                 if old.label == "main" {
                     let _ = window.hide();
                 } else {
@@ -86,6 +85,7 @@ pub(crate) fn reconcile_displays(
     }
     for display in displays.iter().filter(|display| display.enabled) {
         if let Some(old) = active.get_mut(&display.id) {
+            let label = old.label.clone();
             if old.bounds != display.bounds {
                 if let Some(window) = app.get_webview_window(&old.label) {
                     let size = window.outer_size().map_err(|error| error.to_string())?;
@@ -98,6 +98,9 @@ pub(crate) fn reconcile_displays(
                 }
                 old.bounds = display.bounds;
                 *state.active_displays.lock().unwrap() = active.clone();
+            }
+            if let Err(error) = addon_panel::reconcile_for_clock(app, state, &label) {
+                eprintln!("Unable to reconcile add-on panel: {error}");
             }
             continue;
         }
@@ -147,6 +150,9 @@ pub(crate) fn reconcile_displays(
             },
         );
         *state.active_displays.lock().unwrap() = active.clone();
+        if let Err(error) = addon_panel::reconcile_for_clock(app, state, &label) {
+            eprintln!("Unable to reconcile add-on panel: {error}");
+        }
         window.show().map_err(|error| error.to_string())?;
         if !is_main {
             start_monitor(window, state.clone());

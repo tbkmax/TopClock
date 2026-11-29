@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "addon-panel",
+  "description": "Read settings and Todo data from a following add-on panel",
+  "windows": ["addon-panel-*"],
+  "permissions": ["core:default"]
+}

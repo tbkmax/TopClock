@@ -1,5 +1,22 @@
 # Frontend changelog
 
+### 2026-11-28 - Restore Todo slot placement and task clicks
+
+- The panel surface now accepts pointer input for task details and completion. The clock reports adjacent row edges so the panel stays at its above/below slot when space is clear.
+
+### 2026-11-28 - Render Todo in a following panel
+
+- Added a sixth Vite page for Todo, pre-rendered while hidden and revealed with a dropdown transition after native sizing. The clock reports Todo's configured row slot without including Todo in its own size.
+- Clock digit drags now serialize moves and save the final position. Settled unmodified layout moves update the stored window offset; add-on rows cannot start a drag.
+
+### 2026-11-28 - Start clock drags from digits only
+
+- Holding Ctrl and dragging an add-on no longer moves the clock. Dragging the clock digits still repositions it; add-on clicks retain their own actions.
+
+### 2026-11-28 - Keep menu shadows inside their window
+
+- The clock submenu now reserves the same measured paint space as other shadowed popup surfaces, preventing its blurred edge from being cut by the transparent window. No saved setting or action changes; live edge checks remain open.
+
 ### 2026-11-25 - Refine Todo clock and editor
 
 - Todo rows can be marked not done again. The clock panel grows with task text, reduces very long names, and replaces excess rows with a Settings link without a scrollbar or heading. The editor form now fits its default window height and styles its scrollbar when extra fields require it.

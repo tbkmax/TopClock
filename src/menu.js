@@ -3,7 +3,9 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { createAddonHost } from './addons/host.js';
 import { pendingPaletteChoice } from './palette/palette-model.js';
+import { floatingSurfaceWindowSize } from './floating-surface.js';
 import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
+import './floating-surface.css';
 import './menu.css';
 
 window.Alpine = Alpine;
@@ -83,8 +85,7 @@ Alpine.data('clockMenu', () => ({
             const id = this.request.id;
             // Measure the surface, not the viewport, so compact menus can grow again
             // when an add-on or a longer localized label appears.
-            const width = Math.ceil(this.$refs.surface.offsetWidth) + 12;
-            const height = Math.ceil(this.$refs.surface.offsetHeight) + 12;
+            const { width, height } = floatingSurfaceWindowSize(this.$refs.surface, this.$refs.menuHost);
             try { await invoke('show_clock_menu', { requestId: id, width, height }); }
             catch (error) { if (this.request?.id === id) this.error = String(error); }
             finally {

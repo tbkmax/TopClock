@@ -1,5 +1,5 @@
 use crate::addons::todo::TodoEditorRequest;
-use crate::{displays::save_current_position, platform::startup, state::ClockState};
+use crate::{platform::startup, state::ClockState};
 use std::{fs, sync::Arc};
 use tauri::{Emitter, Manager};
 
@@ -114,7 +114,6 @@ pub(crate) fn quit(app: tauri::AppHandle) -> Result<(), String> {
 
 pub(crate) fn quit_app(app: &tauri::AppHandle) -> Result<(), String> {
     crate::addons::stop_on_quit(app)?;
-    save_current_position(app);
     app.exit(0);
     Ok(())
 }

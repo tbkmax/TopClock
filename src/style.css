@@ -77,14 +77,9 @@ html, body {
     pointer-events: auto;
 }
 
-/* Ctrl drag state - cursor changes and clock digits emit electric yellow glow */
-#app.ctrl-active {
-    cursor: grab;
-}
-
-#app.ctrl-active:active {
-    cursor: grabbing;
-}
+/* Only the digits start a clock drag. */
+#app.ctrl-active .clock-digits { cursor: grab; }
+#app.ctrl-active .clock-digits:active { cursor: grabbing; }
 
 /* Clock Container */
 .clock-container {

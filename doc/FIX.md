@@ -24,5 +24,8 @@
 -[ ] fix
 
 ### FIX8: crash when pressing alt for open palette
-- [ ] let program when left crash log that provide helpful information
-- [ ] fix this crash issues, which 
+- [x] let program when crash will create crash log that provide helpful information for after investigation purpose
+- [x] investigate and try to fix this crash issues, which start from git (feat(add-on, TODO): add todo list addon)
+- [x] go over add-on relate code files, and spot if there is any memory issues or any other potentially can cause issues and list the solution 
+- [x] for TODO add-on the background shade will be cut (also for sub menu) fix this
+- [x] when TODO add-on is on and in 'Only show while holding Interaction Modifier' mod every time press ctrl will cause reposition for clock (because of some longer text? tested word: 'TopClock Fix8') (after release ctrl will back to original position)

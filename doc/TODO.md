@@ -4,6 +4,7 @@
 ### TODO 1: basic feature implementations, On top clock (Completed)
 
 ### TODO 2: setting window (Completed)
+- [ ] increase setting window size to discord like, which mainly for future better add-on report (I will want to let add-on counter can show graph and other better TODO list display, this just mention for design not ask for do in this time), which I expect in add-on will have right side discord user like which function as now's layout configure, and remove edit let user click specific add-on will show the detail or any information in middle (which right side only handle layout, on/off, adding add-on). Follow DESIGN.md. For clock, Shortcuts, General as spent sometimes to design improvements (please search internet if there is Alpine.js example for references) based on larger setting window size (now can have better separation of setting to put related setting together to let UI more readable for user)
 
 ### TODO 3: Clock tab in setting (Partially archive in Completed)
 - [x] add default transparency settings (not when mouse on one, is default transparency, which by default is 0%), this transparency is including add-on (not include sub menu and palette)

@@ -1,5 +1,9 @@
 # Display changelog
 
+### 2026-11-28 - Tie panels to displays and explicit position saves
+
+- Reconciled one optional Todo panel per enabled clock. Replaced automatic poll, disconnect, and quit position saves with a clock command used after drag or stable layout adjustment.
+
 ### Changed
 
 #### 2026-11-17 - Separate display responsibilities and add folder documentation

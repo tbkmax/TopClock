@@ -1,5 +1,7 @@
 # Tauri package workflow
 
+For each enabled clock with Todo, display reconciliation creates a hidden nonfocusable panel. The panel page reports measured content size; the clock page reports its configured slot center and adjacent add-on edges. The native input monitor follows the clock, keeps the panel in that slot when clear, uses a side fallback when blocked, fits it inside the display, and shows it according to `modifier_only`. Removing the display or disabling Todo destroys the panel.
+
 At startup Tauri opens or upgrades the Todo database before creating webviews. A menu or palette quick-add action shows the editor window; its command commits task changes and broadcasts to all webviews. Complete, uncomplete, and single-occurrence delete use the same broadcast path. The editor hides after a successful save.
 
 The Clock tab broadcasts transparency and display schedule drafts through the existing settings event path. Rust persists accepted values; each clock webview updates content opacity while its native window remains available to the existing input and display monitors. Menu and palette window lifecycles remain separate.

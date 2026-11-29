@@ -1,6 +1,8 @@
 # Frontend add-on host workflows
 
-For a checkbox click, the clock or Settings chooses complete versus uncomplete from `completed_at_ms`, then [todo-store.js](../todo-store.js) applies the committed snapshot unless a newer event arrived. Settings Delete uses the same store path; its open archive is queried again after a mutation.
+The hidden Todo panel subscribes to `todos-changed`, renders its sorted snapshot, reports its size, and is shown only after the native panel has both content dimensions and a clock slot anchor. Todo actions still call the same SQLite-backed store. Settings order determines the panel's vertical anchor; no Todo pointer event starts a clock drag.
+
+For a checkbox click, the panel or Settings chooses complete versus uncomplete from `completed_at_ms`, then [todo-store.js](../todo-store.js) applies the committed snapshot unless a newer event arrived. Settings Delete uses the same store path; its open archive is queried again after a mutation.
 
 The Todo definition contributes one Add action to the existing menu and palette host. The adapter opens the focused editor; create, edit, and complete commands then publish a native task snapshot to each webview. The clock filters rows by enabled state and modifier before layout, while Todo's pure display function handles due range and ordering.
 

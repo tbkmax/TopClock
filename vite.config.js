@@ -13,6 +13,7 @@ export default defineConfig({
                 menu: resolve(import.meta.dirname, 'menu.html'),
                 palette: resolve(import.meta.dirname, 'palette.html'),
                 todoEditor: resolve(import.meta.dirname, 'todo-editor.html'),
+                addonPanel: resolve(import.meta.dirname, 'addon-panel.html'),
             },
         },
     },

@@ -1,4 +1,4 @@
-<template x-if="addon.kind === 'todo'"><div class="todo-panel" :class="{ 'todo-panel-glass': addon.modifier_only }" @mousedown.stop @click.stop>
+<template x-if="addon && addon.kind === 'todo'"><div class="todo-panel todo-panel-glass" @mousedown.stop @click.stop>
     <div class="todo-panel-list" x-show="addon.todos?.length">
         <template x-for="task in visibleTodoRows(addon)" :key="task.id">
             <div class="todo-item" :class="{ 'todo-item-complete': task.completed_at_ms != null }">

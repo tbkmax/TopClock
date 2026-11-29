@@ -1,3 +1,4 @@
+pub(crate) mod addon_panel;
 pub(crate) mod menu_window;
 pub(crate) mod topmost;
 pub(crate) mod tray;

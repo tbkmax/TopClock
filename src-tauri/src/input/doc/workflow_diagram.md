@@ -1,5 +1,9 @@
 # Native input workflow
 
+Each visible clock monitor polls the configured modifier every 30 ms. It reconciles clock and following panel click-through, sends modifier changes to both WebViews, and asks the panel to follow the clock within display bounds. Hiding the clock hides its panel. Clock position persistence is initiated by the frontend drag/layout path, not by this polling loop.
+
+The palette lifecycle also emits controlled diagnostic stage names to [diagnostics.rs](../../diagnostics.rs) at transitions. Pointer movement is not logged; a native crash may leave its last stage without a matching release or normal-exit record. The [parent diagnostic workflow](../../doc/workflow_diagram.md#local-crash-breadcrumbs) shows rotation and failure limits.
+
 The two monitors run independently and read shared settings. The [parent workflow](../../doc/workflow_diagram.md) covers application startup.
 
 ## Ownership

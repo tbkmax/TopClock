@@ -1,5 +1,7 @@
 # Window and tray workflow
 
+`addon_panel::reconcile_for_clock` creates or removes the panel as Todo and display visibility change. The clock reports its Todo slot center and neighboring row bounds; the panel reports its rendered size. `sync_for_clock` places the panel in that slot when its full measured height fits, otherwise flips it beside the clock, clamps it within the monitor, and shows it only when ready. A show event starts the Alpine dropdown transition; a hide event resets it.
+
 The Add Todo action asks Rust to show/focus the editor and sends an optional task payload. The editor submits to the Todo command and asks Rust to hide it. Menu dismissal and palette release retain their existing lifecycle.
 
 The editor subscribes to `todo-editor-open` before reading `get_todo_editor_request`; the saved request covers a cold WebView. A newer event takes precedence over a late request read.

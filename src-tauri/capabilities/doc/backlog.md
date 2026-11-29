@@ -1,5 +1,9 @@
 # Capabilities backlog
 
+## Panel capability acceptance
+
+Confirm a dynamically created panel can invoke its Todo and sizing commands in a packaged build while frontend `setPosition` and `setSize` remain unavailable to the panel.
+
 ## Todo live acceptance
 
 - Check installed-package command and event access from `todo-editor`; local build success cannot prove packaged capability wiring.

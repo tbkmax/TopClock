@@ -1,5 +1,32 @@
 # Rust workflows
 
+## Following Todo panel
+
+The display manager creates a hidden panel for each Todo-enabled clock. The clock reports the Settings-defined slot center and nearby row edges, and the panel reports its Alpine-rendered size. The input monitor keeps it in that slot if clear, moves it beside the clock if blocked, fits it within the active monitor, and shows it once both reports are ready. Modifier transitions change both windows' click-through styles. The panel does not save or move the clock position.
+
+## Local crash breadcrumbs
+
+```mermaid
+sequenceDiagram
+    participant App as lib.rs
+    participant Input as input/palette.rs
+    participant Log as diagnostics.rs
+    participant Disk as topclock.log
+    App->>Log: Initialize at app config path
+    Log->>Disk: Record process start
+    Input->>Log: Record key, open, cancel, or release stage
+    Log->>Disk: Append, rotating at 256 KiB
+    alt Normal exit
+        App->>Log: Record process exit
+    else Rust panic
+        App->>Log: Record panic source location
+    else Native access violation
+        Note over Log,Disk: No Rust callback is guaranteed
+    end
+```
+
+The log stores controlled stage names rather than task data. A missing normal-exit entry can also mean forced termination; compare its process ID and time with Windows Error Reporting before attributing a crash. See [diagnostics.rs](../diagnostics.rs) and [input architecture](../input/doc/architecture.md).
+
 Startup upgrades and opens `todo.db`, then creates the editor and clock webviews. Todo create, update, complete, uncomplete, and delete commands serialize through the Todo mutex, commit in SQLite, and emit `todos-changed`; archive reads remain separate. Settings changes continue through the JSON transaction. Input monitoring and position restore retain their existing paths.
 
 Clock visibility preferences follow the [configuration save workflow](../config/doc/workflow_diagram.md). The native clock monitor continues to emit modifier and proximity events for visible windows; the frontend applies the saved content opacity. Neither menu nor palette window uses the clock container opacity.

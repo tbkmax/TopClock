@@ -1,5 +1,9 @@
 # Frontend add-on host backlog
 
+## Following Todo panel acceptance
+
+Check that Todo actions and snapshots stay in sync across the panel, Settings, and editor during repeated Ctrl reveal and display reconnects.
+
 ## Todo live acceptance
 
 - Verify menu and palette Add Todo routing, cross-window complete/undo/delete snapshots, and archive refresh in live WebViews, especially editor focus and stale action handling. Existing host tests cover registry and pure visibility but cannot prove native window activation.

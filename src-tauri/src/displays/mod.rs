@@ -5,7 +5,6 @@ mod manager;
 pub(crate) mod positions;
 
 pub(crate) use manager::{reconcile_displays, start_display_manager};
-pub(crate) use positions::save_current_position;
 use serde::Serialize;
 
 #[derive(Clone, Copy, PartialEq, Serialize)]

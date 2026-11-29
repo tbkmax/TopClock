@@ -6,7 +6,7 @@
     <title>TopClock Menu</title>
 </head>
 <body>
-    <main id="menu-app" x-data="clockMenu" :class="{ 'menu-resizing': resizing }" @contextmenu.prevent>
+    <main id="menu-app" x-data="clockMenu" x-ref="menuHost" :class="{ 'menu-resizing': resizing }" @contextmenu.prevent>
         <div class="menu-surface" :class="{ 'menu-surface-wide': pendingChoice || expandedId === 'addon-toggle' || menuEntries.some(entry => entry.type === 'group') }" x-ref="surface" x-show="request" x-cloak>
             <template x-if="!pendingChoice">
                 <div>
