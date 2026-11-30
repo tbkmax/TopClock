@@ -46,8 +46,9 @@
 - [ ] 3. how to open setting
 - [ ] 4. how to add add-on (use date and timer as example)
 - [ ] 5. how to move add-on's position
-- [ ] 6. how to use submenu to control add-on
-- [ ] 7. how to change ctrl to other keys
-- [ ] 8. how to use mouse palette (from turn on it -> how to use -> how to turn off)
-- [ ] make sure the user can skip tutorial at the beginning or any steps
+- [ ] 6. how to add combine add-on and split combine add-on (Date and timer)
+- [ ] 7. how to use submenu to control add-on
+- [ ] 8. how to change ctrl to other keys
+- [ ] 9. how to use mouse palette (from turn on it -> how to use -> how to turn off)
+- [ ] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
 - [ ] Add any of necessary part that I forgot to mention

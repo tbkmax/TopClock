@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-11-29 - Use the fixed width across preference pages
+
+- Clock, Shortcuts, and General now use roomier groups with restrained yellow, blue, and green section markers. Clock and General use two columns. Redundant gray descriptions and the Clock preview card are gone; desktop clock draft updates remain immediate. The Settings ticker now only refreshes Todo age and archive state. Saved fields and native commands are unchanged.
+
 ### 2026-11-29 - Give Add-ons a roomier fixed workspace
 
 - Settings keeps its 1280 × 700 configured size without user resizing. Add opens a two-column, icon-led catalog in the middle pane; each rail member now has Remove beside larger drag, selection, and switch targets. Paired controls and vertical spacing are less compressed. Existing add-on settings and actions are unchanged.

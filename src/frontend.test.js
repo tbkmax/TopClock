@@ -11,7 +11,7 @@ import { nextSettingsTab } from './settings/settings-tabs.js';
 import { timeParts } from './time-format.js';
 import { clockWindowLayout } from './clock-layout.js';
 import { clockContentOpacity } from './clock-visibility.js';
-import { createSettingsPreview } from './settings/settings-preview.js';
+import { createSettingsTicker } from './settings/settings-ticker.js';
 import { subscribeSettingsEvents } from './settings/settings-events.js';
 import { readAddonSessions } from './settings/settings-recovery.js';
 
@@ -162,13 +162,13 @@ test('Add-on catalog descriptions are translated in every explicit language', ()
     }
 });
 
-test('Settings preview pauses while hidden/minimized and resumes with exactly one timer', async () => {
+test('Settings Todo ticker pauses while hidden/minimized and resumes with exactly one timer', async () => {
     let visible = false;
     let minimized = false;
     let renders = 0;
     let scheduled = 0;
     const timers = new Set();
-    const preview = createSettingsPreview({
+    const ticker = createSettingsTicker({
         isVisible: async () => visible,
         isMinimized: async () => minimized,
     }, () => { renders++; }, {
@@ -180,42 +180,42 @@ test('Settings preview pauses while hidden/minimized and resumes with exactly on
         },
         cancel: (id) => timers.delete(id),
     });
-    await preview.refresh();
-    assert.equal(preview.running, false);
+    await ticker.refresh();
+    assert.equal(ticker.running, false);
     assert.equal(renders, 0);
     for (let cycle = 0; cycle < 3; cycle++) {
         visible = true;
-        await preview.refresh();
-        await preview.refresh();
+        await ticker.refresh();
+        await ticker.refresh();
         assert.equal(timers.size, 1);
         assert.equal(renders, cycle * 2 + 1);
         minimized = true;
-        await preview.refresh();
+        await ticker.refresh();
         assert.equal(timers.size, 0);
         minimized = false;
-        await preview.refresh();
+        await ticker.refresh();
         assert.equal(renders, cycle * 2 + 2);
         visible = false;
-        await preview.refresh();
+        await ticker.refresh();
         assert.equal(timers.size, 0);
     }
 });
 
-test('A late visibility response cannot restart a hidden Settings preview', async () => {
+test('A late visibility response cannot restart a hidden Settings ticker', async () => {
     let finishOld;
     let reads = 0;
-    const preview = createSettingsPreview({
+    const ticker = createSettingsTicker({
         isVisible: () => ++reads === 1 ? new Promise((resolve) => { finishOld = resolve; }) : Promise.resolve(false),
         isMinimized: async () => false,
-    }, () => assert.fail('Hidden preview rendered'), {
-        schedule: () => assert.fail('Hidden preview scheduled'),
+    }, () => assert.fail('Hidden ticker ran'), {
+        schedule: () => assert.fail('Hidden ticker scheduled'),
         cancel: () => {},
     });
-    const old = preview.refresh();
-    await preview.refresh();
+    const old = ticker.refresh();
+    await ticker.refresh();
     finishOld(true);
     await old;
-    assert.equal(preview.running, false);
+    assert.equal(ticker.running, false);
 });
 
 test('clock sizing does not depend on menu space', () => {
@@ -241,7 +241,7 @@ test('settings saves a snapshot and commits it in order', async () => {
     assert.equal(controller.hasPending(), false);
 });
 
-test('failed latest save restores the last persisted settings and clock preview', async () => {
+test('failed latest save restores persisted settings and the desktop clock draft', async () => {
     const previews = [];
     let restored;
     let error;

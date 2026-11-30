@@ -152,24 +152,24 @@ The selected Progress inspector opens its registered detail fragment. Settings p
 
 The clock menu filters enabled Progress countdowns and reads their Start/Pause labels from the shared add-on host. Set expands the shared preset list within the selected row. A preset with recorded progress opens an inline confirmation unless the warning was dismissed; the native command checks again before it changes the saved duration and session together. A successful command broadcasts both `clock-settings-changed` and `progress-timer-states-changed`, so every clock and Settings refreshes its duration and action label. The selected countdown inspector opens the shared editor; edits use the ordinary Settings save controller. The dialog's warning checkbox can re-enable a previously dismissed confirmation.
 
-## Settings preview lifetime
+## Settings Todo ticker lifetime
 
 ```mermaid
 sequenceDiagram
     participant UI as settings.js
-    participant Preview as settings-preview.js
+    participant Ticker as settings-ticker.js
     participant Native as Tauri window
-    UI->>Preview: refresh on init, focus, resize, hide or minimize
-    Preview->>Native: isVisible and isMinimized
-    Native-->>Preview: Window state
+    UI->>Ticker: refresh on init, focus, resize, hide or minimize
+    Ticker->>Native: isVisible and isMinimized
+    Native-->>Ticker: Window state
     alt Latest request and visible/restored
-        Preview->>UI: Start one interval and render immediately
+        Ticker->>UI: Start one interval and update Todo age immediately
     else Latest request and hidden/minimized
-        Preview->>Preview: Clear interval
+        Ticker->>Ticker: Clear interval
     end
 ```
 
-[settings-preview.js](../settings/settings-preview.js) rejects obsolete responses. Settings and timer events keep the component's state current while rendering is paused. Existing component relationships below still apply.
+[settings-ticker.js](../settings/settings-ticker.js) rejects obsolete visibility responses. Todo events keep the component's state current while the ticker is paused. Clock appearance changes still broadcast drafts directly to the desktop clock.
 
 ## Menu layout and dismissal
 
@@ -202,7 +202,6 @@ sequenceDiagram
     participant Rust as update_settings
     participant Clocks as clockApp windows
     User->>Settings: Add Progress, choose mode and valid dates, ranges, or duration
-    Settings->>Progress: Calculate preview from local time or countdown session
     Settings->>Clocks: clock-settings-preview
     Settings->>Rust: update_settings with ordered add-on instances
     alt Valid and saved
@@ -210,7 +209,7 @@ sequenceDiagram
         Clocks->>Progress: Recalculate each enabled instance every tick
     else Invalid or save failed
         Rust-->>Settings: Error
-        Settings->>Clocks: Restore persisted settings preview
+        Settings->>Clocks: Broadcast persisted settings
     end
 ```
 
@@ -288,8 +287,7 @@ classDiagram
     }
     class settingsApp {
       settings
-      previewParts
-      previewAddons
+      todoNowMs
       progressTimerSessions
       saveController
       addAddon()
@@ -347,7 +345,7 @@ classDiagram
     settingsApp --> AddonInstance : edits instances
 ```
 
-The add-on controller and state subscriptions are described in [their workflow](../addons/doc/workflow_diagram.md). These names map to [main.js](../main.js), [settings.js](../settings/settings.js), and the command registrations in [lib.rs](../../src-tauri/src/lib.rs). Settings delegates add-on actions to [the shared controller](../addons/controller.js), shortcut actions to [settings-shortcuts.js](../settings/settings-shortcuts.js), update checks to [settings-updates.js](../settings/settings-updates.js), and save ordering to [settings-persistence.js](../settings/settings-persistence.js). Both UI components call the shared `timeParts` function in [time-format.js](../time-format.js), which leaves hours unpadded and keeps minutes and seconds at two digits, then `markChangedNumbers` in [clock-animations.js](../clock-animations.js). The tracker compares each displayed hour, minute and second with its previous value. [style.css](../style.css) sizes clock segments to their text, keeping a one-digit hour beside the colon. CSS applies the chosen number effect to changed parts and the chosen colon effect to separators independently. `TauriCommands` represents the command interface; `SettingsPersistence` represents the object returned by `createSettingsPersistence`, rather than a source class.
+The add-on controller and state subscriptions are described in [their workflow](../addons/doc/workflow_diagram.md). These names map to [main.js](../main.js), [settings.js](../settings/settings.js), and the command registrations in [lib.rs](../../src-tauri/src/lib.rs). Settings delegates add-on actions to [the shared controller](../addons/controller.js), shortcut actions to [settings-shortcuts.js](../settings/settings-shortcuts.js), update checks to [settings-updates.js](../settings/settings-updates.js), and save ordering to [settings-persistence.js](../settings/settings-persistence.js). The clock UI calls the shared `timeParts` function in [time-format.js](../time-format.js), which leaves hours unpadded and keeps minutes and seconds at two digits, then `markChangedNumbers` in [clock-animations.js](../clock-animations.js). The tracker compares each displayed hour, minute and second with its previous value. [style.css](../style.css) sizes clock segments to their text, keeping a one-digit hour beside the colon. CSS applies the chosen number effect to changed parts and the chosen colon effect to separators independently. `TauriCommands` represents the command interface; `SettingsPersistence` represents the object returned by `createSettingsPersistence`, rather than a source class.
 
 ```mermaid
 sequenceDiagram
@@ -374,7 +372,7 @@ sequenceDiagram
     end
 ```
 
-On initialization, `settingsApp` calls `get_font_families` before enabling the font select; [fonts.rs](../../src-tauri/src/platform/fonts.rs) reads the Windows font table. The sequence above follows [settings-persistence.js](../settings/settings-persistence.js) after a control changes. The save controller snapshots each draft, debounces it, and serializes writes. It rolls back only when the latest draft fails, so an earlier failed write cannot erase a newer draft. `clockApp` applies preview and saved settings in [main.js](../main.js), measures the clock group and resizes only the clock window. After the first resize, it adjusts the window position to preserve the main clock's top and right screen coordinates without clamping to monitor bounds. The Settings preview scales fonts above 64 pixels down to fit its card. The native side owns durability; see [Rust workflow](../../src-tauri/src/doc/workflow_diagram.md).
+On initialization, `settingsApp` calls `get_font_families` before enabling the font select; [fonts.rs](../../src-tauri/src/platform/fonts.rs) reads the Windows font table. The sequence above follows [settings-persistence.js](../settings/settings-persistence.js) after a control changes. The save controller snapshots each draft, debounces it, and serializes writes. It rolls back only when the latest draft fails, so an earlier failed write cannot erase a newer draft. `clockApp` applies preview and saved settings in [main.js](../main.js), measures the clock group and resizes only the clock window. After the first resize, it adjusts the window position to preserve the main clock's top and right screen coordinates without clamping to monitor bounds. The native side owns durability; see [Rust workflow](../../src-tauri/src/doc/workflow_diagram.md).
 
 The Settings navigation in [settings.html](../../settings.html) exposes four tab buttons and four mounted panels. [settings-tabs.js](../settings/settings-tabs.js) maps Arrow, Home, and End keys to the next selected tab; the selected tab receives focus and its panel remains available to keyboard users. The Shortcuts tab draws the core and Timer actions from one metadata list in [settings-shortcuts.js](../settings/settings-shortcuts.js).
 
@@ -401,6 +399,6 @@ sequenceDiagram
     Rust->>Clock: timer-state-changed
 ```
 
-The [Add-ons tab](../../settings.html) shows configured rows around a clock block before the catalog and live preview. A pointer drag begins on a row's handle after a small movement threshold; pointer capture keeps the gesture active, the card follows the pointer, and the nearest row or clock block shows the intended insertion. Releasing inside the panel commits the move: a row's upper or lower half inserts before or after that row, while the clock block's upper or lower half moves the add-on above or below the clock. Releasing outside cancels it. The same handle's Up and Down arrow keys move one visible position, crossing the clock boundary when needed. [instance-editor.js](../addons/instance-editor.js) updates array order and placement together, then calls the normal save and preview path shown above. Each row's Edit button reveals the 10%–100% size slider and options; rows start closed independently. The catalog opens by default for an empty list, otherwise starts closed, and expands to show every type, leaving any vertical scrolling to the Settings page. The top Add button scrolls to the catalog. The live preview starts closed; when opened, it previews the localized Date weekday and Region label switches using the [registered type formatters](../addons/builtins/doc/architecture.md). Disclosure and drag target state stay in Alpine and are not saved. The [clock](../../index.html) reserves distinct rows above and below the main display; the optional weekday uses 80% of its Date row's font size. Timer actions and running progress are native state; frontend display values are computed on each tick without a mode label. The menu Reset action calls the same timer command.
+The [Add-ons tab](../../settings.html) places configured rows around a clock boundary in the right rail. A pointer drag begins on a row grip after a movement threshold; pointer capture keeps the gesture active until it commits an order, pair, or placement change. Clicking a row label selects its editor in the middle pane. Add opens an icon catalog there, and each rail row has a Remove action. Selection and catalog visibility are local UI state. The [clock](../../index.html) reserves distinct rows above and below its main display; Timer actions and running Progress remain native state.
 
 In the [General tab](../../settings.html), the direct-build check compares the latest GitHub tag with the installed version. The packaged check uses Store availability instead. The General sidebar badge and its accessible label follow `updateAvailable`; the action is **View GitHub release ↗** for a browser release page or **Update** for a Store installation. The check button and current-version message name the active source. A successful current-version result hides the badge; a failed check leaves any earlier available state intact.

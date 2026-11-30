@@ -1,5 +1,9 @@
 # Settings page backlog
 
+## Wide preference pages live acceptance
+
+- Check Clock, Shortcuts, and General at the fixed 1280 × 700 size and at smaller monitor widths in all four languages. Confirm labels, sliders, color inputs, shortcut recording, update status, display toggles, keyboard focus, and vertical scrolling remain usable. Confirm the desktop clock reflects draft edits and there is no Settings preview card.
+
 ## Wide workspace live acceptance
 
 - **Title:** Verify selected Add-on inspector and rail in WebView2.
@@ -15,7 +19,7 @@
 
 - Live-check Settings Todo add/edit/complete/undo/delete, archive open/close and automatic refresh after three minutes, configurable week horizon including values beyond one year, failed-save recovery, and paired add-ons with independent modifier-only flags.
 
-The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-live-acceptance) covers the new Settings controls, including slider accessibility, half-hour switch appearance, draft preview, save failure recovery, and restart persistence in a running WebView.
+The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-live-acceptance) covers the new Settings controls, including slider accessibility, half-hour switch appearance, desktop draft updates, save failure recovery, and restart persistence in a running WebView.
 
 - [ ] Verify the Counter Reset warning, Cancel, Confirm, and resulting zero display in a live Windows Settings window. Inspect history deletion after Confirm and preservation after Cancel or a native error. Automated Rust tests cover deletion, while modal layout and cross-webview refresh remain open.
 

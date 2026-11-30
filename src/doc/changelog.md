@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-11-29 - Redesign wide Settings tabs
+
+- Reorganized Clock, Shortcuts, and General for the fixed Settings width, removed the Clock preview card and helper copy, and added colored group markers. The desktop clock still receives immediate settings drafts; a visibility-aware ticker still ages Todo rows. Added bundled translations for the new Clock group headings.
+
 ### 2026-11-29 - Separate Add discovery from layout controls
 
 - Add now opens a two-column icon catalog in the middle pane. The right rail gained per-member Remove, larger control targets, and more space around paired rows. Each bundled add-on must provide a vector icon path; the same icon appears in its rail row. No saved settings or clock display format changed.

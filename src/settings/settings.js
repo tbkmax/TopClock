@@ -17,7 +17,7 @@ import { DEFAULT_SHORTCUTS, shortcutGroups, shortcutMethods } from './settings-s
 import { updateMethods } from './settings-updates.js';
 import { createSettingsPersistence } from './settings-persistence.js';
 import { nextSettingsTab } from './settings-tabs.js';
-import { createSettingsPreview, createPreviewMethods } from './settings-preview.js';
+import { createSettingsTicker, createTickerMethods } from './settings-ticker.js';
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import './settings.css';
@@ -25,10 +25,11 @@ import '../text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
 import './settings-workspace.css';
+import './settings-pages.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
-let previewClock;
+let settingsTicker;
 window.Alpine = Alpine;
 
 Alpine.data('regionZonePicker', regionZonePicker);
@@ -78,7 +79,6 @@ Alpine.data('settingsApp', () => ({
     updateAvailable: false,
     latestReleaseUrl: 'https://github.com/tbkmax/TopClock/releases/latest',
     latestReleaseTag: '',
-    previewParts: [],
     addonHost: null,
     todoStore: null,
     todoArchive: [],
@@ -105,8 +105,6 @@ Alpine.data('settingsApp', () => ({
     addonName,
     timeZones,
     timeZoneOptions: createTimeZoneOptions(timeZones),
-    previousPreviewNumbers: {},
-    previewNumberActiveUntil: {},
     layouts: timeLayouts,
     colonAnimations,
     numberAnimations,
@@ -119,7 +117,7 @@ Alpine.data('settingsApp', () => ({
     shortcutGroups,
 
     async init() {
-        previewClock = createSettingsPreview(settingsWindow, () => this.updatePreview());
+        settingsTicker = createSettingsTicker(settingsWindow, () => this.updateSettingsTime());
         this.systemLocale = await invoke('get_system_locale').catch(() => navigator.language || 'en');
         this.settings = await invoke('get_settings');
         this.syncLanguage();
@@ -147,7 +145,6 @@ Alpine.data('settingsApp', () => ({
                 this.addonHost.setTimer(timerSession);
                 this.addonHost.setProgress(progressTimerSessions);
                 this.addonHost.setCounter(counterSession);
-                this.updatePreview();
             },
             onError: (error) => { this.error = this.t('error.save', { error }); },
         });
@@ -155,12 +152,11 @@ Alpine.data('settingsApp', () => ({
         this.addonHost = createAddonHost({
             reactive: Alpine.reactive,
             getSettings: () => this.settings,
-            onChange: () => this.updatePreview(),
             beforeAction: () => this.saveController.flush(),
         });
         await this.addonHost.start();
         this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => {
-            this.updatePreview();
+            this.updateSettingsTime();
             if (this.todoArchiveOpen) this.refreshTodoArchive();
         } });
         await this.todoStore.start();
@@ -185,7 +181,6 @@ Alpine.data('settingsApp', () => ({
                     this.settings = settings;
                     this.syncLanguage();
                     this.saveController.setCommitted(settings);
-                    this.updatePreview();
                 }
             },
             onHotkeyErrorsChanged: (errors) => { this.hotkeyErrors = errors; },
@@ -194,11 +189,11 @@ Alpine.data('settingsApp', () => ({
             onClose: () => this.close(),
             onFocus: (focused) => {
                 if (focused) this.refreshStartupState();
-                this.syncPreviewTimer();
+                this.syncSettingsTicker();
             },
-            onResize: () => this.syncPreviewTimer(),
+            onResize: () => this.syncSettingsTicker(),
         });
-        await this.syncPreviewTimer();
+        await this.syncSettingsTicker();
         if (!this.isPackaged && this.settings.auto_check_updates) {
             this.checkForUpdates(false);
         }
@@ -280,7 +275,7 @@ Alpine.data('settingsApp', () => ({
     },
     closeAddonDetails() { this.activeAddonDetailsKind = null; },
 
-    ...createPreviewMethods(() => previewClock),
+    ...createTickerMethods(() => settingsTicker),
     counterHaloIntensity() { return haloIntensityPercent(this.settings.counter_halo_intensity_percent); },
     setCounterHaloIntensity(value) {
         if (!Number.isInteger(value) || value < 0 || value > 100) return;
@@ -310,7 +305,6 @@ Alpine.data('settingsApp', () => ({
 
     save() {
         this.syncLanguage();
-        this.updatePreview();
         this.saveController.schedule(this.settings);
     },
 
@@ -491,9 +485,9 @@ Alpine.data('settingsApp', () => ({
     async close() {
         this.stopRecording();
         if (this.saveController && !await this.saveController.flush()) return;
-        await invoke('hide_settings').then(() => this.syncPreviewTimer()).catch(console.error);
+        await invoke('hide_settings').then(() => this.syncSettingsTicker()).catch(console.error);
     },
-    minimize() { return invoke('minimize_settings').then(() => this.syncPreviewTimer()).catch(console.error); },
+    minimize() { return invoke('minimize_settings').then(() => this.syncSettingsTicker()).catch(console.error); },
 }));
 
 Alpine.start();

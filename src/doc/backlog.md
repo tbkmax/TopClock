@@ -1,6 +1,6 @@
 # Frontend backlog
 
-The larger Add-ons inspector and drag rail require live WebView2 acceptance; see the [Settings backlog](../settings/doc/backlog.md#wide-workspace-live-acceptance). Frontend tests and Vite build cover composition, required icons, and selection fallback, not physical pointer capture, fixed-window geometry, or translated layout.
+The larger Add-ons inspector and drag rail and the redesigned Clock, Shortcuts, and General pages require live WebView2 acceptance; see the [Settings backlog](../settings/doc/backlog.md#wide-workspace-live-acceptance). Frontend tests and Vite build cover composition, required icons, and selection fallback, not physical pointer capture, fixed-window geometry, or translated layout.
 
 ## Todo shadow and detail contrast acceptance
 
@@ -31,7 +31,7 @@ Verify Ctrl reveal and repeated release, task complete/detail/edit, clear-slot p
   **Problem or opportunity:** Automated policy tests and the Vite build cannot show real WebView opacity, native input interaction, or a real minute boundary.
   **Desired outcome:** The clock and add-ons follow the saved schedule and transparency without interrupting access to controls.
   **Scope:** [Clock](../main.js), [Settings](../../settings.html), [visibility policy](../clock-visibility.js), and [native configuration](../../src-tauri/src/config/doc/architecture.md).
-  **Acceptance criteria:** Check 0%, partial, and 100% baseline transparency; proximity fade; full modifier reveal; a whole minute at :00 and optional :30; multi-display consistency; menu, palette, tray, drag, click-through, persistence, failed-save recovery, and position restore. The styling preview remains available while the desktop clock is scheduled off. Verify a rejected percentage retains the previous settings.
+  **Acceptance criteria:** Check 0%, partial, and 100% baseline transparency; proximity fade; full modifier reveal; a whole minute at :00 and optional :30; multi-display consistency; menu, palette, tray, drag, click-through, persistence, failed-save recovery, and position restore. Verify the desktop clock reflects drafts while editing and a rejected percentage retains the previous settings.
   **Dependencies and risks:** Use a disposable settings profile for destructive persistence checks. Preserve the native click-through rule and existing display preferences.
   **Verification:** Run `npm run tauri:dev`, observe both minute boundaries, restart, and repeat the relevant controls in an installed package.
   **Priority:** High before release because hidden content and input behavior interact in a live Windows WebView.

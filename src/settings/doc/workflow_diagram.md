@@ -6,9 +6,9 @@ Changing the horizon or modifier-only switch follows the normal `update_settings
 
 ## Clock visibility controls
 
-The transparency slider and two schedule switches edit the Settings draft, broadcast `clock-settings-preview`, and enter the existing debounced `update_settings` queue. Rust validates and saves the three fields, then emits `clock-settings-changed`; each clock reevaluates opacity on its next tick. The preview applies baseline transparency only so appearance remains editable while the desktop schedule is hidden. Save failure follows the rollback flow below.
+The transparency slider and two schedule switches edit the Settings draft, broadcast `clock-settings-preview`, and enter the existing debounced `update_settings` queue. Rust validates and saves the three fields, then emits `clock-settings-changed`; each desktop clock reevaluates opacity on its next tick. The Clock tab has no separate preview card. Save failure follows the rollback flow below.
 
-The Settings component composes separate save, event, recovery, and preview helpers. The diagram describes module relationships; these names are JavaScript functions and Alpine state, not ES classes.
+The Settings component composes separate save, event, recovery, and Todo ticker helpers. The diagram describes module relationships; these names are JavaScript functions and Alpine state, not ES classes.
 
 ```mermaid
 classDiagram
@@ -27,21 +27,20 @@ classDiagram
     class readAddonSessions {
         +read(invoke, fallback)
     }
-    class createSettingsPreview {
+    class createSettingsTicker {
         +refresh()
     }
-    class createPreviewMethods {
-        +updatePreview()
-        +previewStyle()
+    class createTickerMethods {
+        +updateSettingsTime()
     }
     settingsApp --> createSettingsPersistence
     settingsApp --> subscribeSettingsEvents
     settingsApp --> readAddonSessions
-    settingsApp --> createSettingsPreview
-    settingsApp --> createPreviewMethods
+    settingsApp --> createSettingsTicker
+    settingsApp --> createTickerMethods
 ```
 
-[settings.js](../settings.js) supplies callbacks to [settings-events.js](../settings-events.js), so event names and registration stay together while page state remains in Alpine. It also supplies native readback to [settings-persistence.js](../settings-persistence.js); [settings-recovery.js](../settings-recovery.js) reads add-on sessions only after a failed write. [settings-preview.js](../settings-preview.js) composes its timer and rendering methods into the page without sharing preview animation state with the desktop clock.
+[settings.js](../settings.js) supplies callbacks to [settings-events.js](../settings-events.js), so event names and registration stay together while page state remains in Alpine. It also supplies native readback to [settings-persistence.js](../settings-persistence.js); [settings-recovery.js](../settings-recovery.js) reads add-on sessions only after a failed write. [settings-ticker.js](../settings-ticker.js) updates Todo completion age and refreshes an open archive at minute changes while Settings is visible.
 
 ```mermaid
 sequenceDiagram

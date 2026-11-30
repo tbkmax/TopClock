@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-11-29 - Translate preference section headings
+
+- Added Time, Appearance, Visibility, Interaction, and System shortcuts group labels in all four bundled languages for the wider Settings layouts.
+
 ### 2026-11-25 - Label new Todo actions
 
 - Added translated undo, delete, archive-close, empty-archive, and remaining-task labels in all four supported languages.

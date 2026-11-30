@@ -1,0 +1,150 @@
+/* The three preference pages share a wide grid and quiet, colored section markers. */
+.settings-page {
+    padding: 32px 48px 40px !important;
+}
+.settings-page > h1 { margin: 8px 0 31px !important; }
+.settings-page-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 29px 32px;
+    align-items: start;
+    width: 100%;
+    max-width: none !important;
+}
+.settings-group { min-width: 0; --section-accent: #faff69; }
+.accent-blue { --section-accent: #7eafff; }
+.accent-emerald { --section-accent: #5bdb91; }
+.settings-group > h2,
+.settings-group .display-section-heading h2 {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 12px;
+    color: var(--section-accent);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .01em;
+}
+.settings-group > h2::before,
+.settings-group .display-section-heading h2::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 17px;
+    flex: none;
+    border-radius: 4px;
+    background: currentColor;
+}
+.settings-page .setting-row {
+    min-height: 50px;
+    margin-bottom: 9px;
+    padding: 8px 0;
+    gap: 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.settings-page .control-title,
+.settings-page .shortcut-name { font-size: 14px; line-height: 1.4; }
+.settings-page .select-control { width: min(200px, 48%); min-height: 39px; }
+.settings-page .font-select { width: min(225px, 55%); }
+.settings-page .size-range { width: clamp(120px, 17vw, 240px); }
+.clock-page-grid > .accent-blue { border-left: 1px solid #333; padding-left: 31px; }
+.clock-page-grid .control-grid { grid-template-columns: 1fr; margin: 0; gap: 0; }
+.clock-page-grid .control-card {
+    min-height: 50px;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.clock-page-grid .color-control { margin: 0; }
+.clock-page-grid .color-control input { width: 46px; height: 30px; }
+.clock-page-grid .color-control span { display: none; }
+.clock-visibility { grid-column: 1 / -1; border-top: 1px solid #333; padding-top: 22px; }
+.clock-visibility .setting-row { max-width: 100%; }
+.clock-visibility .slider-area { margin-left: auto; }
+.clock-page-grid .control-description { font-size: 11px; }
+
+#panel-shortcuts .shortcut-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 13px;
+    color: var(--section-accent);
+    font-size: 16px;
+}
+#panel-shortcuts .shortcut-section-heading::before {
+    content: '';
+    width: 4px;
+    height: 17px;
+    border-radius: 4px;
+    background: currentColor;
+}
+#panel-shortcuts .shortcut-system-heading { margin: 31px 0 13px; }
+
+#panel-shortcuts .shortcut-box {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+#panel-shortcuts .shortcut-row {
+    min-height: 55px;
+    margin-bottom: 0;
+    padding: 10px 5px;
+    border: 0;
+    border-bottom: 1px solid #333;
+    border-radius: 0;
+    background: transparent;
+}
+#panel-shortcuts .shortcut-row.disabled-row { opacity: 1; }
+#panel-shortcuts .shortcut-row.disabled-row .shortcut-switch,
+#panel-shortcuts .shortcut-row.disabled-row .keys-container { opacity: .6; }
+#panel-shortcuts .shortcut-action { gap: 17px; }
+#panel-shortcuts .shortcut-switch { order: 1; }
+#panel-shortcuts .keys-container { min-width: 115px; justify-content: flex-start; }
+#panel-shortcuts .keys-container { order: 0; }
+#panel-shortcuts .shortcut-buttons { order: 2; gap: 8px; }
+#panel-shortcuts .record-btn, #panel-shortcuts .clear-btn { min-height: 36px; }
+#panel-shortcuts .shortcut-footer { margin-top: 0; padding-bottom: 28px; }
+#panel-shortcuts .reset-shortcuts-btn { border-color: transparent; background: transparent; }
+
+.general-page-grid .display-section {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.general-page-grid .display-section-heading { padding: 0; }
+.general-page-grid .display-list { border: 0; }
+.general-page-grid .display-row {
+    min-height: 59px;
+    margin-bottom: 8px;
+    padding: 9px 0;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent;
+}
+.general-page-grid .update-row .control-description { margin: 0; font-size: 12px; color: #bbb; }
+.general-page-grid .update-row { min-height: 64px; }
+.general-page-grid .update-actions .action-button { min-height: 39px; }
+
+@media (max-width: 950px) {
+    .settings-page { padding: 30px 28px 40px !important; }
+    .settings-page-grid { gap: 30px 20px; }
+    .settings-page .setting-row { flex-wrap: wrap; }
+    .settings-page .select-control { width: 100%; }
+    .clock-page-grid > .accent-blue { padding-left: 20px; }
+}
+@media (max-width: 740px) {
+    .settings-page-grid { grid-template-columns: 1fr; }
+    .clock-visibility { grid-column: auto; }
+    .clock-page-grid > .accent-blue { border-left: 0; padding-left: 0; }
+    #panel-shortcuts .shortcut-row { flex-wrap: wrap; }
+    #panel-shortcuts .shortcut-action { width: 100%; justify-content: flex-end; }
+}
