@@ -1,5 +1,13 @@
 # Window and tray changelog
 
+### 2026-11-29 - Retain monitor fitting for fixed Settings
+
+- The existing Settings show helper still fits the window to small monitor work areas after manual resizing was disabled in Tauri configuration. Clock and tray routes are unchanged.
+
+### 2026-11-29 - Fit the wider Settings window
+
+- Opening Settings now brings its bounds inside the current display's work area when the configured or previously resized window exceeds it. An already fitting size is preserved. Clock windows, tray actions, and saved positions are unaffected; no user action is required.
+
 ### 2026-11-28 - Prefer the configured Todo slot
 
 - Panel fitting now uses the clock's slot center and adjacent row bounds. It stays inline when clear and uses the side position only when an add-on or screen edge blocks it.

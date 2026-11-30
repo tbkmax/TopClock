@@ -40,7 +40,9 @@ export const addonMethods = {
 
     addAddon(kind) {
         if (!this.canAddAddon(kind)) return;
-        this.settings.addons.push(createAddon(kind));
+        const addon = createAddon(kind);
+        this.settings.addons.push(addon);
+        this.selectedAddonId = addon.id;
         this.save();
     },
 
@@ -54,10 +56,19 @@ export const addonMethods = {
     addonDashboardRows() {
         const rows = addonLayout(this.settings.addons, this.settings.addon_pairs);
         return [
-            ...rows.filter((row) => row.placement === 'above'),
+            ...rows.filter((row) => row.placement === 'above').map((row, index) => ({ ...row, sectionStart: index === 0 })),
             { id: '__clock__', kind: 'clock' },
-            ...rows.filter((row) => row.placement === 'below'),
+            ...rows.filter((row) => row.placement === 'below').map((row, index) => ({ ...row, sectionStart: index === 0 })),
         ];
+    },
+
+    selectedAddon() {
+        return this.settings.addons.find((addon) => addon.id === this.selectedAddonId)
+            || this.settings.addons[0] || null;
+    },
+
+    selectAddon(id) {
+        if (this.settings.addons.some((addon) => addon.id === id)) this.selectedAddonId = id;
     },
 
     startAddonPointer(event, id, wholePair = false) {
@@ -67,7 +78,7 @@ export const addonMethods = {
         event.currentTarget.setPointerCapture(event.pointerId);
         this.addonPointer = {
             id, pointerId: event.pointerId, startX: event.clientX ?? 0, startY: event.clientY,
-            startScrollTop: document.getElementById('panel-addons').scrollTop,
+            startScrollTop: document.getElementById('addon-layout-rail').scrollTop,
         };
         this.dragWholePair = wholePair;
         this.addonDropTarget = null;
@@ -80,7 +91,7 @@ export const addonMethods = {
         const offsetY = event.clientY - pointer.startY;
         if (!this.draggedAddonId && Math.hypot(offsetX, offsetY) < 4) return;
         this.draggedAddonId = pointer.id;
-        const panel = document.getElementById('panel-addons');
+        const panel = document.getElementById('addon-layout-rail');
         const panelRect = panel.getBoundingClientRect();
         if (event.clientY < panelRect.top + 48) panel.scrollTop -= 14;
         else if (event.clientY > panelRect.bottom - 48) panel.scrollTop += 14;
@@ -130,7 +141,7 @@ export const addonMethods = {
         const pointer = this.addonPointer;
         if (!pointer || pointer.pointerId !== event.pointerId) return;
         this.moveAddonPointer(event);
-        const rect = document.getElementById('panel-addons').getBoundingClientRect();
+        const rect = document.getElementById('addon-layout-rail').getBoundingClientRect();
         const insidePanel = event.clientX >= rect.left && event.clientX <= rect.right
             && event.clientY >= rect.top && event.clientY <= rect.bottom;
         const target = insidePanel ? this.addonDropTarget : null;

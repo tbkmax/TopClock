@@ -1,5 +1,7 @@
 # Tauri package backlog
 
+The new Settings window bounds need packaged and mixed-DPI acceptance; see the [window backlog](../src/windows/doc/backlog.md#settings-monitor-fit-acceptance). No package migration is required.
+
 ## Following panel package acceptance
 
 Verify the panel capability, transparency, focus behavior, Ctrl reveal and task clicks, inline placement and side fallback in a packaged Windows build, including mixed DPI and display reconnects. The isolated direct development build verified inline placement and complete/undo clicks on two clocks.

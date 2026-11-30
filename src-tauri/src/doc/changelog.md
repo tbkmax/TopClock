@@ -1,5 +1,13 @@
 # Rust application changelog
 
+### 2026-11-29 - Keep the wide Settings window fixed
+
+- Native Settings uses the same monitor-fit show path with manual resizing disabled in Tauri configuration. No command or persisted field changed.
+
+### 2026-11-29 - Keep wider Settings within the display
+
+- The Settings show path now fits the larger resizable window inside the active monitor work area. Already fitting user bounds remain intact; no settings migration or user action is required.
+
 ### 2026-11-28 - Fit Todo in its slot before using the side
 
 - The clock supplies neighboring row bounds to the panel positioning command. Native fitting now prefers inline placement and tests fallback when an add-on blocks it.

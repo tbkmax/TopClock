@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { createAddon } from '../model.js';
-import { addonDefinitions } from '../registry.js';
+import { addonCatalog, addonDefinitions } from '../registry.js';
 import { composeAddonFragments } from '../build-fragments.js';
 
 test('bundled add-on views reject unknown slots and never use runtime HTML injection', () => {
@@ -12,15 +12,19 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
         assert.doesNotMatch(html, /\bx-html\s*=/);
         assert.match(html, /addon-instance|addon-line/);
         if (page === 'settings.html') {
-            assert.equal((html.match(/class="addon-preview-clock"/g) || []).length, 1);
-            assert.equal((html.match(/previewLayout\(\)\.filter\(\(item\) => item\.placement === 'above'\)/g) || []).length, 1);
-            assert.equal((html.match(/previewLayout\(\)\.filter\(\(item\) => item\.placement === 'below'\)/g) || []).length, 1);
-            assert.ok(html.indexOf("item.placement === 'above'") < html.indexOf('class="addon-preview-clock"'));
-            assert.ok(html.indexOf('class="addon-preview-clock"') < html.indexOf("item.placement === 'below'"));
+            assert.match(html, /class="addon-inspector-specific"/);
+            assert.match(html, /id="addon-layout-rail"/);
+            assert.match(html, /class="addon-select-button"/);
+            assert.match(html, /class="addon-rail-remove"/);
+            assert.match(html, /class="addon-catalog-icon"/);
+            assert.match(html, /<path :d="item.iconPath"><\/path>/);
+            assert.doesNotMatch(html, /addon-preview-clock|previewLayout\(\)/);
         }
     }
     assert.throws(() => composeAddonFragments('<!-- addon-view:unknown -->'), /Invalid add-on view slot/);
     assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter', 'todo']);
+    assert.ok(addonDefinitions.every(({ iconPath }) => typeof iconPath === 'string' && iconPath.startsWith('M')));
+    assert.deepEqual(addonCatalog.map(({ iconPath }) => iconPath), addonDefinitions.map(({ iconPath }) => iconPath));
 });
 
 test('bundled definitions keep the native kind and action fixture', () => {

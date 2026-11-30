@@ -109,6 +109,24 @@ test('combined switch and removal keep pair metadata consistent', () => {
     assert.equal(app.saves, 5);
 });
 
+test('inspector selection follows existing instances after a removal or settings readback', () => {
+    const app = {
+        ...addonMethods,
+        selectedAddonId: null,
+        settings: { addons: [{ id: 'date' }, { id: 'todo' }], addon_pairs: [] },
+        save() {},
+    };
+    assert.equal(app.selectedAddon().id, 'date');
+    app.selectAddon('todo');
+    assert.equal(app.selectedAddon().id, 'todo');
+    app.selectAddon('missing');
+    assert.equal(app.selectedAddon().id, 'todo');
+    app.removeAddon('todo');
+    assert.equal(app.selectedAddon().id, 'date');
+    app.settings = { addons: [{ id: 'counter' }], addon_pairs: [] };
+    assert.equal(app.selectedAddon().id, 'counter');
+});
+
 test('pointer drag moves the card and commits its new placement on release', () => {
     const above = { id: 'a', placement: 'above' };
     const below = { id: 'b', placement: 'below' };

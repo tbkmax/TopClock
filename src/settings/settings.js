@@ -24,6 +24,7 @@ import './settings.css';
 import '../text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
+import './settings-workspace.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
@@ -78,7 +79,6 @@ Alpine.data('settingsApp', () => ({
     latestReleaseUrl: 'https://github.com/tbkmax/TopClock/releases/latest',
     latestReleaseTag: '',
     previewParts: [],
-    previewAddons: [],
     addonHost: null,
     todoStore: null,
     todoArchive: [],
@@ -90,11 +90,10 @@ Alpine.data('settingsApp', () => ({
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
     pendingCounterReset: false,
-    progressPreviousPercent: {},
-    progressCompletionUntil: {},
     pendingTimerChange: null,
     suppressResetPrompt: false,
     activeAddonDetailsKind: null,
+    selectedAddonId: null,
     presetInput: '',
     draggedAddonId: null,
     addonPointer: null,
@@ -267,15 +266,11 @@ Alpine.data('settingsApp', () => ({
             this.pendingCounterReset = false;
         } catch (error) { this.error = String(error); }
     },
-    addonDescription(addon) {
-        return getAddonDefinition(addon.kind)?.describe(addon, {
-            t: (key, vars) => this.t(key, vars), settings: this.settings,
-        }).subtitle || '';
-    },
     editAddonOption(addon, field, value) {
         if (getAddonDefinition(addon.kind)?.editor.setOption?.(addon, field, value)) this.save();
     },
     addonHasDetails(kind) { return Boolean(getAddonDefinition(kind)?.detailsViewKey); },
+    addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
     openAddonDetails(kind) {
         const definition = getAddonDefinition(kind);
         if (!definition?.detailsViewKey) return;

@@ -1,5 +1,7 @@
 # Rust workflows
 
+Opening Settings runs the [window work-area fit](../windows/doc/workflow_diagram.md) after show and unminimize but before focus. The pure fit calculation has a small/negative-origin monitor test; no configuration or clock position is written by this route.
+
 ## Following Todo panel
 
 The display manager creates a hidden panel for each Todo-enabled clock. The clock reports the Settings-defined slot center and nearby row edges, and the panel reports its Alpine-rendered size. The input monitor keeps it in that slot if clear, moves it beside the clock if blocked, fits it within the active monitor, and shows it once both reports are ready. Modifier transitions change both windows' click-through styles. The panel does not save or move the clock position.

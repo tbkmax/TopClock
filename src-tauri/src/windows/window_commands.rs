@@ -1,13 +1,51 @@
 use crate::addons::todo::TodoEditorRequest;
 use crate::{platform::startup, state::ClockState};
 use std::{fs, sync::Arc};
-use tauri::{Emitter, Manager};
+use tauri::{Emitter, Manager, PhysicalPosition, PhysicalRect, PhysicalSize};
+
+fn fit_to_work_area(
+    position: PhysicalPosition<i32>,
+    size: PhysicalSize<u32>,
+    work: &PhysicalRect<i32, u32>,
+) -> (PhysicalPosition<i32>, PhysicalSize<u32>) {
+    let size = PhysicalSize::new(size.width.min(work.size.width), size.height.min(work.size.height));
+    let max_x = work.position.x + (work.size.width - size.width) as i32;
+    let max_y = work.position.y + (work.size.height - size.height) as i32;
+    let position = PhysicalPosition::new(
+        position.x.clamp(work.position.x, max_x),
+        position.y.clamp(work.position.y, max_y),
+    );
+    (position, size)
+}
 
 pub(crate) fn show_settings(app: &tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("settings") {
         let _ = window.show();
         let _ = window.unminimize();
+        if let Some(monitor) = window.current_monitor().ok().flatten()
+            .or_else(|| window.primary_monitor().ok().flatten())
+        {
+            if let (Ok(position), Ok(size)) = (window.outer_position(), window.outer_size()) {
+                let (fitted_position, fitted_size) = fit_to_work_area(position, size, monitor.work_area());
+                if fitted_size != size { let _ = window.set_size(fitted_size); }
+                if fitted_position != position { let _ = window.set_position(fitted_position); }
+            }
+        }
         let _ = window.set_focus();
+    }
+}
+
+#[cfg(test)]
+mod settings_window_tests {
+    use super::*;
+
+    #[test]
+    fn settings_fits_small_and_negative_origin_work_areas() {
+        let work = PhysicalRect { position: PhysicalPosition::new(-1024, 0), size: PhysicalSize::new(1024, 720) };
+        assert_eq!(fit_to_work_area(PhysicalPosition::new(-900, 60), PhysicalSize::new(1280, 700), &work),
+            (PhysicalPosition::new(-1024, 20), PhysicalSize::new(1024, 700)));
+        assert_eq!(fit_to_work_area(PhysicalPosition::new(-800, 50), PhysicalSize::new(760, 600), &work),
+            (PhysicalPosition::new(-800, 50), PhysicalSize::new(760, 600)));
     }
 }
 

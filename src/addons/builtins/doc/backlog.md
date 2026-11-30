@@ -1,5 +1,7 @@
 # Built-in definitions backlog
 
+Check the six bundled icons at native display scaling, including narrow monitor fitting and translated names. Confirm icon shape and contrast remain clear in both the Add catalog and paired rail rows.
+
 ## Todo live acceptance
 
 - An isolated Windows dev screenshot confirmed the full Todo shadow and opaque detail card over a bright patterned desktop. Still check long translated task names, high task counts and the remainder link on small displays, screen-edge shadow paint, and reduced-transparency styling. Pure display tests cover ordering and the three-minute cutoff.

@@ -17,12 +17,13 @@ For Region clock editing, [region-picker.js](../region-picker.js) joins browser-
 
 For an enabled countdown, `progressAddon.actions` returns Start/Pause and Reset for the clock menu using the same per-ID session state as the Settings buttons. The menu's Set control renders choices supplied by `progressAddon.menu.choices`; its native action emits a new session map, and the definition's next action calculation changes only the selected row's Start/Pause label. The other Progress modes return no actions.
 
-The class diagram shows the shared object contract, rather than JavaScript inheritance.
+The required `iconPath` travels from each compiled definition through the registry catalog to an SVG `path` attribute in Settings. Registry validation rejects a missing or empty path before Vite builds the page. The same path appears beside each configured rail member; the add-on kind and saved options stay unchanged. The class diagram shows the shared object contract, rather than JavaScript inheritance.
 
 ```mermaid
 classDiagram
     class AddonDefinition {
       kind
+      iconPath
       maxInstances
       createOptions()
       describe()
@@ -35,14 +36,16 @@ classDiagram
     class TimerAddon
     class ProgressAddon
     class CounterAddon
+    class TodoAddon
     DateAddon ..|> AddonDefinition
     RegionClockAddon ..|> AddonDefinition
     TimerAddon ..|> AddonDefinition
     ProgressAddon ..|> AddonDefinition
     CounterAddon ..|> AddonDefinition
+    TodoAddon ..|> AddonDefinition
 ```
 
-The five definition objects live in [date.js](../date.js), [region-clock.js](../region-clock.js), [timer.js](../timer.js), [progress.js](../progress.js), and [counter.js](../counter.js). The notation describes their common fields; no runtime class or inheritance is created.
+The six definition objects live in [date.js](../date.js), [region-clock.js](../region-clock.js), [timer.js](../timer.js), [progress.js](../progress.js), [counter.js](../counter.js), and [todo.js](../todo.js). The notation describes their common fields; no runtime class or inheritance is created.
 
 ```mermaid
 sequenceDiagram

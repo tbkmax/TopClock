@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-11-29 - Give every built-in a vector icon
+
+- Date, Region clock, Timer, Progress, Counter, and Todo now declare distinct stroke paths for the Settings catalog and rail. The icon is required by the registry, while add-on options and runtime display behavior are unchanged.
+
 ### 2026-11-28 - Bound Todo shadow and solidify details
 
 - Todo now uses the shared menu-sized shadow inside the native paint inset. The expanded detail card is opaque charcoal; the black outer panel keeps its existing transparency.

@@ -24,6 +24,7 @@ export function visibleTodos(tasks = [], now = new Date(), horizonWeeks = 2) {
 
 export const todoAddon = {
     kind: 'todo', label: 'Todo List', labelKey: 'addons.todo',
+    iconPath: 'M10 6h11M10 12h11M10 18h11M3 6l2 2 3-4M3 12l2 2 3-4M3 18l2 2 3-4',
     description: 'Keep local tasks near your clock.', maxInstances: 1,
     viewKey: 'todo', settingsViewKey: 'todo',
     createOptions: () => ({ horizon_weeks: 2 }),

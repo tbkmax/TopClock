@@ -1,5 +1,13 @@
 # Bundled view changelog
 
+### 2026-11-29 - Add icon and removal controls to rail members
+
+- Each configured row now shows its registered vector icon and a labeled Remove button beside larger drag and switch targets. The Add catalog moved to the wider middle pane, leaving the rail to manage configured rows. No saved view data changed.
+
+### 2026-11-29 - Select rail rows for one inspector
+
+- Compact Settings rows now select a single middle editor while keeping member switches and drag handles in the right rail. Timer and Progress use the inspector's shared Details action instead of duplicate fragment buttons. The former Add-ons preview fragment and extra Todo horizon hint were removed; the desktop clock and Todo panel retain their displays. No saved data changes.
+
 ### 2026-11-28 - Compose Todo into a side panel
 
 - The Todo fragment now supports the dedicated panel page and uses its glass surface for both modifier-only and persistent display. Long lists scroll inside screen bounds.

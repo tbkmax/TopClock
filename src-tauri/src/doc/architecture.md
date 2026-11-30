@@ -1,5 +1,7 @@
 # Rust application architecture
 
+The larger fixed-size Settings window is configured in [tauri.conf.json](../../tauri.conf.json). [window_commands.rs](../windows/window_commands.rs) fits its outer bounds into the active monitor work area when opening it, while leaving already fitting bounds intact. Users cannot drag its edges to resize it. This geometry path is separate from clock positioning, native input monitoring, and saved `ClockSettings`.
+
 [addon_panel.rs](../windows/addon_panel.rs) owns optional hidden Todo panels for each clock. It waits for measured content size, a clock slot center, and neighboring row edges, then follows the clock in that slot when clear or uses a fitted side position when blocked. [displays/manager.rs](../displays/manager.rs) reconciles panel lifecycle, and [interaction.rs](../input/interaction.rs) controls visibility and click-through without changing clock geometry.
 
 [diagnostics.rs](../diagnostics.rs) writes bounded local process breadcrumbs to `topclock.log` beside `settings.json`. It records process start with executable modification time, normal exit, Rust panic source locations, and palette lifecycle stages without Todo names or pointer coordinates. The current file is limited to 256 KiB and one prior file is retained as `topclock.log.old`. Logging failures never prevent startup or input handling. An access violation cannot run the Rust panic hook or exit callback; the preceding breadcrumb and Windows crash report are evidence for investigation, not a native stack trace or proof of cause.

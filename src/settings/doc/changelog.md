@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-11-29 - Give Add-ons a roomier fixed workspace
+
+- Settings keeps its 1280 × 700 configured size without user resizing. Add opens a two-column, icon-led catalog in the middle pane; each rail member now has Remove beside larger drag, selection, and switch targets. Paired controls and vertical spacing are less compressed. Existing add-on settings and actions are unchanged.
+
+### 2026-11-29 - Open add-on details beside layout
+
+- Enlarged the resizable Settings workspace and moved each add-on's existing editor to a selected middle inspector. The right rail keeps add, order, pair, and visibility controls; the separate Add-ons preview is gone. Clock, Shortcuts, and General retain their controls with readable content widths. No saved setting changes or migration are needed.
+
 ### 2026-11-25 - Refine Todo Settings
 
 - Added undo and confirmed single-task deletion to active and archived Todo rows. The archive now toggles closed, the week field matches other dark numeric inputs, and the modifier-only control uses the shared switch appearance.

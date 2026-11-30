@@ -6,6 +6,7 @@ import { localDateValue, nextLocalDateValue, progressDisplay } from './progress-
 
 export const progressAddon = {
     kind: 'progress', label: 'Progress', labelKey: 'addons.progress',
+    iconPath: 'M4 5v14M4 19h17M8 15l4-5 3 3 5-7',
     description: 'Track a date, daily time ranges, or a countdown.', maxInstances: 16,
     viewKey: 'shared', settingsViewKey: 'progress', detailsViewKey: 'progress-details',
     detailsInit(settingsPage) { settingsPage.presetInput = ''; },

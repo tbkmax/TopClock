@@ -1,5 +1,16 @@
 # Settings page backlog
 
+## Wide workspace live acceptance
+
+- **Title:** Verify selected Add-on inspector and rail in WebView2.
+- **Problem or opportunity:** Build and frontend tests cannot show focus, clipping, pointer capture, or scroll behavior in the fixed native window.
+- **Desired outcome:** Clicking a rail member opens its single editor in the middle; dragging a grip preserves reorder, combine, swap, split, and above/below behavior.
+- **Scope:** [settings.html](../../../settings.html), [workspace CSS](../settings-workspace.css), [selection and drag methods](../../addons/instance-editor.js), and [native window size](../../../src-tauri/tauri.conf.json).
+- **Acceptance criteria:** Check empty, one, paired, and 16-instance layouts; Add opens the middle catalog and selects the new member; each rail Remove target removes only its member; removal and failed-save readback choose a valid member; switches and shared size save. Check icon rendering, target spacing, Clock, Shortcuts, and General readability at the default size and when the monitor forces a narrower window, in all supported languages and with keyboard focus.
+- **Dependencies and risks:** Requires a live Windows WebView2 session and a disposable settings profile. Preserve tray, Ctrl input, persistence, and position restore.
+- **Verification:** Run `npm run tauri:dev`, exercise pointer and keyboard paths, close/reopen Settings, and inspect the desktop clock on two displays when available.
+- **Priority:** High before release because the changed rail is the pointer drop target.
+
 ## Todo live acceptance
 
 - Live-check Settings Todo add/edit/complete/undo/delete, archive open/close and automatic refresh after three minutes, configurable week horizon including values beyond one year, failed-save recovery, and paired add-ons with independent modifier-only flags.

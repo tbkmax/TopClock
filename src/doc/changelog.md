@@ -1,5 +1,13 @@
 # Frontend changelog
 
+### 2026-11-29 - Separate Add discovery from layout controls
+
+- Add now opens a two-column icon catalog in the middle pane. The right rail gained per-member Remove, larger control targets, and more space around paired rows. Each bundled add-on must provide a vector icon path; the same icon appears in its rail row. No saved settings or clock display format changed.
+
+### 2026-11-29 - Give Add-ons a selected detail workspace
+
+- Add-ons now shows one selected editor in a wider middle area while its right rail retains ordering, pairing, visibility, and adding. The duplicate desktop-layout preview and its periodic rendering path were removed. Clock, Shortcuts, and General keep their behavior with bounded readable content widths. No serialized setting changes or migration are needed.
+
 ### 2026-11-28 - Keep Todo shadow inside its window
 
 - Shared the menu's bounded shadow with Todo, preventing its longer blur from reaching the transparent WebView edge. Made only Todo's detail card opaque charcoal; the outer black glass remains translucent.

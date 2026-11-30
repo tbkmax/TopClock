@@ -1,5 +1,7 @@
 # Window and tray architecture
 
+[window_commands.rs](../window_commands.rs) fits the fixed Settings window's current physical bounds into its current monitor's work area when opening it, including monitors with negative desktop coordinates. This keeps the larger configured default reachable on smaller displays and after monitor changes. It preserves already fitting bounds; the calculation does not change saved clock positions or click-through.
+
 `addon_panel.rs` holds a registered kind/page list, so a future add-on can use the same native lifecycle, measured sizing, modifier behavior, and display fitting without adding another window manager. Layout readiness is keyed by panel label, keeping panels independent.
 
 [window_commands.rs](../window_commands.rs) opens and focuses the preconfigured Todo editor, optionally loading one active task for editing. Only that WebView can invoke its hide command. The menu, tray, and Settings window behavior remains under their existing commands.

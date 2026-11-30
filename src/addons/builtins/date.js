@@ -2,6 +2,7 @@ import { weekdayText } from '../../i18n/index.js';
 
 export const dateAddon = {
     kind: 'date', label: 'Date', labelKey: 'addons.date',
+    iconPath: 'M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
     description: 'Show the local calendar date.', maxInstances: 1,
     viewKey: 'shared', settingsViewKey: 'date',
     createOptions: () => ({ format: 'ymd', show_weekday: false }),

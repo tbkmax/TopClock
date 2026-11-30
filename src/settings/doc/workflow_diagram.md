@@ -1,5 +1,7 @@
 # Settings workflows
 
+In Add-ons, clicking a rail row calls `selectAddon(id)` and the middle inspector renders that instance's existing registered editor. The rail's Add button opens the catalog in the middle; clicking Add creates an instance, closes the catalog, and selects the new row. Each rail member has an accessible Remove button that calls the existing `removeAddon(id)` path; removal clears pair metadata and selection falls back to the first remaining instance. Selection and catalog visibility are local UI state; native settings remain the source for add-on order, enabled flags, pairs, and options. A grip starts pointer capture in the right rail, and [instance-editor.js](../../addons/instance-editor.js) uses that rail's scroll and bounds for reorder, combine, swap, split, and above/below placement. The required icon path is bundled in the registered definition and bound to SVG paths in both catalog and rail, without runtime HTML insertion.
+
 Changing the horizon or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
 
 ## Clock visibility controls
@@ -30,7 +32,6 @@ classDiagram
     }
     class createPreviewMethods {
         +updatePreview()
-        +previewLayout()
         +previewStyle()
     }
     settingsApp --> createSettingsPersistence
@@ -65,6 +66,6 @@ sequenceDiagram
 
 The save queue and revision check prevent an older failed write from replacing a newer draft. Native settings and sessions are durable; local preview and registration state are not. A Settings close flushes pending writes before hiding the window. See the [parent workflow](../../doc/workflow_diagram.md) for clock and tray interactions.
 
-In the Add-ons card, a member switch saves its own enabled flag through this sequence. The Combined control shows on when either member is enabled; clicking it sets both flags off, and clicking it again sets both on. The preview filters disabled members, then [layout.js](../../addons/layout.js) keeps the pair scale on the lone visible member. The group control has no separate saved field or previous-mix memory.
+In the Add-ons rail, a member switch saves its own enabled flag through this sequence. The Combined control shows on when either member is enabled; clicking it sets both flags off, and clicking it again sets both on. The desktop clock filters disabled members, then [layout.js](../../addons/layout.js) keeps the pair scale on the lone visible member. The group control has no separate saved field or previous-mix memory.
 
 Counter Reset uses a separate modal: Cancel closes it without a command; Confirm sends `counter_action(reset, confirmedReset)` through the add-on host. Its localized warning describes deletion of all Counter history, and Rust remains authoritative for the transaction. The [native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md) describes the database deletion.

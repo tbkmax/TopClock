@@ -121,56 +121,58 @@
                     </div>
                 </section>
 
-                <section id="panel-addons" class="tab-panel" role="tabpanel" aria-labelledby="tab-addons" tabindex="0" x-data="{ catalogOpen: null }" x-show="tab === 'addons'" x-cloak>
-                    <div class="section-kicker" data-i18n-text="addons.section">EXTENSIONS / 02</div>
-                    <h1 data-i18n-text="addons.title">More than time<span class="yellow-period">.</span></h1>
-                    <p class="section-description" data-i18n-text="addons.description">Place useful details around your clock. Add-ons share one layout so they never overlap.</p>
-                    <div class="addon-dashboard-heading"><div class="addon-section-title"><span x-text="t('addons.yours')"></span> <span class="addon-count" x-text="settings.addons.length"></span></div><button type="button" class="addon-add-shortcut" @click="catalogOpen = true; $nextTick(() => $refs.addonCatalogToggle.scrollIntoView({ behavior: 'smooth', block: 'start' }))" x-text="'+ ' + t('addons.addButton')" :aria-label="t('addons.add')"></button></div>
-                    <p class="addon-empty" x-show="settings.addons.length === 0" x-text="t('addons.empty')"></p>
-                    <p class="addon-pair-hint" x-show="settings.addons.length > 1" x-text="t('addons.pairHint')"></p>
+                <section id="panel-addons" class="tab-panel addon-tab-panel" role="tabpanel" aria-labelledby="tab-addons" tabindex="0" x-data="{ catalogOpen: false }" x-show="tab === 'addons'" x-cloak>
+                    <div class="addon-workspace">
+                        <div class="addon-inspector">
+                            <template x-for="addon in selectedAddon() ? [selectedAddon()] : []" :key="addon.id">
+                                <div class="addon-inspector-content" :id="`addon-details-${addon.id}`" x-show="!catalogOpen">
+                                    <div class="addon-inspector-heading"><div><div class="section-kicker" x-text="t('addons.yours')"></div><h1 x-text="localizedAddonName(addon)"></h1></div></div>
+                                    <div class="addon-instance-controls addon-inspector-common">
+                                        <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
+                                        <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
+                                    </div>
+                                    <div class="addon-inspector-specific"><!-- addon-view:settings-types --></div>
+                                    <div class="addon-instance-actions">
+                                        <template x-if="addonActions(addon).length"><span class="addon-timer-actions"><template x-for="action in addonActions(addon)" :key="action.id"><button type="button" class="action-button" :class="{ 'primary-action': action.primary }" :disabled="!action.enabled" @click="runAddonAction(addon, action)" x-text="t(action.labelKey)"></button></template></span></template>
+                                        <button type="button" class="action-button" x-show="addonHasDetails(addon.kind)" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
+                                    </div>
+                                </div>
+                            </template>
+                            <div id="addon-catalog-content" class="addon-catalog-section" x-show="catalogOpen || settings.addons.length === 0" x-cloak>
+                                <div class="addon-catalog-heading"><h1 x-text="t('addons.add')"></h1></div>
+                                <div class="addon-catalog">
+                                    <template x-for="item in addonCatalog" :key="item.kind">
+                                        <div class="addon-catalog-card">
+                                            <div class="addon-catalog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path :d="item.iconPath"></path></svg></div>
+                                            <div class="addon-catalog-copy"><strong x-text="t(`addons.${item.kind}`)"></strong><p x-text="t(`addons.${item.kind}Description`)"></p></div>
+                                            <div class="addon-catalog-actions"><button type="button" class="action-button" :disabled="!canAddAddon(item.kind)" @click="addAddon(item.kind); catalogOpen = false; $nextTick(() => document.getElementById(`addon-card-${selectedAddonId}`)?.querySelector('.addon-select-button')?.focus())" x-text="t(hasAddon(item.kind) && !canAddAddon(item.kind) && settings.addons.length < 16 ? 'addons.added' : 'addons.addButton')"></button></div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <aside class="addon-layout-rail" id="addon-layout-rail" :aria-label="t('addons.yours')">
+                            <div class="addon-dashboard-heading"><div class="addon-section-title"><span x-text="t('addons.yours')"></span> <span class="addon-count" x-text="settings.addons.length"></span></div></div>
                     <template x-for="row in addonDashboardRows()" :key="row.id">
                         <div class="addon-dashboard-row">
+                        <div class="addon-rail-section-heading" x-show="row.sectionStart" x-text="t(row.placement === 'above' ? 'addons.above' : 'addons.below')"></div>
                         <template x-if="row.kind === 'clock'"><div class="addon-clock-block" :class="{ 'drop-above': addonDropTarget?.placement === 'above', 'drop-below': addonDropTarget?.placement === 'below' }">
-                            <span class="addon-clock-side" x-text="t('addons.above')"></span>
-                            <div class="addon-clock-center"><span x-text="t('addons.clockBlock')"></span><strong x-text="previewParts.map((part) => part.text).join('')"></strong></div>
-                            <span class="addon-clock-side" x-text="t('addons.below')"></span>
+                            <span class="addon-clock-center" x-text="t('addons.clockBlock')"></span>
                         </div></template>
-                        <template x-if="row.kind !== 'clock'"><div class="addon-instance" x-data="{ expanded: false }" :class="{ 'is-expanded': expanded, 'is-dragging': dragWholePair && draggedAddonId === row.items[0].id }" :style="dragWholePair && draggedAddonId === row.items[0].id ? `transform: translate(${addonDragOffsetX}px, ${addonDragOffsetY}px)` : ''">
+                        <template x-if="row.kind !== 'clock'"><div class="addon-instance" :class="{ 'is-dragging': dragWholePair && draggedAddonId === row.items[0].id, 'is-selected': !catalogOpen && row.items.some((item) => item.id === selectedAddon()?.id) }" :style="dragWholePair && draggedAddonId === row.items[0].id ? `transform: translate(${addonDragOffsetX}px, ${addonDragOffsetY}px)` : ''">
                             <template x-if="row.pair"><div class="addon-pair-controls">
                                 <button type="button" class="addon-drag-handle" @pointerdown="startAddonPointer($event, row.items[0].id, true)" @pointermove="moveAddonPointer($event)" @pointerup="finishAddonPointer($event)" @pointercancel="endAddonDrag()" @keydown.arrow-up.prevent="nudgeAddon(row.items[0].id, -1, true)" @keydown.arrow-down.prevent="nudgeAddon(row.items[0].id, 1, true)" :aria-label="t('addons.movePair')" :title="t('addons.movePair')">⠿</button>
                                 <strong x-text="t('addons.combined')"></strong>
-                                <label><span x-text="t('addons.sharedSize')"></span> <span x-text="`${row.pair.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="row.pair.size_percent" :style="rangeStyle(row.pair.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.sharedSize')"></label>
                                 <button type="button" class="switch" role="switch" :aria-checked="pairEnabled(row.items)" :class="{ on: pairEnabled(row.items) }" :aria-label="t(pairEnabled(row.items) ? 'addons.disable' : 'addons.enable', { name: t('addons.combined') })" @click="toggleAddonPair(row.items[0].id)"><span></span></button>
-                                <span class="addon-pair-actions"><button type="button" class="addon-edit-button" :aria-expanded="expanded" :aria-controls="row.items.map((item) => `addon-details-${item.id}`).join(' ')" :aria-label="`${t(expanded ? 'addons.hideSettings' : 'addons.editSettings')} · ${t('addons.combined')}`" @click="expanded = !expanded"><span x-text="t(expanded ? 'addons.hideSettings' : 'addons.editSettings')"></span><span class="addon-chevron" :class="{ expanded }">⌄</span></button><button type="button" class="action-button" @click="splitAddonPair(row.items[0].id)" x-text="t('addons.split')"></button></span>
+                                <button type="button" class="action-button addon-pair-split" @click="splitAddonPair(row.items[0].id)" x-text="t('addons.split')"></button>
+                                <label class="addon-pair-scale"><span x-text="t('addons.sharedSize')"></span><span x-text="`${row.pair.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="row.pair.size_percent" :style="rangeStyle(row.pair.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.sharedSize')"></label>
                             </div></template>
                             <div class="addon-pair-members" :class="{ 'is-pair': row.pair }"><template x-for="addon in row.items" :key="addon.id"><!-- addon-view:settings-row --></template></div>
                         </div></template>
                         </div>
                     </template>
-                    <div class="addon-catalog-section">
-                        <button type="button" class="addon-section-toggle" x-ref="addonCatalogToggle" :aria-expanded="catalogOpen ?? settings.addons.length === 0" aria-controls="addon-catalog-content" @click="catalogOpen = !(catalogOpen ?? settings.addons.length === 0)"><span x-text="t('addons.add')"></span><span class="addon-section-toggle-end"><span x-text="addonCatalog.length"></span><span class="addon-chevron" :class="{ expanded: catalogOpen ?? settings.addons.length === 0 }">⌄</span></span></button>
-                    <div id="addon-catalog-content" class="addon-catalog" x-show="catalogOpen ?? settings.addons.length === 0" x-transition.opacity.duration.150ms x-cloak>
-                        <template x-for="item in addonCatalog" :key="item.kind">
-                            <div class="addon-catalog-card">
-                                <div><strong x-text="t(`addons.${item.kind}`)"></strong><p x-text="t(`addons.${item.kind}Description`)"></p></div>
-                                <div class="addon-catalog-actions"><button type="button" class="action-button" :disabled="!canAddAddon(item.kind)" @click="addAddon(item.kind); catalogOpen = false; $nextTick(() => document.getElementById(`addon-card-${settings.addons.at(-1).id}`)?.querySelector('.addon-edit-button')?.focus())" x-text="t(hasAddon(item.kind) && !canAddAddon(item.kind) && settings.addons.length < 16 ? 'addons.added' : 'addons.addButton')"></button><span class="addon-catalog-detail-slot"><button type="button" class="action-button addon-catalog-detail" x-show="item.hasDetails" @click="openAddonDetails(item.kind)" x-text="t('addons.details')"></button></span></div>
-                            </div>
-                        </template>
-                    </div>
-                    </div>
-                    <div class="addon-preview" x-data="{ expanded: false }">
-                        <button type="button" class="addon-section-toggle" :aria-expanded="expanded" aria-controls="addon-preview-content" @click="expanded = !expanded"><span x-text="t('addons.desktopLayout')"></span><span class="addon-section-toggle-end"><span class="preview-live" data-i18n-text="clock.live"><i></i> LIVE</span><span class="addon-chevron" :class="{ expanded }">⌄</span></span></button>
-                        <div id="addon-preview-content" x-show="expanded" x-transition.opacity.duration.150ms x-cloak>
-                            <div class="addon-preview-stack">
-                                <template x-for="row in previewLayout().filter((item) => item.placement === 'above')" :key="row.id">
-                                    <div class="addon-preview-layout-row" :class="{ 'is-pair': row.pair }"><template x-for="item in row.items" :key="item.id"><!-- addon-view:preview-row --></template></div>
-                                </template>
-                                <div class="addon-preview-clock" :style="previewStyle()" x-text="previewParts.map((part) => part.text).join('')"></div>
-                                <template x-for="row in previewLayout().filter((item) => item.placement === 'below')" :key="row.id">
-                                    <div class="addon-preview-layout-row" :class="{ 'is-pair': row.pair }"><template x-for="item in row.items" :key="item.id"><!-- addon-view:preview-row --></template></div>
-                                </template>
-                            </div>
-                        </div>
+                    <button type="button" class="addon-add-shortcut addon-rail-add" :aria-expanded="catalogOpen || settings.addons.length === 0" aria-controls="addon-catalog-content" @click="catalogOpen = !catalogOpen; if (catalogOpen) $nextTick(() => document.querySelector('#addon-catalog-content .addon-catalog-card .action-button:not(:disabled)')?.focus())" x-text="'+ ' + t('addons.addButton')" :aria-label="t('addons.add')"></button>
+                        </aside>
                     </div>
                     <template x-if="pendingTimerChange">
                         <div class="addon-modal-backdrop" role="presentation" @keydown.escape.window="cancelTimerChange()">

@@ -3,7 +3,6 @@
         <input class="addon-number" type="number" min="0" max="65535" :value="addon.options.horizon_weeks ?? 2" @change="editAddonOption(addon, 'horizon_weeks', Number($event.target.value)); $event.target.value = addon.options.horizon_weeks">
         <span x-text="t('addons.todoWeeks')"></span>
     </label>
-    <p class="todo-settings-hint" x-text="t('addons.todoHorizonHint')"></p>
     <button type="button" class="action-button primary-action todo-add-button" @click="openTodoEditor()" x-text="t('addons.todoAdd')"></button>
     <div class="todo-settings-list" x-show="todoTasks.length" x-cloak>
         <template x-for="task in todoTasks" :key="task.id">

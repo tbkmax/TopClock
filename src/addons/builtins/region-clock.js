@@ -15,6 +15,7 @@ export function availableTimeZones() {
 
 export const regionClockAddon = {
     kind: 'region_clock', label: 'Region clock', labelKey: 'addons.region_clock',
+    iconPath: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20',
     description: 'Show time in another region.', maxInstances: 12,
     viewKey: 'shared', settingsViewKey: 'region-clock',
     createOptions: () => ({ time_zone: 'Etc/UTC', show_label: true }),

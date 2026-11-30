@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-11-29 - Require icons in the add-on registry
+
+- Each compiled definition now supplies an SVG path. Registry validation requires it, and catalog metadata carries it to Settings; the same path renders beside configured members. Saved add-on data and runtime actions are unchanged.
+
+### 2026-11-29 - Select add-ons beside their layout
+
+- Settings now keeps one local selected instance for its middle editor, with a valid-instance fallback after removal or readback. Pointer reordering uses the right rail's scroll bounds; saved add-on order, pair data, and actions retain their contracts. The removed Add-ons preview no longer computes display rows in Settings.
+
 ### 2026-11-28 - Move Todo display into a following panel
 
 - Kept Todo's registry and snapshot path while moving its visible clock display to the separate add-on panel. Clock rows now exclude the Todo instance.

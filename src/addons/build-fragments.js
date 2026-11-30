@@ -3,7 +3,7 @@ import { resolve, sep } from 'node:path';
 import { addonDefinitions } from './registry.js';
 
 const viewRoot = realpathSync(resolve(import.meta.dirname, 'views'));
-const slots = new Set(['clock-row', 'settings-row', 'preview-row', 'clock-types', 'settings-types', 'details-types']);
+const slots = new Set(['clock-row', 'settings-row', 'clock-types', 'settings-types', 'details-types']);
 for (const definition of addonDefinitions) {
     if (definition.viewKey !== 'shared') slots.add(`clock-${definition.viewKey}`);
     slots.add(`settings-${definition.settingsViewKey}`);

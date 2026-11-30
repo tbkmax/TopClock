@@ -1,5 +1,7 @@
 # Rust application backlog
 
+The wider Settings window's monitor and focus checks are tracked in the [window backlog](../windows/doc/backlog.md#settings-monitor-fit-acceptance). The pure geometry test does not replace live mixed-DPI verification.
+
 ## Following panel live acceptance
 
 Verify per-display Todo panel reveal, screen fitting, click-through, settings order with an adjacent add-on, and clock position restore in a packaged Windows build. Simulate a long modifier hold and display reconnection on mixed-DPI monitors. The isolated two-clock development profile verified inline placement, detail expansion, and complete/undo.

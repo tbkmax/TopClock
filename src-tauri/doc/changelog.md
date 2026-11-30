@@ -1,5 +1,13 @@
 # Tauri package changelog
 
+### 2026-11-29 - Keep Settings fixed for users
+
+- Disabled manual resizing of the wider Settings window. The existing native monitor-fit path still reduces its bounds when a display is smaller than the configured size. No persisted setting changed.
+
+### 2026-11-29 - Enlarge Settings workspace
+
+- Settings now starts at 1280 × 700, can be resized to 760 × 600, and is fitted to the current monitor when opened. No saved settings or capability migration is needed.
+
 ### 2026-11-28 - Keep Todo in its clear slot
 
 - The native panel uses clock-reported neighboring row bounds to prefer the configured above/below slot, with a side fallback when space is blocked. Its capability and saved clock position are unchanged.

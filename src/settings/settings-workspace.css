@@ -1,0 +1,88 @@
+/* Shared Settings shell; the Add-ons tab uses a wide editor and a spacious layout rail. */
+.settings-layout { grid-template-columns:168px minmax(0,1fr); }
+.tab-panel:not(.addon-tab-panel) { padding:32px 40px 28px; }
+#panel-clock > :not(.section-kicker),
+#panel-shortcuts > :not(.section-kicker),
+#panel-general > :not(.section-kicker) { max-width:980px; }
+#panel-clock .setting-row,
+#panel-general .setting-row { gap:24px; }
+.settings-content .tab-panel:not(.addon-tab-panel) h1 { font-size:31px; }
+
+.addon-tab-panel { padding:0; overflow:hidden; }
+.addon-workspace { display:grid; grid-template-columns:minmax(0,1fr) 320px; width:100%; height:100%; min-height:0; }
+.addon-inspector,.addon-layout-rail { min-width:0; min-height:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+.addon-inspector { padding:36px 44px 32px; }
+.addon-inspector-content { width:100%; }
+.addon-inspector-heading { display:flex; justify-content:space-between; align-items:end; gap:16px; padding-bottom:24px; border-bottom:1px solid #303030; }
+.addon-inspector-heading h1 { margin:5px 0 0; font-size:30px; }
+.addon-inspector-common { display:flex; align-items:center; gap:24px; padding:22px 0; margin:0; border-bottom:1px solid #303030; }
+.addon-inspector-common label { font-size:13px; }
+.addon-inspector-common .addon-modifier-toggle { min-width:0; }
+.addon-inspector-common .size-range { width:190px; }
+.addon-inspector-specific { padding:22px 0; }
+.addon-inspector-specific .addon-instance-controls { gap:18px; }
+.addon-inspector-specific .addon-instance-controls label { font-size:12px; }
+.addon-inspector-specific .addon-instance-controls .size-range { width:min(220px,100%); }
+.addon-inspector .addon-instance-actions { border-top:1px solid #303030; padding-top:20px; margin-top:8px; }
+.addon-inspector .todo-settings-list { max-height:420px; }
+
+.addon-inspector .addon-catalog-section { margin:0; border:0; border-radius:0; background:transparent; overflow:visible; }
+.addon-catalog-heading { padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #303030; }
+.addon-catalog-heading h1 { margin:7px 0 0; font-size:30px; }
+.addon-inspector .addon-catalog { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding:0; }
+.addon-inspector .addon-catalog-card { min-height:176px; padding:20px; gap:12px; border-color:#353535; border-radius:12px; background:#1a1a1a; }
+.addon-inspector .addon-catalog-card:hover { border-color:#626626; background:#202116; }
+.addon-catalog-icon { display:grid; place-items:center; width:42px; height:42px; border:1px solid #454a27; border-radius:10px; background:#292c1b; color:#faff69; }
+.addon-catalog-icon svg { width:23px; height:23px; }
+.addon-catalog-copy { min-height:0; }
+.addon-inspector .addon-catalog-card strong { font-size:16px; line-height:1.3; }
+.addon-inspector .addon-catalog-card p { margin:6px 0 0; color:#b8b8b8; font-size:13px; line-height:1.5; }
+.addon-inspector .addon-catalog-actions { margin-top:auto; justify-content:flex-start; }
+.addon-inspector .addon-catalog-actions .action-button { min-width:84px; min-height:36px; padding:8px 14px; font-size:12px; }
+
+.addon-layout-rail { border-left:1px solid #303030; padding:26px 20px 32px; background:#101010; }
+.addon-layout-rail .addon-dashboard-heading { margin:0 3px 24px; }
+.addon-rail-section-heading { margin:24px 3px 10px; color:#b0b0b0; font-size:12px; font-weight:700; }
+.addon-layout-rail .addon-section-title { margin:0; color:#eee; font-size:13px; letter-spacing:.02em; }
+.addon-layout-rail .addon-count { font-size:11px; }
+.addon-layout-rail .addon-instance { padding:9px; margin-bottom:12px; background:#1a1a1a; border-color:#343434; border-radius:11px; }
+.addon-layout-rail .addon-instance.is-selected { border-color:#aeb34b; background:#252719; }
+.addon-layout-rail .addon-member { border-radius:7px; padding:3px; }
+.addon-layout-rail .addon-member.is-selected { background:#36391c; }
+.addon-layout-rail .addon-instance-head { gap:8px; min-height:42px; }
+.addon-layout-rail .addon-drag-handle { align-self:center; width:34px; height:36px; font-size:18px; border-color:transparent; background:transparent; }
+.addon-layout-rail .addon-select-button { display:flex; align-items:center; gap:8px; flex:1; min-width:0; min-height:38px; padding:5px 3px; border:0; border-radius:6px; background:transparent; color:#fff; text-align:left; font-size:13px; font-weight:600; }
+.addon-layout-rail .addon-select-button span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.addon-layout-rail .addon-select-button:hover,.addon-layout-rail .addon-select-button:focus-visible { color:#faff69; }
+.addon-row-icon { width:18px; height:18px; flex:none; color:#c3c682; }
+.addon-layout-rail .switch { width:44px; height:30px; padding:3px; margin:0; }
+.addon-layout-rail .switch span { width:22px; height:22px; }
+.addon-layout-rail .switch.on span { transform:translateX(14px); }
+.addon-rail-remove { display:grid; place-items:center; flex:none; width:34px; height:34px; padding:0; border:1px solid transparent; border-radius:7px; background:transparent; color:#aaa; font-size:22px; line-height:1; }
+.addon-rail-remove:hover,.addon-rail-remove:focus-visible { border-color:#674040; background:#372424; color:#ffaaaa; }
+.addon-layout-rail .addon-pair-controls { display:grid; grid-template-columns:34px minmax(0,1fr) 44px 48px; align-items:center; gap:8px; margin:0 3px 10px; padding:3px 0 16px; }
+.addon-layout-rail .addon-pair-controls strong { min-width:0; color:#ddd; font-size:12px; line-height:1.3; }
+.addon-layout-rail .addon-pair-split { min-height:34px; padding:4px; font-size:11px; }
+.addon-layout-rail .addon-pair-scale { grid-column:1/-1; display:grid; grid-template-columns:1fr auto; width:100%; gap:9px 8px; margin:7px 0 0; font-size:12px; }
+.addon-layout-rail .addon-pair-scale .size-range { grid-column:1/-1; width:100%; height:28px; margin:0; background-size:100% 8px; background-position:center; background-repeat:no-repeat; }
+.addon-layout-rail .addon-pair-scale .size-range::-webkit-slider-thumb { width:20px; height:20px; }
+.addon-layout-rail .addon-pair-scale .size-range::-moz-range-thumb { width:14px; height:14px; }
+.addon-layout-rail .addon-pair-members.is-pair { display:flex; flex-direction:column; gap:5px; }
+.addon-layout-rail .addon-pair-members.is-pair .addon-member + .addon-member { padding:8px 3px 3px; border-left:0; border-top:1px solid #353535; }
+.addon-layout-rail .addon-clock-block { margin:20px 0 24px; border:0; border-top:1px solid #383838; border-bottom:1px solid #383838; border-radius:0; background:transparent; }
+.addon-layout-rail .addon-clock-center { display:block; padding:13px 0; border:0; color:#999; font-size:11px; text-align:center; }
+.addon-layout-rail .addon-clock-block.drop-above { box-shadow:inset 0 3px 0 #faff69; }
+.addon-layout-rail .addon-clock-block.drop-below { box-shadow:inset 0 -3px 0 #faff69; }
+.addon-rail-add { width:100%; min-height:44px; margin:18px 0 0; padding:10px; font-size:13px; }
+
+@media (max-width:990px) {
+    .settings-layout { grid-template-columns:150px minmax(0,1fr); }
+    .addon-workspace { display:flex; flex-direction:column; }
+    .addon-layout-rail { order:-1; flex:none; max-height:245px; border-left:0; border-bottom:1px solid #303030; }
+    .addon-inspector { flex:1; padding:24px; }
+}
+@media (max-width:800px) {
+    .settings-layout { grid-template-columns:138px minmax(0,1fr); }
+    .addon-inspector-common { flex-wrap:wrap; }
+    .addon-inspector .addon-catalog { grid-template-columns:1fr; }
+}

@@ -14,6 +14,5 @@
             @change="timerChange('duration_seconds', Math.max(60, Math.min(359940, Math.round(Number($event.target.value) || 1) * 60))); $event.target.value = Math.round(addon.options.duration_seconds / 60)"
             :disabled="addon.enabled && timerSession?.running" :aria-label="t('addons.countdownMinutes')">
     </label>
-    <button type="button" class="action-button progress-preset-entry" x-show="addon.options.mode === 'countdown'" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
     <small x-show="addon.enabled && timerSession?.running && addon.options.mode === 'countdown'" x-text="t('addons.pauseBeforeDurationChange')"></small>
 </div>
