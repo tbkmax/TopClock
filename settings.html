@@ -157,9 +157,8 @@
                             <div class="addon-dashboard-heading"><div class="addon-section-title"><span x-text="t('addons.yours')"></span> <span class="addon-count" x-text="settings.addons.length"></span></div></div>
                     <template x-for="row in addonDashboardRows()" :key="row.id">
                         <div class="addon-dashboard-row">
-                        <div class="addon-rail-section-heading" x-show="row.sectionStart" x-text="t(row.placement === 'above' ? 'addons.above' : 'addons.below')"></div>
                         <template x-if="row.kind === 'clock'"><div class="addon-clock-block" :class="{ 'drop-above': addonDropTarget?.placement === 'above', 'drop-below': addonDropTarget?.placement === 'below' }">
-                            <span class="addon-clock-center" x-text="t('addons.clockBlock')"></span>
+                            <span class="addon-clock-face" x-text="railClockText()" role="img" :aria-label="`${t('addons.clockBlock')} ${railClockText()}`"></span>
                         </div></template>
                         <template x-if="row.kind !== 'clock'"><div class="addon-instance" :class="{ 'is-dragging': dragWholePair && draggedAddonId === row.items[0].id, 'is-selected': !catalogOpen && row.items.some((item) => item.id === selectedAddon()?.id) }" :style="dragWholePair && draggedAddonId === row.items[0].id ? `transform: translate(${addonDragOffsetX}px, ${addonDragOffsetY}px)` : ''">
                             <template x-if="row.pair"><div class="addon-pair-controls">

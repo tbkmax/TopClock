@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-01 - Show a live clock in the Add-ons rail
+
+- Replaced the Add-ons rail's word-only clock divider and above/below headings with a clock showing current time. Empty placement cards were removed after review; the clock edge highlights the chosen side during drag, and its accessible name includes the time. The desktop clock and saved settings are unchanged. No operator action is required.
+
 ### 2026-12-01 - Fit translated sidebar tabs
 
 - Gave sidebar labels more room between the glyph and arrow, then applied the existing bounded text fitter to all four tab names. Labels stay on one line, and full translations remain in tab tooltips if a future language reaches the font-size floor. Tab navigation and update badge behavior are unchanged.

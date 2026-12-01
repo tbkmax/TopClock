@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-01 - Keep the clock boundary simple
+
+- The Settings dashboard row helper now returns above rows, one clock row, and below rows without section-heading flags. Settings shows a live clock without empty-side cards at that boundary; ordering and saved add-on state are unchanged. No operator action is required.
+
 ### 2026-12-01 - Fit Settings rail names
 
 - The shared rail member view now opts into measured one-line name fitting through the Settings page. Add-on state and serialization are unchanged.

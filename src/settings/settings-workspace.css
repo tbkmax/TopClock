@@ -84,7 +84,6 @@
 
 .addon-layout-rail { --addon-rail-grip-width:34px; --addon-rail-switch-width:44px; --addon-rail-action-width:44px; --addon-rail-control-gap:8px; border-left:1px solid #303030; padding:30px 24px 40px; background:#101010; }
 .addon-layout-rail .addon-dashboard-heading { margin:0 3px 28px; }
-.addon-rail-section-heading { margin:28px 3px 14px; color:#b0b0b0; font-size:12px; font-weight:700; }
 .addon-layout-rail .addon-section-title { margin:0; color:#eee; font-size:13px; letter-spacing:.02em; }
 .addon-layout-rail .addon-count { font-size:11px; }
 .addon-layout-rail .addon-instance { padding:13px; margin-bottom:16px; background:#1a1a1a; border-color:#343434; border-radius:11px; }
@@ -113,10 +112,10 @@
 .addon-layout-rail .addon-pair-scale .size-range::-moz-range-thumb { width:14px; height:14px; }
 .addon-layout-rail .addon-pair-members.is-pair { display:flex; flex-direction:column; gap:10px; }
 .addon-layout-rail .addon-pair-members.is-pair .addon-member + .addon-member { padding:12px 6px 6px; border-left:0; border-top:1px solid #353535; }
-.addon-layout-rail .addon-clock-block { margin:24px 0 30px; border:0; border-top:1px solid #383838; border-bottom:1px solid #383838; border-radius:0; background:transparent; }
-.addon-layout-rail .addon-clock-center { display:block; padding:16px 0; border:0; color:#999; font-size:11px; text-align:center; }
-.addon-layout-rail .addon-clock-block.drop-above { box-shadow:inset 0 3px 0 #faff69; }
-.addon-layout-rail .addon-clock-block.drop-below { box-shadow:inset 0 -3px 0 #faff69; }
+.addon-layout-rail .addon-clock-block { display:flex; flex-direction:column; align-items:center; gap:8px; margin:18px 0 24px; padding:10px; border:1px solid #383838; border-radius:10px; background:#151515; }
+.addon-clock-face { display:grid; place-items:center; width:76%; min-height:44px; border:1px solid #454638; border-radius:8px; background:#23241c; color:#faff69; font-size:23px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+.addon-clock-block.drop-above { box-shadow:inset 0 3px 0 #faff69; }
+.addon-clock-block.drop-below { box-shadow:inset 0 -3px 0 #faff69; }
 .addon-rail-add { width:100%; min-height:48px; margin:24px 0 0; padding:12px; font-size:14px; }
 
 @media (max-width:990px) {

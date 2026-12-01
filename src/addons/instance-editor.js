@@ -55,10 +55,12 @@ export const addonMethods = {
 
     addonDashboardRows() {
         const rows = addonLayout(this.settings.addons, this.settings.addon_pairs);
+        const above = rows.filter((row) => row.placement === 'above');
+        const below = rows.filter((row) => row.placement === 'below');
         return [
-            ...rows.filter((row) => row.placement === 'above').map((row, index) => ({ ...row, sectionStart: index === 0 })),
+            ...above,
             { id: '__clock__', kind: 'clock' },
-            ...rows.filter((row) => row.placement === 'below').map((row, index) => ({ ...row, sectionStart: index === 0 })),
+            ...below,
         ];
     },
 

@@ -3,7 +3,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { emit, listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { getVersion } from '@tauri-apps/api/app';
-import { timeLayouts } from '../time-format.js';
+import { timeLayouts, timeParts } from '../time-format.js';
 import { colonAnimations, numberAnimations } from '../clock-animations.js';
 import { addonCatalog, addonName, availableTimeZones } from '../addons/model.js';
 import { getAddonDefinition } from '../addons/registry.js';
@@ -88,6 +88,9 @@ Alpine.data('settingsApp', () => ({
     todoArchiveMinute: -1,
     todoArchiveRequest: 0,
     todoNowMs: Date.now(),
+    railClockText() {
+        return timeParts(new Date(this.todoNowMs), this.settings).map(({ text }) => text).join('');
+    },
     get timerSession() { return this.addonHost?.snapshot.timerSession ?? null; },
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },

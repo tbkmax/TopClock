@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-01 - Show a live clock in the Add-ons rail
+
+- The Settings rail now shows the current time without visible above/below headings or empty-side cards. Drag highlighting continues to indicate the chosen side, and the desktop clock remains the full settings display. No operator action is required.
+
 ### 2026-12-01 - Fit Settings sidebar names
 
 - Reused the bounded Add-ons text fitter for the four translated Settings tabs and reclaimed space inside each sidebar button. Long labels stay on one line with a full-name tooltip; tab selection is unchanged.

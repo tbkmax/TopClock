@@ -59,12 +59,6 @@
 .addon-drag-handle { flex:none; align-self:stretch; width:27px; border:1px solid #404040; border-radius:7px; background:#242424; color:#aaa; font-size:19px; line-height:1; cursor:grab; touch-action:none; user-select:none; }
 .addon-drag-handle:hover,.addon-drag-handle:focus-visible { border-color:#faff69; color:#faff69; }
 .addon-drag-handle:active { cursor:grabbing; }
-.addon-clock-block { display:flex; flex-direction:column; align-items:center; gap:3px; margin:10px 0 16px; border:1px solid #515139; border-radius:10px; background:#23241c; color:#faff69; text-align:center; overflow:hidden; }
-.addon-clock-side { display:block; width:100%; padding:4px 8px; color:#a9ab8a; font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-.addon-clock-center { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:8px 14px; border-top:1px solid #454633; border-bottom:1px solid #454633; color:#faff69; font-size:10px; font-weight:700; letter-spacing:1px; }
-.addon-clock-center strong { font-size:17px; font-variant-numeric:tabular-nums; letter-spacing:0; }
-.addon-clock-block.drop-above { box-shadow:inset 0 4px 0 #faff69; }
-.addon-clock-block.drop-below { box-shadow:inset 0 -4px 0 #faff69; }
 .addon-instance-identity { flex:1; min-width:0; }
 .addon-instance-head small { display:block; color:#888; font-size:10px; margin-top:3px; }
 .addon-instance-head .addon-instance-meta { color:#aaa; }

@@ -1,5 +1,7 @@
 # Frontend architecture
 
+The Settings rail's clock boundary now shows current time using the shared formatter and the Settings ticker. The rail has no empty-side cards or visible placement headings; its translated clock label and time remain available to screen readers. This clock-only display remains inside the existing drag target, separate from the removed full Add-ons preview. See the [Settings architecture](../settings/doc/architecture.md) for its presentation rules.
+
 The Settings sidebar reuses the page's [fit-text directive](../settings/fit-text.js) for translated tab names. [settings.html](../../settings.html) keeps the existing buttons and tab IDs while placing each label in its own translated span; [settings-workspace.css](../settings/settings-workspace.css) reserves width for the surrounding icon, badge, and arrow. Full names remain in translated button titles at the readable font-size floor.
 
 The Add-ons Settings rail now provides more horizontal room for translated names and uses a bounded [fit-text directive](../settings/fit-text.js) for the remaining overflow. Both the Combined heading in [settings.html](../../settings.html) and member labels in the [shared view](../addons/views/settings-row.html) stay on one line. The Settings page owns measurement and cleanup; no native settings format changes.

@@ -1,5 +1,7 @@
 # Frontend add-on host architecture
 
+The [Settings dashboard helper](../instance-editor.js) returns above rows, one clock boundary, and below rows without section-heading flags. [Settings](../../settings.html) owns the live time display without placeholder cards. The helper still changes saved placement only through the existing reorder and save methods.
+
 The Settings rail's member-name fragment in [views/settings-row.html](../views/settings-row.html) uses the page-owned [fit-text directive](../../settings/fit-text.js). This is a visual adaptation to localized names; the add-on model, host, and persisted fields are unchanged. See the [view architecture](../views/doc/architecture.md).
 
 Todo keeps its registry definition, settings order, and event-backed snapshot in this folder. [addon-panel.js](../../addon-panel.js) now consumes that snapshot in a separate WebView; [main.js](../../main.js) excludes Todo from its rendered clock rows. The bundled Todo fragment is shared through the fixed build-time view composer. Other add-ons keep the existing host and row layout.
