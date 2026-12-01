@@ -247,16 +247,15 @@
 
                     <section class="settings-group accent-blue shortcut-system-block" aria-labelledby="shortcut-system-title">
                         <h2 id="shortcut-system-title" data-i18n-text="shortcuts.systemGroup">System shortcuts</h2>
-                        <template x-for="group in shortcutGroups" :key="group.id">
+                        <template x-for="group in visibleShortcutGroups()" :key="group.id">
                             <div class="shortcut-action-group">
                                 <template x-for="action in group.actions" :key="action.key">
-                                    <div class="shortcut-row" :class="{ 'disabled-row': (action.requiresTimer && !timerAddonEnabled) || !settings.shortcuts[`${action.key}_enabled`], 'has-conflict': getConflict(action.key) }">
+                                    <div class="shortcut-row" :class="{ 'disabled-row': !shortcutActionAvailable(action) || !settings.shortcuts[`${action.key}_enabled`], 'has-conflict': getConflict(action.key) }">
                                         <div class="shortcut-info">
                                             <div class="shortcut-name" x-text="t(`shortcuts.${shortcutActionKey(action.key)}`)"></div>
-                                            <div class="shortcut-desc" x-show="action.requiresTimer && !timerAddonEnabled" x-text="t('shortcuts.enableTimerFirst')"></div>
                                             <template x-if="getConflict(action.key)"><div class="conflict-badge" x-text="t('shortcuts.alsoAssigned', { name: getConflictLabel(action.key) })"></div></template>
                                         </div>
-                                        <div class="keys-container" :class="{ recording: recordingAction === action.key, disabled: action.requiresTimer && !timerAddonEnabled }">
+                                        <div class="keys-container" :class="{ recording: recordingAction === action.key, disabled: !shortcutActionAvailable(action) }">
                                             <template x-if="recordingAction === action.key"><span class="recording-badge" x-text="t('shortcuts.pressKeys')"></span></template>
                                             <template x-if="recordingAction !== action.key">
                                                 <div class="keys-list">
@@ -265,10 +264,10 @@
                                             </template>
                                         </div>
                                         <div class="shortcut-action">
-                                            <button type="button" class="switch shortcut-switch" role="switch" :aria-checked="settings.shortcuts[`${action.key}_enabled`]" :class="{ on: settings.shortcuts[`${action.key}_enabled`] }" :disabled="(action.requiresTimer && !timerAddonEnabled) || !settings.shortcuts[action.key]" :aria-label="t(shortcutEnableKey(action.key))" @click="toggleShortcut(action.key)"><span></span></button>
+                                            <button type="button" class="switch shortcut-switch" role="switch" :aria-checked="settings.shortcuts[`${action.key}_enabled`]" :class="{ on: settings.shortcuts[`${action.key}_enabled`] }" :disabled="!shortcutActionAvailable(action) || !settings.shortcuts[action.key]" :aria-label="t(shortcutEnableKey(action.key))" @click="toggleShortcut(action.key)"><span></span></button>
                                             <div class="shortcut-buttons">
-                                                <button type="button" class="action-button record-btn" :class="{ active: recordingAction === action.key }" :disabled="(action.requiresTimer && !timerAddonEnabled) || settings.shortcuts[`${action.key}_enabled`]" :title="t('shortcuts.turnOffToChange')" @click="recordingAction === action.key ? stopRecording() : startRecording(action.key)" x-text="t(recordingAction === action.key ? 'addons.cancel' : 'shortcuts.change')"></button>
-                                                <button type="button" class="action-button clear-btn" :title="t('shortcuts.turnOffToClear')" :disabled="(action.requiresTimer && !timerAddonEnabled) || settings.shortcuts[`${action.key}_enabled`] || !settings.shortcuts[action.key]" @click="clearShortcut(action.key)" data-i18n-text="shortcuts.clear">Clear</button>
+                                                <button type="button" class="action-button record-btn" :class="{ active: recordingAction === action.key }" :disabled="!shortcutActionAvailable(action) || settings.shortcuts[`${action.key}_enabled`]" :title="t('shortcuts.turnOffToChange')" @click="recordingAction === action.key ? stopRecording() : startRecording(action.key)" x-text="t(recordingAction === action.key ? 'addons.cancel' : 'shortcuts.change')"></button>
+                                                <button type="button" class="action-button clear-btn" :title="t('shortcuts.turnOffToClear')" :disabled="!shortcutActionAvailable(action) || settings.shortcuts[`${action.key}_enabled`] || !settings.shortcuts[action.key]" @click="clearShortcut(action.key)" data-i18n-text="shortcuts.clear">Clear</button>
                                             </div>
                                         </div>
                                     </div>

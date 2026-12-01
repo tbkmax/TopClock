@@ -1,6 +1,6 @@
 # Frontend backlog
 
-The larger Add-ons inspector and drag rail and the card-based Clock, Shortcuts, and General pages require live WebView2 acceptance; see the [Settings backlog](../settings/doc/backlog.md#wide-workspace-live-acceptance). Frontend tests and Vite build cover composition, required icons, and selection fallback, not physical pointer capture, fixed-window geometry, or translated layout.
+The larger Add-ons inspector and drag rail and the card-based Clock, Shortcuts, and General pages require live WebView2 acceptance; see the [Settings backlog](../settings/doc/backlog.md#wide-workspace-live-acceptance). That acceptance includes absent, disabled, and enabled Timer shortcut rows after add, remove, and reopen. Frontend tests and Vite build cover composition, required icons, shortcut filtering, and selection fallback, not physical pointer capture, fixed-window geometry, or translated layout.
 
 ## Todo shadow and detail contrast acceptance
 

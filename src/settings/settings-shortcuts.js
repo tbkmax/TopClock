@@ -30,13 +30,21 @@ export const shortcutGroups = [
     },
     {
         id: 'addons', title: 'ADD-ON SHORTCUTS',
-        description: 'Dedicated shortcuts for add-ons. Only changeable when the respective add-on is enabled.',
+        description: 'Dedicated shortcuts for installed add-ons. Available while the respective add-on is enabled.',
         actions: [
-            { key: 'timer_toggle', label: 'Timer Start / Stop', description: 'Start or pause the timer', switchLabel: 'Enable Timer Start or Pause shortcut', requiresTimer: true },
-            { key: 'timer_reset', label: 'Timer Reset', description: 'Reset the timer back to zero', switchLabel: 'Enable Timer Reset shortcut', requiresTimer: true },
+            { key: 'timer_toggle', label: 'Timer Start / Stop', description: 'Start or pause the timer', switchLabel: 'Enable Timer Start or Pause shortcut', addonKind: 'timer' },
+            { key: 'timer_reset', label: 'Timer Reset', description: 'Reset the timer back to zero', switchLabel: 'Enable Timer Reset shortcut', addonKind: 'timer' },
         ],
     },
 ];
+
+export function shortcutGroupsForAddons(groups, addons = []) {
+    const addedKinds = new Set(addons.map((addon) => addon.kind));
+    return groups.map((group) => ({
+        ...group,
+        actions: group.actions.filter((action) => !action.addonKind || addedKinds.has(action.addonKind)),
+    })).filter((group) => group.actions.length > 0);
+}
 
 export function shortcutConflict(shortcuts, timerEnabled, actionKey) {
     if (!shortcuts) return null;
@@ -58,6 +66,14 @@ export function shortcutConflict(shortcuts, timerEnabled, actionKey) {
 }
 
 export const shortcutMethods = {
+    visibleShortcutGroups() {
+        return shortcutGroupsForAddons(shortcutGroups, this.settings?.addons ?? []);
+    },
+
+    shortcutActionAvailable(action) {
+        return !action.addonKind || (this.settings?.addons || []).some((addon) => addon.kind === action.addonKind && addon.enabled);
+    },
+
     startRecording(actionKey) {
         if (this.settings.shortcuts[`${actionKey}_enabled`]) {
             this.error = this.t('error.shortcutEnabled');

@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-01 - Remove the Timer enablement prompt
+
+- Removed the unused Timer shortcut helper sentence in all four languages. Add-on shortcut description data now describes visibility after adding and availability while enabled; no saved language preference changes.
+
 ### 2026-11-29 - Translate preference section headings
 
 - Added Time, Appearance, Visibility, Interaction, and System shortcuts group labels in all four bundled languages for the wider Settings layouts.

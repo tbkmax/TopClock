@@ -13,7 +13,7 @@ import { DEFAULT_HALO_INTENSITY_PERCENT, haloIntensityPercent } from '../addons/
 import { createTimeZoneOptions, regionZonePicker } from '../addons/builtins/region-picker.js';
 import { languageOptions, localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
 import { addonMethods } from '../addons/instance-editor.js';
-import { DEFAULT_SHORTCUTS, shortcutGroups, shortcutMethods } from './settings-shortcuts.js';
+import { DEFAULT_SHORTCUTS, shortcutMethods } from './settings-shortcuts.js';
 import { updateMethods } from './settings-updates.js';
 import { createSettingsPersistence } from './settings-persistence.js';
 import { nextSettingsTab } from './settings-tabs.js';
@@ -114,7 +114,6 @@ Alpine.data('settingsApp', () => ({
     error: '',
     saveController: null,
     disposeEvents: null,
-    shortcutGroups,
 
     async init() {
         settingsTicker = createSettingsTicker(settingsWindow, () => this.updateSettingsTime());

@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-01 - Show shortcuts for added add-ons
+
+- The Shortcuts page now shows Timer bindings only when Timer is added, including when it is switched off. The old enable-Timer prompt is gone; disabled Timer bindings still cannot be edited or used until Timer is enabled. No settings migration is needed.
+
 ### 2026-11-30 - Give Settings categories distinct surfaces
 
 - Clock, Shortcuts, and General now show bordered category cards with more spacing between controls. Shortcuts separates Interaction from System shortcuts and gives the app and Timer action rows a divider. No saved data or native behavior changed.

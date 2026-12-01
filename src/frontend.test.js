@@ -6,7 +6,7 @@ import { messages } from './i18n/messages.js';
 import { addonCatalog } from './addons/registry.js';
 import { markChangedNumbers } from './clock-animations.js';
 import { createSettingsPersistence } from './settings/settings-persistence.js';
-import { DEFAULT_SHORTCUTS, shortcutConflict, supportedGlobalKey } from './settings/settings-shortcuts.js';
+import { DEFAULT_SHORTCUTS, shortcutConflict, shortcutGroups, shortcutGroupsForAddons, supportedGlobalKey } from './settings/settings-shortcuts.js';
 import { nextSettingsTab } from './settings/settings-tabs.js';
 import { timeParts } from './time-format.js';
 import { clockWindowLayout } from './clock-layout.js';
@@ -353,6 +353,16 @@ test('shortcut conflicts respect enabled actions and Timer availability', () => 
     assert.equal(shortcutConflict(shortcuts, true, 'timer_toggle'), 'Open Settings');
     assert.equal(supportedGlobalKey('F24'), true);
     assert.equal(supportedGlobalKey('F25'), false);
+});
+
+test('add-on shortcut rows follow installation, including disabled instances', () => {
+    const visibleKeys = (addons) => shortcutGroupsForAddons(shortcutGroups, addons)
+        .flatMap((group) => group.actions.map((action) => action.key));
+    assert.deepEqual(visibleKeys([]), ['open_settings', 'quit']);
+    assert.deepEqual(visibleKeys([{ kind: 'timer', enabled: false }]),
+        ['open_settings', 'quit', 'timer_toggle', 'timer_reset']);
+    assert.deepEqual(visibleKeys([{ kind: 'timer', enabled: true }]),
+        ['open_settings', 'quit', 'timer_toggle', 'timer_reset']);
 });
 
 test('Settings tabs wrap through arrow keys and support Home and End', () => {

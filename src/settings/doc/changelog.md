@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-01 - Follow added add-ons in Shortcuts
+
+- Timer shortcut rows now appear only while Timer is in the Add-ons list, regardless of its switch state. The enable-Timer helper sentence is removed; while Timer is off, its controls remain disabled and native shortcuts inactive. The shared action metadata supports filtering later add-on shortcut rows by kind.
+
 ### 2026-12-01 - Regularize shortcut and Clock row spacing
 
 - Shortcut card columns move from the 32px to the 24px spacing step. A shared gap makes the space between Quit TopClock and Timer Start / Stop match the other neighboring shortcut cards.
