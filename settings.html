@@ -123,15 +123,21 @@
                             <template x-for="addon in selectedAddon() ? [selectedAddon()] : []" :key="addon.id">
                                 <div class="addon-inspector-content" :id="`addon-details-${addon.id}`" x-show="!catalogOpen">
                                     <div class="addon-inspector-heading"><div><div class="section-kicker" x-text="t('addons.yours')"></div><h1 x-text="localizedAddonName(addon)"></h1></div></div>
-                                    <div class="addon-instance-controls addon-inspector-common">
-                                        <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
-                                        <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
-                                    </div>
-                                    <div class="addon-inspector-specific"><!-- addon-view:settings-types --></div>
-                                    <div class="addon-instance-actions">
-                                        <template x-if="addonActions(addon).length"><span class="addon-timer-actions"><template x-for="action in addonActions(addon)" :key="action.id"><button type="button" class="action-button" :class="{ 'primary-action': action.primary }" :disabled="!action.enabled" @click="runAddonAction(addon, action)" x-text="t(action.labelKey)"></button></template></span></template>
-                                        <button type="button" class="action-button" x-show="addonHasDetails(addon.kind)" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
-                                    </div>
+                                    <section class="addon-inspector-block addon-inspector-appearance" :aria-labelledby="`addon-appearance-${addon.id}`">
+                                        <h2 :id="`addon-appearance-${addon.id}`" x-text="t('clock.groupAppearance')"></h2>
+                                        <div class="addon-instance-controls addon-inspector-common">
+                                            <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
+                                            <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
+                                        </div>
+                                    </section>
+                                    <section class="addon-inspector-block addon-inspector-options" :aria-labelledby="`addon-settings-${addon.id}`">
+                                        <h2 :id="`addon-settings-${addon.id}`" x-text="t('app.settings')"></h2>
+                                        <div class="addon-inspector-specific"><!-- addon-view:settings-types --></div>
+                                        <div class="addon-instance-actions" x-show="addonActions(addon).length || addonHasDetails(addon.kind)" x-cloak>
+                                            <template x-if="addonActions(addon).length"><span class="addon-timer-actions"><template x-for="action in addonActions(addon)" :key="action.id"><button type="button" class="action-button" :class="{ 'primary-action': action.primary }" :disabled="!action.enabled" @click="runAddonAction(addon, action)" x-text="t(action.labelKey)"></button></template></span></template>
+                                            <button type="button" class="action-button" x-show="addonHasDetails(addon.kind)" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
+                                        </div>
+                                    </section>
                                 </div>
                             </template>
                             <div id="addon-catalog-content" class="addon-catalog-section" x-show="catalogOpen || settings.addons.length === 0" x-cloak>
@@ -250,16 +256,16 @@
                                             <div class="shortcut-desc" x-show="action.requiresTimer && !timerAddonEnabled" x-text="t('shortcuts.enableTimerFirst')"></div>
                                             <template x-if="getConflict(action.key)"><div class="conflict-badge" x-text="t('shortcuts.alsoAssigned', { name: getConflictLabel(action.key) })"></div></template>
                                         </div>
+                                        <div class="keys-container" :class="{ recording: recordingAction === action.key, disabled: action.requiresTimer && !timerAddonEnabled }">
+                                            <template x-if="recordingAction === action.key"><span class="recording-badge" x-text="t('shortcuts.pressKeys')"></span></template>
+                                            <template x-if="recordingAction !== action.key">
+                                                <div class="keys-list">
+                                                    <template x-for="(key, index) in formatShortcutKeys(settings.shortcuts[action.key])" :key="index"><span class="key-pill" :class="{ 'none-pill': key === t('shortcuts.none') }" x-text="key"></span></template>
+                                                </div>
+                                            </template>
+                                        </div>
                                         <div class="shortcut-action">
                                             <button type="button" class="switch shortcut-switch" role="switch" :aria-checked="settings.shortcuts[`${action.key}_enabled`]" :class="{ on: settings.shortcuts[`${action.key}_enabled`] }" :disabled="(action.requiresTimer && !timerAddonEnabled) || !settings.shortcuts[action.key]" :aria-label="t(shortcutEnableKey(action.key))" @click="toggleShortcut(action.key)"><span></span></button>
-                                            <div class="keys-container" :class="{ recording: recordingAction === action.key, disabled: action.requiresTimer && !timerAddonEnabled }">
-                                                <template x-if="recordingAction === action.key"><span class="recording-badge" x-text="t('shortcuts.pressKeys')"></span></template>
-                                                <template x-if="recordingAction !== action.key">
-                                                    <div class="keys-list">
-                                                        <template x-for="(key, index) in formatShortcutKeys(settings.shortcuts[action.key])" :key="index"><span class="key-pill" :class="{ 'none-pill': key === t('shortcuts.none') }" x-text="key"></span></template>
-                                                    </div>
-                                                </template>
-                                            </div>
                                             <div class="shortcut-buttons">
                                                 <button type="button" class="action-button record-btn" :class="{ active: recordingAction === action.key }" :disabled="(action.requiresTimer && !timerAddonEnabled) || settings.shortcuts[`${action.key}_enabled`]" :title="t('shortcuts.turnOffToChange')" @click="recordingAction === action.key ? stopRecording() : startRecording(action.key)" x-text="t(recordingAction === action.key ? 'addons.cancel' : 'shortcuts.change')"></button>
                                                 <button type="button" class="action-button clear-btn" :title="t('shortcuts.turnOffToClear')" :disabled="(action.requiresTimer && !timerAddonEnabled) || settings.shortcuts[`${action.key}_enabled`] || !settings.shortcuts[action.key]" @click="clearShortcut(action.key)" data-i18n-text="shortcuts.clear">Clear</button>

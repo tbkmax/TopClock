@@ -58,10 +58,11 @@
 .settings-page .select-control { width: min(200px, 48%); min-height: 39px; }
 .settings-page .font-select { width: min(225px, 55%); }
 .settings-page .size-range { width: clamp(120px, 17vw, 240px); }
+.clock-page-grid .setting-row { min-height: 72px; margin-bottom: 0; padding: 16px 0; }
 .clock-page-grid .control-grid { grid-template-columns: 1fr; margin: 0; gap: 0; }
 .clock-page-grid .control-card {
-    min-height: 56px;
-    padding: 10px 0;
+    min-height: 72px;
+    padding: 16px 0;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -79,37 +80,45 @@
 .clock-visibility .slider-area { margin-left: auto; }
 .clock-page-grid .control-description { font-size: 11px; }
 
-#panel-shortcuts .shortcut-system-block { margin-top: 24px; }
+#panel-shortcuts { --shortcut-card-gap: 18px; }
+#panel-shortcuts .settings-group { padding: 28px 30px 32px; }
+#panel-shortcuts .settings-group > h2 { margin-bottom: 26px; font-size: 18px; }
+#panel-shortcuts .shortcut-system-block { margin-top: 32px; }
 #panel-shortcuts .shortcut-row {
-    min-height: 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 35%) minmax(120px, 1fr) auto;
+    align-items: center;
+    min-height: 100px;
     margin-bottom: 0;
-    padding: 12px 4px;
+    padding: 20px 24px;
+    gap: 16px 24px;
     border: 0;
-    border-bottom: 1px solid #303030;
-    border-radius: 0;
-    background: transparent;
+    border-radius: 10px;
+    background: #222;
 }
-#panel-shortcuts .shortcut-interaction-block .shortcut-row:last-child { border-bottom: 0; }
+#panel-shortcuts .shortcut-interaction-block .shortcut-row + .shortcut-row { margin-top: var(--shortcut-card-gap); }
+#panel-shortcuts .shortcut-action-group { display: grid; gap: var(--shortcut-card-gap); }
 #panel-shortcuts .shortcut-action-group + .shortcut-action-group {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid #454545;
+    margin-top: var(--shortcut-card-gap);
 }
 #panel-shortcuts .shortcut-row.disabled-row { opacity: 1; }
+#panel-shortcuts .shortcut-row.has-conflict { outline: 1px solid #ef4444; background: #2b1e1e; }
 #panel-shortcuts .shortcut-row.disabled-row .shortcut-switch,
 #panel-shortcuts .shortcut-row.disabled-row .keys-container { opacity: .6; }
-#panel-shortcuts .shortcut-action { gap: 17px; }
-#panel-shortcuts .shortcut-switch { order: 1; }
-#panel-shortcuts .keys-container { min-width: 115px; justify-content: flex-start; }
-#panel-shortcuts .keys-container { order: 0; }
-#panel-shortcuts .shortcut-buttons { order: 2; gap: 8px; }
-#panel-shortcuts .record-btn, #panel-shortcuts .clear-btn { min-height: 36px; }
+#panel-shortcuts .shortcut-info { min-width: 0; }
+#panel-shortcuts .shortcut-name { font-size: 16px; line-height: 1.5; }
+#panel-shortcuts .shortcut-desc { margin-top: 8px; color: #b6b6b6; font-size: 12px; line-height: 1.5; }
+#panel-shortcuts .shortcut-action { width: auto; justify-content: flex-end; gap: 16px; }
+#panel-shortcuts .keys-container { min-width: 0; justify-content: flex-start; }
+#panel-shortcuts .shortcut-buttons { gap: 12px; }
+#panel-shortcuts .record-btn, #panel-shortcuts .clear-btn { min-height: 42px; padding: 10px 16px; font-size: 13px; }
+#panel-shortcuts .shortcut-interaction-block .shortcut-action { grid-column: 2; justify-content: flex-start; }
+#panel-shortcuts .modifier-select { width: 180px; min-height: 44px; font-size: 14px; }
 #panel-shortcuts .shortcut-footer {
-    margin-top: 16px;
-    padding: 16px 0 0;
-    border-top: 1px solid #303030;
+    margin-top: 28px;
+    padding: 0;
 }
-#panel-shortcuts .reset-shortcuts-btn { border-color: transparent; background: transparent; }
+#panel-shortcuts .reset-shortcuts-btn { min-height: 44px; padding: 10px 16px; border-color: transparent; background: transparent; }
 
 .general-page-grid .display-section {
     border: 0;
@@ -138,10 +147,15 @@
     .settings-page .setting-row { flex-wrap: wrap; }
     .settings-page .select-control { width: 100%; }
     .settings-group { padding: 18px 20px 20px; }
+    #panel-shortcuts .settings-group { padding: 24px; }
+    #panel-shortcuts .shortcut-row { grid-template-columns: minmax(0, 30%) minmax(90px, 1fr) auto; }
+}
+@media (max-width: 820px) {
+    #panel-shortcuts .shortcut-row { grid-template-columns: minmax(0, 1fr); }
+    #panel-shortcuts .shortcut-interaction-block .shortcut-action { grid-column: 1; }
+    #panel-shortcuts .shortcut-action { justify-content: flex-start; flex-wrap: wrap; }
 }
 @media (max-width: 740px) {
     .settings-page-grid { grid-template-columns: 1fr; }
     .clock-visibility { grid-column: auto; }
-    #panel-shortcuts .shortcut-row { flex-wrap: wrap; }
-    #panel-shortcuts .shortcut-action { width: 100%; justify-content: flex-end; }
 }

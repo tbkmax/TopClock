@@ -1,5 +1,28 @@
 # Settings page changelog
 
+### 2026-12-01 - Regularize shortcut and Clock row spacing
+
+- Shortcut card columns move from the 32px to the 24px spacing step. A shared gap makes the space between Quit TopClock and Timer Start / Stop match the other neighboring shortcut cards.
+- Clock Time, Appearance, and Visibility rows now have 16px vertical padding so their controls sit farther from divider lines. Saved settings and actions are unchanged.
+
+### 2026-12-01 - Put shortcut controls on one row
+
+- Interaction and System shortcut cards now use one horizontal alignment: name at left, selector or key combination in the middle, and System switches and actions at right. Narrow layouts can wrap without changing shortcut behavior or saved bindings.
+
+### 2026-11-30 - Align shortcut keys in the middle
+
+- Each System shortcut now shows its key combination in a middle column beside the name, away from the Change/Clear buttons. Its switch and buttons remain on a separate lower line; shortcut behavior and saved bindings are unchanged.
+
+### 2026-11-30 - Separate add-on fields and shorten the pair slider
+
+- Add-on Settings fields now follow one vertical layout across types. Progress mode, bar controls, percentage, and date fields have clearer gaps between related groups; the selected inspector's Text size slider also uses its intended width.
+- The Combined add-ons Shared size slider no longer stretches across its entire rail card. Its saved range and drag behavior are unchanged.
+
+### 2026-11-30 - Give Add-ons and Shortcuts more room
+
+- The selected Add-on inspector now groups shared appearance controls and each kind's settings in separate padded cards. The long divider rules around those controls are gone, and fields, sliders, and action buttons have more vertical space. The Add-ons rail is wider, with fuller rows and larger gaps while retaining its order, drag handles, switches, pair controls, and Add action.
+- Interaction and System shortcuts retain their category cards; each shortcut now has its own filled inner block with space between its title and controls. Existing commands, saved fields, and shortcut behavior are unchanged.
+
 ### 2026-11-30 - Separate preference categories into cards
 
 - Clock, Shortcuts, and General categories now have distinct dark surfaces, borders, and more inner spacing. Interaction and System shortcuts are separate cards; action rows have more room and a divider between app and Timer controls. Existing controls and persistence behavior are unchanged.
