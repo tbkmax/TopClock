@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+Check one-line rail member names after switching languages and resizing Settings. Confirm the full-name tooltip and accessible button name remain available if a future translation reaches the font-size floor; see the [Settings live acceptance](../../../settings/doc/backlog.md#wide-workspace-live-acceptance).
+
 ## Side panel visual acceptance
 
 Check long task names, expanded details, remainder link, scroll, and reduced-motion rendering near every screen edge.

@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+The [view backlog](../views/doc/backlog.md) tracks live checking of fitted names in all supported languages and the narrow Settings layout.
+
 The selected-inspector and rail drag acceptance is tracked in the [Settings backlog](../../settings/doc/backlog.md#wide-workspace-live-acceptance). It includes pair movement, member selection, Add and Remove, icon rendering, and a narrow monitor-fitted window.
 
 ## Following Todo panel acceptance

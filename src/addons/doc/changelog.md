@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-01 - Fit Settings rail names
+
+- The shared rail member view now opts into measured one-line name fitting through the Settings page. Add-on state and serialization are unchanged.
+
 ### 2026-11-29 - Require icons in the add-on registry
 
 - Each compiled definition now supplies an SVG path. Registry validation requires it, and catalog metadata carries it to Settings; the same path renders beside configured members. Saved add-on data and runtime actions are unchanged.

@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-01 - Fit localized rail member names
+
+- The shared Settings rail member marks its name for bounded automatic font sizing. Full names remain in the existing button tooltip and accessibility text when a later translation is too long for the rail.
+
 ### 2026-11-29 - Add icon and removal controls to rail members
 
 - Each configured row now shows its registered vector icon and a labeled Remove button beside larger drag and switch targets. The Add catalog moved to the wider middle pane, leaving the rail to manage configured rows. No saved view data changed.

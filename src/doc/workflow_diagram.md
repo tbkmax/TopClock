@@ -1,5 +1,11 @@
 # Frontend workflows
 
+When the Settings language or sidebar width changes, the existing text fitter remeasures the four tab labels. It affects only font size; selecting a tab still follows the [Settings tab workflow](../settings/doc/workflow_diagram.md).
+
+When the Add-ons rail width, font, or language changes, the Settings label fitter measures the Combined and member names again. A name that fits returns to its preferred size; a longer name shrinks to a readable floor and keeps its full tooltip. Pair and member actions continue through their existing handlers.
+
+In the Add-ons workspace, the Appearance and type-specific switches share a right control edge; the Combined and member switches share rail column widths. These CSS rules change only placement. Each switch still follows its existing [Settings save workflow](../settings/doc/workflow_diagram.md).
+
 In Settings, choosing a category card changes no state. Each contained Clock and General control uses its prior save or native-command flow. [settings-shortcuts.js](../settings/settings-shortcuts.js) derives visible System shortcut rows from the saved add-on kinds: adding Timer shows its rows, switching it off leaves them visible but unavailable, and removing it hides them. Interaction selects and visible System rows still dispatch through the same shortcut methods; the app and Timer actions are separated visually inside the latter card. See the [Settings workflow](../settings/doc/workflow_diagram.md).
 
 Clock position drag begins on the digits element in [index.html](../../index.html); add-on rows do not start that drag. [main.js](../main.js) serializes pointer moves and saves the final position after release. Settled layout changes save their native window offset only after the modifier is up. Native position persistence is described in the [display workflow](../../src-tauri/src/displays/doc/workflow_diagram.md).

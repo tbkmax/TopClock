@@ -1,5 +1,7 @@
 # Bundled view composition
 
+Alpine inserts each rail member fragment and binds its localized name as text. The Settings fit-text directive measures that span after insertion and on later translation or rail-width changes. Clicking the surrounding button still selects the same add-on ID.
+
 Vite also inserts `clock-todo.html` into the dedicated panel page. Alpine renders the task snapshot while the native panel is hidden; a size report and clock slot anchor precede the show event. The reveal transition affects paint only, so it cannot change clock geometry.
 
 The build-time fragment composer selects Todo's clock and Settings views from the fixed registry. At runtime Alpine receives text-bound task snapshots; each checkbox dispatches complete or undo, while detail/edit controls open the focused editor. The Settings archive disclosure queries completed occurrences and can close without changing task state. Delete acts on the selected occurrence after confirmation. Other add-on fragments remain conditionally rendered.

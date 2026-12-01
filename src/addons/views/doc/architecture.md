@@ -1,5 +1,7 @@
 # Bundled add-on views
 
+The [Settings rail member](../settings-row.html) marks its localized name for the [Settings fit-text directive](../../../settings/fit-text.js). The button keeps its full-name title and accessible text; visual fitting affects only font size and leaves add-on state and commands unchanged.
+
 The Todo clock fragment is now composed into [addon-panel.html](../../../../addon-panel.html), where its list can scroll within a screen-bounded surface. The clock page still builds the registered fragment bundle, but [main.js](../../../main.js) excludes Todo from its rows. The Todo panel retains task controls and has no clock drag handler.
 
 [clock-todo.html](../clock-todo.html) is the allowlisted Todo panel fragment with a complete/undo checkbox, adaptive-width name, due indicator, detail card, and remainder link to Settings. It has no visible heading; a long list can scroll within the bounded panel. [todo.html](../todo.html) supplies the selected Settings inspector with the week horizon, add/edit/complete/undo/delete actions, and an archive disclosure. The shared modifier-only control is in [settings.html](../../../../settings.html) beside the selected editor.

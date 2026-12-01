@@ -1,5 +1,17 @@
 # Settings page changelog
 
+### 2026-12-01 - Fit translated sidebar tabs
+
+- Gave sidebar labels more room between the glyph and arrow, then applied the existing bounded text fitter to all four tab names. Labels stay on one line, and full translations remain in tab tooltips if a future language reaches the font-size floor. Tab navigation and update badge behavior are unchanged.
+
+### 2026-12-01 - Fit translated Add-ons names
+
+- Widened the Add-ons rail, moved Split beside Shared size, and added a reusable measured font-size directive for member and Combined labels. Names stay on one line and only shrink when needed; unusually long future translations stop at a readable floor with the full name in a tooltip. The pair and member switches retain their shared alignment.
+
+### 2026-12-01 - Align Add-ons switches
+
+- The Appearance modifier switch now shares the option controls' left label and right switch edges. Combined and member rail switches share column widths, including the Split and Remove action slots. Add-on state and save behavior are unchanged.
+
 ### 2026-12-01 - Follow added add-ons in Shortcuts
 
 - Timer shortcut rows now appear only while Timer is in the Add-ons list, regardless of its switch state. The enable-Timer helper sentence is removed; while Timer is off, its controls remain disabled and native shortcuts inactive. The shared action metadata supports filtering later add-on shortcut rows by kind.

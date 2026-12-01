@@ -24,17 +24,17 @@
             <aside class="sidebar" aria-label="Settings sections" data-i18n-aria-label="app.settingsSections">
                 <div class="sidebar-kicker" data-i18n-text="app.workspace">WORKSPACE</div>
                 <nav class="tab-list" role="tablist" aria-orientation="vertical" aria-label="Settings tabs" @keydown="onTabKeydown($event)" data-i18n-aria-label="app.settingsTabs">
-                    <button type="button" id="tab-clock" class="tab-button" role="tab" aria-controls="panel-clock" :tabindex="tab === 'clock' ? 0 : -1" :class="{ active: tab === 'clock' }" :aria-selected="tab === 'clock'" @click="selectTab('clock')" data-i18n-text="tab.clock">
-                        <span class="tab-glyph">◷</span> Clock <span class="tab-arrow">›</span>
+                    <button type="button" id="tab-clock" class="tab-button" role="tab" aria-controls="panel-clock" :tabindex="tab === 'clock' ? 0 : -1" :class="{ active: tab === 'clock' }" :aria-selected="tab === 'clock'" @click="selectTab('clock')" data-i18n-title="tab.clock">
+                        <span class="tab-glyph">◷</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.clock">Clock</span><span class="tab-arrow">›</span>
                     </button>
-                    <button type="button" id="tab-addons" class="tab-button" role="tab" aria-controls="panel-addons" :tabindex="tab === 'addons' ? 0 : -1" :class="{ active: tab === 'addons' }" :aria-selected="tab === 'addons'" @click="selectTab('addons')" data-i18n-text="tab.addons">
-                        <span class="tab-glyph">＋</span> Add-ons <span class="tab-arrow">›</span>
+                    <button type="button" id="tab-addons" class="tab-button" role="tab" aria-controls="panel-addons" :tabindex="tab === 'addons' ? 0 : -1" :class="{ active: tab === 'addons' }" :aria-selected="tab === 'addons'" @click="selectTab('addons')" data-i18n-title="tab.addons">
+                        <span class="tab-glyph">＋</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.addons">Add-ons</span><span class="tab-arrow">›</span>
                     </button>
-                    <button type="button" id="tab-shortcuts" class="tab-button" role="tab" aria-controls="panel-shortcuts" :tabindex="tab === 'shortcuts' ? 0 : -1" :class="{ active: tab === 'shortcuts' }" :aria-selected="tab === 'shortcuts'" @click="selectTab('shortcuts')" data-i18n-text="tab.shortcuts">
-                        <span class="tab-glyph">⌨</span> Shortcuts <span class="tab-arrow">›</span>
+                    <button type="button" id="tab-shortcuts" class="tab-button" role="tab" aria-controls="panel-shortcuts" :tabindex="tab === 'shortcuts' ? 0 : -1" :class="{ active: tab === 'shortcuts' }" :aria-selected="tab === 'shortcuts'" @click="selectTab('shortcuts')" data-i18n-title="tab.shortcuts">
+                        <span class="tab-glyph">⌨</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.shortcuts">Shortcuts</span><span class="tab-arrow">›</span>
                     </button>
-                    <button type="button" id="tab-general" class="tab-button" role="tab" aria-controls="panel-general" :tabindex="tab === 'general' ? 0 : -1" :class="{ active: tab === 'general' }" :aria-selected="tab === 'general'" :aria-label="t(updateAvailable ? 'tab.generalUpdate' : 'tab.general')" @click="selectTab('general')" data-i18n-text="tab.general">
-                        <span class="tab-glyph">⚙</span> General <span class="tab-update-badge" x-show="updateAvailable" title="Update available" aria-hidden="true" data-i18n-title="tab.updateAvailable">!</span><span class="tab-arrow">›</span>
+                    <button type="button" id="tab-general" class="tab-button" role="tab" aria-controls="panel-general" :tabindex="tab === 'general' ? 0 : -1" :class="{ active: tab === 'general' }" :aria-selected="tab === 'general'" :aria-label="t(updateAvailable ? 'tab.generalUpdate' : 'tab.general')" @click="selectTab('general')" data-i18n-title="tab.general">
+                        <span class="tab-glyph">⚙</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.general">General</span><span class="tab-update-badge" x-show="updateAvailable" title="Update available" aria-hidden="true" data-i18n-title="tab.updateAvailable">!</span><span class="tab-arrow">›</span>
                     </button>
                 </nav>
                 <div class="sidebar-bottom" data-i18n-text="app.clockRunning"><span class="status-dot"></span> CLOCK RUNNING <span class="version" x-text="`v${appVersion}`">v0.0.0</span></div>
@@ -164,10 +164,9 @@
                         <template x-if="row.kind !== 'clock'"><div class="addon-instance" :class="{ 'is-dragging': dragWholePair && draggedAddonId === row.items[0].id, 'is-selected': !catalogOpen && row.items.some((item) => item.id === selectedAddon()?.id) }" :style="dragWholePair && draggedAddonId === row.items[0].id ? `transform: translate(${addonDragOffsetX}px, ${addonDragOffsetY}px)` : ''">
                             <template x-if="row.pair"><div class="addon-pair-controls">
                                 <button type="button" class="addon-drag-handle" @pointerdown="startAddonPointer($event, row.items[0].id, true)" @pointermove="moveAddonPointer($event)" @pointerup="finishAddonPointer($event)" @pointercancel="endAddonDrag()" @keydown.arrow-up.prevent="nudgeAddon(row.items[0].id, -1, true)" @keydown.arrow-down.prevent="nudgeAddon(row.items[0].id, 1, true)" :aria-label="t('addons.movePair')" :title="t('addons.movePair')">⠿</button>
-                                <strong x-text="t('addons.combined')"></strong>
+                                <strong x-fit-text="10" x-text="t('addons.combined')" :title="t('addons.combined')"></strong>
                                 <button type="button" class="switch" role="switch" :aria-checked="pairEnabled(row.items)" :class="{ on: pairEnabled(row.items) }" :aria-label="t(pairEnabled(row.items) ? 'addons.disable' : 'addons.enable', { name: t('addons.combined') })" @click="toggleAddonPair(row.items[0].id)"><span></span></button>
-                                <button type="button" class="action-button addon-pair-split" @click="splitAddonPair(row.items[0].id)" x-text="t('addons.split')"></button>
-                                <label class="addon-pair-scale"><span x-text="t('addons.sharedSize')"></span><span x-text="`${row.pair.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="row.pair.size_percent" :style="rangeStyle(row.pair.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.sharedSize')"></label>
+                                <div class="addon-pair-footer"><label class="addon-pair-scale"><span x-text="t('addons.sharedSize')"></span><span x-text="`${row.pair.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="row.pair.size_percent" :style="rangeStyle(row.pair.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.sharedSize')"></label><button type="button" class="action-button addon-pair-split" @click="splitAddonPair(row.items[0].id)" x-text="t('addons.split')"></button></div>
                             </div></template>
                             <div class="addon-pair-members" :class="{ 'is-pair': row.pair }"><template x-for="addon in row.items" :key="addon.id"><!-- addon-view:settings-row --></template></div>
                         </div></template>

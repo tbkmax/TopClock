@@ -1,5 +1,11 @@
 # Frontend architecture
 
+The Settings sidebar reuses the page's [fit-text directive](../settings/fit-text.js) for translated tab names. [settings.html](../../settings.html) keeps the existing buttons and tab IDs while placing each label in its own translated span; [settings-workspace.css](../settings/settings-workspace.css) reserves width for the surrounding icon, badge, and arrow. Full names remain in translated button titles at the readable font-size floor.
+
+The Add-ons Settings rail now provides more horizontal room for translated names and uses a bounded [fit-text directive](../settings/fit-text.js) for the remaining overflow. Both the Combined heading in [settings.html](../../settings.html) and member labels in the [shared view](../addons/views/settings-row.html) stay on one line. The Settings page owns measurement and cleanup; no native settings format changes.
+
+The Add-ons Settings workspace uses [settings-workspace.css](../settings/settings-workspace.css) to align the shared Appearance switch with registered option controls and to give Combined and member rail switches matching columns. The [Settings architecture](../settings/doc/architecture.md) owns these layout rules; add-on flags and native settings contracts are unchanged.
+
 The fixed Settings window groups Clock, Shortcuts, and General controls in reusable category surfaces styled by [settings-pages.css](../settings/settings-pages.css). [settings.html](../../settings.html) renders Interaction and System shortcuts as distinct sections. [settings-shortcuts.js](../settings/settings-shortcuts.js) filters add-on shortcut rows by configured instance kind, even when an instance is off. Native command names and saved fields are unchanged. The [Settings folder architecture](../settings/doc/architecture.md) owns the page details.
 
 Clock dragging now begins only from the digits in [index.html](../../index.html). Add-on rows can still handle their declared Ctrl-click actions, but pressing or dragging them does not initiate a clock move. [main.js](../main.js) retains the existing pointer-coordinate drag once it starts.

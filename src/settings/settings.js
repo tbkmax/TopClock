@@ -20,6 +20,7 @@ import { nextSettingsTab } from './settings-tabs.js';
 import { createSettingsTicker, createTickerMethods } from './settings-ticker.js';
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
+import { registerFitTextDirective } from './fit-text.js';
 import './settings.css';
 import '../text-glow.css';
 import '../addons/builtins/progress.css';
@@ -33,6 +34,7 @@ let settingsTicker;
 window.Alpine = Alpine;
 
 Alpine.data('regionZonePicker', regionZonePicker);
+registerFitTextDirective(Alpine);
 Alpine.data('settingsApp', () => ({
     tab: 'clock',
     systemLocale: 'en',

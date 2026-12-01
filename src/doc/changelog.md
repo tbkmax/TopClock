@@ -1,5 +1,17 @@
 # Frontend changelog
 
+### 2026-12-01 - Fit Settings sidebar names
+
+- Reused the bounded Add-ons text fitter for the four translated Settings tabs and reclaimed space inside each sidebar button. Long labels stay on one line with a full-name tooltip; tab selection is unchanged.
+
+### 2026-12-01 - Fit Add-ons rail names
+
+- Gave the Add-ons rail more name space, moved Split beside Shared size, and fitted translated member and Combined labels to one line with a reusable Settings directive. Very long future names retain their full tooltip at the font-size floor.
+
+### 2026-12-01 - Align Add-ons controls
+
+- The Add-ons inspector places its shared modifier switch on the same control edge as type-specific switches. The Combined rail header and member rows now align their switches through shared column widths. No add-on setting or native contract changed.
+
 ### 2026-12-01 - Show shortcuts for added add-ons
 
 - The Shortcuts page now shows Timer bindings only when Timer is added, including when it is switched off. The old enable-Timer prompt is gone; disabled Timer bindings still cannot be edited or used until Timer is enabled. No settings migration is needed.
