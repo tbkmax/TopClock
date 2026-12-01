@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-11-30 - Give Settings categories distinct surfaces
+
+- Clock, Shortcuts, and General now show bordered category cards with more spacing between controls. Shortcuts separates Interaction from System shortcuts and gives the app and Timer action rows a divider. No saved data or native behavior changed.
+
 ### 2026-11-29 - Redesign wide Settings tabs
 
 - Reorganized Clock, Shortcuts, and General for the fixed Settings width, removed the Clock preview card and helper copy, and added colored group markers. The desktop clock still receives immediate settings drafts; a visibility-aware ticker still ages Todo rows. Added bundled translations for the new Clock group headings.

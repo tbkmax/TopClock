@@ -1,5 +1,7 @@
 # Frontend architecture
 
+The fixed Settings window now groups Clock, Shortcuts, and General controls in reusable category surfaces styled by [settings-pages.css](../settings/settings-pages.css). [settings.html](../../settings.html) renders Interaction and System shortcuts as distinct sections; the existing shortcut metadata, native command names, and saved fields are unchanged. The [Settings folder architecture](../settings/doc/architecture.md) owns the page details.
+
 Clock dragging now begins only from the digits in [index.html](../../index.html). Add-on rows can still handle their declared Ctrl-click actions, but pressing or dragging them does not initiate a clock move. [main.js](../main.js) retains the existing pointer-coordinate drag once it starts.
 
 [floating-surface.css](../floating-surface.css) defines the 18px paint inset and a matching 12px shadow for popup surfaces. [floating-surface.js](../floating-surface.js) adds the host's computed padding to its measured content before requesting native window bounds. The clock menu and Todo panel share the shadow and measurement contract, keeping their paint inside transparent WebViews. Future add-on panels can reuse the same inset contract without copying sizing arithmetic. The menu still fits its native window to the active display; its normal action and click-through paths are unchanged.

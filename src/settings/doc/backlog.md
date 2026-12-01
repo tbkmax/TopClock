@@ -2,7 +2,7 @@
 
 ## Wide preference pages live acceptance
 
-- Check Clock, Shortcuts, and General at the fixed 1280 × 700 size and at smaller monitor widths in all four languages. Confirm labels, sliders, color inputs, shortcut recording, update status, display toggles, keyboard focus, and vertical scrolling remain usable. Confirm the desktop clock reflects draft edits and there is no Settings preview card.
+- Check the category card spacing in Clock, Shortcuts, and General at the fixed 1280 × 700 size and at smaller monitor widths in all four languages. Confirm labels, sliders, color inputs, shortcut recording and clearing, update status, display toggles, keyboard focus, and vertical scrolling remain usable. Confirm the desktop clock reflects draft edits and there is no Settings preview card.
 
 ## Wide workspace live acceptance
 

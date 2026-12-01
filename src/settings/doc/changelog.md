@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-11-30 - Separate preference categories into cards
+
+- Clock, Shortcuts, and General categories now have distinct dark surfaces, borders, and more inner spacing. Interaction and System shortcuts are separate cards; action rows have more room and a divider between app and Timer controls. Existing controls and persistence behavior are unchanged.
+
 ### 2026-11-29 - Use the fixed width across preference pages
 
 - Clock, Shortcuts, and General now use roomier groups with restrained yellow, blue, and green section markers. Clock and General use two columns. Redundant gray descriptions and the Clock preview card are gone; desktop clock draft updates remain immediate. The Settings ticker now only refreshes Todo age and archive state. Saved fields and native commands are unchanged.

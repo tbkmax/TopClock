@@ -1,5 +1,7 @@
 # Frontend workflows
 
+In Settings, choosing a category card changes no state. Each contained Clock and General control uses its prior save or native-command flow. Interaction selects and System shortcuts rows still dispatch through [settings-shortcuts.js](../settings/settings-shortcuts.js); the app and Timer actions are separated visually inside the latter card. See the [Settings workflow](../settings/doc/workflow_diagram.md).
+
 Clock position drag begins on the digits element in [index.html](../../index.html); add-on rows do not start that drag. [main.js](../main.js) serializes pointer moves and saves the final position after release. Settled layout changes save their native window offset only after the modifier is up. Native position persistence is described in the [display workflow](../../src-tauri/src/displays/doc/workflow_diagram.md).
 
 ## Floating surface measurement
