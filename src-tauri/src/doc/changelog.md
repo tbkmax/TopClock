@@ -1,5 +1,10 @@
 # Rust application changelog
 
+### 2026-12-03 - Accept a saved Counter format
+
+- Native settings validation accepts the Counter's optional manual display format while keeping older empty options valid. The Counter session and action event are unchanged.
+
+
 ### 2026-11-29 - Keep the wide Settings window fixed
 
 - Native Settings uses the same monitor-fit show path with manual resizing disabled in Tauri configuration. No command or persisted field changed.

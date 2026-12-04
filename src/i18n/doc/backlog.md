@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Check the Counter format select and both choices in all four languages at the fixed Settings size. Confirm the selected format remains readable after switching languages and restarting; the [frontend Counter checklist](../../doc/backlog.md#counter-live-windows-acceptance) covers clock text and persistence.
+
 ## Todo live acceptance
 
 - Visually check the focused editor, adaptive clock panel and remaining-task link, confirmation text, and fixed Settings window in all four languages; automated key coverage does not establish layout.

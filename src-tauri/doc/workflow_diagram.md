@@ -1,5 +1,7 @@
 # Tauri package workflow
 
+The Counter format choice follows the bundled Settings page and native settings save. Its selected text uses the clock's existing content measurement to resize the native window; package startup and Counter database workflows are unchanged.
+
 The Settings config now supplies a larger window that users cannot resize. On each open, [window_commands.rs](../src/windows/window_commands.rs) fits its current bounds into the active monitor work area before focus; Settings content itself scrolls within its inspector and rail. The existing tray/menu/shortcut routes still invoke the same show helper.
 
 For each enabled clock with Todo, display reconciliation creates a hidden nonfocusable panel. The panel page reports measured content size; the clock page reports its configured slot center and adjacent add-on edges. The native input monitor follows the clock, keeps the panel in that slot when clear, uses a side fallback when blocked, fits it inside the display, and shows it according to `modifier_only`. Removing the display or disabling Todo destroys the panel.

@@ -1,5 +1,7 @@
 # Rust workflows
 
+A Counter format edit follows the ordinary `update_settings` validation and save route. [Counter validation](../addons/counter.rs) accepts `hms`, `dhm`, and older empty options; it does not change the Counter action, event, or database workflow.
+
 Opening Settings runs the [window work-area fit](../windows/doc/workflow_diagram.md) after show and unminimize but before focus. The pure fit calculation has a small/negative-origin monitor test; no configuration or clock position is written by this route.
 
 ## Following Todo panel

@@ -48,3 +48,5 @@ sequenceDiagram
 Only the language preference is durable. The DOM observer and original text nodes belong to one webview. Save failure recovery follows the [Settings workflow](../../settings/doc/workflow_diagram.md); native tray localization is outside this folder.
 
 The Settings Counter Reset modal resolves `addons.counterResetWarning` through the same `translate` path before dispatching a confirmed native Reset. The text describes history deletion; translation itself never changes database state.
+
+The Counter format select resolves its label and both choices through `translate` in [counter.html](../../addons/views/counter.html). A language change updates those labels through Alpine; choosing a format saves `hms` or `dhm` through the existing add-on option route, without translating the stored value.

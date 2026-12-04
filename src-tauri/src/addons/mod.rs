@@ -46,6 +46,28 @@ mod tests {
     }
 
     #[test]
+    fn counter_format_accepts_legacy_options_and_rejects_unknown_values() {
+        let mut counter = legacy_timer();
+        counter.kind = "counter".into();
+        for options in [
+            serde_json::json!({}),
+            serde_json::json!({"format":"hms"}),
+            serde_json::json!({"format":"dhm"}),
+        ] {
+            counter.options = options;
+            assert!(valid_addons(&[counter.clone()]));
+        }
+        for options in [
+            serde_json::json!({"format":"auto"}),
+            serde_json::json!({"format":1}),
+            serde_json::json!({"format":"hms","extra":true}),
+        ] {
+            counter.options = options;
+            assert!(!valid_addons(&[counter.clone()]));
+        }
+    }
+
+    #[test]
     fn todo_visibility_defaults_and_horizon_are_legacy_safe() {
         let mut todo = legacy_timer();
         todo.id = "todo".into();

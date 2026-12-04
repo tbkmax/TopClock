@@ -1,5 +1,7 @@
 # Tauri package backlog
 
+Check a packaged clock with the Counter set to hours and then days at 100 and 1,000 hours. Confirm the clock window grows with its text, Settings retains the choice after restart, and the balance remains intact; see the [frontend Counter checklist](../../src/doc/backlog.md#counter-live-windows-acceptance).
+
 The new Settings window bounds need packaged and mixed-DPI acceptance; see the [window backlog](../src/windows/doc/backlog.md#settings-monitor-fit-acceptance). No package migration is required.
 
 ## Following panel package acceptance

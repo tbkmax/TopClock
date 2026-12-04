@@ -1,5 +1,7 @@
 # Rust application backlog
 
+Verify the Counter's default empty options and saved `dhm` option in a disposable Windows profile, including an older instance with empty options and rejection of invalid saved values. The [frontend Counter checklist](../../../src/doc/backlog.md#counter-live-windows-acceptance) covers visible format and window growth; Rust validation tests cover accepted values.
+
 The wider Settings window's monitor and focus checks are tracked in the [window backlog](../windows/doc/backlog.md#settings-monitor-fit-acceptance). The pure geometry test does not replace live mixed-DPI verification.
 
 ## Following panel live acceptance

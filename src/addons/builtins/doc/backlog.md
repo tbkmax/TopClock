@@ -1,5 +1,9 @@
 # Built-in definitions backlog
 
+## Proposed named Counter balances
+
+- [ ] **Design multiple named balances inside the singleton Counter add-on:** The current Counter has one database balance and one add-on level display format. Define stable balance IDs, selection, naming, deletion, history ownership, and migration of the current balance into a default named balance before implementation. Keep the selected format shared across those balances, as described by the product direction. Verify switching and restarting cannot alter another balance; preserve the existing Count up/down, Stop, Reset, and quit semantics. This is a future design task, not current behavior.
+
 Check the six bundled icons at native display scaling, including narrow monitor fitting and translated names. Confirm icon shape and contrast remain clear in both the Add catalog and paired rail rows.
 
 ## Todo live acceptance
@@ -10,7 +14,7 @@ Check the Counter formatter against a live Windows wall-clock adjustment and sle
 
 The localization import move is complete. Existing visual and native checks below still cover weekday and Region labels in supported languages.
 
-Confirm Counter's `H:MM:SS` per-second display, `D:HH:MM` transition at 100 hours with minutes retained, and blue/red running versus light blue/red stopped text on both dark and light desktop backgrounds. Verify the direction text glow follows active count direction across sign changes and disappears on Stop, including at zero and in a pair. Exercise 0%, the 50% default, and 100% glow intensity; compare 50% with the Ctrl-held clock and confirm both clock and preview update and retain the setting after restart. Verify zero uses the configured text color and that the text color changes promptly after Stop or restart; see the [frontend Counter checklist](../../../doc/backlog.md#counter-live-windows-acceptance).
+Confirm Counter's default `H:MM:SS` per-second display through 100 and 1,000 hours, and the manually selected `D:HH:MM` display with minutes retained, and blue/red running versus light blue/red stopped text on both dark and light desktop backgrounds. Verify the direction text glow follows active count direction across sign changes and disappears on Stop, including at zero and in a pair. Exercise 0%, the 50% default, and 100% glow intensity; compare 50% with the Ctrl-held clock and confirm both clock and preview update and retain the setting after restart. Verify zero uses the configured text color and that the text color changes promptly after Stop or restart; see the [frontend Counter checklist](../../../doc/backlog.md#counter-live-windows-acceptance).
 
 
 Confirm Timer preset edits stay independent of Progress and that stopwatch hides Set while both modes retain Mode, Start/Pause, and Reset in the [live Timer checklist](../../../doc/backlog.md#timer-menu-live-windows-acceptance). Frontend choice tests cover the definition path; native WebView interaction remains open.

@@ -1,5 +1,10 @@
 # Built-in definitions changelog
 
+### 2026-12-03 - Keep Counter format selected
+
+- Counter defaults to `H:MM:SS` at every duration and offers `D:HH:MM` as a saved choice. Values at 100 and 1,000 hours no longer switch automatically; older empty options use hours.
+
+
 ### 2026-11-29 - Give every built-in a vector icon
 
 - Date, Region clock, Timer, Progress, Counter, and Todo now declare distinct stroke paths for the Settings catalog and rail. The icon is required by the registry, while add-on options and runtime display behavior are unchanged.

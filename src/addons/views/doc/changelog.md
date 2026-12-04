@@ -1,5 +1,10 @@
 # Bundled view changelog
 
+### 2026-12-03 - Add Counter format control
+
+- The selected Counter inspector now offers hours/minutes/seconds or days/hours/minutes. Choosing a format changes the clock text without resetting the balance; Reset keeps its confirmation.
+
+
 ### 2026-12-01 - Fit localized rail member names
 
 - The shared Settings rail member marks its name for bounded automatic font sizing. Full names remain in the existing button tooltip and accessibility text when a later translation is too long for the rail.

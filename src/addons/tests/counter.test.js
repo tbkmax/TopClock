@@ -5,7 +5,7 @@ import { counterDisplay, counterValue } from '../builtins/counter.js';
 import { addonCatalog, addonDefinitions } from '../registry.js';
 import { createAddonController } from '../controller.js';
 
-test('Counter display keeps a signed balance and scales to days', async () => {
+test('Counter display keeps a signed balance and uses the selected format', async () => {
     const session = { value_ms: 2 * 3600000, running: true, direction: -1, started_at_ms: 1000 };
     const glowStyle = { '--text-glow-near-alpha': '0.900', '--text-glow-far-alpha': '0.500' };
     assert.deepEqual(counterDisplay(session, 1000), { text: '2:00:00', color: '#3b82f6', direction: 'positive', motion: 'down', glowStyle });
@@ -32,13 +32,23 @@ test('Counter display keeps a signed balance and scales to days', async () => {
     assert.equal(counterDisplay({ value_ms: 12 * 3600000 + 123000, running: false }, 0).text, '12:02:03');
     assert.equal(counterDisplay({ value_ms: 100 * 3600000 - 1000, running: false }, 0).text, '99:59:59');
     assert.deepEqual(counterDisplay({ value_ms: 100 * 3600000, running: false }, 0),
-        { text: '4:04:00', color: '#93c5fd', direction: 'positive', motion: null, glowStyle: null });
-    assert.equal(counterDisplay({ value_ms: 100 * 3600000 + 59 * 60000, running: false }, 0).text, '4:04:59');
+        { text: '100:00:00', color: '#93c5fd', direction: 'positive', motion: null, glowStyle: null });
+    assert.equal(counterDisplay({ value_ms: 1000 * 3600000 + 59 * 60000 + 59000, running: false }, 0).text, '1000:59:59');
+    assert.equal(counterDisplay({ value_ms: 100 * 3600000, running: false }, 0, 50, 'dhm').text, '4:04:00');
+    assert.equal(counterDisplay({ value_ms: 1000 * 3600000 + 59 * 60000, running: false }, 0, 50, 'dhm').text, '41:16:59');
+    assert.equal(counterDisplay({ value_ms: -1000 * 3600000, running: false }, 0, 50, 'dhm').text, '41:16:00');
     const counter = createAddon('counter');
     assert.deepEqual(counter.options, {});
     const definition = addonDefinitions.find(({ kind }) => kind === 'counter');
     assert.equal(definition.detailsViewKey, 'counter-details');
     assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, true);
+    assert.equal(definition.editor.setOption(counter, 'format', 'dhm'), true);
+    assert.equal(displayAddon(counter, new Date(1000), {}, { counterSession: { value_ms: 100 * 3600000, running: false } }).text, '4:04:00');
+    assert.equal(definition.editor.setOption(counter, 'format', 'automatic'), false);
+    assert.equal(counter.options.format, 'dhm');
+    assert.equal(displayAddon({ ...counter, options: {} }, new Date(1000), {}, { counterSession: { value_ms: 100 * 3600000, running: false } }).text, '100:00:00');
+    assert.equal(definition.editor.setOption(counter, 'format', 'hms'), true);
+    assert.deepEqual(counter.options, {});
     assert.deepEqual(displayAddon(counter, new Date(1000), {}, { counterSession: session }).glowStyle, glowStyle);
     assert.deepEqual(displayAddon(counter, new Date(1000), { counter_halo_intensity_percent: 75 }, { counterSession: session }).glowStyle,
         { '--text-glow-near-alpha': '1.000', '--text-glow-far-alpha': '0.750' });

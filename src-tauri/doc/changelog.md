@@ -1,5 +1,10 @@
 # Tauri package changelog
 
+### 2026-12-03 - Carry the Counter format choice
+
+- Counter format is stored in existing add-on settings. The packaged clock continues using its measured window resize, with no capability, package schema, or user migration step.
+
+
 ### 2026-11-29 - Keep Settings fixed for users
 
 - Disabled manual resizing of the wider Settings window. The existing native monitor-fit path still reduces its bounds when a display is smaller than the configured size. No persisted setting changed.

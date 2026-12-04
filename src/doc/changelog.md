@@ -1,5 +1,10 @@
 # Frontend changelog
 
+### 2026-12-03 - Select Counter display format
+
+- Counter now keeps hours/minutes/seconds by default at every duration, including 100 and 1,000 hours. Its Add-ons inspector can instead show days/hours/minutes. New and older empty Counter options use the hours default; balance and history are unchanged. The existing clock window resize accommodates wider values. Downgrading after selecting days can make an older build reject the Counter option and remove configured add-ons if it saves settings.
+
+
 ### 2026-12-01 - Show a live clock in the Add-ons rail
 
 - The Settings rail now shows the current time without visible above/below headings or empty-side cards. Drag highlighting continues to indicate the chosen side, and the desktop clock remains the full settings display. No operator action is required.

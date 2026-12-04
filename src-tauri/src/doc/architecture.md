@@ -1,5 +1,7 @@
 # Rust application architecture
 
+The Counter's optional `options.format` field is validated in [counter.rs](../addons/counter.rs) as `hms` or `dhm`; legacy empty options remain valid. It changes only the frontend display, while the signed balance stays in the existing database and session.
+
 The larger fixed-size Settings window is configured in [tauri.conf.json](../../tauri.conf.json). [window_commands.rs](../windows/window_commands.rs) fits its outer bounds into the active monitor work area when opening it, while leaving already fitting bounds intact. Users cannot drag its edges to resize it. This geometry path is separate from clock positioning, native input monitoring, and saved `ClockSettings`.
 
 [addon_panel.rs](../windows/addon_panel.rs) owns optional hidden Todo panels for each clock. It waits for measured content size, a clock slot center, and neighboring row edges, then follows the clock in that slot when clear or uses a fitted side position when blocked. [displays/manager.rs](../displays/manager.rs) reconciles panel lifecycle, and [interaction.rs](../input/interaction.rs) controls visibility and click-through without changing clock geometry.
@@ -22,7 +24,7 @@ The clock menu and palette can call `set_addon_enabled(id, enabled)` for one con
 
 Counter balance and transition/interval history are authoritative in [counter_db.rs](../addons/counter_db.rs), stored in `topclock.db` beside `settings.json`. `PersistedConfig.legacy_counter_session` reads the old `counter_session` JSON field for one-time import only. [counter.rs](../addons/counter.rs) keeps the existing command and event shape, while the database commits state, event, and run atomically. [config commands](../config/commands.rs) coordinates a disable across JSON and SQLite; removing an instance leaves the separate Counter state running or stopped. [window_commands.rs](../windows/window_commands.rs) routes menu, tray, and shortcut Quit through one helper that stops a running Counter before exit; [lib.rs](../lib.rs) applies the same stop on other Tauri exit requests. Failed database saves prevent normal exit. An unclean restart closes an abandoned run at its durable checkpoint without adding closed-app time. Timer and Progress remain in JSON; click-through behavior is unchanged.
 
-`ClockSettings.counter_halo_intensity_percent` stores one app-wide integer from 0 to 100 and defaults to 50 when older settings files lack the field. [Settings validation](../config/validation.rs) checks the range. [Counter option validation](../addons/counter.rs) still requires empty instance options, so older Counter instances remain valid. Appearance never enters `CounterSession` or the native input path.
+`ClockSettings.counter_halo_intensity_percent` stores one app-wide integer from 0 to 100 and defaults to 50 when older settings files lack the field. [Settings validation](../config/validation.rs) checks the range. [Counter option validation](../addons/counter.rs) accepts `hms` or `dhm` and retains older empty instance options. Neither display preference enters `CounterSession` or the native input path.
 
 [addons/instance.rs](../addons/instance.rs) accepts Counter in the existing two-member pair metadata alongside Date, Region clock, and Timer. The pair still stores only IDs and shared size; the separate Counter database state is not changed by pair placement.
 

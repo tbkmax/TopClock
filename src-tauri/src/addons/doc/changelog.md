@@ -1,5 +1,10 @@
 # Native add-on changelog
 
+### 2026-12-03 - Validate Counter format option
+
+- Counter instances now accept `hms` and `dhm` as a single optional format field. New and older empty options use hours and need no migration; invalid values are rejected without changing the database balance. An older build may reject a saved days choice on downgrade and remove configured add-ons if it then saves settings.
+
+
 ### 2026-11-25 - Keep generated repeats when undoing
 
 - Todo completion can be undone, including from archive, without deleting later occurrences. Only the current recurrence head creates a successor. Deleting one occurrence preserves the others; deleting the active head stops future repeats. Existing Todo databases upgrade automatically to v2; an older build cannot read them afterward.

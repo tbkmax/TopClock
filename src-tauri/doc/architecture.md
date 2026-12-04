@@ -1,5 +1,7 @@
 # Tauri package architecture
 
+The Counter format option is saved with its add-on instance in `settings.json` and validated by [native add-ons](../src/addons/doc/architecture.md). Existing clock window measurement handles extra digits in either format. No package window or capability change is needed.
+
 [tauri.conf.json](../tauri.conf.json) sets Settings to a fixed 1280 × 700 default with a custom undecorated titlebar. Users cannot resize it; the native [show path](../src/windows/window_commands.rs) can reduce its bounds to fit a smaller active monitor work area. This changes no capability, saved settings field, or clock window definition.
 
 The narrow [panel capability](../capabilities/addon-panel.json) includes runtime `addon-panel-*` WebViews without clock geometry-write permissions. [addon_panel.rs](../src/windows/addon_panel.rs) creates them hidden for enabled clocks and places them in the configured slot when clear, using a side position when blocked; the sixth Vite page prepares Todo content before reveal. No new filesystem or network permission is needed.

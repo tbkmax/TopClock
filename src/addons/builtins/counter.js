@@ -10,12 +10,12 @@ export function counterValue(session, nowMs, monotonicNowMs = performance.now())
     return session.value_ms + elapsed * (session.direction || 0);
 }
 
-export function counterDisplay(session, nowMs, intensityPercent = DEFAULT_HALO_INTENSITY_PERCENT) {
+export function counterDisplay(session, nowMs, intensityPercent = DEFAULT_HALO_INTENSITY_PERCENT, format = 'hms') {
     const value = counterValue(session, nowMs);
     const totalSeconds = Math.floor(Math.abs(value) / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0');
-    const text = hours >= 100
+    const text = format === 'dhm'
         ? `${Math.floor(hours / 24)}:${String(hours % 24).padStart(2, '0')}:${minutes}`
         : `${hours}:${minutes}:${String(totalSeconds % 60).padStart(2, '0')}`;
     return { text, ...signedBalanceAppearance(value, session?.running === true, session?.direction, intensityPercent) };
@@ -26,10 +26,11 @@ export const counterAddon = {
     iconPath: 'M3 16h4l3-7 4 9 3-6h4M17 5h4v4M21 5l-5 5',
     description: 'Keep a signed time balance.', maxInstances: 1,
     viewKey: 'shared', settingsViewKey: 'counter', detailsViewKey: 'counter-details',
+    // An absent format means hours and keeps untouched instances readable by older builds.
     createOptions: () => ({}),
     describe: (_addon, { t }) => ({ name: t('addons.counter'), subtitle: t('addons.counterSubtitle') }),
-    display(_addon, { now, settings, counterSession }) {
-        return counterDisplay(counterSession, now.getTime(), settings?.counter_halo_intensity_percent);
+    display(addon, { now, settings, counterSession }) {
+        return counterDisplay(counterSession, now.getTime(), settings?.counter_halo_intensity_percent, addon.options.format);
     },
     actions(addon) {
         return [
@@ -40,5 +41,12 @@ export const counterAddon = {
         ];
     },
     menu: { grouped: true, sections: () => [] },
-    editor: {},
+    editor: {
+        setOption(addon, field, value) {
+            if (field !== 'format' || !['hms', 'dhm'].includes(value)) return false;
+            if (value === 'hms') delete addon.options.format;
+            else addon.options.format = value;
+            return true;
+        },
+    },
 };

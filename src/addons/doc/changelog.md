@@ -1,5 +1,10 @@
 # Frontend add-on host changelog
 
+### 2026-12-03 - Save Counter format per instance
+
+- The Counter definition now edits a manual hours or days format through the existing add-on option path. An older instance without the option uses hours; action routing and session state are unchanged.
+
+
 ### 2026-12-01 - Keep the clock boundary simple
 
 - The Settings dashboard row helper now returns above rows, one clock row, and below rows without section-heading flags. Settings shows a live clock without empty-side cards at that boundary; ordering and saved add-on state are unchanged. No operator action is required.

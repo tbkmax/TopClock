@@ -1,5 +1,10 @@
 # Frontend localization changelog
 
+### 2026-12-03 - Translate Counter format choices
+
+- Added labels for the Counter format control and both choices in English, Simplified Chinese, Traditional Chinese, and Japanese. Saved format codes remain language-independent.
+
+
 ### 2026-12-01 - Remove the Timer enablement prompt
 
 - Removed the unused Timer shortcut helper sentence in all four languages. Add-on shortcut description data now describes visibility after adding and availability while enabled; no saved language preference changes.

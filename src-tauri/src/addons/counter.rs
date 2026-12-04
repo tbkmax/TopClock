@@ -25,6 +25,11 @@ impl CounterSession {
 
 pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
     options.is_empty()
+        || (options.len() == 1
+            && matches!(
+                options.get("format").and_then(Value::as_str),
+                Some("hms" | "dhm")
+            ))
 }
 
 #[tauri::command]

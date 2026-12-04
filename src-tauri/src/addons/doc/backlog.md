@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+- [ ] **Design forward-compatible add-on options:** Current validators reject unknown option fields, and [config loading](../../config/store.rs) clears the configured add-on list when any instance fails validation. Define which unknown optional fields an older build can preserve, keep malformed known fields invalid, and recover one incompatible instance without removing unrelated add-ons or sessions. Test upgrade and downgrade settings files for Counter, Timer, and Progress. Already released builds cannot gain this behavior retroactively, so a saved Counter days format remains a downgrade risk for those builds. This is a separate compatibility design, not part of the current format setting.
+
 ## Todo live acceptance
 
 - Live-check task transactions during restart, an archived undo after a successor has been edited, deletion of an active recurrence head and archived ancestor, calendar rollover, simultaneous clock/Settings views, and a controlled Todo database write failure. Unit tests cover v1 migration, recurrence, undo, deletion, and durable rows.
@@ -8,7 +10,7 @@
 
 - [ ] **Guard future queued actions across Reset:** Reset intentionally deletes old event IDs along with history. Before any web sync or queued retry feature is added, require an expected reset epoch or state version so a delayed pre-Reset action cannot create a new run. The current local UI sends commands immediately and does not queue retries; this is a future protocol safeguard.
 
-Save the shared 0%, 50%, and 100% Direction glow setting and confirm it survives restart; an older settings file without the field should default to 50%, and Counter instance options should remain empty. Include Counter combined with each eligible kind and confirm its balance remains independent when its member switch and the Combined group control are toggled. The [frontend Counter checklist](../../../../src/doc/backlog.md#counter-live-windows-acceptance) tracks WebView and multi-display behavior. Downgrade is unsupported for the new Counter database balance.
+Save the shared 0%, 50%, and 100% Direction glow setting and confirm it survives restart; an older settings file without the field should default to 50%, and new and older empty Counter options should remain valid while `dhm` saves and invalid values are rejected. Include Counter combined with each eligible kind and confirm its balance remains independent when its member switch and the Combined group control are toggled. The [frontend Counter checklist](../../../../src/doc/backlog.md#counter-live-windows-acceptance) tracks WebView and multi-display behavior. Downgrade is unsupported for the new Counter database balance.
 
 
 Exercise Timer mode and preset transactions through the live WebView with a running session, confirmation dismissal, and a controlled write failure. Unit tests cover validation and session reset; the [frontend Timer checklist](../../../../src/doc/backlog.md#timer-menu-live-windows-acceptance) tracks physical input and cross-window state.
