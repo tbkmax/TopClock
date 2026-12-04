@@ -2,6 +2,8 @@
 
 This is a Windows desktop clock. Vite builds five Alpine.js pages; Tauri 2 and Rust own the native windows, tray, settings persistence, and Windows input behavior. Read [README.md](README.md), then the nearest `doc/` directory before changing code. Source and configuration are authoritative if a document is stale.
 
+The README is the first stop for people who only want general information about TopClock. Keep it short and focused on what the app does, how to get it, and basic controls. Put detailed feature behavior, configuration choices, storage and compatibility notes, and implementation guidance in the relevant `doc/` files instead; link to them when useful. The **Building from Source** section may retain the practical steps needed to build the app.
+
 ## Find the right code
 
 | Area | Responsibility |
