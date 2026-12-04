@@ -1,0 +1,14 @@
+<template x-if="addon.kind === 'todo'"><div class="todo-settings todo-management">
+    <button type="button" class="action-button primary-action todo-add-button" @click="openTodoEditor()" x-text="t('addons.todoAdd')"></button>
+    <div class="todo-settings-list" x-show="todoTasks.length" x-cloak>
+        <template x-for="task in todoTasks" :key="task.id">
+            <div class="todo-settings-task">
+                <button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
+                <button type="button" class="todo-settings-name" :disabled="task.completed_at_ms != null" @click="openTodoEditor(task.id)" x-text="task.name"></button><small x-text="task.due_date || t('addons.todoNoDue')"></small>
+                <button type="button" class="todo-delete" @click="deleteTodo(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" x-text="t('addons.todoDelete')"></button>
+            </div>
+        </template>
+    </div>
+    <button type="button" class="action-button todo-archive-button" @click="toggleTodoArchive()" :aria-expanded="todoArchiveOpen" x-text="t(todoArchiveOpen ? 'addons.todoHideArchive' : 'addons.todoArchive')"></button>
+    <div class="todo-settings-list" x-show="todoArchiveOpen" x-cloak><template x-for="task in todoArchive" :key="task.id"><div class="todo-settings-task"><button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t('addons.todoUndo', { name: task.name })">✓</button><span class="todo-settings-name" x-text="task.name"></span><small x-text="task.due_date || t('addons.todoNoDue')"></small><button type="button" class="todo-delete" @click="deleteTodo(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" x-text="t('addons.todoDelete')"></button></div></template><p class="todo-settings-hint" x-show="!todoArchive.length" x-text="t('addons.todoArchiveEmpty')"></p></div>
+</div></template>

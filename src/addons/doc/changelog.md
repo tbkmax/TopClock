@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-12-04 - Bundle optional Appearance controls
+
+- Added an optional appearance fragment slot. Counter uses it for Direction glow and no longer advertises a Details modal; Timer and Progress keep theirs. Settings persistence and action routing are unchanged.
+
+### 2026-12-03 - Register optional content cards
+
+- Counter and Todo definitions now opt into separate Balances and Tasks cards in the Settings inspector. The registry bundles only their local views; runtime state, commands, and saved fields are unchanged. No migration or operator action is required.
+
 ### 2026-12-03 - Project selected Counter balance
 
 - Added a collection snapshot and management call to the shared add-on host. Clock display still receives one numeric session; Settings receives all names and the selected ID. Count actions include the selected ID to reject stale requests.

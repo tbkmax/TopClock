@@ -1,5 +1,24 @@
 # Settings page backlog
 
+Check short and long Counter names, plus Add, and row × controls at the minimum Settings width. Confirm the pencil follows the visible name, Default's × stays disabled, and the removal hover/focus state matches the rail.
+
+Check the Counter Balances card at the minimum Settings width: Add should remain visible above the table and row actions should fit without the removed hint.
+
+Live-check the Counter Appearance slider at the minimum Settings size and in all four languages, including keyboard changes, 0/50/100% values, persistence after reopening, and no Counter Details button in the inspector or catalog.
+
+Live-check Counter's Controls card at minimum Settings size and in all four languages: grouped actions and utilities must wrap without clipping, and the format selector and Reset dialog must remain keyboard accessible.
+
+## Add-on content cards live acceptance
+
+- **Title:** Verify Counter Balances and Todo Tasks cards in Windows Settings.
+- **Problem or opportunity:** Frontend tests and Vite compilation cannot establish WebView2 table sizing, keyboard focus, or translated row fit.
+- **Desired outcome:** Counter and Todo management remain usable without crowding the general Settings block.
+- **Scope:** [settings.html](../../../settings.html), [settings-workspace.css](../settings-workspace.css), and the registered [management fragments](../../addons/views/doc/architecture.md).
+- **Acceptance criteria:** At the minimum Settings size and in all four languages, select and rename any Counter row, add and delete a nondefault balance, confirm Default cannot be deleted, inspect signed live values, and open/reset the selected balance. Check Todo add/edit/complete/undo/delete and archive disclosure after switching add-ons. Verify the table has no horizontal scrollbar, full long text remains available through tooltips and accessible labels, keyboard focus, restart persistence, and clock updates.
+- **Dependencies and risks:** Requires a running Windows Tauri WebView and disposable settings data; preserve cross-window Counter events and Todo editor focus.
+- **Verification:** Run `npm run tauri:dev` with disposable data, then exercise the above paths with pointer and keyboard.
+- **Priority:** High before release because the new cards have not been observed in a native WebView.
+
 Live-check Counter selection, name editing, deletion confirmation, and selected-only Reset at the minimum Settings size. Confirm a switch during an active count stops the prior balance, and reopening Settings preserves names and selection.
 
 Live-check all four sidebar names in English, Simplified Chinese, Traditional Chinese, and Japanese at the default and narrow window widths. Confirm one-line names, full translated titles at the font-size floor, the General update badge, keyboard tab navigation, and no glyph or arrow overlap after switching languages.

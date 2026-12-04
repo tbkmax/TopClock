@@ -1,6 +1,14 @@
 # Frontend localization architecture
 
-[messages.js](../messages.js) supplies Counter balance labels, default and numbered fallback names, Delete confirmation, and selected-balance Reset warning in English, Simplified Chinese, Traditional Chinese, and Japanese. Names entered by the user are stored unchanged; only fallback names are translated.
+The Counter table's × removal control uses the translated target-specific accessible label and confirmation text. Its former visible Delete label is no longer bundled; the plus icon before Add is decorative and Add keeps its four-language label.
+
+The removed Counter Balances helper paragraph has no translation key; the table and row action labels remain translated in all four languages.
+
+Direction glow keeps its existing four-language label in Counter Appearance. The old modal-only helper sentence was removed with Counter Details; the saved preference is language-independent.
+
+The Counter options card has a specific translated Controls heading in [messages.js](../messages.js). The removed explanatory hint is no longer in the bundle or rendered view; action and format labels retain their existing keys.
+
+[messages.js](../messages.js) supplies Counter balance table headings, selection and running states, row-specific accessible names, default and numbered fallback names, Delete confirmation, and selected-balance Reset warning in English, Simplified Chinese, Traditional Chinese, and Japanese. It also supplies the Todo Tasks card heading. Names entered by the user are stored unchanged; only fallback names are translated.
 
 [messages.js](../messages.js) now includes Todo editor, recurrence, due-range, archive, undo, delete confirmation, overflow count, due-state, and modifier-only labels in English, Simplified Chinese, Traditional Chinese, and Japanese. The focused Todo editor uses the same language resolver as the other bundled pages and updates after settings changes.
 

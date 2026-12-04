@@ -1,6 +1,12 @@
 # Bundled view backlog
 
-Check the Counter balance selector, name input, Add/Delete controls, and Reset dialog at minimum Settings size with long names and all four languages. Confirm Default's Delete button is disabled and the clock never shows a balance name.
+Live-check the Counter table's plus button, adjacent pencil, and × controls with short and long names in all four languages. Confirm Default's × is disabled, nondefault × opens the named confirmation, and keyboard focus shows the same removal treatment as the Add-ons rail.
+
+At minimum Settings width, verify Add stays above the Counter table and its name, Select, and Delete controls remain clear without the removed hint.
+
+Check the grouped Counter actions, Reset button, format selector, and Direction glow slider in Appearance at the minimum Settings width and in all four languages. Confirm the actions wrap without clipping, the slider saves and remains keyboard accessible, and Reset still opens the selected-balance confirmation.
+
+Check the Counter balance table, inline name Save/Cancel editor, Select/Add/Delete controls, and Reset dialog at minimum Settings size with long names and all four languages. Confirm no horizontal scrollbar appears, full clipped labels remain in tooltips and accessible names, focus returns to the name button after saving or canceling, Default's Delete button is disabled, signed running values update, and the clock never shows a balance name. Check Todo's Tasks card, including archive actions, after selecting another add-on and returning.
 
 Check one-line rail member names after switching languages and resizing Settings. Confirm the full-name tooltip and accessible button name remain available if a future translation reaches the font-size floor; see the [Settings live acceptance](../../../settings/doc/backlog.md#wide-workspace-live-acceptance).
 
@@ -16,7 +22,7 @@ Check the three paired-card controls in live Settings at 760 × 600: both member
 
 The static-key conversion is complete. Existing live Settings checks below still need to confirm newly inserted fragments and language switching in WebView2.
 
-Check the Counter buttons, Reset dialog focus and Escape dismissal, spoken signed state, and menu fit in the fixed Settings and native clock windows. Open Counter Details from the selected inspector, including when paired. Drag Direction glow through 0%, default 50%, and 100%, then reopen Details to verify the saved value. Compare the default glyph glow with the clock's Ctrl glow and check that it remains on Counter alone in both pair positions and stays legible on light and dark backgrounds. Check both format choices in all supported languages, including 100 and 1,000 hours and clock window resizing in the [frontend Counter checklist](../../../doc/backlog.md#counter-live-windows-acceptance).
+Check the Counter buttons, Reset dialog focus and Escape dismissal, spoken signed state, and menu fit in the fixed Settings and native clock windows. Inspect Counter Appearance from the selected inspector, including when paired. Drag Direction glow through 0%, default 50%, and 100%, then revisit Appearance to verify the saved value. Compare the default glyph glow with the clock's Ctrl glow and check that it remains on Counter alone in both pair positions and stays legible on light and dark backgrounds. Check both format choices in all supported languages, including 100 and 1,000 hours and clock window resizing in the [frontend Counter checklist](../../../doc/backlog.md#counter-live-windows-acceptance).
 
 Recheck the built clock at 50% and 100% to confirm the higher-specificity motion rule visibly overrides `.addon-line` in the live WebView; inspect both the standalone Counter and both pair positions.
 

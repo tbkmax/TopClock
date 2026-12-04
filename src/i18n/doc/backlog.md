@@ -1,6 +1,12 @@
 # Frontend localization backlog
 
-Check Counter balance controls and both confirmations with long custom names in all four languages. Confirm numbering changes language while saved custom names do not.
+Check that Add retains its translated label beside the plus and every Counter × announces the right balance name in all four languages.
+
+Check the Direction glow label and percentage in Counter Appearance in all four languages at narrow Settings widths.
+
+Check that the Counter Controls heading and Count up/down, Stop, and Reset buttons fit at the minimum Settings width in all four languages.
+
+Check Counter table headings, row controls, running states, and both confirmations with long custom names in all four languages. Confirm the table stays inside its card without a horizontal scrollbar when translated actions need more width, numbering changes language while saved custom names do not, and the Todo Tasks card heading fits.
 
 Check the Counter format select and both choices in all four languages at the fixed Settings size. Confirm the selected format remains readable after switching languages and restarting; the [frontend Counter checklist](../../doc/backlog.md#counter-live-windows-acceptance) covers clock text and persistence.
 

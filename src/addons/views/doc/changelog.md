@@ -1,5 +1,29 @@
 # Bundled view changelog
 
+### 2026-12-04 - Align Counter table controls with Add-ons
+
+- Added a plus glyph to Add counting balance, changed the row Delete control to the Add-ons × style, and kept the pencil beside its balance name. Delete confirmation and accessible target names remain in place.
+
+### 2026-12-04 - Remove Counter balance hint
+
+- Removed the explanatory sentence above the balance table. Add and the table controls remain in place.
+
+### 2026-12-04 - Put Counter glow in Appearance
+
+- Moved Direction glow from Counter Details into its Appearance card and removed the Counter Details fragment. The same app-wide setting and save method remain in use.
+
+### 2026-12-04 - Simplify Counter controls
+
+- Removed the redundant counting hint from the Counter view and placed Reset with the inspector utility actions. The display-format choice and action behavior remain the same.
+
+### 2026-12-03 - Keep the balance table in view
+
+- The Counter table no longer needs horizontal scrolling at narrow Settings widths. Long names, values, and translated labels fit or visually clip while their full text remains available. No operator action is required.
+
+### 2026-12-03 - Add management cards for balances and tasks
+
+- Counter balances now appear in an editable table with Select and Delete per row. Todo's task list and archive moved into a separate Tasks card. Shared settings controls and native data paths are unchanged; no operator action is required.
+
 ### 2026-12-03 - Manage Counter balances in the inspector
 
 - Added selection, rename, Add, and confirmed Delete controls to the Counter fragment. The format selector applies to all balances and Reset still has its own confirmation.

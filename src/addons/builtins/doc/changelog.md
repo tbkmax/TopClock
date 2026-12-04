@@ -1,5 +1,13 @@
 # Built-in definitions changelog
 
+### 2026-12-04 - Move Counter glow out of Details
+
+- Counter now registers an Appearance fragment and has no Details action. Its saved glow intensity and default remain unchanged.
+
+### 2026-12-03 - Declare separate management views
+
+- Counter and Todo now register Balances and Tasks views for the Settings inspector. Their existing runtime data and saved options are unchanged; no operator action is required.
+
 ### 2026-12-03 - Keep Counter format selected
 
 - Counter defaults to `H:MM:SS` at every duration and offers `D:HH:MM` as a saved choice. Values at 100 and 1,000 hours no longer switch automatically; older empty options use hours.

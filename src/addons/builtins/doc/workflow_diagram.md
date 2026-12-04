@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+Counter's appearance view key includes its slider in the shared Settings Appearance card at build time. The same Settings method saves `counter_halo_intensity_percent`; no Counter Details modal is registered. Timer and Progress retain their Details fragments.
+
+Counter and Todo definitions register a management view and heading key. Vite's [fragment composer](../../build-fragments.js) includes those local fragments in the optional Settings content card; the page invokes existing Counter host and Todo store methods from the rendered controls. No additional native action or saved option is introduced.
+
 The Todo panel uses content width until the screen-width cap, then [addon-panel.js](../../../addon-panel.js) reduces a long task name's font size before ellipsis. The separate panel bounds and scrolls a long list and offers a Settings link for rows beyond its visible limit. The outer glass remains translucent, while the expanded detail card is opaque to keep text readable over a bright desktop. Its shared shadow fits within the floating-surface paint inset. Settings task lists retain a thin themed scrollbar.
 
 Todo display receives a native task snapshot and local time, filters future dates through the configured week horizon while retaining overdue and undated tasks, then supplies colored due indicators and recent completed rows. Recurrence and durable completion are native responsibilities.

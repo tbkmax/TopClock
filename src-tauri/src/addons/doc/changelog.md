@@ -1,5 +1,13 @@
 # Native add-on changelog
 
+### 2026-12-03 - Reuse the next available Counter number after deletion
+
+- New balances now use one more than the highest remaining generated ordinal. If only Default remains, the next balance is Counting 1, even when an older database retains a higher cached number. Deleting a balance does not rename any survivor.
+
+### 2026-12-03 - Verify renamed Default across v2 use
+
+- Extended the downgrade compatibility test to rename Default before an older-build Count/Stop and Reset sequence. The new build retains the custom name afterward; storage behavior and operator steps are unchanged.
+
 ### 2026-12-03 - Store named Counter balances with v2 Default compatibility
 
 - Kept the original v2 Counter tables as Default and added separate state, run, event, and selection tables for user-created balances. Added add/select/rename/delete management, serial run enforcement, selected-only Reset, and collection events. The immediately previous v2 build can still open Default and its changes remain visible in the new build.

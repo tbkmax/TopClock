@@ -9,6 +9,7 @@ import { addonCatalog, addonName, availableTimeZones } from '../addons/model.js'
 import { getAddonDefinition } from '../addons/registry.js';
 import { createAddonHost } from '../addons/host.js';
 import { createTodoStore } from '../addons/todo-store.js';
+import { counterDisplay } from '../addons/builtins/counter.js';
 import { DEFAULT_HALO_INTENSITY_PERCENT, haloIntensityPercent } from '../addons/builtins/signed-balance-appearance.js';
 import { createTimeZoneOptions, regionZonePicker } from '../addons/builtins/region-picker.js';
 import { languageOptions, localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
@@ -95,9 +96,9 @@ Alpine.data('settingsApp', () => ({
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
     get counterState() { return this.addonHost?.snapshot.counterState ?? null; },
-    get selectedCounter() { return this.counterState?.profiles?.find((item) => item.id === this.counterState.selected_id) ?? null; },
-    counterNameDraft: '',
     counterManagePending: false,
+    counterEditingId: null,
+    counterNameDraft: '',
     pendingCounterReset: null,
     pendingTimerChange: null,
     suppressResetPrompt: false,
@@ -265,30 +266,52 @@ Alpine.data('settingsApp', () => ({
             ? this.t('addons.counterDefaultName')
             : this.t('addons.counterGeneratedName', { number: profile.ordinal }));
     },
-    syncCounterNameDraft() { this.counterNameDraft = this.selectedCounter?.name || ''; },
+    counterBalanceText(profile, addon) {
+        const live = profile.running && this.counterState?.selected_id === profile.id;
+        const display = counterDisplay(live ? this.counterSession : profile, live ? this.todoNowMs : 0,
+            undefined, addon.options.format);
+        return `${display.direction === 'negative' ? '−' : display.direction === 'positive' ? '+' : ''}${display.text}`;
+    },
+    counterStatus(profile) {
+        return this.t(!profile.running ? 'addons.counterStopped'
+            : profile.direction > 0 ? 'addons.counterRunningUp' : 'addons.counterRunningDown');
+    },
     async manageCounter(operation, id = null, name = null, confirmedDelete = false) {
-        if (this.counterManagePending) return;
+        if (this.counterManagePending) return false;
         this.counterManagePending = true;
         try {
-            if (!await this.saveController.flush()) return;
+            if (!await this.saveController.flush()) return false;
             await this.addonHost.manageCounter(operation, id, name, confirmedDelete);
-            this.syncCounterNameDraft();
             this.error = '';
+            return true;
         } catch (error) { this.error = this.t('error.counter', { error }); }
         finally { this.counterManagePending = false; }
+        return false;
     },
-    async renameSelectedCounter() {
-        const selected = this.selectedCounter;
-        if (!selected) return;
+    startCounterRename(profile, button) {
+        this.counterEditingId = profile.id;
+        this.counterNameDraft = this.counterName(profile);
+        this.$nextTick(() => {
+            const input = button.closest('tr')?.querySelector('.counter-balance-name');
+            input?.focus();
+            input?.select();
+        });
+    },
+    cancelCounterRename(source = null) {
+        const row = source?.closest('tr');
+        this.counterEditingId = null;
+        this.counterNameDraft = '';
+        if (row) this.$nextTick(() => row.querySelector('.counter-balance-name-button')?.focus());
+    },
+    async saveCounterRename(profile, source) {
         const name = this.counterNameDraft.trim();
-        if (!name || name === selected.name) return;
-        await this.manageCounter('rename', selected.id, name);
+        if (!name || name === this.counterName(profile)) { this.cancelCounterRename(source); return; }
+        if (await this.manageCounter('rename', profile.id, name)) this.cancelCounterRename(source);
     },
-    deleteSelectedCounter() {
-        const selected = this.selectedCounter;
-        if (!selected || selected.ordinal === 0) return;
-        if (window.confirm(this.t('addons.counterDeleteConfirm', { name: this.counterName(selected) }))) {
-            this.manageCounter('delete', selected.id, null, true);
+    deleteCounter(profile) {
+        if (!profile || profile.ordinal === 0) return;
+        if (window.confirm(this.t('addons.counterDeleteConfirm', { name: this.counterName(profile) }))) {
+            this.manageCounter('delete', profile.id, null, true);
         }
     },
     requestCounterReset() { this.pendingCounterReset = this.counterState?.selected_id ?? null; },
@@ -307,6 +330,8 @@ Alpine.data('settingsApp', () => ({
         if (getAddonDefinition(addon.kind)?.editor.setOption?.(addon, field, value)) this.save();
     },
     addonHasDetails(kind) { return Boolean(getAddonDefinition(kind)?.detailsViewKey); },
+    addonHasManagement(kind) { return Boolean(getAddonDefinition(kind)?.managementViewKey); },
+    addonManagementTitleKey(kind) { return getAddonDefinition(kind)?.managementTitleKey ?? ''; },
     addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
     openAddonDetails(kind) {
         const definition = getAddonDefinition(kind);

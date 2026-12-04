@@ -1,6 +1,8 @@
 # Frontend architecture
 
-The one Counter add-on now holds named balances in native storage. [The add-on host](../addons/doc/architecture.md) projects the selected balance into the numeric clock display; [Settings](../settings/doc/architecture.md) shows the balance selector and names. The shared Counter format still comes from the add-on option and scales with large hour or day counts.
+The selected Counter inspector now shows Direction glow directly in its Appearance card through an optional build-time appearance fragment. Counter has no Details modal; its app-wide intensity field, shared format option, and native action contract remain unchanged. Other add-ons can opt into the same appearance slot without adding kind-specific controls to the shared inspector.
+
+The one Counter add-on holds named balances in native storage. [The add-on host](../addons/doc/architecture.md) projects the selected balance into the numeric clock display; [Settings](../settings/doc/architecture.md) shows all balances in a separate table card. Todo tasks likewise occupy their own card, using the same optional management view slot. The shared Counter format still comes from the add-on option and scales with large hour or day counts.
 
 The Settings rail's clock boundary now shows current time using the shared formatter and the Settings ticker. The rail has no empty-side cards or visible placement headings; its translated clock label and time remain available to screen readers. This clock-only display remains inside the existing drag target, separate from the removed full Add-ons preview. See the [Settings architecture](../settings/doc/architecture.md) for its presentation rules.
 

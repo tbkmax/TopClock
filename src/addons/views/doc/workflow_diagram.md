@@ -1,6 +1,16 @@
 # Bundled view composition
 
-The Counter fragment selects a stored balance, edits its name on change, adds a new selected balance, and confirms deletion of a nondefault balance. Settings invokes `counter_manage` for each operation and refreshes the collection from the native event. The shared format control continues saving through the ordinary settings route. Reset remains a separate confirmation for the selected balance.
+The Counter Add button keeps `manageCounter('add')` and adds a decorative plus glyph. The row × still calls `deleteCounter(profile)`, which asks for confirmation before the native delete; Default's × is disabled. Clicking a name or its adjacent pencil opens the existing inline editor, preserving focus and Save/Cancel behavior.
+
+The Counter management fragment renders Add above the table without the former helper sentence. Selecting, renaming, and switching balances still use the same controls and native management route.
+
+In Counter's inspector, the format selector saves through the existing option route. The Appearance card's Direction glow slider uses the existing app-wide Settings save method. The shared action loop dispatches Count up, Count down, and Stop, while the Reset button opens its existing confirmation. Removing Counter Details and the old hint does not affect those actions.
+
+The Counter management fragment shows the collection in a keyed table. Select, Add, explicit Save name, and confirmed Delete invoke `counter_manage` through Settings; a native event refreshes the collection. Clicking a name opens its inline draft; Cancel or Escape discards it, and other balance actions wait until the editor closes. The selected running value uses the host's monotonic receipt anchor, while other rows show saved balances. The shared format control remains in Counter Settings and saves through the ordinary settings route. Reset remains a separate confirmation for the selected balance.
+
+The table allocates fixed columns inside its card. The Settings text fitter remeasures labels when a translation, value, or cell width changes; it shrinks to a 10px floor and then leaves full text in the DOM and tooltip if the visible label must clip. The editable input does not shrink or truncate its saved value.
+
+For an add-on with `managementViewKey`, Settings inserts its registered local management fragment in a shared content card. Counter renders Balances and Todo renders Tasks; the latter calls the existing Todo store and focused editor for add, edit, complete, undo, delete, and archive. Other add-ons have no content card. The build-time composer rejects unknown fragment slots.
 
 Alpine inserts each rail member fragment and binds its localized name as text. The Settings fit-text directive measures that span after insertion and on later translation or rail-width changes. Clicking the surrounding button still selects the same add-on ID.
 
@@ -10,7 +20,7 @@ The build-time fragment composer selects Todo's clock and Settings views from th
 
 The build still inserts allowlisted fragments before runtime. On insertion, [i18n/index.js](../../../i18n/index.js) observes new elements and translates their explicit static keys; Alpine updates reactive labels separately. The view selection flow below is unchanged.
 
-Counter follows the existing static fragment flow below. [counter.html](../counter.html) offers `H:MM:SS` or `D:HH:MM` as a saved instance option; the selected Counter inspector opens [counter-details.html](../counter-details.html), which sends the Direction glow slider value through Settings' ordinary save path. [counter.html](../counter.html) keeps Reset in a separate confirmation modal and only its confirmed button dispatches the reset action. [clock-row.html](../clock-row.html) shows the semantic text color, accessible signed state, and motion glow returned by the definition. The existing clock container measurement resizes the native window when either format gains digits. Either position in a pair keeps the chosen intensity while the neighboring add-on stays uncolored. The menu uses the three action descriptors and has no Reset entry.
+Counter follows the existing static fragment flow below. [counter.html](../counter.html) offers `H:MM:SS` or `D:HH:MM` as a saved instance option; [counter-appearance.html](../counter-appearance.html) places the Direction glow slider in Appearance and sends its value through Settings' ordinary save path. Settings keeps Reset in a separate confirmation modal and only its confirmed button dispatches the reset action. [clock-row.html](../clock-row.html) shows the semantic text color, accessible signed state, and motion glow returned by the definition. The existing clock container measurement resizes the native window when either format gains digits. Either position in a pair keeps the chosen intensity while the neighboring add-on stays uncolored. The menu uses the three action descriptors and has no Reset entry.
 
 The production build loads the shared glow CSS before the clock page's base CSS. The Counter motion selectors include each clock row's class, so the later `.addon-line` text shadow does not cover the colored glow.
 

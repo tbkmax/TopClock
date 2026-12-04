@@ -1,6 +1,8 @@
 # Frontend workflows
 
-Settings manages Counter balances through the add-on host. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
+Selecting Counter composes its Direction glow control into Appearance. The slider uses the existing Settings save queue and broadcasts the same draft to clock views; selecting another add-on removes the Counter-specific control from view. Counter no longer opens a Details modal.
+
+Settings manages Counter balances through the add-on host in a separate Balances table card. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. Todo's separate Tasks card uses its existing store and editor. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
 
 When the Settings language or sidebar width changes, the existing text fitter remeasures the four tab labels. It affects only font size; selecting a tab still follows the [Settings tab workflow](../settings/doc/workflow_diagram.md).
 

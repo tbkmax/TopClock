@@ -1,0 +1,52 @@
+<template x-if="addon.kind === 'counter'"><div class="counter-balances" x-init="cancelCounterRename()">
+    <div class="counter-balances-toolbar">
+        <button type="button" class="action-button primary-action" :disabled="counterManagePending || counterEditingId !== null" @click="manageCounter('add')"><span class="counter-add-icon" aria-hidden="true">+</span><span x-text="t('addons.counterAdd')"></span></button>
+    </div>
+    <div class="counter-balances-frame">
+        <table class="counter-balances-table">
+            <caption class="visually-hidden" x-text="t('addons.counterBalances')"></caption>
+            <colgroup><col class="counter-column-name"><col class="counter-column-value"><col class="counter-column-status"><col class="counter-column-actions"></colgroup>
+            <thead><tr>
+                <th scope="col" :title="t('addons.counterName')"><span x-fit-text="10" x-text="t('addons.counterName')"></span></th>
+                <th scope="col" :title="t('addons.counterValue')"><span x-fit-text="10" x-text="t('addons.counterValue')"></span></th>
+                <th scope="col" :title="t('addons.counterStatus')"><span x-fit-text="10" x-text="t('addons.counterStatus')"></span></th>
+                <th scope="col" :title="t('addons.counterActions')"><span x-fit-text="10" x-text="t('addons.counterActions')"></span></th>
+            </tr></thead>
+            <tbody>
+                <template x-for="profile in (counterState?.profiles || [])" :key="profile.id">
+                    <tr :class="{ 'is-selected': counterState?.selected_id === profile.id }">
+                        <td>
+                            <button type="button" class="counter-balance-name-button" x-show="counterEditingId !== profile.id"
+                                :disabled="counterManagePending || counterEditingId !== null"
+                                :aria-label="t('addons.counterRenameNamed', { name: counterName(profile) })"
+                                :title="t('addons.counterRenameNamed', { name: counterName(profile) })"
+                                @click="startCounterRename(profile, $event.currentTarget)"><span x-fit-text="10" x-text="counterName(profile)"></span><span class="counter-name-edit-icon" aria-hidden="true">✎</span></button>
+                            <input class="counter-balance-name" type="text" maxlength="40" x-show="counterEditingId === profile.id" x-cloak
+                                x-model="counterNameDraft" :disabled="counterManagePending"
+                                :aria-label="t('addons.counterNameFor', { name: counterName(profile) })"
+                                @keydown.enter.prevent="saveCounterRename(profile, $event.currentTarget)" @keydown.escape.prevent="cancelCounterRename($event.currentTarget)">
+                        </td>
+                        <td class="counter-balance-value" :title="counterBalanceText(profile, addon)"><span x-fit-text="10" x-text="counterBalanceText(profile, addon)"></span></td>
+                        <td :title="counterStatus(profile)"><span class="counter-balance-status" x-fit-text="10" :class="{ running: profile.running }" x-text="counterStatus(profile)"></span></td>
+                        <td>
+                            <template x-if="counterEditingId === profile.id"><div class="counter-balance-actions">
+                                <button type="button" class="action-button primary-action" :disabled="counterManagePending" :title="t('addons.counterSaveName')" @click="saveCounterRename(profile, $event.currentTarget)"><span x-fit-text="10" x-text="t('addons.counterSaveName')"></span></button>
+                                <button type="button" class="action-button" :disabled="counterManagePending" :title="t('addons.cancel')" @click="cancelCounterRename($event.currentTarget)"><span x-fit-text="10" x-text="t('addons.cancel')"></span></button>
+                            </div></template>
+                            <template x-if="counterEditingId !== profile.id"><div class="counter-balance-actions counter-row-actions">
+                                <button type="button" class="action-button counter-select" :disabled="counterManagePending || counterEditingId !== null || counterState?.selected_id === profile.id"
+                                    :aria-label="t(counterState?.selected_id === profile.id ? 'addons.counterSelectedNamed' : 'addons.counterSelectNamed', { name: counterName(profile) })"
+                                    :title="t(counterState?.selected_id === profile.id ? 'addons.counterSelectedNamed' : 'addons.counterSelectNamed', { name: counterName(profile) })"
+                                    @click="manageCounter('select', profile.id)"><span x-fit-text="10" x-text="t(counterState?.selected_id === profile.id ? 'addons.counterSelected' : 'addons.counterSelect')"></span></button>
+                                <button type="button" class="addon-rail-remove counter-delete" :disabled="counterManagePending || counterEditingId !== null || profile.ordinal === 0"
+                                    :aria-label="t('addons.counterDeleteNamed', { name: counterName(profile) })"
+                                    :title="t('addons.counterDeleteNamed', { name: counterName(profile) })"
+                                    @click="deleteCounter(profile)">×</button>
+                            </div></template>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</div></template>

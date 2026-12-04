@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createAddon } from '../model.js';
 import { addonCatalog, addonDefinitions } from '../registry.js';
 import { composeAddonFragments } from '../build-fragments.js';
+import { messages } from '../../i18n/messages.js';
 
 test('bundled add-on views reject unknown slots and never use runtime HTML injection', () => {
     for (const page of ['index.html', 'settings.html']) {
@@ -13,6 +14,12 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
         assert.match(html, /addon-instance|addon-line/);
         if (page === 'settings.html') {
             assert.match(html, /class="addon-inspector-specific"/);
+            assert.match(html, /class="addon-counter-glow"/);
+            assert.match(html, /class="addon-management-specific"/);
+            assert.match(html, /class="counter-balances-table"/);
+            assert.match(html, /saveCounterRename\(profile, \$event\.currentTarget\)/);
+            assert.match(html, /cancelCounterRename\(\$event\.currentTarget\)/);
+            assert.match(html, /class="todo-settings todo-management"/);
             assert.match(html, /id="addon-layout-rail"/);
             assert.match(html, /class="addon-select-button"/);
             assert.match(html, /class="addon-rail-remove"/);
@@ -24,6 +31,10 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.throws(() => composeAddonFragments('<!-- addon-view:unknown -->'), /Invalid add-on view slot/);
     assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter', 'todo']);
     assert.ok(addonDefinitions.every(({ iconPath }) => typeof iconPath === 'string' && iconPath.startsWith('M')));
+    assert.deepEqual(addonDefinitions.filter(({ managementViewKey }) => managementViewKey).map(({ kind }) => kind), ['counter', 'todo']);
+    assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['counter']);
+    assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
+    assert.ok(addonDefinitions.every(({ managementTitleKey }) => !managementTitleKey || messages[managementTitleKey]?.length === 4));
     assert.deepEqual(addonCatalog.map(({ iconPath }) => iconPath), addonDefinitions.map(({ iconPath }) => iconPath));
 });
 

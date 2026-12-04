@@ -1,5 +1,9 @@
 # Frontend add-on host backlog
 
+Live-check the optional Counter Appearance fragment after selecting different add-ons, including a paired Counter. Confirm the catalog has no Counter Details button while Timer and Progress Details remain available.
+
+Live-check the optional Balances and Tasks cards in the Windows Settings WebView, including add-on switching, Counter event updates, and Todo archive refresh. The [Settings acceptance item](../../settings/doc/backlog.md#add-on-content-cards-live-acceptance) owns the full checklist.
+
 Live-check cross-window Counter collection events when Settings switches balances while the clock menu is open. Confirm the clock keeps the selected numeric value and the menu starts only the current selection.
 
 The [view backlog](../views/doc/backlog.md) tracks live checking of fitted names in all supported languages and the narrow Settings layout.
@@ -24,7 +28,7 @@ The [palette live acceptance](../../palette/doc/backlog.md) must verify that one
 
 Check separate Combined-marked member switch names, mixed pair states, multiple Progress instances, and native event refresh in a running WebView. The [frontend Add-on menu checklist](../../doc/backlog.md#add-on-menu-live-verification) covers the physical menu, persistence, and click-through checks; the controller test covers list composition and command routing.
 
-Verify Counter actions across the clock menu, Settings, a paired row, and a second display in a live Windows session. Confirm the menu contains Count up, Count down, and Stop, with Reset only in Settings; open Counter Details from the catalog before and after adding Counter. Inspect both manual formats at 100 and 1,000 hours, including saved choice, older empty options, and native window growth; compare running/stopped text plus the adjustable active direction glyph glow in both the clock and preview. Check both pair orders, shared 0/50/100% intensity, the 50% match to the Ctrl-held clock, restart persistence, and a sign reversal while counting. This extends the [frontend Counter checklist](../../doc/backlog.md#counter-live-windows-acceptance).
+Verify Counter actions across the clock menu, Settings, a paired row, and a second display in a live Windows session. Confirm the menu contains Count up, Count down, and Stop, with Reset only in Settings; adjust Direction glow in Counter Appearance after adding Counter and confirm the catalog has no Counter Details action. Inspect both manual formats at 100 and 1,000 hours, including saved choice, older empty options, and native window growth; compare running/stopped text plus the adjustable active direction glyph glow in both the clock and preview. Check both pair orders, shared 0/50/100% intensity, the 50% match to the Ctrl-held clock, restart persistence, and a sign reversal while counting. This extends the [frontend Counter checklist](../../doc/backlog.md#counter-live-windows-acceptance).
 
 
 Timer mode and preset routing pass frontend tests; verify its event ordering and cross-window labels in the [Timer menu live Windows checklist](../../doc/backlog.md#timer-menu-live-windows-acceptance). A physical menu and write-failure profile are still needed.

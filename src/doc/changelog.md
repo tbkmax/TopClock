@@ -1,5 +1,13 @@
 # Frontend changelog
 
+### 2026-12-04 - Show Counter glow in Appearance
+
+- Moved the existing Direction glow slider into the selected Counter's Appearance card and removed Counter Details from the inspector and catalog. The saved setting and clock effect are unchanged.
+
+### 2026-12-03 - Give add-on collections separate cards
+
+- Counter balances now use a table card and Todo tasks use a Tasks card in Settings. Both retain their existing native stores and shared appearance controls; no migration or operator action is required.
+
 ### 2026-12-03 - Select named Counter balances
 
 - Settings can manage named balances inside the single Counter add-on. Clock display remains numeric and uses one shared manual format. Native collection events keep WebViews on the selected balance.

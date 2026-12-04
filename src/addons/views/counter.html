@@ -1,23 +1,4 @@
 <div class="addon-instance-controls" x-show="addon.kind === 'counter'">
-    <label><span x-text="t('addons.counterBalance')"></span>
-        <select class="select-control" :value="counterState?.selected_id || 'default'"
-            @change="manageCounter('select', $event.target.value)"
-            :disabled="counterManagePending" :aria-label="t('addons.counterBalance')">
-            <template x-for="profile in (counterState?.profiles || [])" :key="profile.id">
-                <option :value="profile.id" x-text="counterName(profile)"></option>
-            </template>
-        </select>
-    </label>
-    <label><span x-text="t('addons.counterName')"></span>
-        <input class="select-control" type="text" maxlength="40" x-model="counterNameDraft"
-            @focus="syncCounterNameDraft()" @change="renameSelectedCounter()" @keydown.enter.prevent="$event.target.blur()"
-            :placeholder="counterName(selectedCounter)" :disabled="counterManagePending || !selectedCounter"
-            :aria-label="t('addons.counterName')">
-    </label>
-    <div class="addon-instance-actions">
-        <button type="button" class="action-button" :disabled="counterManagePending" @click="manageCounter('add')" x-text="t('addons.counterAdd')"></button>
-        <button type="button" class="action-button addon-remove" :disabled="counterManagePending || !selectedCounter || selectedCounter.ordinal === 0" @click="deleteSelectedCounter()" x-text="t('addons.counterDelete')"></button>
-    </div>
     <label><span x-text="t('addons.counterFormat')"></span>
         <select class="select-control" :value="addon.options.format || 'hms'"
             @change="editAddonOption(addon, 'format', $event.target.value)"
@@ -26,6 +7,4 @@
             <option value="dhm" x-text="t('addons.counterFormatDays')"></option>
         </select>
     </label>
-    <small x-text="t('addons.counterHint')"></small>
-    <button type="button" class="action-button addon-remove" :disabled="!addon.enabled" @click="requestCounterReset()" x-text="t('addons.reset')"></button>
 </div>

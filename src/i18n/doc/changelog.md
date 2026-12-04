@@ -1,5 +1,25 @@
 # Frontend localization changelog
 
+### 2026-12-04 - Keep Counter removal text accessible
+
+- Removed the unused visible Delete label after the table switched to ×. Target-specific accessible labels and confirmation translations remain.
+
+### 2026-12-04 - Remove unused Counter Balances copy
+
+- Removed the four-language helper sentence after the balance card stopped displaying it. Table and action labels are unchanged.
+
+### 2026-12-04 - Reuse Direction glow label in Appearance
+
+- Counter Appearance uses the existing four-language slider label. Removed the unused Details helper translation when the modal was retired.
+
+### 2026-12-04 - Label the simplified Counter card
+
+- Added a four-language Counter controls heading and removed the unused explanatory hint. Existing action and format labels are unchanged.
+
+### 2026-12-03 - Translate content cards and balance table
+
+- Added four-language labels for the Balances and Tasks cards, Counter table columns, state, selection, and row actions. Stored names and balance data are unchanged; no operator action is required.
+
 ### 2026-12-03 - Translate Counter balance management
 
 - Added four-language labels for balance selection, naming, Add/Delete, numbered fallback names, and target-specific confirmation copy.

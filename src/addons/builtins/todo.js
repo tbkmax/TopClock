@@ -26,7 +26,8 @@ export const todoAddon = {
     kind: 'todo', label: 'Todo List', labelKey: 'addons.todo',
     iconPath: 'M10 6h11M10 12h11M10 18h11M3 6l2 2 3-4M3 12l2 2 3-4M3 18l2 2 3-4',
     description: 'Keep local tasks near your clock.', maxInstances: 1,
-    viewKey: 'todo', settingsViewKey: 'todo',
+    viewKey: 'todo', settingsViewKey: 'todo', managementViewKey: 'todo-management',
+    managementTitleKey: 'addons.todoTasks',
     createOptions: () => ({ horizon_weeks: 2 }),
     describe: (_addon, { t }) => ({ name: t('addons.todo'), subtitle: t('addons.todoDescription') }),
     display(addon, { now, todos }) {

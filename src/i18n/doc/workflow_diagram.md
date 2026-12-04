@@ -1,6 +1,14 @@
 # Frontend localization workflow
 
-The Counter inspector translates fallback names from each balance's ordinal and translates management controls in the selected Settings language. A stored custom name is displayed directly. The Delete and Reset confirmations interpolate the target's current display name.
+The Counter Add button still resolves its translated text beside a decorative plus. A row's × button resolves the target-specific Delete accessible label and confirmation text; no visible Delete text key is requested.
+
+Counter Balances no longer requests a helper sentence. Add, column headings, and per-row accessible labels still resolve through their existing translation keys.
+
+Counter Appearance translates the existing Direction glow label and percentage while the shared Settings slider saves the numeric value. Counter's removed Details modal no longer requests its helper-text translation.
+
+Settings resolves `addons.counterControls` for the Counter options card heading in the selected language. Its action and format labels use the existing translation keys; the former hint has no lookup.
+
+The Counter Balances card translates fallback names from each row's ordinal, table headings, running state, and management controls in the selected Settings language. A stored custom name is displayed directly. Row-specific accessible labels and Delete/Reset confirmations interpolate the target's current display name. The Todo Tasks card heading follows the same language selection.
 
 The editor resolves the saved/system language on load and refreshes when `clock-settings-changed` arrives. Clock, Settings, menu, and palette Todo labels use existing `translate` calls, including state-dependent complete/undo labels, archive open/close text, and the remaining-task count. Task names and descriptions are user text and are not translated.
 

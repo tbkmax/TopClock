@@ -1,8 +1,8 @@
 # Built-in definitions backlog
 
-## Proposed named Counter balances
+Confirm a selected Counter shows Direction glow in Appearance at 0%, 50%, and 100%, while the Add catalog no longer offers Counter Details. Reopen Settings to verify persistence.
 
-- [ ] **Design multiple named balances inside the singleton Counter add-on:** The current Counter has one database balance and one add-on level display format. Define stable balance IDs, selection, naming, deletion, history ownership, and migration of the current balance into a default named balance before implementation. Keep the selected format shared across those balances, as described by the product direction. Verify switching and restarting cannot alter another balance; preserve the existing Count up/down, Stop, Reset, and quit semantics. This is a future design task, not current behavior.
+Named Counter balances and their management view are implemented. Live selection, restart, and cross-window behavior remain in the [Settings acceptance item](../../../settings/doc/backlog.md#add-on-content-cards-live-acceptance) and [host backlog](../../doc/backlog.md).
 
 Check the six bundled icons at native display scaling, including narrow monitor fitting and translated names. Confirm icon shape and contrast remain clear in both the Add catalog and paired rail rows.
 

@@ -81,6 +81,19 @@ fn selected_id(connection: &Connection) -> Result<String, String> {
         .map_err(database_error)
 }
 
+fn next_profile_ordinal(connection: &Connection) -> Result<i64, String> {
+    let highest: i64 = connection
+        .query_row(
+            "SELECT COALESCE(MAX(ordinal), 0) FROM counter_profile_state",
+            [],
+            |row| row.get(0),
+        )
+        .map_err(database_error)?;
+    highest
+        .checked_add(1)
+        .ok_or("Counter number limit reached".into())
+}
+
 fn load_state(connection: &Connection, id: &str) -> Result<StoredState, String> {
     if id == DEFAULT_COUNTER_ID {
         connection
@@ -643,13 +656,7 @@ impl CounterDatabase {
         match operation {
             "add" | "select" => {
                 let target_id = if operation == "add" {
-                    let ordinal: i64 = tx
-                        .query_row(
-                            "SELECT next_ordinal FROM counter_meta WHERE id = 1",
-                            [],
-                            |row| row.get(0),
-                        )
-                        .map_err(database_error)?;
+                    let ordinal = next_profile_ordinal(&tx)?;
                     let next = ordinal
                         .checked_add(1)
                         .ok_or("Counter number limit reached")?;
@@ -765,6 +772,11 @@ impl CounterDatabase {
                 {
                     return Err("Counter no longer exists".into());
                 }
+                tx.execute(
+                    "UPDATE counter_meta SET next_ordinal = ?1 WHERE id = 1",
+                    [next_profile_ordinal(&tx)?],
+                )
+                .map_err(database_error)?;
             }
             _ => return Err("Unknown Counter management operation".into()),
         }
@@ -1142,7 +1154,7 @@ mod tests {
     }
 
     #[test]
-    fn old_version_can_use_default_without_erasing_added_balances() {
+    fn old_version_can_use_default_without_erasing_added_balances_or_name() {
         let path = test_path();
         let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
         let added_id = db
@@ -1153,6 +1165,15 @@ mod tests {
             .unwrap();
         db.apply("stop", 3_000, 2_100, true, None, None).unwrap();
         assert_eq!(db.history(10).unwrap().len(), 1);
+        db.manage(
+            "rename",
+            Some(DEFAULT_COUNTER_ID),
+            Some("Deep Work"),
+            false,
+            3_000,
+            2_100,
+        )
+        .unwrap();
         drop(db);
 
         // These are the v2 build's table and column names. It ignores the
@@ -1193,6 +1214,12 @@ mod tests {
 
         let mut reopened = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
         assert_eq!(
+            reopened.collection(6_000, 100).unwrap().profiles[0]
+                .name
+                .as_deref(),
+            Some("Deep Work")
+        );
+        assert_eq!(
             reopened.collection(6_000, 100).unwrap().selected_id,
             added_id
         );
@@ -1215,6 +1242,12 @@ mod tests {
         .unwrap();
         drop(old);
         let mut reopened = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        assert_eq!(
+            reopened.collection(6_000, 100).unwrap().profiles[0]
+                .name
+                .as_deref(),
+            Some("Deep Work")
+        );
         assert!(reopened.history(10).unwrap().is_empty());
         reopened
             .manage("select", Some(&added_id), None, false, 6_000, 100)
@@ -1226,7 +1259,7 @@ mod tests {
     }
 
     #[test]
-    fn adds_more_than_two_balances_and_keeps_creation_numbers_after_delete() {
+    fn new_balance_number_uses_highest_remaining_ordinal() {
         let path = test_path();
         let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
         let mut ids = Vec::new();
@@ -1241,6 +1274,31 @@ mod tests {
         assert_eq!(added.profiles.len(), 5); // Default plus four user-created balances.
         assert_eq!(added.profiles.last().unwrap().ordinal, 5);
         assert_eq!(added.selected_id, added.profiles.last().unwrap().id);
+        let fifth = added.selected_id;
+
+        db.manage("delete", Some(&fifth), None, true, 1_000, 100)
+            .unwrap();
+        let reused_highest = db.manage("add", None, None, false, 1_000, 100).unwrap();
+        assert_eq!(reused_highest.profiles.last().unwrap().ordinal, 5);
+        assert_eq!(reused_highest.profiles[1].id, ids[0]);
+        assert_eq!(reused_highest.profiles[2].ordinal, 3);
+
+        for id in [
+            ids[0].as_str(),
+            ids[2].as_str(),
+            ids[3].as_str(),
+            reused_highest.selected_id.as_str(),
+        ] {
+            db.manage("delete", Some(id), None, true, 1_000, 100)
+                .unwrap();
+        }
+        assert_eq!(db.collection(1_000, 100).unwrap().profiles.len(), 1);
+        // Databases written by older builds may still have a high cached number.
+        db.connection
+            .execute("UPDATE counter_meta SET next_ordinal = 99 WHERE id = 1", [])
+            .unwrap();
+        let restarted = db.manage("add", None, None, false, 1_000, 100).unwrap();
+        assert_eq!(restarted.profiles.last().unwrap().ordinal, 1);
         drop(db);
         std::fs::remove_file(path).unwrap();
     }

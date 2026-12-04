@@ -1,5 +1,29 @@
 # Settings page changelog
 
+### 2026-12-04 - Match Counter balance controls to the Add-ons rail
+
+- Styled Add counting balance with a plus, changed row Delete to the rail's × treatment, and placed the pencil immediately after each name. Confirmation and the edit workflow are unchanged.
+
+### 2026-12-04 - Simplify the Counter Balances toolbar
+
+- Removed the helper paragraph and kept Add aligned above the table at all Settings widths. No balance action or saved setting changed.
+
+### 2026-12-04 - Show Counter glow directly in Appearance
+
+- The selected Counter's Appearance card now contains Direction glow. Counter's Details button and modal were removed; the slider still saves the same app-wide setting.
+
+### 2026-12-04 - Group Counter controls
+
+- Renamed the Counter options card heading to Controls, grouped its three count actions, and placed Details and Reset together as lower-emphasis utilities. Reset retains its confirmation; no Counter data or settings format changed.
+
+### 2026-12-03 - Fit Counter balances within the card
+
+- The balance table now keeps its columns inside the Settings card at narrow widths. Long read-only labels shrink to a readable floor and expose their full text on hover or to assistive technology; the name editor retains the full value. No operator action is required.
+
+### 2026-12-03 - Separate add-on content from options
+
+- The selected Counter inspector now shows a balance table in its own card, and Todo shows active and archived tasks in a Tasks card. Appearance and ordinary options remain in their shared cards. No settings migration or operator action is required.
+
 ### 2026-12-03 - Manage named Counter balances
 
 - Added selected-balance naming and add/select/delete actions to the Counter inspector. Reset now targets the balance selected when confirmation opened. Settings recovery reads the collection payload.
