@@ -94,7 +94,11 @@ Alpine.data('settingsApp', () => ({
     get timerSession() { return this.addonHost?.snapshot.timerSession ?? null; },
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
-    pendingCounterReset: false,
+    get counterState() { return this.addonHost?.snapshot.counterState ?? null; },
+    get selectedCounter() { return this.counterState?.profiles?.find((item) => item.id === this.counterState.selected_id) ?? null; },
+    counterNameDraft: '',
+    counterManagePending: false,
+    pendingCounterReset: null,
     pendingTimerChange: null,
     suppressResetPrompt: false,
     activeAddonDetailsKind: null,
@@ -141,7 +145,7 @@ Alpine.data('settingsApp', () => ({
                 const { timerSession, progressTimerSessions, counterSession } = await readAddonSessions(invoke, {
                     timerSession: this.timerSession,
                     progressTimerSessions: this.progressTimerSessions,
-                    counterSession: this.counterSession,
+                    counterSession: this.counterState,
                 });
                 if (!isCurrent()) return;
                 this.settings = settings;
@@ -255,14 +259,48 @@ Alpine.data('settingsApp', () => ({
             this.error = this.t(key, { error });
         }
     },
-    requestCounterReset() { this.pendingCounterReset = true; },
+    counterName(profile) {
+        if (!profile) return '';
+        return profile.name || (profile.ordinal === 0
+            ? this.t('addons.counterDefaultName')
+            : this.t('addons.counterGeneratedName', { number: profile.ordinal }));
+    },
+    syncCounterNameDraft() { this.counterNameDraft = this.selectedCounter?.name || ''; },
+    async manageCounter(operation, id = null, name = null, confirmedDelete = false) {
+        if (this.counterManagePending) return;
+        this.counterManagePending = true;
+        try {
+            if (!await this.saveController.flush()) return;
+            await this.addonHost.manageCounter(operation, id, name, confirmedDelete);
+            this.syncCounterNameDraft();
+            this.error = '';
+        } catch (error) { this.error = this.t('error.counter', { error }); }
+        finally { this.counterManagePending = false; }
+    },
+    async renameSelectedCounter() {
+        const selected = this.selectedCounter;
+        if (!selected) return;
+        const name = this.counterNameDraft.trim();
+        if (!name || name === selected.name) return;
+        await this.manageCounter('rename', selected.id, name);
+    },
+    deleteSelectedCounter() {
+        const selected = this.selectedCounter;
+        if (!selected || selected.ordinal === 0) return;
+        if (window.confirm(this.t('addons.counterDeleteConfirm', { name: this.counterName(selected) }))) {
+            this.manageCounter('delete', selected.id, null, true);
+        }
+    },
+    requestCounterReset() { this.pendingCounterReset = this.counterState?.selected_id ?? null; },
     async confirmCounterReset() {
         const counter = this.settings.addons.find((addon) => addon.kind === 'counter');
-        if (!counter) { this.pendingCounterReset = false; return; }
+        if (!counter || !this.pendingCounterReset) { this.pendingCounterReset = null; return; }
         try {
-            await this.addonHost.dispatch(counter.id, 'reset', 'counter-reset', { confirmedReset: true });
+            await this.addonHost.dispatch(counter.id, 'reset', 'counter-reset', {
+                confirmedReset: true, expectedSelectedId: this.pendingCounterReset,
+            });
             this.error = '';
-            this.pendingCounterReset = false;
+            this.pendingCounterReset = null;
         } catch (error) { this.error = String(error); }
     },
     editAddonOption(addon, field, value) {

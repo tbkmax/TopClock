@@ -1,5 +1,7 @@
 # Bundled add-on views
 
+[counter.html](../counter.html) includes a balance selector, name input, Add, and confirmed Delete inside the one Counter inspector. The selected balance's name appears only in Settings; the clock renders the numeric selected session. Format remains one shared add-on option. Default has ordinal zero and cannot be deleted; Settings supplies fallback names from the creation ordinal.
+
 The [Settings rail member](../settings-row.html) marks its localized name for the [Settings fit-text directive](../../../settings/fit-text.js). The button keeps its full-name title and accessible text; visual fitting affects only font size and leaves add-on state and commands unchanged.
 
 The Todo clock fragment is now composed into [addon-panel.html](../../../../addon-panel.html), where its list can scroll within a screen-bounded surface. The clock page still builds the registered fragment bundle, but [main.js](../../../main.js) excludes Todo from its rows. The Todo panel retains task controls and has no clock drag handler.

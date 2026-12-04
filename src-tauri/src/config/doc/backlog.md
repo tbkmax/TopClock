@@ -1,5 +1,7 @@
 # Configuration backlog
 
+Live-check a Counter disable while a nondefault balance is running: the selected balance should stop, other balances should retain their values, and clock/Settings WebViews should receive the collection event after persistence.
+
 The [frontend Clock visibility acceptance](../../../../src/doc/backlog.md#clock-visibility-live-acceptance) covers real restart persistence and rejected-save recovery. Serde and validation unit tests cover defaults, round-trip, and bounds.
 
 - [ ] **Exercise two-file failure recovery:** In a disposable profile, fault JSON replacement, SQLite commit, and process exit between them. Verify failed saves report errors without publishing a successful Counter stop; after restart, disabled JSON and any open run reconcile at the last durable checkpoint. Check Settings persistence and position restore. Unit tests cover JSON replacement and staged SQLite rollback; full crash timing remains a release risk.

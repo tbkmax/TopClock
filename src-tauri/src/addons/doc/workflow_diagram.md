@@ -1,10 +1,14 @@
 # Native add-on workflows
 
+## Balance selection
+
+Settings calls `counter_manage` to add, select, rename, or confirm deletion. Add and Select commit a Stop for the running balance, including elapsed time, then change `counter_meta.selected_id`. Rename changes only a name. Delete removes a nondefault balance and its history, selecting Default first if necessary. Each successful command emits the full collection. `counter_action` checks an expected selected ID when supplied, then applies Count up/down, Stop, or confirmed Reset to that balance. Default uses the unchanged v2 tables; added balances use separate tables. New-build actions check both groups before starting and each run table has an open-run index. The Settings format option is shared across balances.
+
 A create/edit validates name, description, due date, recurrence, and weekdays before SQLite writes. Complete updates one occurrence and inserts a successor in one transaction only if that occurrence holds `recurrence_head`. Uncomplete clears its completion timestamp without removing any successor or restoring the head; delete removes only the selected row. Mutations broadcast the current task list. Archive membership is computed from the three-minute completion timestamp, so restart does not reset it. Schema v1 upgrades in a transaction by marking the newest row per series and carrying the first due-date day as its monthly anchor.
 
 ## Counter state and normal quit
 
-A confirmed Reset follows the same command boundary but deletes all `counter_event` and `counter_run` rows in one SQLite transaction. It zeros and stops the singleton `counter_state` row, increments its reset epoch, and stores only the latest Reset action ID for retry protection. A rejected or failed Reset leaves state and history intact. The action emits the existing state event only after commit.
+A confirmed Reset follows the same command boundary but deletes only the selected balance's event and run rows in one SQLite transaction: v2 `counter_event`/`counter_run` for Default or `counter_profile_event`/`counter_profile_run` for an added balance. It zeros and stops that state row, increments its reset epoch, and stores its latest Reset action ID for retry protection. A rejected or failed Reset leaves state and history intact. The action emits the collection event only after commit.
 
 ```mermaid
 sequenceDiagram
@@ -17,7 +21,7 @@ sequenceDiagram
     alt Count up/down or Stop
         Rust->>Disk: Transaction: state, event, close/open run
     else Confirmed Reset
-        Rust->>Disk: Transaction: delete all events/runs; zero state
+        Rust->>Disk: Transaction: delete selected events/runs; zero selected state
     end
     alt Commit fails
         Rust-->>UI: Error

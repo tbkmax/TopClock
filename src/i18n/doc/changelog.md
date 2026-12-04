@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-03 - Translate Counter balance management
+
+- Added four-language labels for balance selection, naming, Add/Delete, numbered fallback names, and target-specific confirmation copy.
+
 ### 2026-12-03 - Translate Counter format choices
 
 - Added labels for the Counter format control and both choices in English, Simplified Chinese, Traditional Chinese, and Japanese. Saved format codes remain language-independent.

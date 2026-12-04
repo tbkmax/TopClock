@@ -1,5 +1,7 @@
 # Rust workflows
 
+Counter management enters through `counter_manage`, writes `topclock.db`, and emits the full collection after commit. Clock, menu, and Settings consume the same event; the [Counter workflow](../addons/doc/workflow_diagram.md#balance-selection) owns selection, Stop, and Reset ordering.
+
 A Counter format edit follows the ordinary `update_settings` validation and save route. [Counter validation](../addons/counter.rs) accepts `hms`, `dhm`, and older empty options; it does not change the Counter action, event, or database workflow.
 
 Opening Settings runs the [window work-area fit](../windows/doc/workflow_diagram.md) after show and unminimize but before focus. The pure fit calculation has a small/negative-origin monitor test; no configuration or clock position is written by this route.
@@ -35,7 +37,7 @@ Startup upgrades and opens `todo.db`, then creates the editor and clock webviews
 
 Clock visibility preferences follow the [configuration save workflow](../config/doc/workflow_diagram.md). The native clock monitor continues to emit modifier and proximity events for visible windows; the frontend applies the saved content opacity. Neither menu nor palette window uses the clock container opacity.
 
-Counter Reset is a destructive database transaction in [counter_db.rs](../addons/counter_db.rs): it deletes all Counter events and runs, zeros the singleton state, and commits before `counter-state-changed`. Confirmation is required by [counter.rs](../addons/counter.rs) and the database action validator; rejection or failed commit leaves the old data intact.
+Counter Reset is a destructive database transaction in [counter_db.rs](../addons/counter_db.rs): it deletes the selected balance's events and runs, zeros that state, and commits before `counter-state-changed`. Confirmation is required by [counter.rs](../addons/counter.rs) and the database action validator; rejection or failed commit leaves the old data intact.
 
 The Rust crate is organized into [configuration](../config/doc/workflow_diagram.md), [displays](../displays/doc/workflow_diagram.md), [input](../input/doc/workflow_diagram.md), [windows](../windows/doc/workflow_diagram.md), [platform services](../platform/doc/workflow_diagram.md), and [add-ons](../addons/doc/workflow_diagram.md). Each folder documents its own state and command flow; [lib.rs](../lib.rs) registers those commands and starts the runtime monitors.
 

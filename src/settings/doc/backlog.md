@@ -1,5 +1,7 @@
 # Settings page backlog
 
+Live-check Counter selection, name editing, deletion confirmation, and selected-only Reset at the minimum Settings size. Confirm a switch during an active count stops the prior balance, and reopening Settings preserves names and selection.
+
 Live-check all four sidebar names in English, Simplified Chinese, Traditional Chinese, and Japanese at the default and narrow window widths. Confirm one-line names, full translated titles at the font-size floor, the General update badge, keyboard tab navigation, and no glyph or arrow overlap after switching languages.
 
 ## Wide preference pages live acceptance

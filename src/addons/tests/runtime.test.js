@@ -190,3 +190,35 @@ test('add-on state keeps newer broadcasts and disposes its native listeners', as
     assert.equal(stopped, 3);
     assert.ok(updates.length >= 2);
 });
+
+test('Counter collection selects one display session and passes its ID to actions', async () => {
+    const calls = [];
+    const state = createAddonState({
+        reactive: (value) => value,
+        adapter: {
+            action: async (_addon, _action, _confirmedReset, id) => {
+                calls.push(id);
+                return { selected_id: 'second', profiles: [
+                    { id: 'default', value_ms: 120_000, running: false },
+                    { id: 'second', value_ms: 0, running: true, direction: 1 },
+                ] };
+            },
+            manageCounter: async () => ({ selected_id: 'default', profiles: [
+                { id: 'default', value_ms: 120_000, running: false },
+                { id: 'second', value_ms: 0, running: false },
+            ] }),
+        },
+    });
+    state.setCounter({ selected_id: 'default', profiles: [
+        { id: 'default', value_ms: 120_000, running: false },
+        { id: 'second', value_ms: 0, running: false },
+    ] });
+    assert.equal(state.snapshot.counterSession.value_ms, 120_000);
+    await state.dispatch({ kind: 'counter' }, 'start_positive');
+    assert.deepEqual(calls, ['default']);
+    assert.equal(state.snapshot.counterSession.id, 'second');
+    assert.equal(typeof state.snapshot.counterSession.received_at_perf_ms, 'number');
+    await state.manageCounter('select', 'default');
+    assert.equal(state.snapshot.counterSession.id, 'default');
+    state.dispose();
+});

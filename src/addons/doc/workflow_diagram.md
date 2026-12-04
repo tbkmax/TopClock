@@ -1,5 +1,7 @@
 # Frontend add-on host workflows
 
+On `get_counter_state` or `counter-state-changed`, the host stores the collection and derives the selected numeric session. Count actions send the expected selected ID; native rejects a stale target. A management result updates the same store, while a newer broadcast takes precedence over an older response. Settings uses the collection for selection and naming. The clock formatter and menu keep consuming the selected session.
+
 The [instance editor](../instance-editor.js) places one clock row between the above and below rows. [Settings](../../settings.html) renders the current time in that row. The clock block remains one pointer target: its upper or lower half chooses placement, with an inset edge highlight. Settings reuses its existing visibility-aware ticker and the shared clock formatter.
 
 The Settings page inserts the registered rail member view for each derived layout row. Its label is fitted after Alpine binds the localized name; selection, pair toggling, and saving still follow the existing instance-editor workflow. See the [view workflow](../views/doc/workflow_diagram.md).

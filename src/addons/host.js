@@ -20,6 +20,8 @@ export function createAddonHost({ reactive, getSettings, onChange = () => {}, be
         setTimer: (session) => state.setTimer(session),
         setProgress: (sessions) => state.setProgress(sessions),
         setCounter: (session) => state.setCounter(session),
+        manageCounter: (operation, id, name, confirmedDelete) =>
+            state.manageCounter(operation, id, name, confirmedDelete),
         actionsFor: (addon, role) => controller.actionsFor(addon, role),
         menuActions: () => controller.menuActions(),
         menuEntries: (t) => controller.menuEntries(t),

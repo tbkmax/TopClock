@@ -14,15 +14,48 @@ pub(crate) struct StagedAction {
     pub(crate) applied: bool,
 }
 
+pub(crate) const DEFAULT_COUNTER_ID: &str = "default";
+
+#[derive(Clone, Debug, serde::Serialize)]
+pub(crate) struct CounterProfileSnapshot {
+    pub(crate) id: String,
+    pub(crate) ordinal: i64,
+    pub(crate) name: Option<String>,
+    #[serde(flatten)]
+    pub(crate) session: CounterSession,
+}
+
+#[derive(Clone, Debug, serde::Serialize)]
+pub(crate) struct CounterCollection {
+    pub(crate) selected_id: String,
+    pub(crate) profiles: Vec<CounterProfileSnapshot>,
+}
+
 #[derive(Clone)]
 struct StoredState {
+    id: String,
+    ordinal: i64,
+    name: Option<String>,
     value_ms: i64,
     running: bool,
     direction: i8,
     active_run_id: Option<i64>,
     revision: i64,
     reset_epoch: i64,
-    last_reset_action_id: Option<String>,
+}
+
+fn map_state(row: &rusqlite::Row<'_>) -> rusqlite::Result<StoredState> {
+    Ok(StoredState {
+        id: row.get(0)?,
+        ordinal: row.get(1)?,
+        name: row.get(2)?,
+        value_ms: row.get(3)?,
+        running: row.get::<_, i64>(4)? != 0,
+        direction: row.get(5)?,
+        active_run_id: row.get(6)?,
+        revision: row.get(7)?,
+        reset_epoch: row.get(8)?,
+    })
 }
 
 fn database_error(error: impl std::fmt::Display) -> String {
@@ -38,24 +71,42 @@ pub(super) fn validate_action(action: &str, confirmed_reset: bool) -> Result<(),
     }
 }
 
+fn selected_id(connection: &Connection) -> Result<String, String> {
+    connection
+        .query_row(
+            "SELECT selected_id FROM counter_meta WHERE id = 1",
+            [],
+            |row| row.get(0),
+        )
+        .map_err(database_error)
+}
+
+fn load_state(connection: &Connection, id: &str) -> Result<StoredState, String> {
+    if id == DEFAULT_COUNTER_ID {
+        connection
+            .query_row(
+                "SELECT 'default', 0, m.default_name, s.value_ms, s.running, s.direction,
+                    s.active_run_id, s.revision, s.reset_epoch
+             FROM counter_state s CROSS JOIN counter_meta m WHERE s.id = 1 AND m.id = 1",
+                [],
+                map_state,
+            )
+            .map_err(database_error)
+    } else {
+        connection
+            .query_row(
+                "SELECT id, ordinal, name, value_ms, running, direction,
+                    active_run_id, revision, reset_epoch
+             FROM counter_profile_state WHERE id = ?1",
+                [id],
+                map_state,
+            )
+            .map_err(database_error)
+    }
+}
+
 fn stored_state(tx: &Transaction<'_>) -> Result<StoredState, String> {
-    tx.query_row(
-        "SELECT value_ms, running, direction, active_run_id, revision, reset_epoch, last_reset_action_id
-         FROM counter_state WHERE id = 1",
-        [],
-        |row| {
-            Ok(StoredState {
-                value_ms: row.get(0)?,
-                running: row.get::<_, i64>(1)? != 0,
-                direction: row.get(2)?,
-                active_run_id: row.get(3)?,
-                revision: row.get(4)?,
-                reset_epoch: row.get(5)?,
-                last_reset_action_id: row.get(6)?,
-            })
-        },
-    )
-    .map_err(database_error)
+    load_state(tx, &selected_id(tx)?)
 }
 
 impl CounterDatabase {
@@ -141,43 +192,128 @@ impl CounterDatabase {
             .map_err(database_error)?;
             tx.commit().map_err(database_error)?;
         }
+        // The v2 tables remain the canonical Default balance. Older builds
+        // ignore these additional tables and keep reading/writing Default.
+        let tx = connection.transaction().map_err(database_error)?;
+        tx.execute_batch(
+            "CREATE TABLE IF NOT EXISTS counter_profile_state (
+                id TEXT PRIMARY KEY,
+                ordinal INTEGER NOT NULL UNIQUE CHECK (ordinal > 0),
+                name TEXT,
+                value_ms INTEGER NOT NULL,
+                running INTEGER NOT NULL CHECK (running IN (0, 1)),
+                direction INTEGER NOT NULL CHECK (direction BETWEEN -1 AND 1),
+                active_run_id INTEGER,
+                revision INTEGER NOT NULL,
+                reset_epoch INTEGER NOT NULL,
+                last_reset_action_id TEXT,
+                CHECK ((running = 1) = (active_run_id IS NOT NULL))
+             );
+             CREATE TABLE IF NOT EXISTS counter_profile_run (
+                id INTEGER PRIMARY KEY,
+                counter_id TEXT NOT NULL REFERENCES counter_profile_state(id) ON DELETE CASCADE,
+                direction INTEGER NOT NULL CHECK (direction IN (-1, 1)),
+                started_at_utc_ms INTEGER NOT NULL,
+                ended_at_utc_ms INTEGER,
+                measured_duration_ms INTEGER CHECK (measured_duration_ms >= 0),
+                close_reason TEXT,
+                reset_epoch INTEGER NOT NULL,
+                CHECK ((ended_at_utc_ms IS NULL) = (measured_duration_ms IS NULL))
+             );
+             CREATE UNIQUE INDEX IF NOT EXISTS counter_profile_one_open_run
+                ON counter_profile_run ((1)) WHERE ended_at_utc_ms IS NULL;
+             CREATE INDEX IF NOT EXISTS counter_profile_runs_by_start
+                ON counter_profile_run (counter_id, started_at_utc_ms);
+             CREATE TABLE IF NOT EXISTS counter_profile_event (
+                event_id TEXT PRIMARY KEY,
+                sequence INTEGER NOT NULL UNIQUE,
+                counter_id TEXT NOT NULL REFERENCES counter_profile_state(id) ON DELETE CASCADE,
+                action TEXT NOT NULL,
+                captured_at_utc_ms INTEGER NOT NULL,
+                resulting_revision INTEGER NOT NULL,
+                run_id INTEGER REFERENCES counter_profile_run(id),
+                resulting_balance_ms INTEGER NOT NULL,
+                origin TEXT NOT NULL DEFAULT 'local'
+             );
+             CREATE TABLE IF NOT EXISTS counter_meta (
+                id INTEGER PRIMARY KEY CHECK (id = 1),
+                selected_id TEXT NOT NULL,
+                next_ordinal INTEGER NOT NULL CHECK (next_ordinal >= 1),
+                default_name TEXT
+             );
+             INSERT OR IGNORE INTO counter_meta VALUES (1, 'default', 1, NULL);",
+        )
+        .map_err(database_error)?;
+        tx.commit().map_err(database_error)?;
         let mut database = Self {
             connection,
             active_tick_ms: None,
         };
-        let state = database.read_state()?;
-        if state.running {
+        let selected = selected_id(&database.connection)?;
+        let running = database
+            .collection(epoch_ms(), tick_ms())?
+            .profiles
+            .into_iter()
+            .filter(|profile| profile.session.running)
+            .map(|profile| profile.id)
+            .collect::<Vec<_>>();
+        if !running.is_empty() {
             let reason = if counter_disabled {
                 "disabled_recovery"
             } else {
                 "unclean_restart"
             };
-            // No monotonic anchor survives a process restart. Keep the last
-            // durable balance and close the abandoned run with zero measured time.
-            database.apply("recover", epoch_ms(), tick_ms(), true, Some(reason), None)?;
+            let tx = database.transaction()?;
+            for id in running {
+                tx.execute(
+                    "UPDATE counter_meta SET selected_id = ?1 WHERE id = 1",
+                    [&id],
+                )
+                .map_err(database_error)?;
+                Self::stage(
+                    &tx,
+                    "recover",
+                    epoch_ms(),
+                    0,
+                    true,
+                    Some(reason),
+                    &Uuid::new_v4().to_string(),
+                )?;
+            }
+            tx.execute(
+                "UPDATE counter_meta SET selected_id = ?1 WHERE id = 1",
+                [&selected],
+            )
+            .map_err(database_error)?;
+            tx.commit().map_err(database_error)?;
         }
         Ok(database)
     }
 
     fn read_state(&self) -> Result<StoredState, String> {
-        self.connection
-            .query_row(
-                "SELECT value_ms, running, direction, active_run_id, revision, reset_epoch, last_reset_action_id
-                 FROM counter_state WHERE id = 1",
-                [],
-                |row| {
-                    Ok(StoredState {
-                        value_ms: row.get(0)?,
-                        running: row.get::<_, i64>(1)? != 0,
-                        direction: row.get(2)?,
-                        active_run_id: row.get(3)?,
-                        revision: row.get(4)?,
-                        reset_epoch: row.get(5)?,
-                        last_reset_action_id: row.get(6)?,
-                    })
-                },
-            )
-            .map_err(database_error)
+        load_state(&self.connection, &selected_id(&self.connection)?)
+    }
+
+    fn session_for(
+        &self,
+        state: &StoredState,
+        now_epoch_ms: u64,
+        now_tick_ms: u64,
+    ) -> CounterSession {
+        let elapsed = if state.running {
+            now_tick_ms.saturating_sub(self.active_tick_ms.unwrap_or(now_tick_ms))
+        } else {
+            0
+        };
+        let delta = i64::try_from(elapsed).unwrap_or(i64::MAX);
+        CounterSession {
+            value_ms: state
+                .value_ms
+                .saturating_add(delta.saturating_mul(i64::from(state.direction))),
+            running: state.running,
+            direction: state.direction,
+            started_at_ms: state.running.then_some(now_epoch_ms),
+        }
     }
 
     pub(crate) fn snapshot(
@@ -186,19 +322,42 @@ impl CounterDatabase {
         now_tick_ms: u64,
     ) -> Result<CounterSession, String> {
         let state = self.read_state()?;
-        let elapsed = if state.running {
-            now_tick_ms.saturating_sub(self.active_tick_ms.unwrap_or(now_tick_ms))
-        } else {
-            0
-        };
-        let delta = i64::try_from(elapsed).unwrap_or(i64::MAX);
-        Ok(CounterSession {
-            value_ms: state
-                .value_ms
-                .saturating_add(delta.saturating_mul(i64::from(state.direction))),
-            running: state.running,
-            direction: state.direction,
-            started_at_ms: state.running.then_some(now_epoch_ms),
+        Ok(self.session_for(&state, now_epoch_ms, now_tick_ms))
+    }
+
+    pub(crate) fn collection(
+        &self,
+        now_epoch_ms: u64,
+        now_tick_ms: u64,
+    ) -> Result<CounterCollection, String> {
+        let selected_id = selected_id(&self.connection)?;
+        let default = load_state(&self.connection, DEFAULT_COUNTER_ID)?;
+        let mut query = self
+            .connection
+            .prepare(
+                "SELECT id, ordinal, name, value_ms, running, direction,
+                    active_run_id, revision, reset_epoch
+             FROM counter_profile_state ORDER BY ordinal",
+            )
+            .map_err(database_error)?;
+        let mut states = query
+            .query_map([], map_state)
+            .map_err(database_error)?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(database_error)?;
+        states.insert(0, default);
+        let profiles = states
+            .into_iter()
+            .map(|state| CounterProfileSnapshot {
+                id: state.id.clone(),
+                ordinal: state.ordinal,
+                name: state.name.clone(),
+                session: self.session_for(&state, now_epoch_ms, now_tick_ms),
+            })
+            .collect();
+        Ok(CounterCollection {
+            selected_id,
+            profiles,
         })
     }
 
@@ -218,8 +377,17 @@ impl CounterDatabase {
         validate_action(action, confirmed_reset)?;
         Uuid::parse_str(action_id).map_err(|_| "Invalid Counter action ID".to_string())?;
         let mut state = stored_state(tx)?;
-        if state.last_reset_action_id.as_deref() == Some(action_id) {
-            if action != "reset" {
+        let reset_owner: Option<String> = tx
+            .query_row(
+                "SELECT 'default' FROM counter_state WHERE id = 1 AND last_reset_action_id = ?1
+                 UNION ALL SELECT id FROM counter_profile_state WHERE last_reset_action_id = ?1",
+                [action_id],
+                |row| row.get(0),
+            )
+            .optional()
+            .map_err(database_error)?;
+        if let Some(owner) = reset_owner {
+            if action != "reset" || owner != state.id {
                 return Err("Counter action ID was already used for Reset".into());
             }
             return Ok(StagedAction {
@@ -227,16 +395,17 @@ impl CounterDatabase {
                 applied: false,
             });
         }
-        let existing_action: Option<String> = tx
+        let existing_action: Option<(String, String)> = tx
             .query_row(
-                "SELECT action FROM counter_event WHERE event_id = ?1",
+                "SELECT action, 'default' FROM counter_event WHERE event_id = ?1
+                 UNION ALL SELECT action, counter_id FROM counter_profile_event WHERE event_id = ?1",
                 [action_id],
-                |row| row.get(0),
+                |row| Ok((row.get(0)?, row.get(1)?)),
             )
             .optional()
             .map_err(database_error)?;
-        if let Some(existing_action) = existing_action {
-            if existing_action != action {
+        if let Some((existing_action, owner)) = existing_action {
+            if existing_action != action || owner != state.id {
                 return Err("Counter action ID was already used for another action".into());
             }
             return Ok(StagedAction {
@@ -245,22 +414,38 @@ impl CounterDatabase {
             });
         }
         if action == "reset" {
-            // Reset is a destructive history boundary. Keep only the singleton
-            // state row and its last Reset ID so an immediate retry cannot
-            // erase a new run started after the accepted Reset.
-            tx.execute("DELETE FROM counter_event", [])
-                .map_err(database_error)?;
-            tx.execute("DELETE FROM counter_run", [])
-                .map_err(database_error)?;
-            tx.execute(
-                "UPDATE counter_state
-                 SET value_ms = 0, running = 0, direction = 0,
+            // Reset only this profile; another balance and its history survive.
+            if state.id == DEFAULT_COUNTER_ID {
+                tx.execute("DELETE FROM counter_event", [])
+                    .map_err(database_error)?;
+                tx.execute("DELETE FROM counter_run", [])
+                    .map_err(database_error)?;
+                tx.execute(
+                    "UPDATE counter_state SET value_ms = 0, running = 0, direction = 0,
                      active_run_id = NULL, revision = revision + 1,
-                     reset_epoch = reset_epoch + 1, last_reset_action_id = ?1
-                 WHERE id = 1",
-                [action_id],
-            )
-            .map_err(database_error)?;
+                     reset_epoch = reset_epoch + 1, last_reset_action_id = ?1 WHERE id = 1",
+                    [action_id],
+                )
+                .map_err(database_error)?;
+            } else {
+                tx.execute(
+                    "DELETE FROM counter_profile_event WHERE counter_id = ?1",
+                    [&state.id],
+                )
+                .map_err(database_error)?;
+                tx.execute(
+                    "DELETE FROM counter_profile_run WHERE counter_id = ?1",
+                    [&state.id],
+                )
+                .map_err(database_error)?;
+                tx.execute(
+                    "UPDATE counter_profile_state SET value_ms = 0, running = 0, direction = 0,
+                     active_run_id = NULL, revision = revision + 1,
+                     reset_epoch = reset_epoch + 1, last_reset_action_id = ?1 WHERE id = ?2",
+                    params![action_id, state.id],
+                )
+                .map_err(database_error)?;
+            }
             return Ok(StagedAction {
                 active_run_id: None,
                 applied: true,
@@ -271,13 +456,23 @@ impl CounterDatabase {
         if state.running {
             let duration = i64::try_from(elapsed_ms).unwrap_or(i64::MAX);
             let reason = recovery_reason.unwrap_or(action);
-            tx.execute(
-                "UPDATE counter_run
-                 SET ended_at_utc_ms = ?1, measured_duration_ms = ?2, close_reason = ?3
-                 WHERE id = ?4 AND ended_at_utc_ms IS NULL",
-                params![now, duration, reason, state.active_run_id],
-            )
-            .map_err(database_error)?;
+            if state.id == DEFAULT_COUNTER_ID {
+                tx.execute(
+                    "UPDATE counter_run SET ended_at_utc_ms = ?1,
+                     measured_duration_ms = ?2, close_reason = ?3
+                     WHERE id = ?4 AND ended_at_utc_ms IS NULL",
+                    params![now, duration, reason, state.active_run_id],
+                )
+                .map_err(database_error)?;
+            } else {
+                tx.execute(
+                    "UPDATE counter_profile_run SET ended_at_utc_ms = ?1,
+                     measured_duration_ms = ?2, close_reason = ?3
+                     WHERE id = ?4 AND counter_id = ?5 AND ended_at_utc_ms IS NULL",
+                    params![now, duration, reason, state.active_run_id, state.id],
+                )
+                .map_err(database_error)?;
+            }
             if action != "recover" {
                 state.value_ms = state
                     .value_ms
@@ -288,13 +483,34 @@ impl CounterDatabase {
         }
         match action {
             "start_positive" | "start_negative" => {
+                let another_running: bool = tx
+                    .query_row(
+                        "SELECT EXISTS(
+                        SELECT 1 FROM counter_state WHERE id = 1 AND running = 1 AND ?1 != 'default'
+                        UNION ALL SELECT 1 FROM counter_profile_state WHERE running = 1 AND id != ?1
+                    )",
+                        [&state.id],
+                        |row| row.get(0),
+                    )
+                    .map_err(database_error)?;
+                if another_running {
+                    return Err("Another Counter balance is running".into());
+                }
                 state.direction = if action == "start_positive" { 1 } else { -1 };
-                tx.execute(
-                    "INSERT INTO counter_run (direction, started_at_utc_ms, reset_epoch)
-                     VALUES (?1, ?2, ?3)",
-                    params![state.direction, now, state.reset_epoch],
-                )
-                .map_err(database_error)?;
+                if state.id == DEFAULT_COUNTER_ID {
+                    tx.execute(
+                        "INSERT INTO counter_run (direction, started_at_utc_ms, reset_epoch)
+                         VALUES (?1, ?2, ?3)",
+                        params![state.direction, now, state.reset_epoch],
+                    )
+                    .map_err(database_error)?;
+                } else {
+                    tx.execute(
+                        "INSERT INTO counter_profile_run (counter_id, direction, started_at_utc_ms, reset_epoch)
+                         VALUES (?1, ?2, ?3, ?4)",
+                        params![state.id, state.direction, now, state.reset_epoch],
+                    ).map_err(database_error)?;
+                }
                 state.active_run_id = Some(tx.last_insert_rowid());
                 event_run_id = state.active_run_id;
                 state.running = true;
@@ -302,27 +518,69 @@ impl CounterDatabase {
             _ => {}
         }
         state.revision += 1;
-        tx.execute(
-            "UPDATE counter_state
-             SET value_ms = ?1, running = ?2, direction = ?3, active_run_id = ?4,
-                 revision = ?5, reset_epoch = ?6 WHERE id = 1",
-            params![
-                state.value_ms,
-                state.running as i64,
-                state.direction,
-                state.active_run_id,
-                state.revision,
-                state.reset_epoch
-            ],
-        )
-        .map_err(database_error)?;
-        tx.execute(
-            "INSERT INTO counter_event
-             (event_id, sequence, action, captured_at_utc_ms, resulting_revision, run_id, resulting_balance_ms)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-            params![action_id, state.revision, action, now, state.revision, event_run_id, state.value_ms],
-        )
-        .map_err(database_error)?;
+        if state.id == DEFAULT_COUNTER_ID {
+            tx.execute(
+                "UPDATE counter_state SET value_ms = ?1, running = ?2, direction = ?3,
+                 active_run_id = ?4, revision = ?5, reset_epoch = ?6 WHERE id = 1",
+                params![
+                    state.value_ms,
+                    state.running as i64,
+                    state.direction,
+                    state.active_run_id,
+                    state.revision,
+                    state.reset_epoch
+                ],
+            )
+            .map_err(database_error)?;
+            tx.execute(
+                "INSERT INTO counter_event
+                 (event_id, sequence, action, captured_at_utc_ms,
+                  resulting_revision, run_id, resulting_balance_ms)
+                 VALUES (?1, (SELECT COALESCE(MAX(sequence), 0) + 1 FROM counter_event),
+                         ?2, ?3, ?4, ?5, ?6)",
+                params![
+                    action_id,
+                    action,
+                    now,
+                    state.revision,
+                    event_run_id,
+                    state.value_ms
+                ],
+            )
+            .map_err(database_error)?;
+        } else {
+            tx.execute(
+                "UPDATE counter_profile_state SET value_ms = ?1, running = ?2, direction = ?3,
+                 active_run_id = ?4, revision = ?5, reset_epoch = ?6 WHERE id = ?7",
+                params![
+                    state.value_ms,
+                    state.running as i64,
+                    state.direction,
+                    state.active_run_id,
+                    state.revision,
+                    state.reset_epoch,
+                    state.id
+                ],
+            )
+            .map_err(database_error)?;
+            tx.execute(
+                "INSERT INTO counter_profile_event
+                 (event_id, sequence, counter_id, action, captured_at_utc_ms,
+                  resulting_revision, run_id, resulting_balance_ms)
+                 VALUES (?1, (SELECT COALESCE(MAX(sequence), 0) + 1 FROM counter_profile_event),
+                         ?2, ?3, ?4, ?5, ?6, ?7)",
+                params![
+                    action_id,
+                    state.id,
+                    action,
+                    now,
+                    state.revision,
+                    event_run_id,
+                    state.value_ms
+                ],
+            )
+            .map_err(database_error)?;
+        }
         Ok(StagedAction {
             active_run_id: state.active_run_id,
             applied: true,
@@ -369,25 +627,180 @@ impl CounterDatabase {
         self.snapshot(now_epoch_ms, now_tick_ms)
     }
 
+    pub(crate) fn manage(
+        &mut self,
+        operation: &str,
+        id: Option<&str>,
+        name: Option<&str>,
+        confirmed_delete: bool,
+        now_epoch_ms: u64,
+        now_tick_ms: u64,
+    ) -> Result<CounterCollection, String> {
+        let elapsed = self.elapsed(now_tick_ms);
+        let tx = self.transaction()?;
+        let selected = stored_state(&tx)?;
+        let mut stop_active = false;
+        match operation {
+            "add" | "select" => {
+                let target_id = if operation == "add" {
+                    let ordinal: i64 = tx
+                        .query_row(
+                            "SELECT next_ordinal FROM counter_meta WHERE id = 1",
+                            [],
+                            |row| row.get(0),
+                        )
+                        .map_err(database_error)?;
+                    let next = ordinal
+                        .checked_add(1)
+                        .ok_or("Counter number limit reached")?;
+                    let new_id = Uuid::new_v4().to_string();
+                    tx.execute(
+                        "INSERT INTO counter_profile_state
+                         (id, ordinal, name, value_ms, running, direction, active_run_id,
+                          revision, reset_epoch, last_reset_action_id)
+                         VALUES (?1, ?2, NULL, 0, 0, 0, NULL, 0, 0, NULL)",
+                        params![new_id, ordinal],
+                    )
+                    .map_err(database_error)?;
+                    tx.execute(
+                        "UPDATE counter_meta SET next_ordinal = ?1 WHERE id = 1",
+                        [next],
+                    )
+                    .map_err(database_error)?;
+                    new_id
+                } else {
+                    let target = id.ok_or("Missing Counter ID")?;
+                    let exists: bool = tx
+                        .query_row(
+                            "SELECT (?1 = 'default') OR EXISTS(
+                                SELECT 1 FROM counter_profile_state WHERE id = ?1)",
+                            [target],
+                            |row| row.get(0),
+                        )
+                        .map_err(database_error)?;
+                    if !exists {
+                        return Err("Counter no longer exists".into());
+                    }
+                    target.to_owned()
+                };
+                if target_id != selected.id {
+                    if selected.running {
+                        Self::stage(
+                            &tx,
+                            "stop",
+                            now_epoch_ms,
+                            elapsed,
+                            true,
+                            Some("switch"),
+                            &Uuid::new_v4().to_string(),
+                        )?;
+                        stop_active = true;
+                    }
+                    tx.execute(
+                        "UPDATE counter_meta SET selected_id = ?1 WHERE id = 1",
+                        [&target_id],
+                    )
+                    .map_err(database_error)?;
+                }
+            }
+            "rename" => {
+                let target = id.ok_or("Missing Counter ID")?;
+                let trimmed = name.ok_or("Missing Counter name")?.trim();
+                if trimmed.is_empty()
+                    || trimmed.chars().count() > 40
+                    || trimmed.chars().any(char::is_control)
+                {
+                    return Err("Counter name must contain 1–40 visible characters".into());
+                }
+                let updated = if target == DEFAULT_COUNTER_ID {
+                    tx.execute(
+                        "UPDATE counter_meta SET default_name = ?1 WHERE id = 1",
+                        [trimmed],
+                    )
+                    .map_err(database_error)?
+                } else {
+                    tx.execute(
+                        "UPDATE counter_profile_state SET name = ?1 WHERE id = ?2",
+                        params![trimmed, target],
+                    )
+                    .map_err(database_error)?
+                };
+                if updated != 1 {
+                    return Err("Counter no longer exists".into());
+                }
+            }
+            "delete" => {
+                if !confirmed_delete {
+                    return Err("Counter deletion requires confirmation".into());
+                }
+                let target = id.ok_or("Missing Counter ID")?;
+                if target == DEFAULT_COUNTER_ID {
+                    return Err("Default Counter cannot be deleted".into());
+                }
+                if target == selected.id {
+                    tx.execute(
+                        "UPDATE counter_meta SET selected_id = ?1 WHERE id = 1",
+                        [DEFAULT_COUNTER_ID],
+                    )
+                    .map_err(database_error)?;
+                    stop_active = selected.running;
+                }
+                tx.execute(
+                    "DELETE FROM counter_profile_event WHERE counter_id = ?1",
+                    [target],
+                )
+                .map_err(database_error)?;
+                tx.execute(
+                    "DELETE FROM counter_profile_run WHERE counter_id = ?1",
+                    [target],
+                )
+                .map_err(database_error)?;
+                if tx
+                    .execute(
+                        "DELETE FROM counter_profile_state WHERE id = ?1 AND ordinal > 0",
+                        [target],
+                    )
+                    .map_err(database_error)?
+                    != 1
+                {
+                    return Err("Counter no longer exists".into());
+                }
+            }
+            _ => return Err("Unknown Counter management operation".into()),
+        }
+        tx.commit().map_err(database_error)?;
+        if stop_active {
+            self.committed(None, now_tick_ms);
+        }
+        self.collection(now_epoch_ms, now_tick_ms)
+    }
+
     pub(crate) fn history(&self, limit: u32) -> Result<Vec<CounterRun>, String> {
+        let selected_id = self.read_state()?.id;
         let mut query = self
             .connection
             .prepare(
-                "SELECT id, direction, started_at_utc_ms, ended_at_utc_ms,
+                "SELECT id, 'default' AS counter_id, direction, started_at_utc_ms, ended_at_utc_ms,
                     measured_duration_ms, close_reason, reset_epoch
-             FROM counter_run ORDER BY started_at_utc_ms DESC, id DESC LIMIT ?1",
+             FROM counter_run WHERE ?1 = 'default'
+             UNION ALL
+             SELECT id, counter_id, direction, started_at_utc_ms, ended_at_utc_ms,
+                    measured_duration_ms, close_reason, reset_epoch
+             FROM counter_profile_run WHERE counter_id = ?1
+             ORDER BY started_at_utc_ms DESC, id DESC LIMIT ?2",
             )
             .map_err(database_error)?;
         let rows = query
-            .query_map([limit.min(1000)], |row| {
+            .query_map(params![selected_id, limit.min(1000)], |row| {
                 Ok(CounterRun {
                     id: row.get(0)?,
-                    direction: row.get(1)?,
-                    started_at_utc_ms: row.get(2)?,
-                    ended_at_utc_ms: row.get(3)?,
-                    measured_duration_ms: row.get(4)?,
-                    close_reason: row.get(5)?,
-                    reset_epoch: row.get(6)?,
+                    counter_id: row.get(1)?,
+                    direction: row.get(2)?,
+                    started_at_utc_ms: row.get(3)?,
+                    ended_at_utc_ms: row.get(4)?,
+                    measured_duration_ms: row.get(5)?,
+                    close_reason: row.get(6)?,
+                    reset_epoch: row.get(7)?,
                 })
             })
             .map_err(database_error)?;
@@ -398,6 +811,7 @@ impl CounterDatabase {
 #[derive(Debug, serde::Serialize)]
 pub(crate) struct CounterRun {
     pub(crate) id: i64,
+    pub(crate) counter_id: String,
     pub(crate) direction: i8,
     pub(crate) started_at_utc_ms: i64,
     pub(crate) ended_at_utc_ms: Option<i64>,
@@ -539,17 +953,36 @@ mod tests {
     }
 
     #[test]
-    fn version_one_database_adds_reset_retry_marker() {
+    fn version_one_database_migrates_default_balance_and_history() {
         let path = test_path();
-        let db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
-        db.connection
-            .execute_batch(
-                "ALTER TABLE counter_state DROP COLUMN last_reset_action_id;
-             PRAGMA user_version = 1;",
-            )
-            .unwrap();
-        drop(db);
+        let old = Connection::open(&path).unwrap();
+        old.execute_batch("CREATE TABLE counter_state (
+                id INTEGER PRIMARY KEY, value_ms INTEGER NOT NULL, running INTEGER NOT NULL,
+                direction INTEGER NOT NULL, active_run_id INTEGER, revision INTEGER NOT NULL,
+                reset_epoch INTEGER NOT NULL, imported_legacy INTEGER NOT NULL
+            );
+            CREATE TABLE counter_run (
+                id INTEGER PRIMARY KEY, direction INTEGER NOT NULL, started_at_utc_ms INTEGER NOT NULL,
+                ended_at_utc_ms INTEGER, measured_duration_ms INTEGER, close_reason TEXT,
+                reset_epoch INTEGER NOT NULL
+            );
+            CREATE TABLE counter_event (
+                event_id TEXT PRIMARY KEY, sequence INTEGER NOT NULL UNIQUE, action TEXT NOT NULL,
+                captured_at_utc_ms INTEGER NOT NULL, resulting_revision INTEGER NOT NULL,
+                run_id INTEGER, resulting_balance_ms INTEGER NOT NULL, origin TEXT NOT NULL DEFAULT 'local'
+            );
+            INSERT INTO counter_run VALUES (1, 1, 1000, NULL, NULL, NULL, 0);
+            INSERT INTO counter_state VALUES (1, 1234, 1, 1, 1, 2, 0, 1);
+            INSERT INTO counter_event VALUES ('legacy', 1, 'start_positive', 1000, 2, 1, 1234, 'local');
+            PRAGMA user_version = 1;").unwrap();
+        drop(old);
         let mut migrated = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        assert_eq!(migrated.snapshot(2_000, 100).unwrap().value_ms, 1234);
+        assert_eq!(
+            migrated.collection(2_000, 100).unwrap().profiles[0].id,
+            DEFAULT_COUNTER_ID
+        );
+        assert_eq!(migrated.history(10).unwrap().len(), 1);
         migrated
             .apply("reset", 1_000, 100, true, None, None)
             .unwrap();
@@ -559,6 +992,50 @@ mod tests {
             .unwrap();
         assert_eq!(version, 2);
         drop(migrated);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn version_two_database_keeps_default_history_when_adding_a_balance() {
+        let path = test_path();
+        let old = Connection::open(&path).unwrap();
+        old.execute_batch("CREATE TABLE counter_state (
+                id INTEGER PRIMARY KEY, value_ms INTEGER NOT NULL, running INTEGER NOT NULL,
+                direction INTEGER NOT NULL, active_run_id INTEGER, revision INTEGER NOT NULL,
+                reset_epoch INTEGER NOT NULL, imported_legacy INTEGER NOT NULL,
+                last_reset_action_id TEXT
+            );
+            CREATE TABLE counter_run (
+                id INTEGER PRIMARY KEY, direction INTEGER NOT NULL, started_at_utc_ms INTEGER NOT NULL,
+                ended_at_utc_ms INTEGER, measured_duration_ms INTEGER, close_reason TEXT,
+                reset_epoch INTEGER NOT NULL
+            );
+            CREATE TABLE counter_event (
+                event_id TEXT PRIMARY KEY, sequence INTEGER NOT NULL UNIQUE, action TEXT NOT NULL,
+                captured_at_utc_ms INTEGER NOT NULL, resulting_revision INTEGER NOT NULL,
+                run_id INTEGER, resulting_balance_ms INTEGER NOT NULL, origin TEXT NOT NULL DEFAULT 'local'
+            );
+            INSERT INTO counter_state VALUES (1, -3600000, 0, -1, NULL, 4, 0, 1, NULL);
+            INSERT INTO counter_run VALUES (1, -1, 1000, 3601000, 3600000, 'stop', 0);
+            INSERT INTO counter_event VALUES ('old-event', 1, 'stop', 3601000, 4, 1, -3600000, 'local');
+            PRAGMA user_version = 2;").unwrap();
+        drop(old);
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        assert_eq!(db.snapshot(4_000_000, 100).unwrap().value_ms, -3_600_000);
+        assert_eq!(db.history(10).unwrap()[0].counter_id, DEFAULT_COUNTER_ID);
+        db.manage("add", None, None, false, 4_000_000, 100).unwrap();
+        assert!(db.history(10).unwrap().is_empty());
+        db.manage(
+            "select",
+            Some(DEFAULT_COUNTER_ID),
+            None,
+            false,
+            4_000_000,
+            100,
+        )
+        .unwrap();
+        assert_eq!(db.history(10).unwrap().len(), 1);
+        drop(db);
         std::fs::remove_file(path).unwrap();
     }
 
@@ -603,6 +1080,205 @@ mod tests {
         assert!(db.snapshot(2_000, 1_100).unwrap().running);
         assert_eq!(db.snapshot(2_000, 1_100).unwrap().value_ms, 1_000);
         drop(db);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn switching_stops_one_balance_and_reset_and_delete_target_only_one() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        db.apply("start_positive", 1_000, 100, true, None, None)
+            .unwrap();
+        let added = db.manage("add", None, None, false, 3_000, 2_100).unwrap();
+        let second = added.selected_id;
+        assert_ne!(second, DEFAULT_COUNTER_ID);
+        assert_eq!(added.profiles[0].session.value_ms, 2_000);
+        assert!(!added.profiles[0].session.running);
+        assert_eq!(db.history(10).unwrap().len(), 0);
+        db.manage(
+            "rename",
+            Some(&second),
+            Some("Project B"),
+            false,
+            3_000,
+            2_100,
+        )
+        .unwrap();
+        db.apply("start_negative", 3_000, 2_100, true, None, None)
+            .unwrap();
+        let selected = db
+            .manage(
+                "select",
+                Some(DEFAULT_COUNTER_ID),
+                None,
+                false,
+                4_000,
+                3_100,
+            )
+            .unwrap();
+        assert_eq!(selected.profiles[1].session.value_ms, -1_000);
+        assert_eq!(selected.profiles[1].name.as_deref(), Some("Project B"));
+        assert_eq!(db.history(10).unwrap().len(), 1);
+        db.manage("select", Some(&second), None, false, 4_000, 3_100)
+            .unwrap();
+        db.apply("reset", 4_000, 3_100, true, None, None).unwrap();
+        assert!(db.history(10).unwrap().is_empty());
+        let after_reset = db.collection(4_000, 3_100).unwrap();
+        assert_eq!(after_reset.profiles[0].session.value_ms, 2_000);
+        assert!(db
+            .manage("delete", Some(DEFAULT_COUNTER_ID), None, true, 4_000, 3_100)
+            .is_err());
+        assert!(db
+            .manage("delete", Some(&second), None, false, 4_000, 3_100)
+            .is_err());
+        let remaining = db
+            .manage("delete", Some(&second), None, true, 4_000, 3_100)
+            .unwrap();
+        assert_eq!(remaining.selected_id, DEFAULT_COUNTER_ID);
+        assert_eq!(remaining.profiles.len(), 1);
+        assert_eq!(db.history(10).unwrap().len(), 1);
+        drop(db);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn old_version_can_use_default_without_erasing_added_balances() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let added_id = db
+            .manage("add", None, None, false, 1_000, 100)
+            .unwrap()
+            .selected_id;
+        db.apply("start_positive", 1_000, 100, true, None, None)
+            .unwrap();
+        db.apply("stop", 3_000, 2_100, true, None, None).unwrap();
+        assert_eq!(db.history(10).unwrap().len(), 1);
+        drop(db);
+
+        // These are the v2 build's table and column names. It ignores the
+        // extra profile tables and operates only on its id=1 Default row.
+        let old = Connection::open(&path).unwrap();
+        let version: i64 = old
+            .query_row("PRAGMA user_version", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(version, 2);
+        old.execute_batch(
+            "INSERT INTO counter_run
+                (direction, started_at_utc_ms, reset_epoch) VALUES (1, 4000, 0);
+            UPDATE counter_state SET running = 1, direction = 1,
+                active_run_id = last_insert_rowid(), revision = revision + 1 WHERE id = 1;
+            INSERT INTO counter_event
+                (event_id, sequence, action, captured_at_utc_ms,
+                 resulting_revision, run_id, resulting_balance_ms)
+                VALUES ('old-start', 1, 'start_positive', 4000, 1, 1, 0);
+            UPDATE counter_run SET ended_at_utc_ms = 5000,
+                measured_duration_ms = 1000, close_reason = 'stop' WHERE id = 1;
+            UPDATE counter_state SET value_ms = 1000, running = 0,
+                active_run_id = NULL, revision = revision + 1 WHERE id = 1;
+            INSERT INTO counter_event
+                (event_id, sequence, action, captured_at_utc_ms,
+                 resulting_revision, run_id, resulting_balance_ms)
+                VALUES ('old-stop', 2, 'stop', 5000, 2, 1, 1000);",
+        )
+        .unwrap();
+        let old_balance: i64 = old
+            .query_row(
+                "SELECT value_ms FROM counter_state WHERE id = 1",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(old_balance, 1_000);
+        drop(old);
+
+        let mut reopened = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        assert_eq!(
+            reopened.collection(6_000, 100).unwrap().selected_id,
+            added_id
+        );
+        assert_eq!(reopened.history(10).unwrap().len(), 1);
+        reopened
+            .manage("select", Some(DEFAULT_COUNTER_ID), None, false, 6_000, 100)
+            .unwrap();
+        assert_eq!(reopened.snapshot(6_000, 100).unwrap().value_ms, 1_000);
+        assert_eq!(reopened.history(10).unwrap().len(), 1);
+        drop(reopened);
+
+        let old = Connection::open(&path).unwrap();
+        old.execute_batch(
+            "DELETE FROM counter_event;
+            DELETE FROM counter_run;
+            UPDATE counter_state SET value_ms = 0, running = 0, direction = 0,
+                active_run_id = NULL, revision = revision + 1, reset_epoch = reset_epoch + 1,
+                last_reset_action_id = 'old-reset' WHERE id = 1;",
+        )
+        .unwrap();
+        drop(old);
+        let mut reopened = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        assert!(reopened.history(10).unwrap().is_empty());
+        reopened
+            .manage("select", Some(&added_id), None, false, 6_000, 100)
+            .unwrap();
+        assert_eq!(reopened.snapshot(6_000, 100).unwrap().value_ms, 2_000);
+        assert_eq!(reopened.history(10).unwrap().len(), 1);
+        drop(reopened);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn adds_more_than_two_balances_and_keeps_creation_numbers_after_delete() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let mut ids = Vec::new();
+        for ordinal in 1..=4 {
+            let added = db.manage("add", None, None, false, 1_000, 100).unwrap();
+            assert_eq!(added.profiles.last().unwrap().ordinal, ordinal);
+            ids.push(added.selected_id);
+        }
+        db.manage("delete", Some(&ids[1]), None, true, 1_000, 100)
+            .unwrap();
+        let added = db.manage("add", None, None, false, 1_000, 100).unwrap();
+        assert_eq!(added.profiles.len(), 5); // Default plus four user-created balances.
+        assert_eq!(added.profiles.last().unwrap().ordinal, 5);
+        assert_eq!(added.selected_id, added.profiles.last().unwrap().id);
+        drop(db);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn reopening_recovers_abandoned_runs_from_both_storage_groups() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let added_id = db
+            .manage("add", None, None, false, 1_000, 100)
+            .unwrap()
+            .selected_id;
+        db.apply("start_positive", 1_000, 100, true, None, None)
+            .unwrap();
+        drop(db); // Simulate a new-build crash with an added balance open.
+        let old = Connection::open(&path).unwrap();
+        old.execute_batch(
+            "INSERT INTO counter_run
+                (direction, started_at_utc_ms, reset_epoch) VALUES (1, 2000, 0);
+            UPDATE counter_state SET running = 1, direction = 1,
+                active_run_id = last_insert_rowid(), revision = revision + 1 WHERE id = 1;",
+        )
+        .unwrap(); // Older build started Default before another unclean exit.
+        drop(old);
+        let reopened = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let collection = reopened.collection(10_000, 100).unwrap();
+        assert_eq!(collection.selected_id, added_id);
+        assert!(collection
+            .profiles
+            .iter()
+            .all(|profile| !profile.session.running));
+        assert_eq!(collection.profiles[0].session.value_ms, 0);
+        assert_eq!(collection.profiles[1].session.value_ms, 0);
+        assert_eq!(
+            reopened.history(10).unwrap()[0].close_reason.as_deref(),
+            Some("unclean_restart")
+        );
+        drop(reopened);
         std::fs::remove_file(path).unwrap();
     }
 }

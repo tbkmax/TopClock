@@ -43,6 +43,7 @@ pub fn run() {
             addons::runtime::progress_timer_action,
             addons::runtime::progress_timer_set_preset,
             addons::counter::counter_action,
+            addons::counter::counter_manage,
             addons::counter::get_counter_state,
             addons::counter::get_counter_history,
             addons::todo::get_todos,

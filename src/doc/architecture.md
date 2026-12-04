@@ -1,5 +1,7 @@
 # Frontend architecture
 
+The one Counter add-on now holds named balances in native storage. [The add-on host](../addons/doc/architecture.md) projects the selected balance into the numeric clock display; [Settings](../settings/doc/architecture.md) shows the balance selector and names. The shared Counter format still comes from the add-on option and scales with large hour or day counts.
+
 The Settings rail's clock boundary now shows current time using the shared formatter and the Settings ticker. The rail has no empty-side cards or visible placement headings; its translated clock label and time remain available to screen readers. This clock-only display remains inside the existing drag target, separate from the removed full Add-ons preview. See the [Settings architecture](../settings/doc/architecture.md) for its presentation rules.
 
 The Settings sidebar reuses the page's [fit-text directive](../settings/fit-text.js) for translated tab names. [settings.html](../../settings.html) keeps the existing buttons and tab IDs while placing each label in its own translated span; [settings-workspace.css](../settings/settings-workspace.css) reserves width for the surrounding icon, badge, and arrow. Full names remain in translated button titles at the readable font-size floor.

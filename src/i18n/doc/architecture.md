@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) supplies Counter balance labels, default and numbered fallback names, Delete confirmation, and selected-balance Reset warning in English, Simplified Chinese, Traditional Chinese, and Japanese. Names entered by the user are stored unchanged; only fallback names are translated.
+
 [messages.js](../messages.js) now includes Todo editor, recurrence, due-range, archive, undo, delete confirmation, overflow count, due-state, and modifier-only labels in English, Simplified Chinese, Traditional Chinese, and Japanese. The focused Todo editor uses the same language resolver as the other bundled pages and updates after settings changes.
 
 The Clock tab's Time, Appearance, and Visibility group headings, the Shortcuts tab's Interaction and System shortcuts headings, and the Clock visibility controls have stable keys in [messages.js](../messages.js) for all four bundled languages. The old Timer enablement prompt has no key because absent Timer actions are filtered before rendering. Shortcut visibility is language-independent; see the [Settings architecture](../../settings/doc/architecture.md).
@@ -10,6 +12,6 @@ This folder owns bundled frontend text for the clock, Settings, menu, palette, a
 
 The translations are local bundle data and require no network access. `ClockSettings.language` is persisted by Rust; system locale is read at startup and is not saved. Unknown locale preferences and missing translations fall back to English where a row exists; an unknown key returns the key itself. The [Settings page](../../settings/doc/architecture.md) previews a language change before its normal save. All four locale variants share one key and variable contract, checked by [frontend tests](../../frontend.test.js).
 
-The `addons.counterResetWarning` row tells users in all four explicit languages that confirmed Reset clears the balance and Counter history. The confirmation modal belongs to [Settings](../../settings/doc/architecture.md); this folder supplies only its text.
+The `addons.counterResetWarning` row tells users in all four explicit languages that confirmed Reset clears the named selected balance and its history. The confirmation modal belongs to [Settings](../../settings/doc/architecture.md); this folder supplies only its text.
 
 `addons.counterFormat`, `addons.counterFormatHours`, and `addons.counterFormatDays` label the Counter's two manual display formats in all four languages. [Counter's view](../../addons/views/counter.html) binds these keys; the persisted `hms` and `dhm` values are language-independent.

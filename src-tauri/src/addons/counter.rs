@@ -1,5 +1,5 @@
 use crate::{
-    addons::counter_db::{epoch_ms, tick_ms, CounterRun},
+    addons::counter_db::{epoch_ms, tick_ms, CounterCollection, CounterRun},
     state::ClockState,
 };
 use serde::{Deserialize, Serialize};
@@ -35,12 +35,12 @@ pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
 #[tauri::command]
 pub(crate) fn get_counter_state(
     state: tauri::State<'_, Arc<ClockState>>,
-) -> Result<CounterSession, String> {
+) -> Result<CounterCollection, String> {
     state
         .counter_db
         .lock()
         .unwrap()
-        .snapshot(epoch_ms(), tick_ms())
+        .collection(epoch_ms(), tick_ms())
 }
 
 #[tauri::command]
@@ -57,7 +57,8 @@ pub(crate) fn counter_action(
     action: String,
     confirmed_reset: bool,
     action_id: Option<String>,
-) -> Result<CounterSession, String> {
+    expected_selected_id: Option<String>,
+) -> Result<CounterCollection, String> {
     let state = app.state::<Arc<ClockState>>();
     let config = state.config.lock().unwrap();
     if !config
@@ -68,13 +69,49 @@ pub(crate) fn counter_action(
     {
         return Err("Counter add-on is not enabled".into());
     }
-    let snapshot = state.counter_db.lock().unwrap().apply(
+    let mut db = state.counter_db.lock().unwrap();
+    if expected_selected_id.as_deref().is_some_and(|id| {
+        db.collection(epoch_ms(), tick_ms())
+            .map(|s| s.selected_id != id)
+            .unwrap_or(true)
+    }) {
+        return Err("Selected Counter changed; try again".into());
+    }
+    db.apply(
         &action,
         epoch_ms(),
         tick_ms(),
         confirmed_reset,
         None,
         action_id.as_deref(),
+    )?;
+    let snapshot = db.collection(epoch_ms(), tick_ms())?;
+    drop(db);
+    drop(config);
+    let _ = app.emit("counter-state-changed", &snapshot);
+    Ok(snapshot)
+}
+
+#[tauri::command]
+pub(crate) fn counter_manage(
+    app: tauri::AppHandle,
+    operation: String,
+    id: Option<String>,
+    name: Option<String>,
+    confirmed_delete: bool,
+) -> Result<CounterCollection, String> {
+    let state = app.state::<Arc<ClockState>>();
+    let config = state.config.lock().unwrap();
+    if !config.settings.addons.iter().any(|a| a.kind == "counter") {
+        return Err("Counter add-on is not configured".into());
+    }
+    let snapshot = state.counter_db.lock().unwrap().manage(
+        &operation,
+        id.as_deref(),
+        name.as_deref(),
+        confirmed_delete,
+        epoch_ms(),
+        tick_ms(),
     )?;
     drop(config);
     let _ = app.emit("counter-state-changed", &snapshot);

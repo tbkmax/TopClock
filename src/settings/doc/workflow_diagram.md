@@ -1,5 +1,7 @@
 # Settings workflows
 
+In the Counter inspector, selecting or adding a balance stops the running one through native `counter_manage`, then updates the clock through `counter-state-changed`. Editing a name saves on change. Delete asks for confirmation and cannot target Default. Reset's confirmation names the selected balance and supplies its captured ID to `counter_action`; a changed selection rejects the request. Failed settings-save recovery reads the full Counter collection before restoring the visible settings draft.
+
 The sidebar tab labels use the same fitting directive as Add-ons names. Static translation updates each label span and tab title through [i18n](../../i18n/doc/workflow_diagram.md); the label mutation triggers width measurement. Resizing the Settings window also refits the labels. Keyboard tab navigation still uses the same button and panel IDs.
 
 The rail label fitter observes each label's text and parent width. A language change updates Alpine's text binding, which triggers remeasurement; a resized rail or font load does the same. It restores the preferred font size when the full name fits and otherwise decreases size to its floor, leaving the full name in the button or heading tooltip. Moving Split into the Shared size row changes neither the pair toggle nor split commands.
@@ -73,4 +75,4 @@ The save queue and revision check prevent an older failed write from replacing a
 
 In the Add-ons rail, a member switch saves its own enabled flag through this sequence. The Combined control shows on when either member is enabled; clicking it sets both flags off, and clicking it again sets both on. The desktop clock filters disabled members, then [layout.js](../../addons/layout.js) keeps the pair scale on the lone visible member. The group control has no separate saved field or previous-mix memory.
 
-Counter Reset uses a separate modal: Cancel closes it without a command; Confirm sends `counter_action(reset, confirmedReset)` through the add-on host. Its localized warning describes deletion of all Counter history, and Rust remains authoritative for the transaction. The [native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md) describes the database deletion.
+Counter Reset uses a separate modal: Cancel closes it without a command; Confirm sends `counter_action(reset, confirmedReset, expectedSelectedId)` through the add-on host. Its localized warning names the selected balance whose history will be deleted. Rust remains authoritative for the transaction. The [native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md) describes the database deletion.

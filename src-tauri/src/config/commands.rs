@@ -128,7 +128,7 @@ fn save_settings_change(
         }
         if should_stop_counter {
             counter_db.committed(None, now_tick);
-            counter_snapshot = Some(counter_db.snapshot(now_epoch, now_tick)?);
+            counter_snapshot = Some(counter_db.collection(now_epoch, now_tick)?);
         } else {
             counter_snapshot = None;
         }

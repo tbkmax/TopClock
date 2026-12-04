@@ -1,5 +1,9 @@
 # Configuration changelog
 
+### 2026-12-03 - Broadcast Counter collection after disable
+
+- The settings save path now emits the complete Counter collection after stopping the selected balance on disable, matching the updated Counter command and event contract.
+
 ### Changed
 
 #### 2026-11-19 - Save Clock visibility preferences

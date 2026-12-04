@@ -1,5 +1,7 @@
 # Frontend backlog
 
+Live-check named Counter selection across Settings, clock, and menu, including switching while running, a selected-only Reset, and 100/1,000-hour display growth in both formats. See the [Settings backlog](../settings/doc/backlog.md) for inspector layout checks.
+
 Live WebView2 acceptance should confirm all translated Settings sidebar names stay on one line at default and narrow widths, including the General update badge. See the [Settings backlog](../settings/doc/backlog.md).
 
 Live WebView2 acceptance should confirm Add-ons rail names remain on one line in all supported languages and after resizing, with Split and Shared size still reachable. The [Settings backlog](../settings/doc/backlog.md#wide-workspace-live-acceptance) owns the focused checklist.

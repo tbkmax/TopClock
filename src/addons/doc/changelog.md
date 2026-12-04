@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-03 - Project selected Counter balance
+
+- Added a collection snapshot and management call to the shared add-on host. Clock display still receives one numeric session; Settings receives all names and the selected ID. Count actions include the selected ID to reject stale requests.
+
 ### 2026-12-03 - Save Counter format per instance
 
 - The Counter definition now edits a manual hours or days format through the existing add-on option path. An older instance without the option uses hours; action routing and session state are unchanged.

@@ -1,5 +1,7 @@
 # Bundled view composition
 
+The Counter fragment selects a stored balance, edits its name on change, adds a new selected balance, and confirms deletion of a nondefault balance. Settings invokes `counter_manage` for each operation and refreshes the collection from the native event. The shared format control continues saving through the ordinary settings route. Reset remains a separate confirmation for the selected balance.
+
 Alpine inserts each rail member fragment and binds its localized name as text. The Settings fit-text directive measures that span after insertion and on later translation or rail-width changes. Clicking the surrounding button still selects the same add-on ID.
 
 Vite also inserts `clock-todo.html` into the dedicated panel page. Alpine renders the task snapshot while the native panel is hidden; a size report and clock slot anchor precede the show event. The reveal transition affects paint only, so it cannot change clock geometry.

@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Check Counter balance controls and both confirmations with long custom names in all four languages. Confirm numbering changes language while saved custom names do not.
+
 Check the Counter format select and both choices in all four languages at the fixed Settings size. Confirm the selected format remains readable after switching languages and restarting; the [frontend Counter checklist](../../doc/backlog.md#counter-live-windows-acceptance) covers clock text and persistence.
 
 ## Todo live acceptance

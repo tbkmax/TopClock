@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-03 - Store named Counter balances with v2 Default compatibility
+
+- Kept the original v2 Counter tables as Default and added separate state, run, event, and selection tables for user-created balances. Added add/select/rename/delete management, serial run enforcement, selected-only Reset, and collection events. The immediately previous v2 build can still open Default and its changes remain visible in the new build.
+
 ### 2026-12-03 - Validate Counter format option
 
 - Counter instances now accept `hms` and `dhm` as a single optional format field. New and older empty options use hours and need no migration; invalid values are rejected without changing the database balance. An older build may reject a saved days choice on downgrade and remove configured add-ons if it then saves settings.

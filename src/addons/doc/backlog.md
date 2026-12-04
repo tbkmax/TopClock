@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+Live-check cross-window Counter collection events when Settings switches balances while the clock menu is open. Confirm the clock keeps the selected numeric value and the menu starts only the current selection.
+
 The [view backlog](../views/doc/backlog.md) tracks live checking of fitted names in all supported languages and the narrow Settings layout.
 
 The selected-inspector and rail drag acceptance is tracked in the [Settings backlog](../../settings/doc/backlog.md#wide-workspace-live-acceptance). It includes pair movement, clock-edge highlighting and placement, member selection, Add and Remove, icon rendering, and a narrow monitor-fitted window.

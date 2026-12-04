@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-03 - Manage Counter balances in the inspector
+
+- Added selection, rename, Add, and confirmed Delete controls to the Counter fragment. The format selector applies to all balances and Reset still has its own confirmation.
+
 ### 2026-12-03 - Add Counter format control
 
 - The selected Counter inspector now offers hours/minutes/seconds or days/hours/minutes. Choosing a format changes the clock text without resetting the balance; Reset keeps its confirmation.

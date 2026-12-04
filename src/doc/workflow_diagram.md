@@ -1,5 +1,7 @@
 # Frontend workflows
 
+Settings manages Counter balances through the add-on host. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
+
 When the Settings language or sidebar width changes, the existing text fitter remeasures the four tab labels. It affects only font size; selecting a tab still follows the [Settings tab workflow](../settings/doc/workflow_diagram.md).
 
 When the Add-ons rail width, font, or language changes, the Settings label fitter measures the Combined and member names again. A name that fits returns to its preferred size; a longer name shrinks to a readable floor and keeps its full tooltip. Pair and member actions continue through their existing handlers.

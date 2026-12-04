@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-03 - Select named Counter balances
+
+- Settings can manage named balances inside the single Counter add-on. Clock display remains numeric and uses one shared manual format. Native collection events keep WebViews on the selected balance.
+
 ### 2026-12-03 - Select Counter display format
 
 - Counter now keeps hours/minutes/seconds by default at every duration, including 100 and 1,000 hours. Its Add-ons inspector can instead show days/hours/minutes. New and older empty Counter options use the hours default; balance and history are unchanged. The existing clock window resize accommodates wider values. Downgrading after selecting days can make an older build reject the Counter option and remove configured add-ons if it saves settings.

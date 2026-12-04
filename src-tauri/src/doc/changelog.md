@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-03 - Register staged Counter balance management
+
+- Registered `counter_manage` and changed Counter state and action payloads to the balance collection while retaining the existing command and event names. The v2 database tables remain Default so an older build can still start during the compatibility stage.
+
 ### 2026-12-03 - Accept a saved Counter format
 
 - Native settings validation accepts the Counter's optional manual display format while keeping older empty options valid. The Counter session and action event are unchanged.

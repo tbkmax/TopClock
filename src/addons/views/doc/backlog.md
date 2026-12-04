@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+Check the Counter balance selector, name input, Add/Delete controls, and Reset dialog at minimum Settings size with long names and all four languages. Confirm Default's Delete button is disabled and the clock never shows a balance name.
+
 Check one-line rail member names after switching languages and resizing Settings. Confirm the full-name tooltip and accessible button name remain available if a future translation reaches the font-size floor; see the [Settings live acceptance](../../../settings/doc/backlog.md#wide-workspace-live-acceptance).
 
 ## Side panel visual acceptance

@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-03 - Manage named Counter balances
+
+- Added selected-balance naming and add/select/delete actions to the Counter inspector. Reset now targets the balance selected when confirmation opened. Settings recovery reads the collection payload.
+
 ### 2026-12-01 - Show a live clock in the Add-ons rail
 
 - Replaced the Add-ons rail's word-only clock divider and above/below headings with a clock showing current time. Empty placement cards were removed after review; the clock edge highlights the chosen side during drag, and its accessible name includes the time. The desktop clock and saved settings are unchanged. No operator action is required.
