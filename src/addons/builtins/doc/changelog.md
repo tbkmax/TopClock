@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-12-04 - Register Counter format under Appearance
+
+- Counter's optional Appearance fragment now contains Display format and Direction glow; the definition no longer declares a Settings fragment. Saved format and glow fields are unchanged.
+
 ### 2026-12-04 - Move Counter glow out of Details
 
 - Counter now registers an Appearance fragment and has no Details action. Its saved glow intensity and default remain unchanged.

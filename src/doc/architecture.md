@@ -1,6 +1,6 @@
 # Frontend architecture
 
-The selected Counter inspector now shows Direction glow directly in its Appearance card through an optional build-time appearance fragment. Counter has no Details modal; its app-wide intensity field, shared format option, and native action contract remain unchanged. Other add-ons can opt into the same appearance slot without adding kind-specific controls to the shared inspector.
+The selected Counter inspector shows Display format and Direction glow in its bottom Appearance card through an optional build-time fragment. Counter has no Details modal or Settings fragment; its app-wide intensity field, shared format option, and native action contract remain unchanged. Other add-ons can opt into the same appearance slot without adding kind-specific controls to the shared inspector. The Appearance card is last for every add-on.
 
 The one Counter add-on holds named balances in native storage. [The add-on host](../addons/doc/architecture.md) projects the selected balance into the numeric clock display; [Settings](../settings/doc/architecture.md) shows all balances in a separate table card. Todo tasks likewise occupy their own card, using the same optional management view slot. The shared Counter format still comes from the add-on option and scales with large hour or day counts.
 

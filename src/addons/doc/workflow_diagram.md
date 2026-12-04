@@ -1,6 +1,6 @@
 # Frontend add-on host workflows
 
-For a selected Counter, the fragment composer inserts the optional Appearance view into the shared card. Moving Direction glow uses the existing `setCounterHaloIntensity` Settings save path; the registry no longer advertises Counter Details in the catalog or inspector. Timer and Progress Details still use the unchanged modal route.
+For a selected Counter, the fragment composer inserts the optional Appearance view into the bottom card and skips the absent Settings fragment. Display format still uses `editAddonOption`; Direction glow still uses `setCounterHaloIntensity`. The Controls card obtains count actions from the shared host and Reset from Settings. Timer and Progress Details still use the unchanged modal route.
 
 On `get_counter_state` or `counter-state-changed`, the host stores the collection and derives the selected numeric session. Count actions send the expected selected ID; native rejects a stale target. A management result updates the same store, while a newer broadcast takes precedence over an older response. Settings uses the collection for the keyed Balances table, including selection and naming. The clock formatter and menu keep consuming the selected session. The optional registry management view is composed at build time into a separate inspector card; Todo's Tasks card continues to use its existing store and editor.
 

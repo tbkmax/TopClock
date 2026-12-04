@@ -123,21 +123,13 @@
                             <template x-for="addon in selectedAddon() ? [selectedAddon()] : []" :key="addon.id">
                                 <div class="addon-inspector-content" :id="`addon-details-${addon.id}`" x-show="!catalogOpen">
                                     <div class="addon-inspector-heading"><div><div class="section-kicker" x-text="t('addons.yours')"></div><h1 x-text="localizedAddonName(addon)"></h1></div></div>
-                                    <section class="addon-inspector-block addon-inspector-appearance" :aria-labelledby="`addon-appearance-${addon.id}`">
-                                        <h2 :id="`addon-appearance-${addon.id}`" x-text="t('clock.groupAppearance')"></h2>
-                                        <div class="addon-instance-controls addon-inspector-common">
-                                            <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
-                                            <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
-                                            <!-- addon-view:appearance-types -->
-                                        </div>
-                                    </section>
                                     <template x-if="addonHasManagement(addon.kind)">
                                         <section class="addon-inspector-block addon-inspector-management" :aria-labelledby="`addon-management-${addon.id}`">
                                             <h2 :id="`addon-management-${addon.id}`" x-text="t(addonManagementTitleKey(addon.kind))"></h2>
                                             <div class="addon-management-specific"><!-- addon-view:management-types --></div>
                                         </section>
                                     </template>
-                                    <section class="addon-inspector-block addon-inspector-options" :aria-labelledby="`addon-settings-${addon.id}`">
+                                    <section class="addon-inspector-block addon-inspector-options" :class="{ 'counter-controls-card': addon.kind === 'counter' }" :aria-labelledby="`addon-settings-${addon.id}`">
                                         <h2 :id="`addon-settings-${addon.id}`" x-text="t(addon.kind === 'counter' ? 'addons.counterControls' : 'app.settings')"></h2>
                                         <div class="addon-inspector-specific"><!-- addon-view:settings-types --></div>
                                         <div class="addon-instance-actions" :class="{ 'counter-action-row': addon.kind === 'counter' }" x-show="addonActions(addon).length || addonHasDetails(addon.kind)" x-cloak>
@@ -146,6 +138,14 @@
                                                 <button type="button" class="action-button" x-show="addonHasDetails(addon.kind)" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
                                                 <template x-if="addon.kind === 'counter'"><button type="button" class="action-button counter-reset-action" :disabled="!addon.enabled" @click="requestCounterReset()" x-text="t('addons.reset')"></button></template>
                                             </span>
+                                        </div>
+                                    </section>
+                                    <section class="addon-inspector-block addon-inspector-appearance" :aria-labelledby="`addon-appearance-${addon.id}`">
+                                        <h2 :id="`addon-appearance-${addon.id}`" x-text="t('clock.groupAppearance')"></h2>
+                                        <div class="addon-instance-controls addon-inspector-common">
+                                            <label class="addon-option-switch addon-modifier-toggle"><input class="visually-hidden" type="checkbox" :checked="addon.modifier_only === true" @change="addon.modifier_only = $event.target.checked; save()"><span class="switch" :class="{ on: addon.modifier_only === true }" aria-hidden="true"><span></span></span><span x-text="t('addons.modifierOnly')"></span></label>
+                                            <label><span x-text="t('addons.textSize')"></span> <span x-text="`${addon.size_percent}%`"></span><input class="size-range" type="range" min="10" max="100" step="5" x-model.number="addon.size_percent" :style="rangeStyle(addon.size_percent, 10, 100)" @input="save()" :aria-label="t('addons.textSizeFor', { name: localizedAddonName(addon) })"></label>
+                                            <!-- addon-view:appearance-types -->
                                         </div>
                                     </section>
                                 </div>

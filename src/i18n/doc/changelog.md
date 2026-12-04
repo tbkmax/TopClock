@@ -1,5 +1,13 @@
 # Frontend localization changelog
 
+### 2026-12-04 - Keep Counter format labels in Appearance
+
+- Display format and its two translated choices moved to Counter Appearance. Translation keys and saved format values did not change.
+
+### 2026-12-04 - Keep Counter Add text accessible
+
+- The Add counting balance translation now labels the icon-only + button for assistive technology and tooltips; the visible button shows only +.
+
 ### 2026-12-04 - Keep Counter removal text accessible
 
 - Removed the unused visible Delete label after the table switched to ×. Target-specific accessible labels and confirmation translations remain.

@@ -1,6 +1,6 @@
 # Built-in definition workflow
 
-Counter's appearance view key includes its slider in the shared Settings Appearance card at build time. The same Settings method saves `counter_halo_intensity_percent`; no Counter Details modal is registered. Timer and Progress retain their Details fragments.
+Counter's appearance view key includes Display format and Direction glow in the bottom shared Appearance card at build time. Its omitted Settings view leaves the Controls card to render only actions. Format still saves through `editAddonOption`, and glow still saves `counter_halo_intensity_percent`; no Counter Details modal is registered. Timer and Progress retain their Details fragments.
 
 Counter and Todo definitions register a management view and heading key. Vite's [fragment composer](../../build-fragments.js) includes those local fragments in the optional Settings content card; the page invokes existing Counter host and Todo store methods from the rendered controls. No additional native action or saved option is introduced.
 

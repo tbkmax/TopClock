@@ -1,6 +1,6 @@
 <template x-if="addon.kind === 'counter'"><div class="counter-balances" x-init="cancelCounterRename()">
     <div class="counter-balances-toolbar">
-        <button type="button" class="action-button primary-action" :disabled="counterManagePending || counterEditingId !== null" @click="manageCounter('add')"><span class="counter-add-icon" aria-hidden="true">+</span><span x-text="t('addons.counterAdd')"></span></button>
+        <button type="button" class="action-button primary-action counter-add-button" :disabled="counterManagePending || counterEditingId !== null" :aria-label="t('addons.counterAdd')" :title="t('addons.counterAdd')" @click="manageCounter('add')"><span class="counter-add-icon" aria-hidden="true">+</span></button>
     </div>
     <div class="counter-balances-frame">
         <table class="counter-balances-table">

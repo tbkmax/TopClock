@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+Confirm the built Counter inspector has no empty Settings fragment, keeps its Controls actions, and shows Display format in Appearance. Recheck other add-ons' registered Settings fields after the optional-view change.
+
 Live-check the optional Counter Appearance fragment after selecting different add-ons, including a paired Counter. Confirm the catalog has no Counter Details button while Timer and Progress Details remain available.
 
 Live-check the optional Balances and Tasks cards in the Windows Settings WebView, including add-on switching, Counter event updates, and Todo archive refresh. The [Settings acceptance item](../../settings/doc/backlog.md#add-on-content-cards-live-acceptance) owns the full checklist.

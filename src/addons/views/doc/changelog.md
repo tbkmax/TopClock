@@ -1,5 +1,13 @@
 # Bundled view changelog
 
+### 2026-12-04 - Move Counter format into Appearance
+
+- Display format now appears beside Direction glow in Counter Appearance. The empty Counter Settings fragment was removed; its saved option and action behavior are unchanged.
+
+### 2026-12-04 - Show only the plus for Counter Add
+
+- Removed the visible Add counting balance text from the toolbar button. The translated action name remains in its accessible label and tooltip.
+
 ### 2026-12-04 - Align Counter table controls with Add-ons
 
 - Added a plus glyph to Add counting balance, changed the row Delete control to the Add-ons × style, and kept the pencil beside its balance name. Delete confirmation and accessible target names remain in place.

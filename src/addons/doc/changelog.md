@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-04 - Allow an add-on without a Settings fragment
+
+- The fragment registry now permits an omitted Settings view. Counter uses its Appearance view for Display format and Direction glow while the shared Controls card retains its actions; other add-ons keep their registered Settings views.
+
 ### 2026-12-04 - Bundle optional Appearance controls
 
 - Added an optional appearance fragment slot. Counter uses it for Direction glow and no longer advertises a Details modal; Timer and Progress keep theirs. Settings persistence and action routing are unchanged.

@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-04 - Place add-on Appearance last
+
+- Appearance now follows management and Settings for every selected add-on. Counter's Display format moved beside Direction glow in Appearance, with its Controls actions unchanged.
+
 ### 2026-12-04 - Show Counter glow in Appearance
 
 - Moved the existing Direction glow slider into the selected Counter's Appearance card and removed Counter Details from the inspector and catalog. The saved setting and clock effect are unchanged.

@@ -1,6 +1,8 @@
 # Frontend localization backlog
 
-Check that Add retains its translated label beside the plus and every Counter × announces the right balance name in all four languages.
+Check Counter Display format and Direction glow labels together in the bottom Appearance card in all four languages, including the minimum Settings width.
+
+Check that the Counter + retains its translated accessible name and tooltip, and every Counter × announces the right balance name in all four languages.
 
 Check the Direction glow label and percentage in Counter Appearance in all four languages at narrow Settings widths.
 

@@ -1,5 +1,7 @@
 # Frontend backlog
 
+Live-check that every add-on inspector ends with Appearance and that Counter Display format and Direction glow appear there, while the Controls card retains its actions. Confirm format persists and the clock updates across windows.
+
 Live-check the Counter Balances table and Todo Tasks card in Settings, including selection while running, selected-only Reset, task archive actions, and 100/1,000-hour display growth in both formats. See the [Settings backlog](../settings/doc/backlog.md#add-on-content-cards-live-acceptance) for inspector layout and keyboard checks.
 
 Live WebView2 acceptance should confirm all translated Settings sidebar names stay on one line at default and narrow widths, including the General update badge. See the [Settings backlog](../settings/doc/backlog.md).

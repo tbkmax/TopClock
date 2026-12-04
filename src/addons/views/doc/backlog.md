@@ -1,5 +1,9 @@
 # Bundled view backlog
 
+Live-check Counter's Display format and Direction glow together in the bottom Appearance card, including both format choices, 0/50/100% glow, and keyboard access at the minimum Settings width. Confirm Controls still contains Count up/down, Stop, and Reset.
+
+Check the square Counter + button with pointer, keyboard, tooltip, and screen reader in all four languages at the minimum Settings width.
+
 Live-check the Counter table's plus button, adjacent pencil, and × controls with short and long names in all four languages. Confirm Default's × is disabled, nondefault × opens the named confirmation, and keyboard focus shows the same removal treatment as the Add-ons rail.
 
 At minimum Settings width, verify Add stays above the Counter table and its name, Select, and Delete controls remain clear without the removed hint.

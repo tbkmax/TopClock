@@ -1,14 +1,14 @@
 # Settings workflows
 
-Counter's plus-labeled Add button and row × use the existing add and confirmed delete paths. The × shares hover and focus styling with the Add-ons rail, while a disabled Default × stays subdued. Clicking the name or nearby pencil still starts inline editing.
+Counter's icon-only + button and row × use the existing add and confirmed delete paths. The + retains the translated action name for accessibility and hover. The × shares hover and focus styling with the Add-ons rail, while a disabled Default × stays subdued. Clicking the name or nearby pencil still starts inline editing.
 
 The Counter Balances card presents Add above the table without a helper paragraph. Add, Select, and inline name editing follow their existing native and focus paths.
 
-The Counter controls card saves Display format through its existing option route. The Count up, Count down, and Stop buttons use the shared action loop, while Reset opens the selected-balance confirmation. The Appearance card now renders Counter's Direction glow slider directly; it still uses the app-wide Settings save method. The explanatory hint and Counter Details modal are absent.
+The Counter Controls card contains Count up, Count down, and Stop through the shared action loop, while Reset opens the selected-balance confirmation. Display format now appears in the bottom Appearance card with Direction glow. Format still saves through the instance option route, and glow still uses the app-wide Settings save method. The explanatory hint and Counter Details modal are absent.
 
 In the Counter Balances card, selecting or adding a row stops the running one through native `counter_manage`, then updates the clock through `counter-state-changed`. Clicking a name opens an inline draft; Save or Enter sends a rename, while Cancel or Escape discards it. Other balance actions wait until that editor closes. Delete asks for confirmation and cannot target Default. Reset remains in Settings: its confirmation names the selected balance and supplies its captured ID to `counter_action`; a changed selection rejects the request. Failed settings-save recovery reads the full Counter collection before restoring the visible settings draft. The selected running row ticks from the host's monotonic session anchor; the table shows an explicit sign while the clock keeps its numeric display treatment.
 
-The inspector checks the selected definition for an optional management view and places its bundled fragment between Appearance and Settings. Counter's balance actions use the existing host; Todo's new Tasks card uses the existing Todo store and editor. Definitions without that view keep their two shared cards. Only the card selection and DOM position changed.
+The inspector checks the selected definition for an optional management view and places its bundled fragment above Settings. Appearance follows Settings for every selected add-on. Counter's balance actions use the existing host; Todo's Tasks card uses the existing Todo store and editor. Definitions without a management view keep their two shared cards. Only the card selection and DOM position changed.
 
 The Counter table uses fixed percentage columns without horizontal scrolling. Header, name, balance, status, and action labels use the existing measured text fitter when their cell narrows; full values remain in tooltips or accessible labels. The inline name input keeps its normal size and accepts the full saved name. No table width or font size is persisted.
 

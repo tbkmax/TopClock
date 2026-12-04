@@ -1,6 +1,6 @@
 # Frontend workflows
 
-Selecting Counter composes its Direction glow control into Appearance. The slider uses the existing Settings save queue and broadcasts the same draft to clock views; selecting another add-on removes the Counter-specific control from view. Counter no longer opens a Details modal.
+Selecting Counter composes Display format and Direction glow into the bottom Appearance card. Format uses the existing instance option save path; glow uses the Settings save queue and broadcasts the same draft to clock views. Selecting another add-on removes those Counter-specific controls from view. Counter no longer opens a Details modal.
 
 Settings manages Counter balances through the add-on host in a separate Balances table card. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. Todo's separate Tasks card uses its existing store and editor. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
 

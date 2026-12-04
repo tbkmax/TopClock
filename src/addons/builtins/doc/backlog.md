@@ -1,5 +1,7 @@
 # Built-in definitions backlog
 
+Check Counter's two format choices and Direction glow in Appearance after restart; verify the Controls actions remain available with no Counter Settings fragment.
+
 Confirm a selected Counter shows Direction glow in Appearance at 0%, 50%, and 100%, while the Add catalog no longer offers Counter Details. Reopen Settings to verify persistence.
 
 Named Counter balances and their management view are implemented. Live selection, restart, and cross-window behavior remain in the [Settings acceptance item](../../../settings/doc/backlog.md#add-on-content-cards-live-acceptance) and [host backlog](../../doc/backlog.md).

@@ -1,6 +1,6 @@
 # Frontend localization workflow
 
-The Counter Add button still resolves its translated text beside a decorative plus. A row's × button resolves the target-specific Delete accessible label and confirmation text; no visible Delete text key is requested.
+The Counter + button resolves its translated action name for accessibility and tooltip display only. A row's × button resolves the target-specific Delete accessible label and confirmation text; neither icon button displays a translated text label.
 
 Counter Balances no longer requests a helper sentence. Add, column headings, and per-row accessible labels still resolve through their existing translation keys.
 
@@ -59,4 +59,4 @@ Only the language preference is durable. The DOM observer and original text node
 
 The Settings Counter Reset modal resolves `addons.counterResetWarning` through the same `translate` path before dispatching a confirmed native Reset. The text describes history deletion; translation itself never changes database state.
 
-The Counter format select resolves its label and both choices through `translate` in [counter.html](../../addons/views/counter.html). A language change updates those labels through Alpine; choosing a format saves `hms` or `dhm` through the existing add-on option route, without translating the stored value.
+The Counter format select resolves its label and both choices through `translate` in [counter-appearance.html](../../addons/views/counter-appearance.html). A language change updates those labels through Alpine; choosing a format saves `hms` or `dhm` through the existing add-on option route, without translating the stored value.

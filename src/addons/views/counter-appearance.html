@@ -1,4 +1,15 @@
 <template x-if="addon.kind === 'counter'">
+    <label class="counter-format-label">
+        <span x-text="t('addons.counterFormat')"></span>
+        <select class="select-control" :value="addon.options.format || 'hms'"
+            @change="editAddonOption(addon, 'format', $event.target.value)"
+            :aria-label="t('addons.counterFormat')">
+            <option value="hms" x-text="t('addons.counterFormatHours')"></option>
+            <option value="dhm" x-text="t('addons.counterFormatDays')"></option>
+        </select>
+    </label>
+</template>
+<template x-if="addon.kind === 'counter'">
     <label class="addon-counter-glow">
         <span x-text="`${t('addons.haloIntensity')} · ${counterHaloIntensity()}%`"></span>
         <input class="size-range" type="range" min="0" max="100" step="5"

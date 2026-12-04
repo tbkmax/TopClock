@@ -1,12 +1,16 @@
 # Settings page backlog
 
+Live-check the inspector card order for every add-on: management when present, Settings/Controls, then Appearance at the bottom. For Counter, confirm Display format and Direction glow fit in Appearance while Count up/down, Stop, and Reset remain in Controls. Test at the minimum Settings width and in all four languages.
+
+Check the Counter + button at the minimum Settings width: the icon should center in a 40px target and retain a translated tooltip, accessible name, and visible keyboard focus.
+
 Check short and long Counter names, plus Add, and row × controls at the minimum Settings width. Confirm the pencil follows the visible name, Default's × stays disabled, and the removal hover/focus state matches the rail.
 
 Check the Counter Balances card at the minimum Settings width: Add should remain visible above the table and row actions should fit without the removed hint.
 
 Live-check the Counter Appearance slider at the minimum Settings size and in all four languages, including keyboard changes, 0/50/100% values, persistence after reopening, and no Counter Details button in the inspector or catalog.
 
-Live-check Counter's Controls card at minimum Settings size and in all four languages: grouped actions and utilities must wrap without clipping, and the format selector and Reset dialog must remain keyboard accessible.
+Live-check Counter's Controls card at minimum Settings size and in all four languages: grouped actions and Reset must wrap without clipping. Display format in Appearance and the Reset dialog must remain keyboard accessible.
 
 ## Add-on content cards live acceptance
 

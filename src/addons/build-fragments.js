@@ -6,7 +6,7 @@ const viewRoot = realpathSync(resolve(import.meta.dirname, 'views'));
 const slots = new Set(['clock-row', 'settings-row', 'clock-types', 'settings-types', 'appearance-types', 'management-types', 'details-types']);
 const viewKeys = {
     clock: [...new Set(addonDefinitions.map((definition) => definition.viewKey).filter((key) => key !== 'shared'))],
-    settings: [...new Set(addonDefinitions.map((definition) => definition.settingsViewKey))],
+    settings: [...new Set(addonDefinitions.map((definition) => definition.settingsViewKey).filter(Boolean))],
     appearance: [...new Set(addonDefinitions.map((definition) => definition.appearanceViewKey).filter(Boolean))],
     management: [...new Set(addonDefinitions.map((definition) => definition.managementViewKey).filter(Boolean))],
     details: [...new Set(addonDefinitions.map((definition) => definition.detailsViewKey).filter(Boolean))],

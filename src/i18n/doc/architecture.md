@@ -1,6 +1,6 @@
 # Frontend localization architecture
 
-The Counter table's × removal control uses the translated target-specific accessible label and confirmation text. Its former visible Delete label is no longer bundled; the plus icon before Add is decorative and Add keeps its four-language label.
+The Counter table's × removal control uses the translated target-specific accessible label and confirmation text. Its former visible Delete label is no longer bundled. The + button has no visible text, but its accessible label and tooltip use the existing four-language Add counting balance translation.
 
 The removed Counter Balances helper paragraph has no translation key; the table and row action labels remain translated in all four languages.
 
@@ -22,4 +22,4 @@ The translations are local bundle data and require no network access. `ClockSett
 
 The `addons.counterResetWarning` row tells users in all four explicit languages that confirmed Reset clears the named selected balance and its history. The confirmation modal belongs to [Settings](../../settings/doc/architecture.md); this folder supplies only its text.
 
-`addons.counterFormat`, `addons.counterFormatHours`, and `addons.counterFormatDays` label the Counter's two manual display formats in all four languages. [Counter's view](../../addons/views/counter.html) binds these keys; the persisted `hms` and `dhm` values are language-independent.
+`addons.counterFormat`, `addons.counterFormatHours`, and `addons.counterFormatDays` label the Counter's two manual display formats in all four languages. [Counter Appearance](../../addons/views/counter-appearance.html) binds these keys; the persisted `hms` and `dhm` values are language-independent.

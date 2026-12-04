@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-12-04 - Put Appearance last for every add-on
+
+- The selected inspector now places Appearance below the management and Settings cards. Counter Display format moved beside Direction glow in Appearance; Counter Controls keeps its count and Reset buttons. Saved values and commands are unchanged.
+
+### 2026-12-04 - Reduce Counter Add to an icon
+
+- The Balances toolbar now shows only a square + control; its translated accessible name and tooltip retain the full action text.
+
 ### 2026-12-04 - Match Counter balance controls to the Add-ons rail
 
 - Styled Add counting balance with a plus, changed row Delete to the rail's × treatment, and placed the pencil immediately after each name. Confirmation and the edit workflow are unchanged.
