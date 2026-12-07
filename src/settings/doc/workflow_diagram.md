@@ -1,5 +1,9 @@
 # Settings workflows
 
+Changing Mouse palette key saves its shortcut setting. If `palette_enabled` is false, the Shortcuts row shows a translated off-state hint; the user enables the feature through General's existing switch. The titlebar's presentation comes from [the shared stylesheet](../../window-titlebar.css), while Settings still handles its window actions.
+
+Replay tutorial in General calls `saveController.flush()` and then `open_tutorial` only after that flush succeeds. The guide reads committed settings and follows subsequent `clock-settings-changed` events; it never advances on Settings' local draft preview. See [tutorial workflow](../../tutorial/doc/workflow_diagram.md).
+
 Changing Immediate, Brief hold, or Near clock updates `settings.shortcuts.interaction_activation_mode`, previews the draft, and uses the existing serialized `update_settings` save. The selector stays visible when Ctrl, Alt, or Shift is selected; its label and choices stand alone without explanatory text. The saved mode applies to whichever modifier is chosen. Failed saves follow the normal native readback and rollback. The editor-focus and proximity rules are handled by [native input](../../../src-tauri/src/input/doc/workflow_diagram.md), not by Settings key handlers.
 
 Counter's icon-only + button and row × use the existing add and confirmed delete paths. The + retains the translated action name for accessibility and hover. The × shares hover and focus styling with the Add-ons rail, while a disabled Default × stays subdued. Clicking the name or nearby pencil still starts inline editing.

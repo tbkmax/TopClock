@@ -4,6 +4,7 @@ import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { createAddonHost } from '../addons/host.js';
 import { localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
+import { reportTutorialAction } from '../tutorial/report.js';
 import { fitSectorLabel, pageNodes, paletteTree, PALETTE_RADII, ringAndIndex, sectorLabel, sectorPath } from './palette-model.js';
 import './palette.css';
 
@@ -196,6 +197,10 @@ Alpine.data('mousePalette', () => ({
                 } else {
                     await this.addonHost.dispatchMenuChoice(operation.instanceId, operation.choiceId);
                 }
+            }
+            if (operation.type === 'toggle' || (operation.type === 'action'
+                && this.settings?.addons?.some((addon) => addon.id === operation.instanceId && addon.kind === 'timer'))) {
+                reportTutorialAction('use-palette');
             }
         } catch (error) {
             this.error = String(error);

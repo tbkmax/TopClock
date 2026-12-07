@@ -19,7 +19,7 @@
         "height": 110,
         "resizable": false,
         "maximizable": false,
-        "decorations": false,
+          "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,
         "skipTaskbar": true,
@@ -56,6 +56,22 @@
         "maximizable": false,
         "decorations": false,
         "center": true,
+        "visible": false
+      },
+      {
+        "label": "tutorial",
+        "create": false,
+        "title": "TopClock Guide",
+        "url": "tutorial.html",
+        "width": 420,
+        "height": 390,
+        "minWidth": 360,
+        "minHeight": 350,
+        "resizable": false,
+        "maximizable": false,
+        "center": true,
+        "alwaysOnTop": true,
+          "decorations": false,
         "visible": false
       },
       {

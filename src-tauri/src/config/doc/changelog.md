@@ -1,5 +1,9 @@
 # Configuration changelog
 
+### 2026-12-07 - Save tutorial seen state and welcome language
+
+- Fresh configurations offer the guide once, while older files without the field remain uninterrupted. The welcome language saves through the normal validated settings path; no migration or operator action is required.
+
 ### 2026-12-07 - Save interaction activation mode
 
 - Added a validated `shortcuts.interaction_activation_mode` field for Ctrl, Alt, and Shift with an Immediate default and three choices. Prior `shift_activation_mode` files remain readable; a removed `near_hold` value loads as Near clock. The existing save and broadcast path is unchanged.

@@ -1,5 +1,13 @@
 # Frontend localization changelog
 
+### 2026-12-07 - Translate Mouse palette off state
+
+- Added the Shortcuts hint explaining that General must enable Mouse palette before its chosen key works.
+
+### 2026-12-07 - Translate tutorial replay control
+
+- General now labels the tutorial replay action in all four supported languages. The guide's own copy is maintained with the tutorial feature.
+
 ### 2026-12-07 - Translate interaction activation choices
 
 - Added the Interaction activation label and three short mode names in all supported languages. Brief hold has no visible duration, and the explanatory subtext is absent. Mode codes and timing remain language-independent.

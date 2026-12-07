@@ -33,6 +33,10 @@ fn default_display_visible() -> bool {
 pub(crate) struct PersistedConfig {
     #[serde(flatten)]
     pub(crate) settings: ClockSettings,
+    // Missing on older installations means they should not see first-run help.
+    // A fresh Default starts false and offers the tutorial.
+    #[serde(default = "default_tutorial_seen")]
+    pub(crate) tutorial_seen: bool,
     pub(crate) position: Option<ClockPosition>,
     #[serde(default)]
     pub(crate) displays: HashMap<String, DisplayPreference>,
@@ -42,6 +46,10 @@ pub(crate) struct PersistedConfig {
     pub(crate) progress_timer_sessions: HashMap<String, TimerSession>,
     #[serde(default, rename = "counter_session", skip_serializing)]
     pub(crate) legacy_counter_session: CounterSession,
+}
+
+fn default_tutorial_seen() -> bool {
+    true
 }
 
 fn default_auto_check_updates() -> bool {

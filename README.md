@@ -41,6 +41,8 @@ Prefer a portable copy? Download the ZIP from [GitHub Releases](https://github.c
 
 TopClock is a transparent desktop clock that stays above your windows without getting in the way. Clicks pass through it, and it fades as your pointer approaches. Hold <kbd>Ctrl</kbd> when you want to move or interact with it.
 
+On first launch, a guided tutorial walks through the controls. You can replay it from Settings → General.
+
 ## Key Features
 
 - 👻 **Ghost Click-Through** — Clicks pass to the window beneath the clock, so it stays out of your way.

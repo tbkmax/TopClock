@@ -1,5 +1,7 @@
 # Configuration backlog
 
+In a disposable profile, verify first-run Skip/Finish survives restart, an old file without `tutorial_seen` does not prompt, and a failed seen or language write leaves the guide visible with an error. See [tutorial native acceptance](../../tutorial/doc/backlog.md#first-run-and-replay-verification).
+
 Live-check that each interaction mode survives closing and reopening Settings and restarting TopClock for Ctrl, Alt, and Shift. Confirm a failed write restores the prior mode in Settings and the clock, an older file without the field opens with Immediate, and the prior Shift-specific field migrates without losing Near clock. Unit tests cover validation and deserialization; native persistence still needs a live pass.
 
 Live-check a Counter disable while a nondefault balance is running: the selected balance should stop, other balances should retain their values, and clock/Settings WebViews should receive the collection event after persistence.

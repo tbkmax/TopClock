@@ -70,6 +70,7 @@ fn settings_and_position_round_trip_together() {
     settings.number_animation = "slide".into();
     let config = PersistedConfig {
         settings,
+        tutorial_seen: true,
         position: Some(ClockPosition { x: -120, y: 240 }),
         displays: HashMap::new(),
         timer_session: TimerSession::default(),

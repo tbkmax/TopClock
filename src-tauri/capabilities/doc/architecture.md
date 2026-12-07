@@ -1,5 +1,9 @@
 # Capabilities architecture
 
+The tutorial capability now permits only `start-dragging` and `minimize` in addition to core access. Its close button invokes the guarded native finish command; the guide has no extra filesystem or geometry-write permission.
+
+[tutorial.json](../tutorial.json) gives the bundled guide core command and event access without the clock windows' geometry permissions in [default.json](../default.json). The guide's native commands verify caller labels; no filesystem or network permission was added.
+
 `addon-panel.json` grants dynamically created `addon-panel-*` WebViews core command and event access without the frontend window movement or size permissions in `default.json`. Native Rust owns panel size, position, visibility, and click-through. The panel page can only report its measured content through a native command that validates its own label.
 
 [default.json](../default.json) includes the new `todo-editor` WebView in the shared capability allowlist. It uses existing core event and window permissions to invoke Todo commands and receive the editor-open event; no broad filesystem or network permission was added.

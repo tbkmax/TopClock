@@ -52,7 +52,7 @@ fn settings_with_addon_enabled(
 
 // Both whole-settings edits and targeted menu switches share validation,
 // session reconciliation, durable rollback, and event publication.
-fn save_settings_change(
+pub(crate) fn save_settings_change(
     app: &tauri::AppHandle,
     state: &Arc<ClockState>,
     change: impl FnOnce(&ClockSettings) -> Result<ClockSettings, String>,

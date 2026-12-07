@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TopClock Guide</title>
+</head>
+<body>
+    <main class="tutorial" x-data="tutorialApp" x-cloak>
+        <header class="titlebar" @mousedown="startDrag($event)">
+            <div class="brand-mark" aria-hidden="true">:</div>
+            <div class="titlebar-name">TOPCLOCK <span x-text="t('guideBrand')"></span></div>
+            <div class="window-actions">
+                <button class="window-action" type="button" @mousedown.stop @click="minimize()" :title="t('minimize')" :aria-label="t('minimize')">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+                </button>
+                <button class="window-action close-action" type="button" @mousedown.stop @click="finish()" :title="t('closeGuide')" :aria-label="t('closeGuide')">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+                </button>
+            </div>
+        </header>
+        <section x-show="view === 'welcome'" class="tutorial-content">
+            <div class="tutorial-kicker" x-text="t('getStarted')"></div>
+            <h1 x-text="t('welcome')"></h1>
+            <p x-text="t('welcomeBody')"></p>
+            <label class="tutorial-language"><span x-text="t('language')"></span>
+                <select :value="settings?.language || 'system'" @change="changeLanguage($event.target.value)" :disabled="busy" :aria-label="t('language')">
+                    <template x-for="option in languageOptions" :key="option.value"><option :value="option.value" x-text="option.value === 'system' ? t('system') : option.name"></option></template>
+                </select>
+            </label>
+            <div class="tutorial-actions"><button type="button" class="secondary" @click="finish()" x-text="t('skip')"></button><button type="button" class="primary" @click="start()" x-text="t('start')"></button></div>
+        </section>
+        <section x-show="view === 'step'" class="tutorial-content">
+            <div class="tutorial-kicker" x-text="t('step', { number: index + 1, total: steps.length })"></div>
+            <div class="tutorial-progress" role="progressbar" :aria-valuenow="index + 1" :aria-valuemax="steps.length" aria-valuemin="1"><span :style="`width:${((index + 1) / steps.length) * 100}%`"></span></div>
+            <h1 aria-live="polite" x-text="t(`${step.id}.title`)"></h1>
+            <p x-text="t(`${step.id}.body`, { modifier: settings?.shortcuts?.interaction_modifier || 'Ctrl', paletteKey: settings?.shortcuts?.palette_key || 'Alt' })"></p>
+            <p class="tutorial-status" aria-live="polite" x-text="t(already ? 'already' : 'waiting')"></p>
+            <div class="tutorial-actions tutorial-step-actions"><button type="button" class="text-button" @click="back()" :disabled="index === 0 || busy" x-text="t('back')"></button><button type="button" class="secondary" @click="advance()" :disabled="busy" x-text="t('skipStep')"></button><button type="button" class="primary" x-show="already" @click="advance()" :disabled="busy" x-text="t('continue')"></button></div>
+            <button type="button" class="tutorial-end" @click="finish()" :disabled="busy" x-text="t('stop')"></button>
+        </section>
+        <section x-show="view === 'done'" class="tutorial-content">
+            <div class="tutorial-kicker">TOPCLOCK</div>
+            <h1 x-text="t('done')"></h1>
+            <p x-text="t('doneBody')"></p>
+            <p x-show="!settings?.palette_enabled" x-text="t('paletteOffAfterTour')"></p>
+            <div class="tutorial-actions"><button type="button" class="primary" @click="finish()" :disabled="busy" x-text="t('finish')"></button></div>
+        </section>
+        <p class="tutorial-error" role="alert" x-show="error" x-text="error"></p>
+    </main>
+    <script type="module" src="/src/tutorial/tutorial.js"></script>
+</body>
+</html>

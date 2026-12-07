@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) includes a translated off-state hint for the Settings Mouse palette key. Guide titlebar labels and its completion notice remain in the tutorial feature's [copy.js](../../tutorial/copy.js).
+
+General's Replay tutorial labels have four-language keys in [messages.js](../messages.js). The tutorial's longer step copy stays with the feature in [tutorial/copy.js](../../tutorial/copy.js), using the same saved/system language resolver. This keeps the guide's copy and steps together.
+
 The Interaction activation label and three concise option names have keys in [messages.js](../messages.js), with English, Simplified Chinese, Traditional Chinese, and Japanese text. They appear for Ctrl, Alt, and Shift without explanatory subtext or a duration in Brief hold. Saved mode codes stay language-independent; the Shortcuts page resolves visible labels through its existing `t()` binding.
 
 The Counter table's × removal control uses the translated target-specific accessible label and confirmation text. Its former visible Delete label is no longer bundled. The + button has no visible text, but its accessible label and tooltip use the existing four-language Add counting balance translation.

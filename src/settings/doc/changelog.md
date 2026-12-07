@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-12-07 - Clarify disabled palette and share titlebar style
+
+- Show an off-state hint beside Mouse palette key and import the shared titlebar stylesheet. Key selection and the separate General enable switch keep their existing save behavior.
+
+### 2026-12-07 - Replay the live tutorial from General
+
+- Added a translated Replay tutorial control. Pending Settings edits finish saving before the guide opens; failed saves keep the current Settings view and error path. No operator action is required.
+
 ### 2026-12-07 - Choose interaction activation in Shortcuts
 
 - Added three activation choices to the Interaction card for Ctrl, Alt, and Shift. Immediate is the default; Brief hold activates at once near the clock and after 250 ms elsewhere. The visible selector uses concise names without explanatory subtext or timing text. The choice saves through the existing Settings queue.

@@ -22,6 +22,7 @@ import { createSettingsTicker, createTickerMethods } from './settings-ticker.js'
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
+import '../window-titlebar.css';
 import './settings.css';
 import '../text-glow.css';
 import '../addons/builtins/progress.css';
@@ -514,6 +515,14 @@ Alpine.data('settingsApp', () => ({
         } catch (error) {
             this.error = this.t('error.openFolder', { error });
         }
+    },
+
+    async replayTutorial() {
+        try {
+            if (!await this.saveController.flush()) return;
+            await invoke('open_tutorial');
+            this.error = '';
+        } catch (error) { this.error = String(error); }
     },
 
     async resetClockPositions() {

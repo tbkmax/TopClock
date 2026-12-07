@@ -1,5 +1,7 @@
 # Rust application backlog
 
+The [native tutorial backlog](../tutorial/doc/backlog.md#first-run-and-replay-verification) tracks first-run, replay, focus, and persistence checks in a live Windows session.
+
 Live-check all interaction modes for Ctrl, Alt, and Shift, including clock/panel click-through, Todo editor and Settings typing, tray actions, and position restore after restart. Native policy and config unit tests cannot prove foreground focus and pointer transitions in a running WebView; see the [input acceptance](../input/doc/backlog.md#interaction-activation-live-acceptance).
 
 Verify `counter_manage` events reach all open WebViews during a live Windows run, including after a Settings save and a restart with a nondefault selection. See the [native add-on backlog](../addons/doc/backlog.md) for database acceptance.

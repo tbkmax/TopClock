@@ -1,5 +1,9 @@
 # Tauri package workflow
 
+When startup loads a fresh configuration, the hidden undecorated tutorial window is shown and focused. Its frontend handles titlebar dragging and minimizing through narrow window permissions; closing calls the native finish path, which saves the seen flag before hiding.
+
+The configured tutorial WebView starts hidden. After display reconciliation, [tutorial/mod.rs](../src/tutorial/doc/workflow_diagram.md) shows it only for a fresh configuration. General can reopen it, and Finish or Skip saves the seen flag before hiding it.
+
 The Counter format choice follows the bundled Settings page and native settings save. Its selected text uses the clock's existing content measurement to resize the native window; package startup and Counter database workflows are unchanged.
 
 The Settings config now supplies a larger window that users cannot resize. On each open, [window_commands.rs](../src/windows/window_commands.rs) fits its current bounds into the active monitor work area before focus; Settings content itself scrolls within its inspector and rail. The existing tray/menu/shortcut routes still invoke the same show helper.

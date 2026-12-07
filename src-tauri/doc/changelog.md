@@ -1,5 +1,13 @@
 # Tauri package changelog
 
+### 2026-12-07 - Match tutorial and Settings window chrome
+
+- Made the tutorial window undecorated so its bundled page can show the shared Settings-style titlebar. Its size and first-run lifecycle are unchanged.
+
+### 2026-12-07 - Bundle a first-run guide window
+
+- Added the dedicated tutorial page and native window configuration. Existing installations do not receive an automatic prompt; General can replay it. No operator action is required.
+
 ### 2026-12-03 - Carry the Counter format choice
 
 - Counter format is stored in existing add-on settings. The packaged clock continues using its measured window resize, with no capability, package schema, or user migration step.

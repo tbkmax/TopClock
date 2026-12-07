@@ -14,6 +14,7 @@ export default defineConfig({
                 palette: resolve(import.meta.dirname, 'palette.html'),
                 todoEditor: resolve(import.meta.dirname, 'todo-editor.html'),
                 addonPanel: resolve(import.meta.dirname, 'addon-panel.html'),
+                tutorial: resolve(import.meta.dirname, 'tutorial.html'),
             },
         },
     },

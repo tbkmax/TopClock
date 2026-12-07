@@ -1,5 +1,9 @@
 # Mouse palette frontend changelog
 
+### 2026-12-07 - Report successful palette practice
+
+- The live tutorial can recognize a completed palette action or add-on switch. Canceled or failed selections still leave the guide waiting; ordinary palette behavior is unchanged.
+
 ### 2026-11-28 - Show a sole add-on switch ring
 
 - Fixed the second palette ring when exactly one add-on is configured. Its complete circular sector now appears behind the label and remains selectable from any angle. No saved settings or native input behavior changed.

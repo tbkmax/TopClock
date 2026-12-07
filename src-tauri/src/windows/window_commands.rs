@@ -20,7 +20,7 @@ fn fit_to_work_area(
 
 pub(crate) fn show_settings(app: &tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("settings") {
-        let _ = window.show();
+        let shown = window.show().is_ok();
         let _ = window.unminimize();
         if let Some(monitor) = window.current_monitor().ok().flatten()
             .or_else(|| window.primary_monitor().ok().flatten())
@@ -31,7 +31,10 @@ pub(crate) fn show_settings(app: &tauri::AppHandle) {
                 if fitted_position != position { let _ = window.set_position(fitted_position); }
             }
         }
-        let _ = window.set_focus();
+        let focused = window.set_focus().is_ok();
+        if shown && focused {
+            crate::tutorial::report_native_action(app, "open-settings");
+        }
     }
 }
 

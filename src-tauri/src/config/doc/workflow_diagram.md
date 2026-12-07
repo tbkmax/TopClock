@@ -1,5 +1,7 @@
 # Configuration workflow
 
+The tutorial welcome screen calls `set_tutorial_language`, which validates and saves a cloned current settings value, then publishes `clock-settings-changed`. `finish_tutorial` writes `tutorial_seen` through the same atomic JSON writer before the guide hides. The seen flag is outside whole-settings updates; see [tutorial workflow](../../tutorial/doc/workflow_diagram.md).
+
 Selecting an Interaction activation mode in Settings enters the existing preview and `update_settings` save queue. Native validation accepts three codes, JSON stores the code in `shortcuts`, and settings events update the input monitor on its next poll for any selected modifier. Missing values read as `immediate`; the prior Shift-specific field is accepted and normalized on load. Failed writes use normal Settings readback. See the [native input workflow](../../input/doc/workflow_diagram.md) for timing, proximity, and editor focus rules.
 
 When a Settings save disables a running Counter, the command stages a Stop for the selected balance, saves JSON, commits SQLite, then broadcasts the full Counter collection. A failure restores settings or rolls back the transaction as before. Other balances are retained.

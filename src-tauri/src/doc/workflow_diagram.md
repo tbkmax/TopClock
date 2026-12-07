@@ -1,5 +1,7 @@
 # Rust workflows
 
+Startup saves the loaded configuration, creates WebViews, reconciles displays, then asks [tutorial/mod.rs](../tutorial/doc/workflow_diagram.md) to show the guide if `tutorial_seen` is false. Existing config files default that missing flag to true. This path does not move or resize clock windows.
+
 The interaction activation choice follows the normal Settings save and broadcast path for all supported modifier keys. Each clock's native input poll reads it, samples physical window bounds and cursor proximity, applies the hold and editor-focus rules, then updates clock/panel click-through and emits `ctrl-state`. The [input workflow](../input/doc/workflow_diagram.md) details the state transitions; Todo task storage and editor commands do not change.
 
 Counter management enters through `counter_manage`, writes `topclock.db`, and emits the full collection after commit. Clock, menu, and Settings consume the same event; the [Counter workflow](../addons/doc/workflow_diagram.md#balance-selection) owns selection, Stop, and Reset ordering.

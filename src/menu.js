@@ -5,6 +5,7 @@ import { createAddonHost } from './addons/host.js';
 import { pendingPaletteChoice } from './palette/palette-model.js';
 import { floatingSurfaceWindowSize } from './floating-surface.js';
 import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
+import { reportTutorialAction } from './tutorial/report.js';
 import './floating-surface.css';
 import './menu.css';
 
@@ -86,8 +87,10 @@ Alpine.data('clockMenu', () => ({
             // Measure the surface, not the viewport, so compact menus can grow again
             // when an add-on or a longer localized label appears.
             const { width, height } = floatingSurfaceWindowSize(this.$refs.surface, this.$refs.menuHost);
-            try { await invoke('show_clock_menu', { requestId: id, width, height }); }
-            catch (error) { if (this.request?.id === id) this.error = String(error); }
+            try {
+                await invoke('show_clock_menu', { requestId: id, width, height });
+                if (this.request?.id === id && !this.request.pending_choice) reportTutorialAction('open-menu');
+            } catch (error) { if (this.request?.id === id) this.error = String(error); }
             finally {
                 if (this.request?.id === id && this.resizeRevision === revision) {
                     this.resizing = false;
@@ -120,6 +123,9 @@ Alpine.data('clockMenu', () => ({
         this.error = '';
         try {
             await this.addonHost.dispatch(entry.instanceId, entry.action.id, 'clock-menu');
+            if (this.settings?.addons?.some((addon) => addon.id === entry.instanceId && addon.kind === 'timer')) {
+                reportTutorialAction('menu-timer');
+            }
             await this.close();
         } catch (error) { this.error = String(error); }
         finally { this.busy = false; }

@@ -1,5 +1,9 @@
 # Frontend localization backlog
 
+Check the new Mouse palette off-state hint at narrow Settings widths in English, Simplified Chinese, Traditional Chinese, and Japanese.
+
+Verify General's Replay tutorial labels and the guide's welcome, steps, and buttons in all four languages. The [tutorial live checklist](../../tutorial/doc/backlog.md#live-guide-acceptance) includes narrow-window layout and language switching.
+
 Check the Interaction activation label and three short choices in all four languages at the minimum Shortcuts width, including screen-reader names and keyboard selection. The frontend translation test checks row completeness but cannot prove WebView layout.
 
 Check Counter Display format and Direction glow labels together in the bottom Appearance card in all four languages, including the minimum Settings width.

@@ -1,5 +1,7 @@
 # Rust application architecture
 
+[tutorial/](../tutorial/doc/architecture.md) owns first-run guide visibility, replay, and the durable seen flag. [lib.rs](../lib.rs) registers its commands and offers the guide after display reconciliation. The step flow is owned by the dedicated frontend tutorial; the native module does not intercept click-through input.
+
 The [input monitor](../input/doc/architecture.md) computes one effective interaction state for each clock and the selected Ctrl, Alt, or Shift key. The saved modes are Immediate (default), Brief hold (immediate within 60 physical pixels of the clock, otherwise after 250 ms), and Near clock. Settings and Todo editor foreground focus suppresses activation while the pointer is away, but does not block moving near the clock. The state drives clock and following-panel click-through and the existing `ctrl-state` event. [Configuration](../config/doc/architecture.md) owns the saved mode and previous-field migration.
 
 The Counter registration in [lib.rs](../lib.rs) includes `counter_manage` alongside the state and action commands. Its collection payload and v2-compatible Default storage are described in the [native add-on architecture](../addons/doc/architecture.md). Startup opens the Counter database before saving settings or creating windows. The immediately preceding v2 build can still open the unchanged Default tables during this compatibility stage.
@@ -67,6 +69,7 @@ The `open_settings_folder` command in [window_commands.rs](../windows/window_com
 | [windows/](../windows/doc/architecture.md) | Menu and Settings windows, tray actions, and topmost recovery |
 | [platform/](../platform/doc/architecture.md) | Windows WebView2, locale, fonts, startup task, and Store update services |
 | [addons/](../addons/doc/architecture.md) | Add-on validation, sessions, action service, and Timer command runtime |
+| [tutorial/](../tutorial/doc/architecture.md) | First-run and replay window lifecycle and durable seen state |
 
 The parent [Tauri architecture](../../doc/architecture.md) describes package configuration. These are ownership boundaries inside one Rust crate; [ClockState](../state.rs) still holds shared config and transient window records.
 

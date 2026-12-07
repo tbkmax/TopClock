@@ -5,6 +5,7 @@ mod displays;
 mod input;
 mod platform;
 mod state;
+mod tutorial;
 mod windows;
 use state::ClockState;
 use std::sync::Arc;
@@ -26,6 +27,8 @@ pub fn run() {
             windows::menu_window::show_clock_menu,
             windows::menu_window::close_clock_menu,
             windows::window_commands::open_settings,
+            tutorial::open_tutorial,
+            tutorial::finish_tutorial,
             windows::window_commands::open_settings_folder,
             windows::window_commands::hide_settings,
             windows::window_commands::minimize_settings,
@@ -34,6 +37,7 @@ pub fn run() {
             platform::locale::get_system_locale,
             platform::fonts::get_font_families,
             config::commands::update_settings,
+            tutorial::set_tutorial_language,
             config::commands::set_addon_enabled,
             addons::runtime::get_timer_state,
             addons::runtime::timer_action,
@@ -105,6 +109,7 @@ pub fn run() {
             let window = app.get_webview_window("main").expect("clock window");
             input::interaction::start_monitor(window, state.clone());
             displays::reconcile_displays(app.handle(), &state).map_err(std::io::Error::other)?;
+            tutorial::show_on_first_run(app.handle(), &state);
             displays::start_display_manager(app.handle().clone(), state.clone());
             input::hotkeys::start_hotkeys(app.handle().clone(), state);
             input::palette::start_palette(

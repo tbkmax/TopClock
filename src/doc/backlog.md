@@ -1,5 +1,9 @@
 # Frontend backlog
 
+Check the shared titlebar in both Settings and the guide in a live WebView, including drag, minimize, close, and focus on a small monitor.
+
+The [tutorial live acceptance](../tutorial/doc/backlog.md#live-guide-acceptance) covers clock drag, menu actions, Settings, tray access, and position restore while the guide is open.
+
 Live-check Ctrl, Alt, and Shift interaction on the desktop clock and Todo panel in all three activation modes. Confirm active styling, modifier-only add-ons, drag, format click, context menu, and task actions follow the native state without a keydown bypass, especially after switching modes while a window is open. See the [native input acceptance](../../src-tauri/src/input/doc/backlog.md#interaction-activation-live-acceptance).
 
 Live-check that every add-on inspector ends with Appearance and that Counter Display format and Direction glow appear there, while the Controls card retains its actions. Confirm format persists and the clock updates across windows.

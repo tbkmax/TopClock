@@ -1,5 +1,7 @@
 # Mouse palette frontend backlog
 
+The [tutorial live acceptance](../../tutorial/doc/backlog.md#live-guide-acceptance) includes palette enable, action selection, and disable in the guide. Confirm a canceled or failed release does not advance.
+
 ## Todo live acceptance
 
 - Verify that palette release opens a focused Todo editor and that selecting Todo's switch does not leave the palette visible or intercept later clicks.

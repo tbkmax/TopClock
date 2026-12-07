@@ -241,7 +241,7 @@
                             </div>
                         </div>
                         <div class="shortcut-row">
-                            <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div></div>
+                            <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div><div class="shortcut-desc" x-show="!settings.palette_enabled" x-text="t('palette.disabledHint')"></div></div>
                             <div class="shortcut-action">
                                 <select class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">
                                     <option value="" x-text="t('shortcuts.none')"></option>
@@ -364,6 +364,13 @@
                             <h2 id="general-files-title" data-i18n-text="general.settingsFiles">Settings files</h2>
                             <div class="setting-row">
                                 <button type="button" class="action-button" @click="openSettingsFolder()" data-i18n-text="general.openFolder">Open folder</button>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-yellow" aria-labelledby="general-tutorial-title">
+                            <h2 id="general-tutorial-title" data-i18n-text="general.tutorial">Tutorial</h2>
+                            <div class="setting-row">
+                                <div class="control-title" data-i18n-text="general.tutorialDescription">Practice the clock and add-on controls again.</div>
+                                <button type="button" class="action-button" @click="replayTutorial()" data-i18n-text="general.replayTutorial">Replay tutorial</button>
                             </div>
                         </section>
                     </div>

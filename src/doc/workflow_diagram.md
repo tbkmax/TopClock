@@ -1,5 +1,9 @@
 # Frontend workflows
 
+Settings and tutorial import [window-titlebar.css](../window-titlebar.css). Their page components handle drag, minimize, and close requests through their own Tauri window lifecycle; the shared stylesheet only renders those controls.
+
+The [tutorial workflow](../tutorial/doc/workflow_diagram.md) consumes successful clock/menu/palette action signals and committed Settings events. It does not alter the normal action paths or clock click-through.
+
 The native monitor publishes effective interaction state to the clock and Todo panel through `ctrl-state`. Both pages use it for action guards, modifier-only content, and active styling; they do not start their own hold timer. Choosing an activation mode in Settings previews and saves through the normal path for the selected key, while [native input](../../src-tauri/src/input/doc/workflow_diagram.md) decides when activation begins and ends. Todo editor keyboard input remains in its focused WebView when the pointer is away from the clock.
 
 Selecting Counter composes Display format and Direction glow into the bottom Appearance card. Format uses the existing instance option save path; glow uses the Settings save queue and broadcasts the same draft to clock views. Selecting another add-on removes those Counter-specific controls from view. Counter no longer opens a Details modal.
@@ -58,7 +62,7 @@ The running Counter display uses a local monotonic receipt anchor attached when 
 
 The [add-on test workflow](../addons/doc/workflow_diagram.md#regression-test-workflow) describes Node's discovery of shared and per-add-on regression files. `npm run test:frontend` is still the frontend check; native interactive acceptance remains separate.
 
-The [Settings workflow](../settings/doc/workflow_diagram.md) now shows the native event subscription and failed-save readback helpers. The [localization workflow](../i18n/doc/workflow_diagram.md) shows explicit markup keys for static text and attributes, including Alpine template clones. The four page entry points and native command/event contracts are unchanged.
+The [Settings workflow](../settings/doc/workflow_diagram.md) shows the native event subscription and failed-save readback helpers. The [localization workflow](../i18n/doc/workflow_diagram.md) shows explicit markup keys for static text and attributes, including Alpine template clones. Vite now bundles seven page entry points, including the tutorial; existing command and event contracts remain available.
 
 ## Mouse palette selection
 

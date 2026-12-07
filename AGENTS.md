@@ -1,6 +1,6 @@
 # Repository guidance for agents
 
-This is a Windows desktop clock. Vite builds five Alpine.js pages; Tauri 2 and Rust own the native windows, tray, settings persistence, and Windows input behavior. Read [README.md](README.md), then the nearest `doc/` directory before changing code. Source and configuration are authoritative if a document is stale.
+This is a Windows desktop clock. Vite builds seven Alpine.js pages; Tauri 2 and Rust own the native windows, tray, settings persistence, and Windows input behavior. Read [README.md](README.md), then the nearest `doc/` directory before changing code. Source and configuration are authoritative if a document is stale.
 
 The README is the first stop for people who only want general information about TopClock. Keep it short and focused on what the app does, how to get it, and basic controls. Put detailed feature behavior, configuration choices, storage and compatibility notes, and implementation guidance in the relevant `doc/` files instead; link to them when useful. The **Building from Source** section may retain the practical steps needed to build the app.
 
@@ -8,7 +8,7 @@ The README is the first stop for people who only want general information about 
 
 | Area | Responsibility |
 | --- | --- |
-| `index.html`, `settings.html`, `menu.html`, `palette.html`, `todo-editor.html`, `vite.config.js` | Page entry points and Vite build |
+| `index.html`, `settings.html`, `menu.html`, `palette.html`, `todo-editor.html`, `addon-panel.html`, `tutorial.html`, `vite.config.js` | Page entry points and Vite build |
 | `src/` | Clock and settings UI, styling, Tauri calls and events |
 | `src-tauri/` | Tauri package, window configuration, capabilities and build setup |
 | `src-tauri/src/` | Rust commands, persistent configuration, tray, click-through and pointer monitor |

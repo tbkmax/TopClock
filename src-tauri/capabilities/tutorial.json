@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "tutorial",
+  "description": "Core commands and events for the first-run guide",
+  "windows": ["tutorial"],
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:window:allow-minimize"]
+}

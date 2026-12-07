@@ -1,5 +1,9 @@
 # Settings page architecture
 
+The Settings titlebar imports [the shared window style](../../window-titlebar.css); Settings retains its own drag, minimize, and close handlers. The Mouse palette key row shows when the feature is off. Choosing a key saves the binding; General's Mouse palette switch independently enables or disables the native monitor.
+
+General includes Replay tutorial. [settings.js](../settings.js) flushes pending writes before asking the [native tutorial module](../../../src-tauri/src/tutorial/doc/architecture.md) to show the dedicated guide. The guide owns its own step state; Settings keeps its existing tab and save queue.
+
 The Shortcuts Interaction card in [settings.html](../../../settings.html) always shows an Interaction activation selector for the chosen Ctrl, Alt, or Shift key, with a label and three concise choices but no explanatory subtext. [settings.js](../settings.js) saves `immediate`, `hold`, or `near` through the existing settings queue. The native default and frontend fallback are Immediate. Brief hold responds at once near the clock and after 250 ms elsewhere. The [native monitor](../../../src-tauri/src/input/doc/architecture.md) protects Settings and Todo editor typing while the pointer is away without blocking near-clock interaction.
 
 The Counter balance table reuses the Add-ons rail's × button treatment for row deletion, with a fixed 36px target and the existing named confirmation. Add is a 40px square + button with its translated name available as an accessible label and tooltip. The name button lets its text take only the width it needs so the pencil follows the name rather than sitting at the edge of the column; long names can still shrink or clip within their cell.

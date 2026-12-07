@@ -13,6 +13,7 @@ import { createAddonHost } from './addons/host.js';
 import { addonVisible } from './addons/visibility.js';
 import { markCountdownCompletion, progressBarStyle } from './addons/builtins/progress-display.js';
 import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
+import { reportTutorialAction } from './tutorial/report.js';
 import './style.css';
 import './text-glow.css';
 import './addons/builtins/progress.css';
@@ -323,7 +324,8 @@ Alpine.data('clockApp', () => ({
             }
             const target = new PhysicalPosition(this.lastTargetX, this.lastTargetY);
             dragMoveQueue = dragMoveQueue.then(() => appWindow.setPosition(target))
-                .then(() => invoke('save_clock_position')).catch(console.error)
+                .then(() => invoke('save_clock_position'))
+                .then(() => reportTutorialAction('move-clock')).catch(console.error)
                 .finally(() => this.scheduleResize());
             this.isDragging = false;
             this.dragStart = null;

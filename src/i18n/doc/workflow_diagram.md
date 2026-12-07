@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+When Settings renders Shortcuts with Mouse palette disabled, its existing translation lookup resolves `palette.disabledHint`. Guide text continues through the separate tutorial copy table, which uses the same saved or system language choice.
+
+General resolves its Replay labels through `translate`. The guide uses `resolveLanguage` and its own four-language copy table; changing language on the welcome screen uses a targeted native settings save, then updates all WebViews through the ordinary settings event.
+
 The Shortcuts template asks `translate` for the Interaction activation label and three option names regardless of which modifier is selected. Changing language re-renders the labels without changing the saved mode code. The native monitor reads that code independently of the UI language.
 
 The Counter + button resolves its translated action name for accessibility and tooltip display only. A row's × button resolves the target-specific Delete accessible label and confirmation text; neither icon button displays a translated text label.

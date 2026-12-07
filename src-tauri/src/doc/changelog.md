@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-07 - Start the guide for fresh configurations
+
+- Registered the tutorial lifecycle and targeted welcome-language commands. Startup shows the guide after clocks are reconciled for a fresh configuration; existing users can replay it from General. No operator action is required.
+
 ### 2026-12-07 - Make interaction activation configurable
 
 - Added three activation modes for Ctrl, Alt, and Shift, with Immediate as the default. Brief hold activates at once near the clock and after 250 ms elsewhere; Near clock uses native physical bounds. Settings and Todo editor focus suppresses activation only while the pointer is away, preserving Shift typing without blocking near-clock use.

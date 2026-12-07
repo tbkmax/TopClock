@@ -1,5 +1,7 @@
 # Window and tray backlog
 
+The [tutorial native acceptance](../../tutorial/doc/backlog.md#first-run-and-replay-verification) includes tray and menu routes while the guide is open; verify the guide receives Open Settings without stealing focus from native controls.
+
 ## Settings monitor-fit acceptance
 
 - **Title:** Check the wider Settings window on small and mixed-DPI displays.

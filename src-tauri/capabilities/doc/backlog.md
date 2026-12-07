@@ -1,5 +1,9 @@
 # Capabilities backlog
 
+Confirm tutorial titlebar drag and minimize are permitted in a packaged WebView, while its close action still saves through `finish_tutorial`.
+
+Check the tutorial WebView's command and event access in a packaged build, including replay and close. The [native tutorial backlog](../../src/tutorial/doc/backlog.md#first-run-and-replay-verification) owns the cross-window acceptance.
+
 ## Panel capability acceptance
 
 Confirm a dynamically created panel can invoke its Todo and sizing commands in a packaged build while frontend `setPosition` and `setSize` remain unavailable to the panel.

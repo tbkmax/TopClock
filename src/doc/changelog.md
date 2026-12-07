@@ -1,5 +1,13 @@
 # Frontend changelog
 
+### 2026-12-07 - Share the Settings and guide titlebar style
+
+- Extracted the existing Settings titlebar rules into `window-titlebar.css` so both windows use one maintained style without changing the Settings controls.
+
+### 2026-12-07 - Add live first-run guide
+
+- Bundled a dedicated tutorial page and small action reports from the clock and menu. The guide exercises real controls and can be replayed from General. The normal controls and saved add-ons remain user-owned; no operator action is required.
+
 ### 2026-12-07 - Follow native interaction activation state
 
 - The clock no longer locally marks the configured modifier active on keydown before the native mode decision. Clock and Todo panel action guards now name their effective interaction state; the existing event name and click actions remain compatible across Immediate, Brief hold, and Near clock modes.

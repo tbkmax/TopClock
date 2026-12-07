@@ -1,5 +1,9 @@
 # Window and tray changelog
 
+### 2026-12-07 - Report Settings opening to the guide
+
+- The live tutorial recognizes Settings opened through the tray or clock menu. Window fitting and normal Settings behavior are unchanged.
+
 ### 2026-11-29 - Retain monitor fitting for fixed Settings
 
 - The existing Settings show helper still fits the window to small monitor work areas after manual resizing was disabled in Tauri configuration. Clock and tray routes are unchanged.

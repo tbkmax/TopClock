@@ -1,5 +1,7 @@
 # Window and tray architecture
 
+`show_settings` now reports a successful Settings open to the [tutorial](../../tutorial/doc/architecture.md), including tray and menu routes. The tutorial module owns its separate window; Settings fitting, tray action routing, and clock positions remain in this folder.
+
 [window_commands.rs](../window_commands.rs) fits the fixed Settings window's current physical bounds into its current monitor's work area when opening it, including monitors with negative desktop coordinates. This keeps the larger configured default reachable on smaller displays and after monitor changes. It preserves already fitting bounds; the calculation does not change saved clock positions or click-through.
 
 `addon_panel.rs` holds a registered kind/page list, so a future add-on can use the same native lifecycle, measured sizing, modifier behavior, and display fitting without adding another window manager. Layout readiness is keyed by panel label, keeping panels independent.

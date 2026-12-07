@@ -1,5 +1,13 @@
 # Capabilities changelog
 
+### 2026-12-07 - Permit guide titlebar actions
+
+- Granted the tutorial WebView start-dragging and minimize permissions for its custom Settings-style titlebar.
+
+### 2026-12-07 - Permit the tutorial WebView
+
+- Added a dedicated `tutorial.json` capability with core access for the guide, without the clock windows' geometry permissions. No new permission category was introduced.
+
 ### 2026-11-28 - Isolate following add-on panel permissions
 
 - Added `addon-panel.json` with core access for the new Todo panel and kept it out of the clock windows' geometry-write capability.

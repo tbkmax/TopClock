@@ -1,5 +1,7 @@
 # Mouse palette frontend architecture
 
+After a successful Timer action or add-on switch on key release, [palette.js](../palette.js) reports `use-palette` to the [tutorial](../../tutorial/doc/architecture.md). Selection, native hide, and normal dispatch stay in this folder; canceled and failed operations do not satisfy the guide.
+
 The palette receives Todo's Add action from the existing add-on host. It keeps its nonfocusable radial window and dispatches that action only after hiding; the native command opens the separate focused Todo editor. The existing per-add-on switch branch includes Todo.
 
 [palette.js](../palette.js) now imports the same [shared localization runtime](../../i18n/doc/architecture.md) from its new folder. Its event and action handling are unchanged.

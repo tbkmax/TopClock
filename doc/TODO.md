@@ -41,15 +41,15 @@
 ### TODO 12: Mouse palette (Completed)
 
 ### TODO 13: First install tutorial 
-- [ ] add a first install interactive tutorial, that will guide how to use assume that user know nothing about this program, and this tutorial will be possible to start again in general page, tutorial list:
-- [ ] 1. how to move clock
-- [ ] 2. how to open submenu
-- [ ] 3. how to open setting
-- [ ] 4. how to add add-on (use date and timer as example)
-- [ ] 5. how to move add-on's position
-- [ ] 6. how to add combine add-on and split combine add-on (Date and timer)
-- [ ] 7. how to use submenu to control add-on
-- [ ] 8. how to change ctrl to other keys
-- [ ] 9. how to use mouse palette (from turn on it -> how to use -> how to turn off)
-- [ ] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
-- [ ] Add any of necessary part that I forgot to mention
+- [x] add a first install interactive tutorial, that will guide how to use assume that user know nothing about this program, and this tutorial will be possible to start again in general page, tutorial list:
+- [x] 1. how to move clock
+- [x] 2. how to open submenu
+- [x] 3. how to open setting
+- [x] 4. how to add add-on (use date and timer as example)
+- [x] 5. how to move add-on's position
+- [x] 6. how to add combine add-on and split combine add-on (Date and timer)
+- [x] 7. how to use submenu to control add-on
+- [x] 8. how to change ctrl to other keys
+- [x] 9. how to use mouse palette (from turn on it -> how to use -> how to turn off)
+- [x] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
+- [x] Add any of necessary part that I forgot to mention

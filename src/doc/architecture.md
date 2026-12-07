@@ -1,5 +1,9 @@
 # Frontend architecture
 
+[window-titlebar.css](../window-titlebar.css) owns the shared Settings and tutorial titlebar shape, brand mark, and window buttons. Each page owns its own labels and native window actions; the style has no saved state.
+
+The live first-run guide is owned by [tutorial/](../tutorial/doc/architecture.md). The clock reports a saved drag; the menu reports a shown menu and completed Timer action; Settings exposes Replay in General. Step order, copy, and progress remain inside the tutorial folder.
+
 Clock and Todo panel WebViews treat the native `ctrl-state` payload as effective interaction activation for the selected Ctrl, Alt, or Shift key. [main.js](../main.js) no longer derives activation from local keydown/keyup events, so the saved Immediate, Brief hold, and Near clock rules cannot be bypassed in the clock UI. The Alpine property is `isInteractionActive`; the event name remains `ctrl-state` for the existing Tauri boundary. [Native input](../../src-tauri/src/input/doc/architecture.md) owns the activation policy.
 
 The selected Counter inspector shows Display format and Direction glow in its bottom Appearance card through an optional build-time fragment. Counter has no Details modal or Settings fragment; its app-wide intensity field, shared format option, and native action contract remain unchanged. Other add-ons can opt into the same appearance slot without adding kind-specific controls to the shared inspector. The Appearance card is last for every add-on.
@@ -22,7 +26,7 @@ Clock dragging now begins only from the digits in [index.html](../../index.html)
 
 The Todo panel is rendered by [addon-panel.js](../addon-panel.js) in its own hidden WebView. It measures its complete Alpine content before native code shows it, then reveals the surface with a short dropdown transition. Its controls accept pointer input while the configured modifier is held. [main.js](../main.js) reports the adjacent add-on row edges; native positioning keeps Todo in its configured above/below slot when it fits, moves it beside the clock when blocked, and clamps it within the display without moving or resizing the clock. Its bounded list scrolls inside the screen. [todo-editor.css](../todo-editor.css) uses the Settings scrollbar treatment when a repeating form needs more height.
 
-The Todo editor page uses [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css) for the focused add/edit form. The separate sixth Vite page, [addon-panel.html](../../addon-panel.html), uses the event-backed [add-on store](../addons/todo-store.js) for Todo rows. [main.js](../main.js) excludes Todo from the clock's rendered rows and reports its configured slot as a vertical anchor; other modifier-only add-ons retain their existing visibility rule.
+The Todo editor page uses [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css) for the focused add/edit form. The separate [addon-panel.html](../../addon-panel.html) page uses the event-backed [add-on store](../addons/todo-store.js) for Todo rows. Vite now bundles seven pages, including [tutorial.html](../../tutorial.html). [main.js](../main.js) excludes Todo from the clock's rendered rows and reports its configured slot as a vertical anchor; other modifier-only add-ons retain their existing visibility rule.
 
 The Todo editor reads a native pending request after subscribing to its open event, so a cold hidden WebView can still load an edit payload. An event received during that read wins over its older result.
 

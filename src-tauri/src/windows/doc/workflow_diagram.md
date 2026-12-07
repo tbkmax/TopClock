@@ -1,5 +1,7 @@
 # Window and tray workflow
 
+After Settings is shown, fitted, and focused, `show_settings` sends `open-settings` to the tutorial WebView. The guide uses it only on its Open Settings step. Existing tray, menu, shortcut, and palette routes still converge on the same helper.
+
 Opening Settings through the tray, menu, shortcut, or palette reaches `show_settings`. It reads the current monitor work area, limits the existing outer size to that area, clamps its position within the area, then focuses the already shown and restored window. A missing monitor or geometry read leaves the normal show path available. The Settings WebView retains its own selected add-on state and save queue; this native step changes only window geometry.
 
 `addon_panel::reconcile_for_clock` creates or removes the panel as Todo and display visibility change. The clock reports its Todo slot center and neighboring row bounds; the panel reports its rendered size. `sync_for_clock` places the panel in that slot when its full measured height fits, otherwise flips it beside the clock, clamps it within the monitor, and shows it only when ready. A show event starts the Alpine dropdown transition; a hide event resets it.

@@ -1,5 +1,9 @@
 # Capability workflow
 
+The undecorated tutorial page requests `start-dragging` from its titlebar and `minimize` from its button. The tutorial capability admits those calls for the tutorial WebView; close still goes through `finish_tutorial` and its caller-label check.
+
+The tutorial WebView uses core access from [tutorial.json](../tutorial.json) to read settings, set its welcome language, and finish itself. Clock, menu, and palette pages use the already permitted targeted event emission to report completed actions. Native command caller-label checks protect replay and finish; see [tutorial architecture](../../src/tutorial/doc/architecture.md).
+
 When Todo is enabled, the display manager creates `addon-panel-todo-{clock-label}`. Tauri matches it to `addon-panel.json`, allowing its page to read settings and Todo snapshots and report content size. The page has no frontend window positioning permission; Rust handles native show/hide and screen fitting. A registered future panel kind can use the same native lifecycle and positioning path.
 
 The menu and palette invoke the native editor command, which focuses the hidden WebView. The editor's core command and event access passes through the shared capability entry; Rust, not frontend window geometry APIs, controls show and hide.

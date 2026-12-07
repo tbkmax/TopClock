@@ -1,5 +1,7 @@
 # Mouse palette frontend workflow
 
+A successful Timer action or add-on switch reports `use-palette` after the existing host completes. The guide listens only while its palette practice step is active. Native release and error handling remain unchanged; see [tutorial workflow](../../tutorial/doc/workflow_diagram.md).
+
 Release over Add Todo hides the palette, dispatches the host action, and opens the focused editor for typing. Release over Todo's add-on switch uses the existing targeted enable command. No text input is added to the radial palette.
 
 The palette still resolves labels before drawing SVG sectors. Its translation import now comes from [i18n/index.js](../../i18n/index.js); selection and native release handling below are unchanged.
