@@ -1,4 +1,4 @@
-use crate::{diagnostics, input::interaction::set_click_through, state::ClockState};
+use crate::{input::interaction::set_click_through, state::ClockState};
 use serde::Serialize;
 use std::{
     sync::Arc,
@@ -146,16 +146,10 @@ pub(crate) fn start_palette(app: tauri::AppHandle, state: Arc<ClockState>) {
             if down && !was_down {
                 pressed_at = Some(Instant::now());
                 suppressed = blocked || window.is_visible().unwrap_or(false);
-                diagnostics::record(if suppressed {
-                    "palette-key-suppressed"
-                } else {
-                    "palette-key-down"
-                });
             }
             if down && blocked {
                 suppressed = true;
                 if active.take().is_some() {
-                    diagnostics::record("palette-cancel-blocked");
                     let _ = app.emit_to("palette", "palette-cancel", ());
                     let _ = window.hide();
                 }
@@ -190,10 +184,7 @@ pub(crate) fn start_palette(app: tauri::AppHandle, state: Arc<ClockState>) {
                                 keep_overlay_nonactivating(hwnd.0);
                             }
                             let _ = app.emit_to("palette", "palette-open", next.pointer(cursor));
-                            diagnostics::record("palette-open");
                             active = Some(next);
-                        } else {
-                            diagnostics::record("palette-show-failed");
                         }
                     }
                 }
@@ -209,10 +200,8 @@ pub(crate) fn start_palette(app: tauri::AppHandle, state: Arc<ClockState>) {
                 suppressed = false;
                 if let Some(current) = active.take() {
                     if enabled && has_cursor {
-                        diagnostics::record("palette-release");
                         let _ = app.emit_to("palette", "palette-release", current.pointer(cursor));
                     } else {
-                        diagnostics::record("palette-cancel-release");
                         let _ = app.emit_to("palette", "palette-cancel", ());
                     }
                     // The native key release owns this topmost overlay's lifetime.

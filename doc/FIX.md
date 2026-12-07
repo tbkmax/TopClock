@@ -24,7 +24,7 @@
 -[ ] fix
 
 ### FIX8: crash when pressing alt for open palette
-- [x] let program when crash will create crash log that provide helpful information for after investigation purpose
+- [x] write a local source-location report for Rust panics; native crashes require Windows crash evidence
 - [x] investigate and try to fix this crash issues, which start from git (feat(add-on, TODO): add todo list addon)
 - [x] go over add-on relate code files, and spot if there is any memory issues or any other potentially can cause issues and list the solution 
 - [x] for TODO add-on the background shade will be cut (also for sub menu) fix this

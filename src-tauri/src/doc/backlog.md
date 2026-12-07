@@ -20,12 +20,12 @@ Verify per-display Todo panel reveal, screen fitting, click-through, settings or
 - **Problem or opportunity:** Available Windows Error Reporting records point to a release executable built before the Todo commit and contain no stack trace.
 - **Desired outcome:** Identify the failing build and operation before changing native palette or WebView behavior.
 - **Scope:** [palette input](../input/palette.rs), [local diagnostics](../diagnostics.rs), and Windows Application events.
-- **Acceptance criteria:** Record the executable build time or hash, trigger Alt open and release repeatedly in a disposable profile, retain the relevant log stages and Windows event code, and distinguish host exit from WebView exit. Keep task contents out of shared reports.
-- **Dependencies and risks:** Requires an interactive Windows desktop and a newly built candidate; text breadcrumbs cannot identify the instruction that raised a native access violation.
-- **Verification:** Run `npm run tauri:dev`, exercise palette opening and cancellation, and compare `topclock.log` with Windows events and the existing [long-run diagnostic script](../../../scripts/doc/architecture.md#runtime-diagnostics).
+- **Acceptance criteria:** Record the executable build time or hash, trigger Alt open and release repeatedly in a disposable profile, collect any Windows crash event and Rust panic report, and distinguish host exit from WebView exit. Keep task contents out of shared reports.
+- **Dependencies and risks:** Requires an interactive Windows desktop and a newly built candidate; `topclock-crash.log` is written only for Rust panics, so native access violations need Windows crash evidence.
+- **Verification:** Run `npm run tauri:dev`, exercise palette opening and cancellation, confirm no activity log is created, and compare any failure with Windows events and the existing [long-run diagnostic script](../../../scripts/doc/architecture.md#runtime-diagnostics).
 - **Priority:** High because a native crash interrupts the app and the historical report does not establish its current cause.
 
-An isolated debug build on 2026-11-28 survived nine synthetic Alt open/release cycles with an empty add-on list and eight more with Todo enabled and one task named “TopClock Fix8.” The diagnostic log recorded each open and release, and no new Windows Application crash event appeared during that run. This short synthetic-input check does not cover physical input, a packaged release build, longer use, or mixed-DPI displays.
+An isolated debug build on 2026-11-28 survived nine synthetic Alt open/release cycles with an empty add-on list and eight more with Todo enabled and one task named “TopClock Fix8.” The former diagnostic log recorded each open and release, and no new Windows Application crash event appeared during that run. This short synthetic-input check does not cover physical input, a packaged release build, longer use, or mixed-DPI displays.
 
 ## Todo live acceptance
 

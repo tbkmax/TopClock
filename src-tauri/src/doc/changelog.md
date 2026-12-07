@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-07 - Keep only Rust panic reports
+
+- Normal launches, exits, and palette use no longer write an activity log. Startup removes the old `topclock.log` and `topclock.log.old` files; a Rust panic writes one bounded `topclock-crash.log` report. No user action is required. Native crashes still rely on Windows crash evidence.
+
 ### 2026-12-07 - Start the guide for fresh configurations
 
 - Registered the tutorial lifecycle and targeted welcome-language commands. Startup shows the guide after clocks are reconciled for a fresh configuration; existing users can replay it from General. No operator action is required.

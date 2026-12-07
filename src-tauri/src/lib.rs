@@ -116,15 +116,11 @@ pub fn run() {
                 app.handle().clone(),
                 app.state::<Arc<ClockState>>().inner().clone(),
             );
-            diagnostics::record("setup-complete");
             Ok(())
         })
         .build(tauri::generate_context!())
         .expect("clock failed to start")
         .run(|app, event| {
-            if let tauri::RunEvent::Exit = event {
-                diagnostics::record("process-exit");
-            }
             if let tauri::RunEvent::ExitRequested { api, .. } = event {
                 if let Err(error) = addons::stop_on_quit(app) {
                     eprintln!("Unable to save Counter before exiting: {error}");

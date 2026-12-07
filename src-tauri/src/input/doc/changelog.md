@@ -1,5 +1,9 @@
 # Native input changelog
 
+### 2026-12-07 - Stop recording palette activity
+
+- Palette key, open, cancel, release, and show-failure stages no longer write to a local log. Palette behavior and click-through remain unchanged; no user action is required.
+
 ### 2026-12-07 - Centralize interaction activation
 
 - Added Immediate, Brief hold, and Near clock modes for the selected Ctrl, Alt, or Shift key; Immediate is the default. Brief hold activates immediately near the clock and after 250 ms elsewhere. Clock proximity now uses native physical bounds, and Settings/Todo editor focus blocks activation only while the pointer is away, allowing near-clock interaction from those windows. Removed the combined near-plus-hold choice.

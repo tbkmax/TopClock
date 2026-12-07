@@ -8,7 +8,7 @@ In a live Windows session, exercise all three modes with Ctrl, Alt, and Shift wh
 
 Check repeated Ctrl presses, panel task clicks, click-through on release, digit-only clock dragging, and interaction with palette and menu on a live desktop.
 
-The [FIX8 native crash reproduction](../../doc/backlog.md#fix8-native-crash-reproduction) must use a new executable and compare its palette breadcrumbs with Windows event records. The existing live pass-through acceptance below remains open.
+The [FIX8 native crash reproduction](../../doc/backlog.md#fix8-native-crash-reproduction) must use a new executable and compare any Windows event or Rust panic report with the tested build. Routine palette breadcrumbs are no longer written. The existing live pass-through acceptance below remains open.
 
 ## Live pass-through acceptance
 

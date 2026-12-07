@@ -1,104 +1,111 @@
-//! Small local breadcrumbs for investigating an unexpected process exit.
-//! An access violation cannot run Rust cleanup, so the last recorded event is
-//! evidence of activity, not proof of which operation caused the crash.
+//! Local Rust panic reports. Normal application and input activity is not logged.
 use chrono::Local;
 use std::{
     fs::{self, OpenOptions},
     io::Write,
     path::{Path, PathBuf},
     sync::{Mutex, OnceLock},
-    time::UNIX_EPOCH,
 };
 
-const MAX_LOG_BYTES: u64 = 256 * 1024;
-static LOG_PATH: OnceLock<PathBuf> = OnceLock::new();
+const MAX_EVENT_CHARS: usize = 1024;
+static CRASH_PATH: OnceLock<PathBuf> = OnceLock::new();
 static WRITE_LOCK: Mutex<()> = Mutex::new(());
 
 pub(crate) fn install_panic_hook() {
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
-        if let Some(location) = info.location() {
-            record(&format!(
-                "rust-panic {}:{}",
-                location.file(),
-                location.line()
-            ));
-        } else {
-            record("rust-panic unknown-location");
-        }
+        let event = info.location().map_or_else(
+            || "rust-panic unknown-location".to_owned(),
+            |location| format!("rust-panic {}:{}", location.file(), location.line()),
+        );
+        record_panic(&event);
         previous(info);
     }));
 }
 
 pub(crate) fn init(settings_path: &Path) {
     if let Some(parent) = settings_path.parent() {
-        if LOG_PATH.set(parent.join("topclock.log")).is_ok() {
-            let executable_modified_ms = std::env::current_exe()
-                .ok()
-                .and_then(|path| fs::metadata(path).ok())
-                .and_then(|metadata| metadata.modified().ok())
-                .and_then(|time| time.duration_since(UNIX_EPOCH).ok())
-                .map(|duration| duration.as_millis());
-            record(&format!(
-                "process-start version={} executable-modified-ms={}",
-                env!("CARGO_PKG_VERSION"),
-                executable_modified_ms
-                    .map_or_else(|| "unknown".to_owned(), |time| time.to_string())
-            ));
-        }
+        delete_legacy_logs(parent);
+        let _ = CRASH_PATH.set(parent.join("topclock-crash.log"));
     }
 }
 
-pub(crate) fn record(event: &str) {
-    let Some(path) = LOG_PATH.get() else { return };
+fn delete_legacy_logs(directory: &Path) {
+    for name in ["topclock.log", "topclock.log.old"] {
+        // A locked or inaccessible file can be retried on the next launch.
+        let _ = fs::remove_file(directory.join(name));
+    }
+}
+
+fn record_panic(event: &str) {
+    let Some(path) = CRASH_PATH.get() else { return };
     let Ok(_guard) = WRITE_LOCK.try_lock() else {
         return;
     };
-    let line = format!(
-        "{} pid={} {}\n",
-        Local::now().format("%Y-%m-%d %H:%M:%S%.3f %:z"),
-        std::process::id(),
-        event,
-    );
-    let _ = append_bounded(path, line.as_bytes());
+    let _ = write_crash_report(path, event);
 }
 
-fn append_bounded(path: &Path, line: &[u8]) -> std::io::Result<()> {
+fn write_crash_report(path: &Path, event: &str) -> std::io::Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }
-    if fs::metadata(path)
-        .is_ok_and(|metadata| metadata.len().saturating_add(line.len() as u64) > MAX_LOG_BYTES)
-    {
-        let old = path.with_extension("log.old");
-        if old.exists() {
-            fs::remove_file(&old)?;
-        }
-        fs::rename(path, old)?;
-    }
+    let bounded_event: String = event.chars().take(MAX_EVENT_CHARS).collect();
+    let report = format!(
+        "{} pid={} version={} {}\n",
+        Local::now().format("%Y-%m-%d %H:%M:%S%.3f %:z"),
+        std::process::id(),
+        env!("CARGO_PKG_VERSION"),
+        bounded_event,
+    );
     OpenOptions::new()
         .create(true)
-        .append(true)
+        .write(true)
+        .truncate(true)
         .open(path)?
-        .write_all(line)
+        .write_all(report.as_bytes())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    fn test_directory() -> PathBuf {
+        std::env::temp_dir().join(format!("topclock-crash-test-{}", uuid::Uuid::new_v4()))
+    }
+
     #[test]
-    fn rotates_before_the_current_log_exceeds_its_limit() {
-        let directory =
-            std::env::temp_dir().join(format!("topclock-log-test-{}", uuid::Uuid::new_v4()));
-        let path = directory.join("topclock.log");
-        append_bounded(&path, &vec![b'a'; MAX_LOG_BYTES as usize]).unwrap();
-        append_bounded(&path, b"next event\n").unwrap();
-        assert_eq!(fs::read(&path).unwrap(), b"next event\n");
-        assert_eq!(
-            fs::metadata(path.with_extension("log.old")).unwrap().len(),
-            MAX_LOG_BYTES
-        );
+    fn removes_only_legacy_logs() {
+        let directory = test_directory();
+        fs::create_dir_all(&directory).unwrap();
+        for name in [
+            "topclock.log",
+            "topclock.log.old",
+            "topclock-crash.log",
+            "settings.json",
+        ] {
+            fs::write(directory.join(name), name).unwrap();
+        }
+
+        delete_legacy_logs(&directory);
+
+        assert!(!directory.join("topclock.log").exists());
+        assert!(!directory.join("topclock.log.old").exists());
+        assert!(directory.join("topclock-crash.log").exists());
+        assert!(directory.join("settings.json").exists());
+        fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn crash_report_replaces_prior_report_and_limits_event() {
+        let directory = test_directory();
+        let path = directory.join("topclock-crash.log");
+        write_crash_report(&path, "first panic").unwrap();
+        write_crash_report(&path, &"x".repeat(MAX_EVENT_CHARS + 100)).unwrap();
+
+        let report = fs::read_to_string(&path).unwrap();
+        assert!(!report.contains("first panic"));
+        assert!(report.ends_with(&format!("{}\n", "x".repeat(MAX_EVENT_CHARS))));
+        assert_eq!(report.lines().count(), 1);
         fs::remove_dir_all(directory).unwrap();
     }
 }
