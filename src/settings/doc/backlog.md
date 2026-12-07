@@ -1,5 +1,7 @@
 # Settings page backlog
 
+Check an older profile with an empty Mouse palette key: Shortcuts should prompt for a key, General should keep the palette off until a distinct key is chosen, and selecting a key alone should not silently toggle the feature.
+
 Verify the Mouse palette off-state hint follows the General switch and remains readable in all four languages. Confirm Settings titlebar drag, minimize, and close still work after the shared style extraction.
 
 Check General's Replay tutorial button after a pending edit and a failed save, including keyboard access and all four languages. The [tutorial backlog](../../tutorial/doc/backlog.md) owns the full live guide checklist.

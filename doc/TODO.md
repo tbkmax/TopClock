@@ -50,6 +50,6 @@
 - [x] 6. how to add combine add-on and split combine add-on (Date and timer)
 - [x] 7. how to use submenu to control add-on
 - [x] 8. how to change ctrl to other keys
-- [x] 9. how to use mouse palette (from turn on it -> how to use -> how to turn off)
+- [x] 9. how to use mouse palette (turn it on and use it; mention it can be turned off anytime in General)
 - [x] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
 - [x] Add any of necessary part that I forgot to mention

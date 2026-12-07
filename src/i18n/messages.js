@@ -47,6 +47,7 @@ export const messages = {
     'palette.title': ['Mouse palette', '鼠标调色盘', '滑鼠調色盤', 'マウスパレット'],
     'palette.description': ['Hold its key, move to a choice, then release. Configure the key in Shortcuts.', '按住指定按键，移动到选项后松开。在快捷键中设置按键。', '按住指定按鍵，移到選項後放開。在快速鍵中設定按鍵。', 'キーを押したまま選択肢へ移動し、離して実行します。キーはショートカットで設定できます。'],
     'palette.shortcut': ['Mouse palette key', '鼠标调色盘按键', '滑鼠調色盤按鍵', 'マウスパレットのキー'],
+    'palette.chooseKey': ['Choose a key', '选择按键', '選擇按鍵', 'キーを選択'],
     'palette.disabledHint': ['Mouse palette is off. Turn it on in General to use this key.', '鼠标调色盘已关闭。请在“常规”中开启后使用此按键。', '滑鼠調色盤已關閉。請在「一般」中開啟後使用此按鍵。', 'マウスパレットは無効です。このキーを使うには「一般」で有効にしてください。'],
     'palette.shortcutDescription': ['Hold to open the palette. Must differ from the Interaction Modifier.', '按住以打开调色盘，不能与交互修饰键相同。', '按住以開啟調色盤，不能與互動修飾鍵相同。', '押してパレットを開きます。操作用修飾キーとは別のキーを選んでください。'],
     'palette.keyConflict': ['Choose a palette key different from the Interaction Modifier before enabling it.', '启用前请选择与交互修饰键不同的按键。', '啟用前請選擇與互動修飾鍵不同的按鍵。', '有効にする前に操作用修飾キーとは別のキーを選んでください。'],

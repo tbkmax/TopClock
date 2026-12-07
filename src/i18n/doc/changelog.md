@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-07 - Name the legacy empty palette key state
+
+- Added four-language “Choose a key” text for older profiles whose palette binding is empty. The tutorial's palette guidance stays in its feature-local copy table.
+
 ### 2026-12-07 - Translate Mouse palette off state
 
 - Added the Shortcuts hint explaining that General must enable Mouse palette before its chosen key works.

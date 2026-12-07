@@ -1,6 +1,6 @@
 # Settings workflows
 
-Changing Mouse palette key saves its shortcut setting. If `palette_enabled` is false, the Shortcuts row shows a translated off-state hint; the user enables the feature through General's existing switch. The titlebar's presentation comes from [the shared stylesheet](../../window-titlebar.css), while Settings still handles its window actions.
+Changing Mouse palette key saves Ctrl, Alt, or Shift. The former None choice is absent; an older empty value displays a disabled “Choose a key” placeholder and must be replaced before enabling. If `palette_enabled` is false, the Shortcuts row shows a translated off-state hint; the user enables the feature through General's existing switch. The titlebar's presentation comes from [the shared stylesheet](../../window-titlebar.css), while Settings still handles its window actions.
 
 Replay tutorial in General calls `saveController.flush()` and then `open_tutorial` only after that flush succeeds. The guide reads committed settings and follows subsequent `clock-settings-changed` events; it never advances on Settings' local draft preview. See [tutorial workflow](../../tutorial/doc/workflow_diagram.md).
 

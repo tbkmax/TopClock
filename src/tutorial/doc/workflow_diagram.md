@@ -1,6 +1,6 @@
 # Tutorial frontend workflow
 
-Guide titlebar minimize minimizes the window without finishing the tutorial. Close follows Finish and saves `tutorial_seen` before hiding. After the final step, the guide reloads saved settings and shows an off-state reminder if Mouse palette is disabled; the user may turn it on later through Settings > General.
+Guide titlebar minimize minimizes the window without finishing the tutorial. Close follows Finish and saves `tutorial_seen` before hiding. After using Mouse palette, the guide completes without changing its enabled state. The completion copy says General can turn it off anytime; the guide reloads saved settings and shows an off-state reminder if the palette is disabled.
 
 ```mermaid
 classDiagram

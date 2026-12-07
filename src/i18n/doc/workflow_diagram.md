@@ -1,6 +1,6 @@
 # Frontend localization workflow
 
-When Settings renders Shortcuts with Mouse palette disabled, its existing translation lookup resolves `palette.disabledHint`. Guide text continues through the separate tutorial copy table, which uses the same saved or system language choice.
+When Settings renders Shortcuts with Mouse palette disabled, its existing translation lookup resolves `palette.disabledHint`. An older empty key resolves `palette.chooseKey` in a disabled selector placeholder. Guide text, including the finish notice that Mouse palette can be turned off anytime, continues through the separate tutorial copy table using the same saved or system language choice.
 
 General resolves its Replay labels through `translate`. The guide uses `resolveLanguage` and its own four-language copy table; changing language on the welcome screen uses a targeted native settings save, then updates all WebViews through the ordinary settings event.
 

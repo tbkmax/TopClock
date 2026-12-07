@@ -1,6 +1,6 @@
 # Frontend localization architecture
 
-[messages.js](../messages.js) includes a translated off-state hint for the Settings Mouse palette key. Guide titlebar labels and its completion notice remain in the tutorial feature's [copy.js](../../tutorial/copy.js).
+[messages.js](../messages.js) includes a translated off-state hint and the disabled “Choose a key” placeholder for the Settings Mouse palette key. Guide titlebar labels, palette exercise steps, and the completion notice remain in the tutorial feature's [copy.js](../../tutorial/copy.js).
 
 General's Replay tutorial labels have four-language keys in [messages.js](../messages.js). The tutorial's longer step copy stays with the feature in [tutorial/copy.js](../../tutorial/copy.js), using the same saved/system language resolver. This keeps the guide's copy and steps together.
 

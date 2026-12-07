@@ -1,8 +1,12 @@
 # Tutorial frontend changelog
 
+### 2026-12-07 - End the palette tour after use
+
+- Removed the turn-off and re-enable exercises. The guide now ends after using Mouse palette and mentions in all four languages that General can turn it off anytime. An off-state reminder remains if the palette is disabled.
+
 ### 2026-12-07 - Match Settings titlebar and explain palette off state
 
-- Replaced the native guide caption with the shared Settings titlebar and localized guide controls. The finish view now calls out when the final exercise leaves Mouse palette off.
+- Replaced the native guide caption with the shared Settings titlebar and localized guide controls. The finish view calls out when Mouse palette is off.
 
 ### Added
 

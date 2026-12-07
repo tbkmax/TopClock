@@ -21,8 +21,8 @@ const copy = {
     skipStep: ['Skip this step', '跳过这一步', '略過這一步', 'このステップをスキップ'],
     stop: ['End tutorial', '结束教程', '結束教學', 'ガイドを終了'],
     done: ['You are ready to use TopClock', '您已学会使用 TopClock', '您已學會使用 TopClock', 'TopClock を使う準備ができました'],
-    doneBody: ['Your clock and add-on changes are saved. Open General to replay this guide any time.', '时钟和附加功能的更改已保存。随时可从“常规”重播教程。', '時鐘和附加功能的變更已儲存。隨時可從「一般」重播教學。', '時計とアドオンの変更は保存されました。「一般」からいつでも再開できます。'],
-    paletteOffAfterTour: ['Mouse palette is off after the last step. To use its key again, turn Mouse palette on in Settings > General.', '完成最后一步后，鼠标调色盘处于关闭状态。要再次使用其按键，请在“设置 > 常规”中开启。', '完成最後一步後，滑鼠調色盤處於關閉狀態。要再次使用其按鍵，請在「設定 > 一般」中開啟。', '最後のステップでマウスパレットは無効になっています。キーを再び使うには「設定 > 一般」で有効にしてください。'],
+    doneBody: ['Your changes are saved. You can turn Mouse palette off anytime in Settings > General, or replay this guide there.', '您的更改已保存。随时可在“设置 > 常规”中关闭鼠标调色盘，或重播本教程。', '您的變更已儲存。隨時可在「設定 > 一般」中關閉滑鼠調色盤，或重播本教學。', '変更は保存されました。マウスパレットは「設定 > 一般」でいつでも無効にでき、ガイドも再開できます。'],
+    paletteOffAfterTour: ['Mouse palette is off. To use its key, turn Mouse palette on in Settings > General.', '鼠标调色盘已关闭。要使用其按键，请在“设置 > 常规”中开启。', '滑鼠調色盤已關閉。要使用其按鍵，請在「設定 > 一般」中開啟。', 'マウスパレットは無効です。キーを使うには「設定 > 一般」で有効にしてください。'],
     finish: ['Finish', '完成', '完成', '完了'],
     'move-clock.title': ['Move the clock', '移动时钟', '移動時鐘', '時計を移動'],
     'move-clock.body': ['Hold {modifier} and drag the desktop clock to a new position. Clicks pass through it when the key is released.', '按住 {modifier} 并拖动桌面时钟。松开按键后，点击会穿透时钟。', '按住 {modifier} 並拖曳桌面時鐘。放開按鍵後，點擊會穿透時鐘。', '{modifier} を押しながらデスクトップの時計をドラッグします。キーを離すとクリックは時計を通過します。'],
@@ -45,11 +45,9 @@ const copy = {
     'change-modifier.title': ['Change the interaction key', '更改交互按键', '變更互動按鍵', '操作キーを変更'],
     'change-modifier.body': ['In Settings > Shortcuts, choose a different Interaction Modifier. Use that key for clock dragging and right-clicking afterward.', '在“设置 > 快捷键”中选择其他交互修饰键。之后用新按键拖动或右键单击时钟。', '在「設定 > 快速鍵」中選擇其他互動修飾鍵。之後用新按鍵拖曳或右鍵點擊時鐘。', '設定の「ショートカット」で別の操作用修飾キーを選びます。以後はそのキーで時計を操作します。'],
     'enable-palette.title': ['Turn on the mouse palette', '开启鼠标调色盘', '開啟滑鼠調色盤', 'マウスパレットを有効化'],
-    'enable-palette.body': ['In Settings > General, turn on Mouse palette. Its key is shown in Shortcuts and must differ from the Interaction Modifier.', '在“设置 > 常规”中开启鼠标调色盘。其按键显示在“快捷键”中，不能与交互按键相同。', '在「設定 > 一般」中開啟滑鼠調色盤。其按鍵顯示在「快速鍵」中，不能與互動按鍵相同。', '設定の「一般」でマウスパレットを有効にします。キーは「ショートカット」で確認でき、操作キーとは別にします。'],
+    'enable-palette.body': ['In Settings > General, turn on Mouse palette. If no key is set, choose one in Shortcuts first. It must differ from the Interaction Modifier.', '在“设置 > 常规”中开启鼠标调色盘。如未设置按键，请先在“快捷键”中选择，且不能与交互按键相同。', '在「設定 > 一般」中開啟滑鼠調色盤。如未設定按鍵，請先在「快速鍵」中選擇，且不能與互動按鍵相同。', '設定の「一般」でマウスパレットを有効にします。キーが未設定なら先に「ショートカット」で選びます。操作キーとは別にしてください。'],
     'use-palette.title': ['Use the mouse palette', '使用鼠标调色盘', '使用滑鼠調色盤', 'マウスパレットを使う'],
     'use-palette.body': ['Hold the palette key ({paletteKey}), move the pointer to an action, then release the key. Choose a Timer action or add-on switch.', '按住调色盘按键（{paletteKey}），将鼠标移至操作项后松开。可选择计时器操作或附加功能开关。', '按住調色盤按鍵（{paletteKey}），將游標移至操作項後放開。可選擇計時器操作或附加功能開關。', 'パレットキー（{paletteKey}）を押し、操作へポインターを動かしてから離します。タイマー操作かアドオン切替を選びます。'],
-    'disable-palette.title': ['Turn off the mouse palette', '关闭鼠标调色盘', '關閉滑鼠調色盤', 'マウスパレットを無効化'],
-    'disable-palette.body': ['Return to Settings > General and turn Mouse palette off. You can enable it again whenever you want.', '返回“设置 > 常规”，关闭鼠标调色盘。以后可随时重新开启。', '返回「設定 > 一般」，關閉滑鼠調色盤。之後可隨時重新開啟。', '設定の「一般」に戻り、マウスパレットを無効にします。いつでも再び有効にできます。'],
 };
 
 export function tutorialText(language, key, vars = {}) {

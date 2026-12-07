@@ -244,7 +244,7 @@
                             <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div><div class="shortcut-desc" x-show="!settings.palette_enabled" x-text="t('palette.disabledHint')"></div></div>
                             <div class="shortcut-action">
                                 <select class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">
-                                    <option value="" x-text="t('shortcuts.none')"></option>
+                                    <option value="" disabled hidden x-text="t('palette.chooseKey')"></option>
                                     <option value="Ctrl">Ctrl</option><option value="Alt">Alt</option><option value="Shift">Shift</option>
                                 </select>
                             </div>

@@ -1,6 +1,6 @@
 # Tutorial frontend architecture
 
-The guide uses [the shared window titlebar](../../window-titlebar.css) also used by Settings. [tutorial.js](../tutorial.js) owns guide drag and minimize actions; its close button follows the existing `finish_tutorial` path. The completion view reads the saved palette state and explains when the final exercise left Mouse palette off. Its key remains configured independently of that enable switch.
+The guide uses [the shared window titlebar](../../window-titlebar.css) also used by Settings. [tutorial.js](../tutorial.js) owns guide drag and minimize actions; its close button follows the existing `finish_tutorial` path. The palette sequence turns the feature on and exercises its key; it does not ask users to turn it off. The completion view mentions that General can turn it off anytime and explains how to enable it if the exercise was skipped. Its key remains configured independently of the enable switch.
 
 The guide is a dedicated Alpine WebView at [tutorial.html](../../../tutorial.html). [tutorial.js](../tutorial.js) owns the transient welcome, step, and finish views. [steps.js](../steps.js) contains stable step IDs and pure checks for saved settings changes; [copy.js](../copy.js) keeps all four languages of guide text beside the feature. [tutorial.css](../tutorial.css) follows the dark and yellow tokens in [DESIGN.md](../../../doc/DESIGN.md).
 

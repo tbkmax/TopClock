@@ -1,6 +1,6 @@
 # Settings page architecture
 
-The Settings titlebar imports [the shared window style](../../window-titlebar.css); Settings retains its own drag, minimize, and close handlers. The Mouse palette key row shows when the feature is off. Choosing a key saves the binding; General's Mouse palette switch independently enables or disables the native monitor.
+The Settings titlebar imports [the shared window style](../../window-titlebar.css); Settings retains its own drag, minimize, and close handlers. The Mouse palette key row shows when the feature is off. Its selectable keys are Ctrl, Alt, and Shift; a disabled “Choose a key” placeholder represents an older saved empty key until the user selects a modifier. Choosing a key saves the binding; General's Mouse palette switch independently enables or disables the native monitor. Rust still accepts an empty key while disabled for older settings files.
 
 General includes Replay tutorial. [settings.js](../settings.js) flushes pending writes before asking the [native tutorial module](../../../src-tauri/src/tutorial/doc/architecture.md) to show the dedicated guide. The guide owns its own step state; Settings keeps its existing tab and save queue.
 

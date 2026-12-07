@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-07 - Remove redundant Mouse palette None choice
+
+- The palette key selector now offers only Ctrl, Alt, and Shift. A disabled placeholder lets older profiles with an empty key choose a valid binding; General remains the on/off control.
+
 ### 2026-12-07 - Clarify disabled palette and share titlebar style
 
 - Show an off-state hint beside Mouse palette key and import the shared titlebar stylesheet. Key selection and the separate General enable switch keep their existing save behavior.

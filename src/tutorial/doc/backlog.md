@@ -1,6 +1,8 @@
 # Tutorial frontend backlog
 
-During the live guide check, verify titlebar drag, minimize, close, keyboard focus, and the completion notice after disabling Mouse palette. Reopen from General after minimizing and confirm the welcome screen is restored.
+Live-check the palette on → use sequence, including a skipped enable step, an older profile with no saved key, and replay from an existing profile. Confirm Finish reflects the saved state and the chosen key works after completion.
+
+During the live guide check, verify titlebar drag, minimize, close, keyboard focus, and the completion notice when Mouse palette is off. Reopen from General after minimizing and confirm the welcome screen is restored.
 
 ## Live guide acceptance
 

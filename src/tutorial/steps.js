@@ -11,7 +11,6 @@ export const steps = [
     { id: 'change-modifier', setting: true },
     { id: 'enable-palette', setting: true },
     { id: 'use-palette', event: 'use-palette' },
-    { id: 'disable-palette', setting: true },
 ];
 
 const hasKind = (settings, kind) => Boolean(settings?.addons?.some((addon) => addon.kind === kind));
@@ -33,7 +32,6 @@ export function settingStepCompleted(id, before, after) {
         case 'split': return dateTimerPair(before) && !dateTimerPair(after);
         case 'change-modifier': return before?.shortcuts?.interaction_modifier !== after.shortcuts?.interaction_modifier;
         case 'enable-palette': return !before?.palette_enabled && after.palette_enabled;
-        case 'disable-palette': return Boolean(before?.palette_enabled) && !after.palette_enabled;
         default: return false;
     }
 }
@@ -45,7 +43,6 @@ export function stepAlreadySatisfied(id, settings) {
         case 'combine': return dateTimerPair(settings);
         case 'split': return !dateTimerPair(settings);
         case 'enable-palette': return Boolean(settings?.palette_enabled);
-        case 'disable-palette': return !settings?.palette_enabled;
         default: return false;
     }
 }

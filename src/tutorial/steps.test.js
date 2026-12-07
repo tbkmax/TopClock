@@ -10,7 +10,8 @@ const base = { addons: [], addon_pairs: [], palette_enabled: false, shortcuts: {
 test('tutorial steps are stable and action based', () => {
     assert.equal(new Set(steps.map((step) => step.id)).size, steps.length);
     assert.equal(steps[0].id, 'move-clock');
-    assert.equal(steps.at(-1).id, 'disable-palette');
+    assert.equal(steps.at(-1).id, 'use-palette');
+    assert.equal(steps.some((step) => ['disable-palette', 'restore-palette'].includes(step.id)), false);
 });
 
 test('every guide step has complete localized copy', () => {
