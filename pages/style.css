@@ -15,6 +15,16 @@
 @media(max-width:700px){.shell{width:min(100% - 36px,560px)}.header-inner{min-height:62px;flex-wrap:wrap;justify-content:center;padding-block:9px;gap:8px}.brand{font-size:17px;margin-right:auto}.brand img{width:28px;height:28px}.main-nav{order:2;width:100%;justify-content:space-between;gap:8px}.main-nav a{padding:9px 2px 12px;font-size:13px}.hero{padding-block:64px;gap:30px}.hero h1,.page-hero h1{font-size:clamp(45px,11vw,65px)}.hero-lead,.page-hero>p{font-size:16px}.hero-actions{flex-direction:column;align-items:stretch}.hero-visual{height:315px;padding:25px 18px}.window-content{height:206px}.mock-document{padding:24px}.floating-clock{top:130px;right:12px;min-width:230px}.floating-clock strong{font-size:42px}.feature-band-grid,.steps-grid,.image-section,.addon-intro,.version-layout,.guide-layout{grid-template-columns:1fr}.feature-band-grid>div{padding:24px 0!important;border-right:0;border-bottom:1px solid #2d2d2d}.feature-band-grid>div:last-child{border:0}.section{padding-block:68px}.section-heading{display:block}.section-heading p{margin-top:20px}.step-card{min-height:185px}.step-card h3{margin-top:26px}.image-section{gap:30px}.cta-panel{padding:33px 25px;display:block}.cta-panel .button{margin-top:25px}.footer-inner{grid-template-columns:1fr}.footer-links{gap:16px}.page-hero{padding-block:64px 48px}.guide-layout{gap:35px;padding-top:35px}.section-nav{position:static;flex-direction:row;flex-wrap:wrap;gap:12px 18px;padding-bottom:20px;border-bottom:1px solid #333}.section-nav strong{width:100%}.guide-section{padding-bottom:35px;margin-bottom:38px}.control-list>div{grid-template-columns:1fr;gap:0}.callout{display:block}.callout span{display:block;margin-top:5px}.addon-intro{gap:25px}.addon-jump{grid-template-columns:repeat(2,1fr);padding-bottom:35px}.addon-guide{grid-template-columns:1fr;gap:12px;padding:34px 0}.addon-example{grid-column:1}.version-layout{gap:25px;padding-top:35px}.version-aside p{max-width:400px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.button,.main-nav a{transition:none}}
 .addon-jump a[aria-current=page]{border-color:#faff69;color:#faff69}
+.settings-map .map-body{grid-template-columns:150px minmax(0,1fr) 280px}
+.settings-map .map-panel{max-width:none;min-width:0}
+.map-inspector-card{display:grid;gap:10px;margin:0 0 16px;padding:18px;border:1px solid #383838;border-radius:9px;background:#1c1c1c;color:#bdbdbd;font-size:13px}
+.map-inspector-card strong{font-size:11px;letter-spacing:.12em;color:#faff69}
+.map-rail{padding:25px 15px;border-left:1px solid #303030;background:#171717}
+.map-rail .map-addon-row{margin-top:15px}
+.map-rail .map-clock{margin:15px 0}
+.map-rail .map-catalog{justify-content:center}
+@media(max-width:1050px){.settings-map .map-body{grid-template-columns:125px minmax(0,1fr) 220px}.settings-map .map-panel{padding:24px 18px}}
+@media(max-width:700px){.settings-map .map-body{display:flex;flex-direction:column}.settings-map .map-rail{border-left:0;border-top:1px solid #303030}.settings-map .map-panel{padding:20px 13px}}
 
 /* Step-by-step documentation and a source-backed map of the Settings controls. */
 .guide-section h3{font-size:20px;letter-spacing:-.03em;margin:32px 0 12px}
