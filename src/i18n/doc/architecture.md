@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+The Interaction activation label and three concise option names have keys in [messages.js](../messages.js), with English, Simplified Chinese, Traditional Chinese, and Japanese text. They appear for Ctrl, Alt, and Shift without explanatory subtext or a duration in Brief hold. Saved mode codes stay language-independent; the Shortcuts page resolves visible labels through its existing `t()` binding.
+
 The Counter table's × removal control uses the translated target-specific accessible label and confirmation text. Its former visible Delete label is no longer bundled. The + button has no visible text, but its accessible label and tooltip use the existing four-language Add counting balance translation.
 
 The removed Counter Balances helper paragraph has no translation key; the table and row action labels remain translated in all four languages.

@@ -12,7 +12,7 @@
         @mousemove="handleMouseMove($event)"
         @mouseup="handleMouseUp()"
         @contextmenu="handleContextMenu($event)"
-        :class="{ 'ctrl-active': isCtrlHeld }"
+        :class="{ 'ctrl-active': isInteractionActive }"
     >
         <!-- Clock and add-ons share one visibility policy; menu and palette are separate windows. -->
         <div 

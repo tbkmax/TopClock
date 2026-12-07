@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-07 - Choose interaction activation in Shortcuts
+
+- Added three activation choices to the Interaction card for Ctrl, Alt, and Shift. Immediate is the default; Brief hold activates at once near the clock and after 250 ms elsewhere. The visible selector uses concise names without explanatory subtext or timing text. The choice saves through the existing Settings queue.
+
 ### 2026-12-04 - Put Appearance last for every add-on
 
 - The selected inspector now places Appearance below the management and Settings cards. Counter Display format moved beside Direction glow in Appearance; Counter Controls keeps its count and Reset buttons. Saved values and commands are unchanged.

@@ -1,5 +1,7 @@
 # Settings page backlog
 
+Live-check the Interaction activation select at the minimum Settings size in all four languages. Verify its short labels fit without the removed gray subtext, it remains visible for Ctrl, Alt, and Shift, keyboard selection works, every mode saves and restores after reopening, and typing shifted characters in Settings and the Todo editor works while the pointer is away. Confirm Near clock activates while Settings is still foreground when the pointer moves to the clock. Check a failed settings write restores the displayed mode.
+
 Live-check the inspector card order for every add-on: management when present, Settings/Controls, then Appearance at the bottom. For Counter, confirm Display format and Direction glow fit in Appearance while Count up/down, Stop, and Reset remain in Controls. Test at the minimum Settings width and in all four languages.
 
 Check the Counter + button at the minimum Settings width: the icon should center in a 40px target and retain a translated tooltip, accessible name, and visible keyboard focus.

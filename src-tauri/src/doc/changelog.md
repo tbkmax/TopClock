@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-07 - Make interaction activation configurable
+
+- Added three activation modes for Ctrl, Alt, and Shift, with Immediate as the default. Brief hold activates at once near the clock and after 250 ms elsewhere; Near clock uses native physical bounds. Settings and Todo editor focus suppresses activation only while the pointer is away, preserving Shift typing without blocking near-clock use.
+
 ### 2026-12-03 - Register staged Counter balance management
 
 - Registered `counter_manage` and changed Counter state and action payloads to the balance collection while retaining the existing command and event names. The v2 database tables remain Default so an older build can still start during the compatibility stage.

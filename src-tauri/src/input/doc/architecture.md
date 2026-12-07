@@ -1,5 +1,7 @@
 # Native input architecture
 
+The configured interaction key uses one per-clock `InteractionActivation` state in [interaction.rs](../interaction.rs), whether that key is Ctrl, Alt, or Shift. Immediate is the default. Brief hold activates at once within 60 physical pixels of the clock and after 250 ms elsewhere; Near clock activates only in that area. Win32 `GetWindowRect` supplies physical clock bounds for the `GetCursorPos` sample. A visible Todo panel or this clock's menu also counts as near, and an active mouse press keeps near interaction engaged through a drag. When Settings or the Todo editor is foreground and the pointer is away, that key press stays passive until release or until the pointer moves near the clock. The resulting active state controls native click-through, Todo panel visibility/input, and the legacy `ctrl-state` event consumed by clock and panel WebViews.
+
 The palette monitor records bounded key-down, suppression, open, cancel, release, and show-failure stages through [local diagnostics](../../diagnostics.rs). It does not log pointer coordinates, task names, or every movement sample; the 20 ms input loop remains independent of log write success.
 
 This folder owns the clock modifier monitor, optional palette-key monitor, and configured global shortcuts. The [Rust application architecture](../../doc/architecture.md) describes the settings and windows they use.

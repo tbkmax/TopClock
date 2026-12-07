@@ -430,6 +430,10 @@ Alpine.data('settingsApp', () => ({
         this.error = '';
         this.save();
     },
+    setInteractionActivationMode(value) {
+        this.settings.shortcuts.interaction_activation_mode = value;
+        this.save();
+    },
     setPaletteKey(value) {
         if (this.settings.palette_enabled && value === this.settings.shortcuts.interaction_modifier) {
             this.error = this.t('palette.keyConflict');

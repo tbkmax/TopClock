@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-07 - Follow native interaction activation state
+
+- The clock no longer locally marks the configured modifier active on keydown before the native mode decision. Clock and Todo panel action guards now name their effective interaction state; the existing event name and click actions remain compatible across Immediate, Brief hold, and Near clock modes.
+
 ### 2026-12-04 - Place add-on Appearance last
 
 - Appearance now follows management and Settings for every selected add-on. Counter's Display format moved beside Direction glow in Appearance, with its Controls actions unchanged.

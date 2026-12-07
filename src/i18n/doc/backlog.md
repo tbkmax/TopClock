@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Check the Interaction activation label and three short choices in all four languages at the minimum Shortcuts width, including screen-reader names and keyboard selection. The frontend translation test checks row completeness but cannot prove WebView layout.
+
 Check Counter Display format and Direction glow labels together in the bottom Appearance card in all four languages, including the minimum Settings width.
 
 Check that the Counter + retains its translated accessible name and tooltip, and every Counter × announces the right balance name in all four languages.

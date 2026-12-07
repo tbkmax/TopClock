@@ -1,5 +1,6 @@
 export const DEFAULT_SHORTCUTS = {
     interaction_modifier: 'Ctrl',
+    interaction_activation_mode: 'immediate',
     palette_key: 'Alt',
     open_settings: 'Ctrl+,',
     open_settings_enabled: false,

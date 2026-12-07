@@ -1,5 +1,7 @@
 # Configuration architecture
 
+`ShortcutSettings.interaction_activation_mode` stores `immediate`, `hold`, or `near` for the selected Ctrl, Alt, or Shift key; missing fields default to `immediate`. [validation.rs](../validation.rs) rejects other values. The model reads the prior `shift_activation_mode` key as an alias and maps its removed `near_hold` value to `near`, then writes only the new field. The [input monitor](../../input/doc/architecture.md) owns runtime timing and proximity; the saved setting contains no transient key state.
+
 [commands.rs](../commands.rs) emits the full Counter collection after a settings save disables its running selected balance. This matches `get_counter_state` and `counter_action`; the native database still stages the Stop beside the JSON save and commits before broadcasting. See the [Counter architecture](../../addons/doc/architecture.md) for the schema and selected-balance invariant.
 
 `ClockSettings` in [model.rs](../model.rs) now saves a 0–100 `default_transparency_percent` and off-by-default `show_only_on_hour` and `show_on_half_hour` flags. Serde defaults keep older settings files at full-time, fully opaque display. [validation.rs](../validation.rs) rejects percentages above 100. [Frontend visibility policy](../../../../src/doc/architecture.md) consumes these fields; this folder does not hide native windows or change input handling.

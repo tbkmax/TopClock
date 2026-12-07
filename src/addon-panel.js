@@ -16,13 +16,13 @@ window.Alpine = Alpine;
 Alpine.data('addonPanel', () => ({
     settings: null, addon: null, language: 'en', systemLocale: 'en',
     todoStore: null, todoVisibleLimit: 10, selectedTodoId: null,
-    isCtrlHeld: false, isOpen: false, unlisten: [], lastSize: '', measureFrame: null,
+    isInteractionActive: false, isOpen: false, unlisten: [], lastSize: '', measureFrame: null,
     t(key, vars) { return translate(this.language, key, vars); },
     async init() {
         this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => this.refresh() });
         this.unlisten = await Promise.all([
             listen('ctrl-state', ({ payload }) => {
-                this.isCtrlHeld = payload;
+                this.isInteractionActive = payload;
                 if (!payload) this.selectedTodoId = null;
             }),
             listen('addon-panel-shown', () => {
@@ -99,17 +99,17 @@ Alpine.data('addonPanel', () => ({
         return `${Math.max(12, Math.min(base, Math.floor(base * room / Math.max(width, 1))))}px`;
     },
     async toggleTodo(task) {
-        if (!this.isCtrlHeld) return;
+        if (!this.isInteractionActive) return;
         try {
             if (task.completed_at_ms != null) await this.todoStore.uncomplete(task.id);
             else await this.todoStore.complete(task.id);
             this.selectedTodoId = null;
         } catch (error) { console.error(error); }
     },
-    openTodoSettings() { if (this.isCtrlHeld) invoke('open_settings').catch(console.error); },
-    openTodoCard(id) { if (this.isCtrlHeld) this.selectedTodoId = this.selectedTodoId === id ? null : id; },
+    openTodoSettings() { if (this.isInteractionActive) invoke('open_settings').catch(console.error); },
+    openTodoCard(id) { if (this.isInteractionActive) this.selectedTodoId = this.selectedTodoId === id ? null : id; },
     async editTodo(id) {
-        if (!this.isCtrlHeld) return;
+        if (!this.isInteractionActive) return;
         try { await this.todoStore.openEditor(id); }
         catch (error) { console.error(error); }
     },

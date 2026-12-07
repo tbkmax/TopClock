@@ -187,6 +187,34 @@ fn display_positions_and_visibility_are_independent() {
 #[test]
 fn shortcut_settings_round_trip_and_validation() {
     let mut settings = ClockSettings::default();
+    assert_eq!(settings.shortcuts.interaction_activation_mode, "immediate");
+    let mut legacy = serde_json::to_value(&settings).unwrap();
+    legacy["shortcuts"]
+        .as_object_mut()
+        .unwrap()
+        .remove("interaction_activation_mode");
+    let restored: ClockSettings = serde_json::from_value(legacy).unwrap();
+    assert_eq!(restored.shortcuts.interaction_activation_mode, "immediate");
+    let mut previous = serde_json::to_value(&settings).unwrap();
+    previous["shortcuts"]
+        .as_object_mut()
+        .unwrap()
+        .remove("interaction_activation_mode");
+    previous["shortcuts"]["shift_activation_mode"] = serde_json::json!("near_hold");
+    let migrated: ClockSettings = serde_json::from_value(previous).unwrap();
+    assert_eq!(migrated.shortcuts.interaction_activation_mode, "near");
+    assert!(serde_json::to_value(&migrated).unwrap()["shortcuts"]
+        .get("shift_activation_mode")
+        .is_none());
+    for mode in ["immediate", "hold", "near"] {
+        settings.shortcuts.interaction_activation_mode = mode.into();
+        assert!(valid_settings(&settings));
+    }
+    settings.shortcuts.interaction_activation_mode = "near_hold".into();
+    assert!(!valid_settings(&settings));
+    settings.shortcuts.interaction_activation_mode = "unknown".into();
+    assert!(!valid_settings(&settings));
+    settings.shortcuts.interaction_activation_mode = "immediate".into();
     settings.shortcuts.interaction_modifier = "Alt".into();
     settings.shortcuts.quit = "".into(); // Allowed (no shortcut)
     settings.shortcuts.open_settings = "Ctrl+Shift+P".into();

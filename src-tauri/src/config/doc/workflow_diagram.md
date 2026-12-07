@@ -1,5 +1,7 @@
 # Configuration workflow
 
+Selecting an Interaction activation mode in Settings enters the existing preview and `update_settings` save queue. Native validation accepts three codes, JSON stores the code in `shortcuts`, and settings events update the input monitor on its next poll for any selected modifier. Missing values read as `immediate`; the prior Shift-specific field is accepted and normalized on load. Failed writes use normal Settings readback. See the [native input workflow](../../input/doc/workflow_diagram.md) for timing, proximity, and editor focus rules.
+
 When a Settings save disables a running Counter, the command stages a Stop for the selected balance, saves JSON, commits SQLite, then broadcasts the full Counter collection. A failure restores settings or rolls back the transaction as before. Other balances are retained.
 
 The Clock tab sends the three visibility fields through the existing `update_settings` command. Validation checks the percentage, persistence writes them with the other flattened `ClockSettings` fields, and the normal settings event updates all clock webviews. Missing fields on an older JSON file default to 0%, false, and false. There is no timer or native window state to reconcile for these preferences.

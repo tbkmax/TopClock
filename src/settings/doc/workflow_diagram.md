@@ -1,5 +1,7 @@
 # Settings workflows
 
+Changing Immediate, Brief hold, or Near clock updates `settings.shortcuts.interaction_activation_mode`, previews the draft, and uses the existing serialized `update_settings` save. The selector stays visible when Ctrl, Alt, or Shift is selected; its label and choices stand alone without explanatory text. The saved mode applies to whichever modifier is chosen. Failed saves follow the normal native readback and rollback. The editor-focus and proximity rules are handled by [native input](../../../src-tauri/src/input/doc/workflow_diagram.md), not by Settings key handlers.
+
 Counter's icon-only + button and row × use the existing add and confirmed delete paths. The + retains the translated action name for accessibility and hover. The × shares hover and focus styling with the Add-ons rail, while a disabled Default × stays subdued. Clicking the name or nearby pencil still starts inline editing.
 
 The Counter Balances card presents Add above the table without a helper paragraph. Add, Select, and inline name editing follow their existing native and focus paths.

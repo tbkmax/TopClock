@@ -1,5 +1,7 @@
 # Rust workflows
 
+The interaction activation choice follows the normal Settings save and broadcast path for all supported modifier keys. Each clock's native input poll reads it, samples physical window bounds and cursor proximity, applies the hold and editor-focus rules, then updates clock/panel click-through and emits `ctrl-state`. The [input workflow](../input/doc/workflow_diagram.md) details the state transitions; Todo task storage and editor commands do not change.
+
 Counter management enters through `counter_manage`, writes `topclock.db`, and emits the full collection after commit. Clock, menu, and Settings consume the same event; the [Counter workflow](../addons/doc/workflow_diagram.md#balance-selection) owns selection, Stop, and Reset ordering.
 
 A Counter format edit follows the ordinary `update_settings` validation and save route. [Counter validation](../addons/counter.rs) accepts `hms`, `dhm`, and older empty options; it does not change the Counter action, event, or database workflow.

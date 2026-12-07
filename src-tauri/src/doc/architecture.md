@@ -1,5 +1,7 @@
 # Rust application architecture
 
+The [input monitor](../input/doc/architecture.md) computes one effective interaction state for each clock and the selected Ctrl, Alt, or Shift key. The saved modes are Immediate (default), Brief hold (immediate within 60 physical pixels of the clock, otherwise after 250 ms), and Near clock. Settings and Todo editor foreground focus suppresses activation while the pointer is away, but does not block moving near the clock. The state drives clock and following-panel click-through and the existing `ctrl-state` event. [Configuration](../config/doc/architecture.md) owns the saved mode and previous-field migration.
+
 The Counter registration in [lib.rs](../lib.rs) includes `counter_manage` alongside the state and action commands. Its collection payload and v2-compatible Default storage are described in the [native add-on architecture](../addons/doc/architecture.md). Startup opens the Counter database before saving settings or creating windows. The immediately preceding v2 build can still open the unchanged Default tables during this compatibility stage.
 
 The Counter's optional `options.format` field is validated in [counter.rs](../addons/counter.rs) as `hms` or `dhm`; legacy empty options remain valid. It changes only the frontend display, while the signed balance stays in the existing database and session.

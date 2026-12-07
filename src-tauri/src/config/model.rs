@@ -52,6 +52,22 @@ fn default_modifier() -> String {
     "Ctrl".into()
 }
 
+fn default_interaction_activation_mode() -> String {
+    "immediate".into()
+}
+
+fn deserialize_interaction_activation_mode<'de, D>(deserializer: D) -> Result<String, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    let mode = String::deserialize(deserializer)?;
+    Ok(if mode == "near_hold" {
+        "near".into()
+    } else {
+        mode
+    })
+}
+
 fn default_palette_key() -> String {
     "Alt".into()
 }
@@ -76,6 +92,12 @@ fn default_timer_reset() -> String {
 pub(crate) struct ShortcutSettings {
     #[serde(default = "default_modifier")]
     pub(crate) interaction_modifier: String,
+    #[serde(
+        default = "default_interaction_activation_mode",
+        alias = "shift_activation_mode",
+        deserialize_with = "deserialize_interaction_activation_mode"
+    )]
+    pub(crate) interaction_activation_mode: String,
     #[serde(default = "default_palette_key")]
     pub(crate) palette_key: String,
     #[serde(default = "default_open_settings")]
@@ -100,6 +122,7 @@ impl Default for ShortcutSettings {
     fn default() -> Self {
         Self {
             interaction_modifier: default_modifier(),
+            interaction_activation_mode: default_interaction_activation_mode(),
             palette_key: default_palette_key(),
             open_settings: default_open_settings(),
             open_settings_enabled: false,

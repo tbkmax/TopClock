@@ -46,6 +46,10 @@ pub(crate) fn valid_settings(settings: &ClockSettings) -> bool {
             "Ctrl" | "Alt" | "Shift"
         )
         && matches!(
+            settings.shortcuts.interaction_activation_mode.as_str(),
+            "immediate" | "hold" | "near"
+        )
+        && matches!(
             settings.shortcuts.palette_key.as_str(),
             "" | "Ctrl" | "Alt" | "Shift"
         )

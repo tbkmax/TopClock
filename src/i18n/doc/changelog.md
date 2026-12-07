@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-07 - Translate interaction activation choices
+
+- Added the Interaction activation label and three short mode names in all supported languages. Brief hold has no visible duration, and the explanatory subtext is absent. Mode codes and timing remain language-independent.
+
 ### 2026-12-04 - Keep Counter format labels in Appearance
 
 - Display format and its two translated choices moved to Counter Appearance. Translation keys and saved format values did not change.

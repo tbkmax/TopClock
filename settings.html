@@ -231,6 +231,16 @@
                             </div>
                         </div>
                         <div class="shortcut-row">
+                            <div class="shortcut-info"><div class="shortcut-name" x-text="t('shortcuts.interactionActivation')"></div></div>
+                            <div class="shortcut-action">
+                                <select class="select-control modifier-select interaction-mode-select" :value="settings.shortcuts.interaction_activation_mode || 'immediate'" @change="setInteractionActivationMode($event.target.value)" :aria-label="t('shortcuts.interactionActivation')">
+                                    <option value="immediate" x-text="t('shortcuts.interactionImmediate')"></option>
+                                    <option value="hold" x-text="t('shortcuts.interactionHold')"></option>
+                                    <option value="near" x-text="t('shortcuts.interactionNear')"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="shortcut-row">
                             <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div></div>
                             <div class="shortcut-action">
                                 <select class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">

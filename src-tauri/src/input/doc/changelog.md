@@ -1,5 +1,9 @@
 # Native input changelog
 
+### 2026-12-07 - Centralize interaction activation
+
+- Added Immediate, Brief hold, and Near clock modes for the selected Ctrl, Alt, or Shift key; Immediate is the default. Brief hold activates immediately near the clock and after 250 ms elsewhere. Clock proximity now uses native physical bounds, and Settings/Todo editor focus blocks activation only while the pointer is away, allowing near-clock interaction from those windows. Removed the combined near-plus-hold choice.
+
 ### 2026-11-28 - Follow the Todo panel without saving transient moves
 
 - The clock monitor now syncs each optional Todo panel and sends modifier state to it. It no longer saves every clock move after a 400 ms settling delay.

@@ -1,5 +1,7 @@
 # Configuration backlog
 
+Live-check that each interaction mode survives closing and reopening Settings and restarting TopClock for Ctrl, Alt, and Shift. Confirm a failed write restores the prior mode in Settings and the clock, an older file without the field opens with Immediate, and the prior Shift-specific field migrates without losing Near clock. Unit tests cover validation and deserialization; native persistence still needs a live pass.
+
 Live-check a Counter disable while a nondefault balance is running: the selected balance should stop, other balances should retain their values, and clock/Settings WebViews should receive the collection event after persistence.
 
 The [frontend Clock visibility acceptance](../../../../src/doc/backlog.md#clock-visibility-live-acceptance) covers real restart persistence and rejected-save recovery. Serde and validation unit tests cover defaults, round-trip, and bounds.

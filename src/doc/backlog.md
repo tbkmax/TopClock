@@ -1,5 +1,7 @@
 # Frontend backlog
 
+Live-check Ctrl, Alt, and Shift interaction on the desktop clock and Todo panel in all three activation modes. Confirm active styling, modifier-only add-ons, drag, format click, context menu, and task actions follow the native state without a keydown bypass, especially after switching modes while a window is open. See the [native input acceptance](../../src-tauri/src/input/doc/backlog.md#interaction-activation-live-acceptance).
+
 Live-check that every add-on inspector ends with Appearance and that Counter Display format and Direction glow appear there, while the Controls card retains its actions. Confirm format persists and the clock updates across windows.
 
 Live-check the Counter Balances table and Todo Tasks card in Settings, including selection while running, selected-only Reset, task archive actions, and 100/1,000-hour display growth in both formats. See the [Settings backlog](../settings/doc/backlog.md#add-on-content-cards-live-acceptance) for inspector layout and keyboard checks.

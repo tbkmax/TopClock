@@ -1,5 +1,7 @@
 # Settings page architecture
 
+The Shortcuts Interaction card in [settings.html](../../../settings.html) always shows an Interaction activation selector for the chosen Ctrl, Alt, or Shift key, with a label and three concise choices but no explanatory subtext. [settings.js](../settings.js) saves `immediate`, `hold`, or `near` through the existing settings queue. The native default and frontend fallback are Immediate. Brief hold responds at once near the clock and after 250 ms elsewhere. The [native monitor](../../../src-tauri/src/input/doc/architecture.md) protects Settings and Todo editor typing while the pointer is away without blocking near-clock interaction.
+
 The Counter balance table reuses the Add-ons rail's × button treatment for row deletion, with a fixed 36px target and the existing named confirmation. Add is a 40px square + button with its translated name available as an accessible label and tooltip. The name button lets its text take only the width it needs so the pencil follows the name rather than sitting at the edge of the column; long names can still shrink or clip within their cell.
 
 The Counter Balances toolbar now shows Add alone, aligned to the right above the table. Its former explanatory copy is absent; row actions and accessible labels still describe editing and selection.

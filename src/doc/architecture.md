@@ -1,5 +1,7 @@
 # Frontend architecture
 
+Clock and Todo panel WebViews treat the native `ctrl-state` payload as effective interaction activation for the selected Ctrl, Alt, or Shift key. [main.js](../main.js) no longer derives activation from local keydown/keyup events, so the saved Immediate, Brief hold, and Near clock rules cannot be bypassed in the clock UI. The Alpine property is `isInteractionActive`; the event name remains `ctrl-state` for the existing Tauri boundary. [Native input](../../src-tauri/src/input/doc/architecture.md) owns the activation policy.
+
 The selected Counter inspector shows Display format and Direction glow in its bottom Appearance card through an optional build-time fragment. Counter has no Details modal or Settings fragment; its app-wide intensity field, shared format option, and native action contract remain unchanged. Other add-ons can opt into the same appearance slot without adding kind-specific controls to the shared inspector. The Appearance card is last for every add-on.
 
 The one Counter add-on holds named balances in native storage. [The add-on host](../addons/doc/architecture.md) projects the selected balance into the numeric clock display; [Settings](../settings/doc/architecture.md) shows all balances in a separate table card. Todo tasks likewise occupy their own card, using the same optional management view slot. The shared Counter format still comes from the add-on option and scales with large hour or day counts.

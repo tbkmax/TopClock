@@ -1,5 +1,7 @@
 # Rust application backlog
 
+Live-check all interaction modes for Ctrl, Alt, and Shift, including clock/panel click-through, Todo editor and Settings typing, tray actions, and position restore after restart. Native policy and config unit tests cannot prove foreground focus and pointer transitions in a running WebView; see the [input acceptance](../input/doc/backlog.md#interaction-activation-live-acceptance).
+
 Verify `counter_manage` events reach all open WebViews during a live Windows run, including after a Settings save and a restart with a nondefault selection. See the [native add-on backlog](../addons/doc/backlog.md) for database acceptance.
 
 Verify the Counter's default empty options and saved `dhm` option in a disposable Windows profile, including an older instance with empty options and rejection of invalid saved values. The [frontend Counter checklist](../../../src/doc/backlog.md#counter-live-windows-acceptance) covers visible format and window growth; Rust validation tests cover accepted values.

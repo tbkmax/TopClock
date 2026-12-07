@@ -114,6 +114,7 @@
 #panel-shortcuts .record-btn, #panel-shortcuts .clear-btn { min-height: 42px; padding: 10px 16px; font-size: 13px; }
 #panel-shortcuts .shortcut-interaction-block .shortcut-action { grid-column: 2; justify-content: flex-start; }
 #panel-shortcuts .modifier-select { width: 180px; min-height: 44px; font-size: 14px; }
+#panel-shortcuts .interaction-mode-select { width: min(300px, 100%); }
 #panel-shortcuts .shortcut-footer {
     margin-top: 28px;
     padding: 0;

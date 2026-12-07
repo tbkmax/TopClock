@@ -41,7 +41,7 @@
 ### TODO 12: Mouse palette (Completed)
 
 ### TODO 13: First install tutorial 
-- [ ] add a first install interactive tutorial, that will guide how to use assume that user know nothing about this program, tutorial list:
+- [ ] add a first install interactive tutorial, that will guide how to use assume that user know nothing about this program, and this tutorial will be possible to start again in general page, tutorial list:
 - [ ] 1. how to move clock
 - [ ] 2. how to open submenu
 - [ ] 3. how to open setting

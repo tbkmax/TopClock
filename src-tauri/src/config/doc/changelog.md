@@ -1,5 +1,9 @@
 # Configuration changelog
 
+### 2026-12-07 - Save interaction activation mode
+
+- Added a validated `shortcuts.interaction_activation_mode` field for Ctrl, Alt, and Shift with an Immediate default and three choices. Prior `shift_activation_mode` files remain readable; a removed `near_hold` value loads as Near clock. The existing save and broadcast path is unchanged.
+
 ### 2026-12-03 - Broadcast Counter collection after disable
 
 - The settings save path now emits the complete Counter collection after stopping the selected balance on disable, matching the updated Counter command and event contract.

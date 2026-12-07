@@ -43,7 +43,7 @@ Alpine.data('clockApp', () => ({
     settings: null,
     systemLocale: 'en',
     language: 'en',
-    isCtrlHeld: false,
+    isInteractionActive: false,
     isNear: false,
     currentTimeMs: Date.now(),
     dragStart: null,
@@ -73,7 +73,7 @@ Alpine.data('clockApp', () => ({
 
         await Promise.all([
             listen('ctrl-state', (event) => {
-                this.isCtrlHeld = event.payload;
+                this.isInteractionActive = event.payload;
             }),
             listen('proximity', (event) => {
                 this.isNear = event.payload;
@@ -92,18 +92,6 @@ Alpine.data('clockApp', () => ({
             }),
         ]);
 
-        window.addEventListener('keydown', (event) => {
-            const modifierKey = this.settings?.shortcuts?.interaction_modifier || 'Ctrl';
-            const expectedKey = modifierKey === 'Ctrl' ? 'Control' : modifierKey;
-            if (event.key === expectedKey) this.isCtrlHeld = true;
-
-        });
-
-        window.addEventListener('keyup', (event) => {
-            const modifierKey = this.settings?.shortcuts?.interaction_modifier || 'Ctrl';
-            const expectedKey = modifierKey === 'Ctrl' ? 'Control' : modifierKey;
-            if (event.key === expectedKey) this.isCtrlHeld = false;
-        });
         window.addEventListener('contextmenu', (event) => event.preventDefault());
         window.addEventListener('mousemove', (event) => this.handleMouseMove(event));
         window.addEventListener('mouseup', () => this.handleMouseUp());
@@ -153,7 +141,7 @@ Alpine.data('clockApp', () => ({
     t(key, vars) { return translate(this.language, key, vars); },
 
     progressStyle(addon) { return progressBarStyle(addon, this.settings?.font_size || 42); },
-    clockOpacity() { return clockContentOpacity(this.settings, new Date(this.currentTimeMs), this.isNear, this.isCtrlHeld); },
+    clockOpacity() { return clockContentOpacity(this.settings, new Date(this.currentTimeMs), this.isNear, this.isInteractionActive); },
 
     scheduleResize() {
         if (!this.settings) return;
@@ -190,7 +178,7 @@ Alpine.data('clockApp', () => ({
                 lastMainRightOffset = mainRight;
                 lastMainTopOffset = mainTop;
                 await appWindow.setPosition(new PhysicalPosition(newX, newY));
-                if (!this.isCtrlHeld && (newX !== oldPosition.x || newY !== oldPosition.y)) {
+                if (!this.isInteractionActive && (newX !== oldPosition.x || newY !== oldPosition.y)) {
                     await invoke('save_clock_position');
                 }
                 this.updatePanelAnchor();
@@ -210,7 +198,7 @@ Alpine.data('clockApp', () => ({
         this.parts = result.parts;
         this.previousNumbers = result.numbers;
         this.numberActiveUntil = result.activeUntil;
-        this.renderedAddons = (this.settings?.addons || []).filter((addon) => addon.kind !== 'todo' && addonVisible(addon, this.isCtrlHeld)).map((addon) => {
+        this.renderedAddons = (this.settings?.addons || []).filter((addon) => addon.kind !== 'todo' && addonVisible(addon, this.isInteractionActive)).map((addon) => {
             const display = displayAddon(addon, now, this.settings, {
                 timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
                 counterSession: this.counterSession, language: this.language,
@@ -262,7 +250,7 @@ Alpine.data('clockApp', () => ({
     },
     addonClick(addon) {
         if (this.dragStarted) { this.dragStarted = false; return; }
-        if (!this.isCtrlHeld) return;
+        if (!this.isInteractionActive) return;
         const action = this.addonActions(addon, 'primary-click').find((item) => item.enabled);
         if (action) this.addonHost.dispatch(addon.id, action.id, 'primary-click').catch(console.error);
     },
@@ -272,7 +260,7 @@ Alpine.data('clockApp', () => ({
             this.dragStarted = false;
             return;
         }
-        if (this.isCtrlHeld && this.settings) {
+        if (this.isInteractionActive && this.settings) {
             this.settings.twenty_four_hour = !this.settings.twenty_four_hour;
             invoke('update_settings', { settings: this.settings }).catch(console.error);
             this.updateClock();
@@ -281,7 +269,7 @@ Alpine.data('clockApp', () => ({
 
     async handleMouseDown(event) {
         this.dragStarted = false;
-        if (event.button === 0 && this.isCtrlHeld) {
+        if (event.button === 0 && this.isInteractionActive) {
             const pos = await appWindow.outerPosition();
             const scale = await appWindow.scaleFactor();
             this.dragStart = {
@@ -344,7 +332,7 @@ Alpine.data('clockApp', () => ({
 
     handleContextMenu(event) {
         event.preventDefault();
-        if (!this.isCtrlHeld) return;
+        if (!this.isInteractionActive) return;
         invoke('open_clock_menu', { clientX: event.clientX, clientY: event.clientY }).catch(console.error);
     },
 }));

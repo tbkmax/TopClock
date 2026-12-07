@@ -10,16 +10,16 @@ use std::{
 };
 use tauri::{Emitter, Manager, WebviewWindow};
 use windows_sys::Win32::{
-    Foundation::{HWND, POINT},
+    Foundation::{HWND, POINT, RECT},
     UI::{
         Input::KeyboardAndMouse::{
             GetAsyncKeyState, VK_CONTROL, VK_LBUTTON, VK_MBUTTON, VK_MENU, VK_RBUTTON, VK_SHIFT,
             VK_XBUTTON1, VK_XBUTTON2,
         },
         WindowsAndMessaging::{
-            GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, SetWindowLongPtrW, SetWindowPos,
-            GWL_EXSTYLE, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER,
-            WS_EX_LAYERED, WS_EX_TRANSPARENT,
+            GetCursorPos, GetForegroundWindow, GetWindowLongPtrW, GetWindowRect, SetWindowLongPtrW,
+            SetWindowPos, GWL_EXSTYLE, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+            SWP_NOZORDER, WS_EX_LAYERED, WS_EX_TRANSPARENT,
         },
     },
 };
@@ -75,6 +75,117 @@ fn outside_window(
     x < 0 || y < 0 || x >= i64::from(size.width) || y >= i64::from(size.height)
 }
 
+const INTERACTION_HOLD: Duration = Duration::from_millis(250);
+const INTERACTION_RADIUS: i64 = 60;
+
+#[derive(Default)]
+struct InteractionActivation {
+    key: Option<i32>,
+    pressed_at: Option<Instant>,
+    blocked_until_release: bool,
+}
+
+impl InteractionActivation {
+    fn reset(&mut self) {
+        *self = Self::default();
+    }
+
+    fn update(
+        &mut self,
+        key: i32,
+        down: bool,
+        mode: &str,
+        near: bool,
+        editing_topclock: bool,
+        now: Instant,
+    ) -> bool {
+        if !down {
+            self.reset();
+            return false;
+        }
+        if self.key != Some(key) || self.pressed_at.is_none() {
+            self.key = Some(key);
+            self.pressed_at = Some(now);
+            self.blocked_until_release = false;
+        }
+        // An editor with the pointer away from the clock keeps the current
+        // press passive. Moving to the clock can still activate a near mode.
+        if editing_topclock && !near {
+            self.blocked_until_release = true;
+        }
+        if self.blocked_until_release && !near {
+            return false;
+        }
+        let held = now.duration_since(self.pressed_at.unwrap()) >= INTERACTION_HOLD;
+        match mode {
+            "immediate" => true,
+            "near" => near,
+            _ => near || held,
+        }
+    }
+}
+
+fn near_window(
+    cursor: POINT,
+    position: tauri::PhysicalPosition<i32>,
+    size: tauri::PhysicalSize<u32>,
+) -> bool {
+    let x = i64::from(cursor.x);
+    let y = i64::from(cursor.y);
+    let left = i64::from(position.x);
+    let top = i64::from(position.y);
+    let right = left + i64::from(size.width);
+    let bottom = top + i64::from(size.height);
+    let dx = (left - x).max(x - right).max(0);
+    let dy = (top - y).max(y - bottom).max(0);
+    dx * dx + dy * dy < INTERACTION_RADIUS * INTERACTION_RADIUS
+}
+
+fn window_geometry(hwnd: HWND) -> Option<(tauri::PhysicalPosition<i32>, tauri::PhysicalSize<u32>)> {
+    let mut rect = RECT {
+        left: 0,
+        top: 0,
+        right: 0,
+        bottom: 0,
+    };
+    (unsafe { GetWindowRect(hwnd, &mut rect) } != 0).then(|| {
+        (
+            tauri::PhysicalPosition::new(rect.left, rect.top),
+            tauri::PhysicalSize::new(
+                rect.right.saturating_sub(rect.left) as u32,
+                rect.bottom.saturating_sub(rect.top) as u32,
+            ),
+        )
+    })
+}
+
+fn editing_topclock_window(window: &WebviewWindow, foreground: isize) -> bool {
+    foreground != 0
+        && ["settings", "todo-editor"].iter().any(|label| {
+            window
+                .app_handle()
+                .get_webview_window(label)
+                .and_then(|editor| editor.hwnd().ok())
+                .is_some_and(|hwnd| hwnd.0 as isize == foreground)
+        })
+}
+
+fn pointer_in_visible_panel(window: &WebviewWindow, cursor: POINT) -> bool {
+    addon_panel::panel_labels(window.label()).any(|label| {
+        window
+            .app_handle()
+            .get_webview_window(&label)
+            .is_some_and(|panel| {
+                panel.is_visible().unwrap_or(false)
+                    && panel
+                        .outer_position()
+                        .ok()
+                        .zip(panel.outer_size().ok())
+                        .is_some_and(|(position, size)| !outside_window(cursor, position, size))
+            })
+    })
+}
+
 pub(crate) fn set_click_through(hwnd: HWND, ignore: bool) {
     unsafe {
         let ex_style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
@@ -107,8 +218,9 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
     };
     thread::spawn(move || {
         let hwnd = hwnd_raw as HWND;
-        let mut last_ctrl = None;
+        let mut last_active = None;
         let mut last_near = None;
+        let mut activation = InteractionActivation::default();
         let mut last_topmost_refresh: Option<Instant> = None;
         let mut menu_dismissal = MenuDismissal::default();
 
@@ -120,18 +232,28 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
             {
                 break;
             }
-            let modifier_vk = {
+            let (modifier_vk, activation_mode) = {
                 let config = state.config.lock().unwrap();
-                match config.settings.shortcuts.interaction_modifier.as_str() {
+                let key = match config.settings.shortcuts.interaction_modifier.as_str() {
                     "Alt" => VK_MENU as i32,
                     "Shift" => VK_SHIFT as i32,
                     _ => VK_CONTROL as i32,
-                }
+                };
+                (
+                    key,
+                    config
+                        .settings
+                        .shortcuts
+                        .interaction_activation_mode
+                        .clone(),
+                )
             };
             timer::normalize_finished_timer(&window, &state);
             timer::normalize_finished_progress_timers(&window, &state);
             if !window.is_visible().unwrap_or(false) {
                 addon_panel::sync_for_clock(&window, &state, false);
+                activation.reset();
+                last_active = None;
                 menu_dismissal.update(false, mouse_buttons(), false, 0, hwnd_raw, 0);
                 last_topmost_refresh = None;
                 thread::sleep(Duration::from_millis(30));
@@ -160,13 +282,33 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
                     eprintln!("Unable to schedule clock topmost recovery: {error}");
                 }
             }
-            let ctrl = unsafe { GetAsyncKeyState(modifier_vk) as u16 & 0x8000 != 0 };
-            addon_panel::sync_for_clock(&window, &state, ctrl);
             let buttons = mouse_buttons();
             let foreground = unsafe { GetForegroundWindow() } as isize;
             let mut cursor = POINT { x: 0, y: 0 };
             let cursor_valid = unsafe { GetCursorPos(&mut cursor) } != 0;
-            let geometry = window.outer_position().ok().zip(window.outer_size().ok());
+            let geometry = window_geometry(hwnd);
+            let near_clock = cursor_valid
+                && geometry.is_some_and(|(position, size)| near_window(cursor, position, size));
+            let in_menu = cursor_valid
+                && menu_visible
+                && menu_window
+                    .as_ref()
+                    .and_then(|menu| menu.outer_position().ok().zip(menu.outer_size().ok()))
+                    .is_some_and(|(position, size)| !outside_window(cursor, position, size));
+            let near_interaction = near_clock
+                || in_menu
+                || (cursor_valid && pointer_in_visible_panel(&window, cursor))
+                || (buttons != 0 && last_active == Some(true));
+            let down = unsafe { GetAsyncKeyState(modifier_vk) as u16 & 0x8000 != 0 };
+            let active = activation.update(
+                modifier_vk,
+                down,
+                &activation_mode,
+                near_interaction,
+                editing_topclock_window(&window, foreground),
+                Instant::now(),
+            );
+            addon_panel::sync_for_clock(&window, &state, active);
             let menu_geometry = menu_window
                 .as_ref()
                 .and_then(|menu| menu.outer_position().ok().zip(menu.outer_size().ok()));
@@ -188,45 +330,24 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
                 // The separate menu owns its own surface; outside input only requests close.
                 let _ = window.emit_to("menu", "dismiss-menu", ());
             }
-            let ignore = !ctrl;
+            let ignore = !active;
 
             // Reconcile the actual HWND style on every visible poll. Resizing or
             // showing a webview can change it without changing the modifier;
             // set_click_through only writes when the native bits differ.
             set_click_through(hwnd, ignore);
 
-            if last_ctrl != Some(ctrl) {
-                let _ = window.emit_to(window.label(), "ctrl-state", ctrl);
+            if last_active != Some(active) {
+                let _ = window.emit_to(window.label(), "ctrl-state", active);
                 for label in addon_panel::panel_labels(window.label()) {
-                    let _ = window.emit_to(&label, "ctrl-state", ctrl);
+                    let _ = window.emit_to(&label, "ctrl-state", active);
                 }
-                last_ctrl = Some(ctrl);
+                last_active = Some(active);
             }
 
-            if cursor_valid {
-                if let Some((position, size)) = geometry {
-                    let right = position.x + size.width as i32;
-                    let bottom = position.y + size.height as i32;
-                    let dx = if cursor.x < position.x {
-                        position.x - cursor.x
-                    } else if cursor.x > right {
-                        cursor.x - right
-                    } else {
-                        0
-                    };
-                    let dy = if cursor.y < position.y {
-                        position.y - cursor.y
-                    } else if cursor.y > bottom {
-                        cursor.y - bottom
-                    } else {
-                        0
-                    };
-                    let near = dx * dx + dy * dy < 60 * 60;
-                    if last_near != Some(near) {
-                        let _ = window.emit_to(window.label(), "proximity", near);
-                        last_near = Some(near);
-                    }
-                }
+            if cursor_valid && geometry.is_some() && last_near != Some(near_clock) {
+                let _ = window.emit_to(window.label(), "proximity", near_clock);
+                last_near = Some(near_clock);
             }
 
             thread::sleep(Duration::from_millis(30));
@@ -238,6 +359,66 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
 mod tests {
     use super::*;
     use windows_sys::Win32::UI::WindowsAndMessaging::{CreateWindowExW, DestroyWindow, WS_POPUP};
+
+    #[test]
+    fn activation_modes_work_for_each_modifier_and_allow_near_clock_from_settings() {
+        let start = Instant::now();
+        for key in [VK_CONTROL, VK_MENU, VK_SHIFT] {
+            let key = key as i32;
+            let mut activation = InteractionActivation::default();
+            assert!(activation.update(key, true, "immediate", false, false, start));
+            assert!(!activation.update(key, false, "immediate", false, false, start));
+
+            assert!(!activation.update(key, true, "hold", false, false, start));
+            assert!(!activation.update(
+                key,
+                true,
+                "hold",
+                false,
+                false,
+                start + Duration::from_millis(249)
+            ));
+            assert!(activation.update(
+                key,
+                true,
+                "hold",
+                true,
+                false,
+                start + Duration::from_millis(249)
+            ));
+            assert!(activation.update(key, true, "hold", false, false, start + INTERACTION_HOLD));
+            assert!(!activation.update(key, false, "hold", false, false, start + INTERACTION_HOLD));
+
+            assert!(!activation.update(key, true, "near", false, false, start));
+            assert!(activation.update(key, true, "near", true, false, start));
+            assert!(!activation.update(key, true, "near", false, false, start));
+            assert!(!activation.update(key, false, "near", false, false, start));
+        }
+
+        let mut activation = InteractionActivation::default();
+        let shift = VK_SHIFT as i32;
+        assert!(!activation.update(shift, true, "immediate", false, true, start));
+        assert!(!activation.update(
+            shift,
+            true,
+            "immediate",
+            false,
+            false,
+            start + INTERACTION_HOLD
+        ));
+        assert!(activation.update(shift, true, "near", true, true, start + INTERACTION_HOLD));
+        assert!(!activation.update(shift, true, "hold", false, false, start + INTERACTION_HOLD));
+        assert!(!activation.update(shift, false, "immediate", false, false, start));
+        assert!(activation.update(shift, true, "immediate", false, false, start));
+    }
+
+    #[test]
+    fn near_window_uses_physical_distance() {
+        let position = tauri::PhysicalPosition::new(-500, 100);
+        let size = tauri::PhysicalSize::new(100, 50);
+        assert!(near_window(POINT { x: -450, y: 160 }, position, size));
+        assert!(!near_window(POINT { x: -450, y: 210 }, position, size));
+    }
 
     #[test]
     fn click_through_reconciles_native_style_without_a_modifier_change() {
@@ -259,6 +440,24 @@ mod tests {
             )
         };
         assert!(!hwnd.is_null());
+        let (position, size) = window_geometry(hwnd).expect("Win32 window bounds");
+        assert!(size.width > 0 && size.height > 0);
+        assert!(near_window(
+            POINT {
+                x: position.x - 59,
+                y: position.y
+            },
+            position,
+            size
+        ));
+        assert!(!near_window(
+            POINT {
+                x: position.x - 60,
+                y: position.y
+            },
+            position,
+            size
+        ));
         set_click_through(hwnd, true);
         let intended_style = unsafe { GetWindowLongPtrW(hwnd, GWL_EXSTYLE) };
         assert_ne!(intended_style & WS_EX_TRANSPARENT as isize, 0);
