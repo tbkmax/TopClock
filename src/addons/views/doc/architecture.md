@@ -1,5 +1,7 @@
 # Bundled add-on views
 
+[counter-chart.html](../counter-chart.html) is the Counter-only fragment in the optional chart slot. It renders a separate card above [Counter Balances](../counter-management.html), with a white current-balance quote, smaller signed daily change and percentage, history-dependent range buttons, one compact Off/Auto/10/50/200-day average selector, Fit, a canvas, cursor readout, draggable right-axis hit area, running-point pulse, conditional loading/error text, and an accessible chart name. Fixed periods without enough history are unavailable in the selector. No persistent gesture caption sits below the plot. The shared [Settings inspector](../../../settings/doc/architecture.md) owns card placement; the fragment stores no history or native settings.
+
 The Counter table's Add counting balance action is a square + button with its translated name in the accessible label and tooltip. Each nondefault row uses the same × removal affordance as the Add-ons rail, with its full target name in the accessible label and tooltip; Counter deletion still requires confirmation. The pencil stays next to the displayed name while the whole name button remains the edit target.
 
 The Counter Balances toolbar contains only Add; the old explanatory paragraph is removed. Name buttons and Select controls retain their existing accessible labels and tooltips.

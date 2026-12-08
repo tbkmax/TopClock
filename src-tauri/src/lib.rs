@@ -50,6 +50,7 @@ pub fn run() {
             addons::counter::counter_manage,
             addons::counter::get_counter_state,
             addons::counter::get_counter_history,
+            addons::counter::get_counter_chart,
             addons::todo::get_todos,
             addons::todo::get_todo_archive,
             addons::todo::create_todo,

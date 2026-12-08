@@ -3,11 +3,12 @@ import { resolve, sep } from 'node:path';
 import { addonDefinitions } from './registry.js';
 
 const viewRoot = realpathSync(resolve(import.meta.dirname, 'views'));
-const slots = new Set(['clock-row', 'settings-row', 'clock-types', 'settings-types', 'appearance-types', 'management-types', 'details-types']);
+const slots = new Set(['clock-row', 'settings-row', 'clock-types', 'settings-types', 'appearance-types', 'chart-types', 'management-types', 'details-types']);
 const viewKeys = {
     clock: [...new Set(addonDefinitions.map((definition) => definition.viewKey).filter((key) => key !== 'shared'))],
     settings: [...new Set(addonDefinitions.map((definition) => definition.settingsViewKey).filter(Boolean))],
     appearance: [...new Set(addonDefinitions.map((definition) => definition.appearanceViewKey).filter(Boolean))],
+    chart: [...new Set(addonDefinitions.map((definition) => definition.chartViewKey).filter(Boolean))],
     management: [...new Set(addonDefinitions.map((definition) => definition.managementViewKey).filter(Boolean))],
     details: [...new Set(addonDefinitions.map((definition) => definition.detailsViewKey).filter(Boolean))],
 };
@@ -19,7 +20,7 @@ const marker = /<!-- addon-view:([a-z-]+) -->/g;
 export function composeAddonFragments(html, chain = []) {
     return html.replace(marker, (_match, key) => {
         if (!slots.has(key) || chain.includes(key)) throw new Error(`Invalid add-on view slot: ${key}`);
-        if (key === 'clock-types' || key === 'settings-types' || key === 'appearance-types' || key === 'management-types' || key === 'details-types') {
+        if (key === 'clock-types' || key === 'settings-types' || key === 'appearance-types' || key === 'chart-types' || key === 'management-types' || key === 'details-types') {
             const type = key.split('-')[0];
             return viewKeys[type].map((view) => {
                 return composeAddonFragments(`<!-- addon-view:${type}-${view} -->`, [...chain, key]);
@@ -29,6 +30,7 @@ export function composeAddonFragments(html, chain = []) {
             : key.startsWith('settings-') && key !== 'settings-row'
             ? `${key.slice('settings-'.length)}.html`
             : key.startsWith('management-') ? `${key.slice('management-'.length)}.html`
+            : key.startsWith('chart-') ? `${key.slice('chart-'.length)}.html`
             : key.startsWith('details-') ? `${key.slice('details-'.length)}.html` : `${key}.html`;
         const path = realpathSync(resolve(viewRoot, file));
         if (!path.startsWith(viewRoot + sep)) throw new Error(`Add-on view escapes its bundle: ${key}`);

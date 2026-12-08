@@ -31,6 +31,15 @@ pub(crate) struct CounterCollection {
     pub(crate) profiles: Vec<CounterProfileSnapshot>,
 }
 
+#[derive(Debug, serde::Serialize)]
+pub(crate) struct CounterChartSnapshot {
+    pub(crate) selected_id: String,
+    pub(crate) revision: i64,
+    pub(crate) earliest_at_utc_ms: Option<i64>,
+    pub(crate) opening_balance_ms: i64,
+    pub(crate) runs: Vec<CounterRun>,
+}
+
 #[derive(Clone)]
 struct StoredState {
     id: String,
@@ -818,6 +827,70 @@ impl CounterDatabase {
             .map_err(database_error)?;
         rows.collect::<Result<Vec<_>, _>>().map_err(database_error)
     }
+
+    /// Read the selected balance's runs for a chart window. The opening value is
+    /// reconstructed from the durable balance, so a range never needs to load
+    /// older rows and the All range is not subject to the history-list limit.
+    pub(crate) fn chart(&self, from_utc_ms: i64) -> Result<CounterChartSnapshot, String> {
+        let state = self.read_state()?;
+        let earliest_at_utc_ms = self
+            .connection
+            .query_row(
+                "SELECT MIN(started_at_utc_ms) FROM (
+                SELECT started_at_utc_ms FROM counter_run WHERE ?1 = 'default'
+                UNION ALL
+                SELECT started_at_utc_ms FROM counter_profile_run WHERE counter_id = ?1
+             )",
+                [&state.id],
+                |row| row.get(0),
+            )
+            .map_err(database_error)?;
+        let mut query = self
+            .connection
+            .prepare(
+                "SELECT id, 'default', direction, started_at_utc_ms, ended_at_utc_ms,
+                    measured_duration_ms, close_reason, reset_epoch
+             FROM counter_run WHERE ?1 = 'default' AND
+                 (ended_at_utc_ms IS NULL OR ended_at_utc_ms >= ?2)
+             UNION ALL
+             SELECT id, counter_id, direction, started_at_utc_ms, ended_at_utc_ms,
+                    measured_duration_ms, close_reason, reset_epoch
+             FROM counter_profile_run WHERE counter_id = ?1 AND
+                 (ended_at_utc_ms IS NULL OR ended_at_utc_ms >= ?2)
+             ORDER BY started_at_utc_ms, id",
+            )
+            .map_err(database_error)?;
+        let runs = query
+            .query_map(params![state.id, from_utc_ms], |row| {
+                Ok(CounterRun {
+                    id: row.get(0)?,
+                    counter_id: row.get(1)?,
+                    direction: row.get(2)?,
+                    started_at_utc_ms: row.get(3)?,
+                    ended_at_utc_ms: row.get(4)?,
+                    measured_duration_ms: row.get(5)?,
+                    close_reason: row.get(6)?,
+                    reset_epoch: row.get(7)?,
+                })
+            })
+            .map_err(database_error)?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(database_error)?;
+        let opening_balance_ms = runs.iter().rev().fold(state.value_ms, |balance, run| {
+            balance.saturating_sub(
+                run.measured_duration_ms
+                    .unwrap_or(0)
+                    .saturating_mul(i64::from(run.direction)),
+            )
+        });
+        Ok(CounterChartSnapshot {
+            selected_id: state.id,
+            revision: state.revision,
+            earliest_at_utc_ms,
+            opening_balance_ms,
+            runs,
+        })
+    }
 }
 
 #[derive(Debug, serde::Serialize)]
@@ -936,6 +1009,47 @@ mod tests {
         assert!(db.connection.execute(
             "INSERT INTO counter_run (direction, started_at_utc_ms, reset_epoch) VALUES (1, 8_001, 1)", [],
         ).is_err());
+        drop(db);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn chart_reads_all_runs_and_reconstructs_a_window_opening() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let tx = db.connection.transaction().unwrap();
+        for i in 0..=1000_i64 {
+            tx.execute(
+                "INSERT INTO counter_run (direction, started_at_utc_ms, ended_at_utc_ms,
+                    measured_duration_ms, close_reason, reset_epoch)
+                 VALUES (1, ?1, ?2, 1000, 'stop', 0)",
+                params![i * 2000, i * 2000 + 1000],
+            )
+            .unwrap();
+        }
+        tx.execute(
+            "UPDATE counter_state SET value_ms = 1001000 WHERE id = 1",
+            [],
+        )
+        .unwrap();
+        tx.commit().unwrap();
+        assert_eq!(db.history(1000).unwrap().len(), 1000);
+        let all = db.chart(0).unwrap();
+        assert_eq!(all.runs.len(), 1001);
+        assert_eq!(all.opening_balance_ms, 0);
+        assert_eq!(all.earliest_at_utc_ms, Some(0));
+        let recent = db.chart(2_000_000).unwrap();
+        assert_eq!(recent.runs.len(), 1);
+        assert_eq!(recent.opening_balance_ms, 1_000_000);
+        db.apply("start_negative", 2_100_000, 100, true, None, None)
+            .unwrap();
+        let active = db.chart(2_100_000).unwrap();
+        assert_eq!(active.runs.len(), 1);
+        assert_eq!(active.runs[0].ended_at_utc_ms, None);
+        assert_eq!(active.opening_balance_ms, 1_001_000);
+        db.apply("reset", 2_200_000, 100_100, true, None, None)
+            .unwrap();
+        assert!(db.chart(0).unwrap().runs.is_empty());
         drop(db);
         std::fs::remove_file(path).unwrap();
     }

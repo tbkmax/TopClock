@@ -1,0 +1,53 @@
+<template x-if="addon.kind === 'counter'"><div class="counter-chart" x-data="counterChart($data)" x-effect="syncCounter(counterState, language)">
+    <div class="counter-chart-quote">
+        <div class="counter-chart-quote-main">
+            <span x-text="t('addons.counterCurrentBalance')"></span>
+            <strong x-text="quoteValue"></strong>
+        </div>
+        <div class="counter-chart-quote-day" :class="quoteDirection">
+            <span x-text="t('addons.counterToday')"></span>
+            <div><strong x-text="quoteChange"></strong><span x-text="`(${quotePercent})`"></span></div>
+        </div>
+    </div>
+    <div class="counter-chart-toolbar">
+        <div class="counter-chart-ranges" role="group" :aria-label="t('addons.counterChartRanges')">
+            <template x-for="item in ranges()" :key="item.id"><button type="button" class="counter-chart-range"
+                :class="{ active: range === item.id }" :aria-pressed="range === item.id" @click="selectRange(item.id)" x-text="item.id"></button></template>
+        </div>
+        <div class="counter-chart-tools">
+            <label class="counter-chart-average-control" :class="{ active: averageAvailable(averageTerm) }"
+                :title="t('addons.counterAverageHistory')">
+                <span x-text="t('addons.counterMovingAverage')"></span>
+                <select x-model="averageTerm" @change="setAverageTerm($event.target.value)"
+                    :aria-label="t('addons.counterMovingAverage')">
+                    <option value="off" x-text="t('addons.counterAverageOff')"></option>
+                    <option value="auto" x-text="t('addons.counterAverageAuto')"></option>
+                    <option value="short" :disabled="!averageAvailable('short') && averageTerm !== 'short'" x-text="t('addons.counterAverage10Day')"></option>
+                    <option value="middle" :disabled="!averageAvailable('middle') && averageTerm !== 'middle'" x-text="t('addons.counterAverage50Day')"></option>
+                    <option value="long" :disabled="!averageAvailable('long') && averageTerm !== 'long'" x-text="t('addons.counterAverage200Day')"></option>
+                </select>
+            </label>
+            <button type="button" class="counter-chart-tool" @click="fit()" x-text="t('addons.counterChartFit')"></button>
+        </div>
+    </div>
+    <div class="counter-chart-plot" role="img" :aria-label="t('addons.counterChartAccessible', { name: counterName(counterState?.profiles?.find((item) => item.id === counterState?.selected_id)) })" :aria-describedby="`counter-chart-summary-${addon.id}`">
+        <canvas x-ref="plot" aria-hidden="true" @pointermove="updateHover($event)"
+            @pointerleave="clearHover()" @pointerdown="clearHover()"></canvas>
+        <span class="counter-chart-live-dot" x-ref="liveDot" hidden aria-hidden="true"></span>
+        <div class="counter-chart-hover" x-ref="hover" hidden aria-hidden="true">
+            <div class="counter-chart-hover-time" x-ref="hoverTime"></div>
+            <div class="counter-chart-hover-row"><span x-text="t('addons.counterValue')"></span><strong x-ref="hoverBalance"></strong></div>
+            <div class="counter-chart-hover-row average" x-ref="hoverAverageRow">
+                <span x-ref="hoverAverageLabel"></span><strong x-ref="hoverAverage"></strong>
+            </div>
+        </div>
+        <span class="counter-chart-y-scale" x-ref="yScale" hidden aria-hidden="true"
+            @pointerdown.prevent="startYScaleDrag($event)" @pointermove="moveYScaleDrag($event)"
+            @pointerup="endYScaleDrag($event)" @pointercancel="endYScaleDrag($event)"
+            @lostpointercapture="endYScaleDrag($event)"
+            @dblclick="resetYScale()"></span>
+    </div>
+    <p class="visually-hidden" :id="`counter-chart-summary-${addon.id}`" x-text="summary()"></p>
+    <p class="counter-chart-loading" x-show="loading" x-text="t('addons.counterChartLoading')"></p>
+    <p class="counter-chart-error" x-show="error" role="alert" x-text="error"></p>
+</div></template>

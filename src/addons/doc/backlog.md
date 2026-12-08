@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+Live-check chart teardown and re-creation when switching Counter to another add-on and back, including a remembered Auto or fixed average choice, live quote, cursor readout, running pulse, and a hidden or minimized Settings window. The [Settings checklist](../../settings/doc/backlog.md) tracks the full visual acceptance.
+
 Confirm the built Counter inspector has no empty Settings fragment, keeps its Controls actions, and shows Display format in Appearance. Recheck other add-ons' registered Settings fields after the optional-view change.
 
 Live-check the optional Counter Appearance fragment after selecting different add-ons, including a paired Counter. Confirm the catalog has no Counter Details button while Timer and Progress Details remain available.

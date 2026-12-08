@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Check Counter Chart labels, the Off/Auto/10/50/200-day selector, live quote, cursor readout, availability tooltip, conditional loading/error text, and date/number formatting in all four languages at the minimum Settings width, including the accessible name after selecting or renaming a balance. Translation tests verify key completeness but not live WebView layout.
+
 Check the disabled “Choose a key” placeholder and tutorial finish guidance in all four languages, especially at narrow Settings and guide widths.
 
 Check the new Mouse palette off-state hint at narrow Settings widths in English, Simplified Chinese, Traditional Chinese, and Japanese.

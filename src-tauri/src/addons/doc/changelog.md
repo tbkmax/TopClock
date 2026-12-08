@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-07 - Add a read-only Counter chart projection
+
+- Added a selected-balance run query with an opening value for a requested time window. It is independent of the 1,000-run history-list cap and changes no database schema, action transaction, or older-build Default compatibility.
+
 ### 2026-12-03 - Reuse the next available Counter number after deletion
 
 - New balances now use one more than the highest remaining generated ordinal. If only Default remains, the next balance is Counting 1, even when an older database retains a higher cached number. Deleting a balance does not rename any survivor.

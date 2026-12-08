@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+The Counter Chart controller requests the current-balance and today-change labels, average option labels, an availability tooltip, and loading/error text through the Settings `t()` method. Timestamp ticks, the cursor date, and percentage digits use the effective locale. Its canvas receives an accessible name from the selected balance's translated fallback or stored custom name. Language changes update the selector and card without changing the native history or saved settings.
+
 When Settings renders Shortcuts with Mouse palette disabled, its existing translation lookup resolves `palette.disabledHint`. An older empty key resolves `palette.chooseKey` in a disabled selector placeholder. Guide text, including the finish notice that Mouse palette can be turned off anytime, continues through the separate tutorial copy table using the same saved or system language choice.
 
 General resolves its Replay labels through `translate`. The guide uses `resolveLanguage` and its own four-language copy table; changing language on the welcome screen uses a targeted native settings save, then updates all WebViews through the ordinary settings event.

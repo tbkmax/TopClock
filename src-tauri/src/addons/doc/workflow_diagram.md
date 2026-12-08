@@ -1,5 +1,7 @@
 # Native add-on workflows
 
+`get_counter_chart` reads the currently selected profile under the existing database lock. It selects runs whose end is at or after `from_utc_ms`, includes an open run, and reconstructs the balance at the beginning of that returned sequence from the durable balance and completed signed durations. The frontend supplies the live endpoint from its current Counter session. Count, Stop, Reset, and selection retain their existing transactions and events; the chart query performs no write or migration.
+
 ## Balance selection
 
 Settings calls `counter_manage` to add, select, rename, or confirm deletion. Add uses one more than the highest ordinal among current profiles, or 1 when only Default remains; the calculation ignores a stale cached next ordinal from older data. Add and Select commit a Stop for the running balance, including elapsed time, then change `counter_meta.selected_id`. Rename changes only a name. Delete removes a nondefault balance and its history, selecting Default first if necessary, and refreshes the cached next ordinal without renaming survivors. Each successful command emits the full collection. `counter_action` checks an expected selected ID when supplied, then applies Count up/down, Stop, or confirmed Reset to that balance. Default uses the unchanged v2 tables; added balances use separate tables. New-build actions check both groups before starting and each run table has an open-run index. The Settings format option is shared across balances.

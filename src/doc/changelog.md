@@ -1,5 +1,21 @@
 # Frontend changelog
 
+### 2026-12-07 - Add a live quote and chart cursor
+
+- Restored the former adaptive average as Auto, added a current-balance quote and local-midnight change/percentage, and added a vertical chart cursor with synchronized balance and average values. The small daily figures use the design palette's green/red accents.
+
+### 2026-12-07 - Keep Counter averages consistent across ranges
+
+- Replaced the adaptive average with one selectable fixed 10/50/200-day term. The selected line uses full prior history and remains consistent while changing the visible range; a compact selector replaces the toggle without changing native persistence.
+
+### 2026-12-07 - Make the Counter Chart feel live
+
+- Remembered the moving-average display choice outside saved Counter settings, added manual right-scale dragging with auto-fit reset, and pulsed the running endpoint.
+
+### 2026-12-07 - Add a live Counter history chart
+
+- Added a Chart.js graph card above Counter Balances with available time ranges, drag and wheel navigation, Fit, and an optional time-weighted moving average. The clock display, saved settings, and native input behavior are unchanged.
+
 ### 2026-12-07 - Share the Settings and guide titlebar style
 
 - Extracted the existing Settings titlebar rules into `window-titlebar.css` so both windows use one maintained style without changing the Settings controls.

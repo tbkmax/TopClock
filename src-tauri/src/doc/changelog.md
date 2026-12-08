@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-07 - Expose read-only Counter chart history
+
+- Registered a Settings chart query that reads all selected-balance runs beyond the existing history-list limit and reconstructs the opening balance for a requested window. No storage schema or saved setting changed; the v2 downgrade compatibility test still passes.
+
 ### 2026-12-07 - Keep only Rust panic reports
 
 - Normal launches, exits, and palette use no longer write an activity log. Startup removes the old `topclock.log` and `topclock.log.old` files; a Rust panic writes one bounded `topclock-crash.log` report. No user action is required. Native crashes still rely on Windows crash evidence.

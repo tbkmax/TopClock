@@ -1,5 +1,7 @@
 # Frontend architecture
 
+The Counter inspector places an optional Chart card before Balances. [Counter chart behavior](../addons/builtins/counter-chart.js) keeps the Chart.js canvas, live white balance quote, signed daily change, cursor readout, pan/zoom lifecycle, right-axis scaling, and running-point marker local to Settings; [chart data](../addons/builtins/counter-chart-data.js) reconstructs signed values from native runs, computes Auto and fixed 10/50/200-day time-weighted averages, and derives change from local midnight. The chart uses a linear timestamp axis, stores one Off/Auto/10/50/200-day display choice in WebView localStorage, and stores no periodic idle sample or Counter settings field. [Native Counter storage](../../src-tauri/src/addons/doc/architecture.md) remains authoritative. Chart.js is bundled into Settings only; clock click-through and sizing are unchanged.
+
 [window-titlebar.css](../window-titlebar.css) owns the shared Settings and tutorial titlebar shape, brand mark, and window buttons. Each page owns its own labels and native window actions; the style has no saved state.
 
 The live first-run guide is owned by [tutorial/](../tutorial/doc/architecture.md). The clock reports a saved drag; the menu reports a shown menu and completed Timer action; Settings exposes Replay in General. Step order, copy, and progress remain inside the tutorial folder.

@@ -1,5 +1,25 @@
 # Built-in definitions changelog
 
+### 2026-12-07 - Restore Auto and show live chart values
+
+- Added the former adaptive window as Auto beside fixed 10/50/200-day choices. Added a local-midnight daily change and percentage, a live white balance quote, and a cursor evaluator shared with the plotted average. The chart now draws a vertical cursor line and shows the balance and average at the same time.
+
+### 2026-12-07 - Fix Counter average periods across ranges
+
+- Replaced range-dependent windows with full-history, time-weighted 10/50/200-day averages. Sampling follows the visible x range while integration includes earlier history; the series starts only after a complete period. The selected term is stored locally and the former on/off key remains compatible with older builds.
+
+### 2026-12-07 - Hide the chart gesture caption
+
+- Removed the persistent caption under the plot; loading text still appears during a history read.
+
+### 2026-12-07 - Remember and animate Counter Chart controls
+
+- The moving-average toggle now survives Settings restarts through WebView localStorage. Dragging the right scale adjusts the vertical range, double-clicking it restores auto-fit, and a running endpoint pulses. No Counter schema or saved settings field changed.
+
+### 2026-12-07 - Draw Counter run history
+
+- Added a Settings-only Chart.js line and optional moving-average series. Pure helpers map run transitions to a timestamp scale, expose ranges as history grows, and keep the live endpoint replaceable rather than recording a point every second. Saved Counter settings and display formatting are unchanged.
+
 ### 2026-12-04 - Register Counter format under Appearance
 
 - Counter's optional Appearance fragment now contains Display format and Direction glow; the definition no longer declares a Settings fragment. Saved format and glow fields are unchanged.

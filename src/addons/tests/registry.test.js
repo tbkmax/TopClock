@@ -22,6 +22,8 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
             assert.ok(cardOrder[0] < cardOrder[1] && cardOrder[1] < cardOrder[2]);
             assert.match(html, /class="addon-management-specific"/);
             assert.match(html, /class="counter-balances-table"/);
+            assert.match(html, /class="counter-chart-plot"/);
+            assert.ok(html.indexOf('addon-inspector-chart"') < html.indexOf('addon-inspector-management"'));
             assert.match(html, /saveCounterRename\(profile, \$event\.currentTarget\)/);
             assert.match(html, /cancelCounterRename\(\$event\.currentTarget\)/);
             assert.match(html, /class="todo-settings todo-management"/);
@@ -37,6 +39,7 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter', 'todo']);
     assert.ok(addonDefinitions.every(({ iconPath }) => typeof iconPath === 'string' && iconPath.startsWith('M')));
     assert.deepEqual(addonDefinitions.filter(({ managementViewKey }) => managementViewKey).map(({ kind }) => kind), ['counter', 'todo']);
+    assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), ['counter']);
     assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['counter']);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, undefined);
     assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);

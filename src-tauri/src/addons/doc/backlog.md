@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+Live-check chart query results in a disposable profile after long histories, sleep/resume, a system-clock correction, an unclean restart, Reset, and an older v2 build round trip. The new unit test covers more than 1,000 runs and window-opening reconstruction; the existing downgrade test checks unchanged tables, but a real older executable remains a separate acceptance check.
+
 - [ ] When the owner approves the compatibility exit after an adoption review, implement the [final Counter schema migration](../../../../doc/feature/COUNTER_COMPATIBILITY_ROLLOUT.md#final-migration-to-one-schema-future-work-not-implemented). Support both pure v1/v2 and staged databases, preserve all balances and history, remap overlapping run/event IDs, then remove the temporary two-path storage code. No fixed number of releases triggers this work.
 
 - [ ] Live-check v2-compatible table extension with a disposable Windows profile, then create, rename, switch, reset, and delete balances. Confirm that deleting every added balance makes the next one Counting 1 and that deleting a lower number leaves higher names unchanged. Rename Default, open the immediately preceding v2 build between new-build sessions, count and reset Default, then confirm its custom name reappears and other balances and the selected ID survive. Confirm startup recovery after an unclean quit with a selected nondefault balance. The SQL-level compatibility test now covers name preservation; a real older binary remains unverified.

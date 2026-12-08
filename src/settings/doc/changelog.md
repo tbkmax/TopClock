@@ -1,5 +1,21 @@
 # Settings page changelog
 
+### 2026-12-07 - Add live Counter quote and cursor
+
+- The Chart card now offers Auto plus fixed 10/50/200-day choices, shows current balance and local-midnight change/percentage, and draws a vertical cursor with time-aligned balance and average values.
+
+### 2026-12-07 - Choose one fixed Counter average
+
+- Replaced the moving-average on/off button with one compact Off/Short/Middle/Long selector. Its fixed windows calculate from full history independently of the visible time range.
+
+### 2026-12-07 - Remember and animate Counter Chart interaction
+
+- Remembered moving-average visibility outside saved Settings, enabled right-scale dragging and double-click auto-fit, and added a pulse at the running endpoint.
+
+### 2026-12-07 - Put a live Chart above Counter Balances
+
+- Added a reusable optional inspector card for Counter history with range, moving-average, and Fit controls. It reads the existing SQLite runs through a new read-only command and does not change Settings persistence or Counter actions.
+
 ### 2026-12-07 - Remove redundant Mouse palette None choice
 
 - The palette key selector now offers only Ctrl, Alt, and Shift. A disabled placeholder lets older profiles with an empty key choose a valid binding; General remains the on/off control.

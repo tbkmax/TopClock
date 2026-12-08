@@ -1,5 +1,7 @@
 # Frontend backlog
 
+Live-check the Counter Chart card in the Windows Settings WebView: Auto and fixed average availability, matching values across ranges and panned views, cursor balance/average readout, local-midnight daily change and percentage, positive/negative colors, Fit at the minimum window width, right-axis drag and double-click auto-fit, remembered term after restart, running pulse and Stop removal, Reset, balance selection, translated labels, and sleep or wall-clock changes. Frontend and Rust tests cover data math and history compatibility; they cannot prove native WebView pointer interaction.
+
 Check the shared titlebar in both Settings and the guide in a live WebView, including drag, minimize, close, and focus on a small monitor.
 
 The [tutorial live acceptance](../tutorial/doc/backlog.md#live-guide-acceptance) covers clock drag, menu actions, Settings, tray access, and position restore while the guide is open.

@@ -1,5 +1,25 @@
 # Bundled view changelog
 
+### 2026-12-07 - Add quote and cursor values to Counter Chart
+
+- The chart now shows a white live balance, color-coded today change and percentage, a vertical cursor line, and a time-aligned balance and moving-average readout. The selector adds Auto and uses explicit 10/50/200-day labels.
+
+### 2026-12-07 - Select one Counter average term
+
+- Replaced the on/off button with a compact Off/Short/Middle/Long selector. Periods without enough history cannot be newly selected; the visible UI omits their day counts.
+
+### 2026-12-07 - Remove the chart gesture caption
+
+- Removed the gray gesture text below the Counter Chart while retaining loading and error feedback.
+
+### 2026-12-07 - Add a live marker and draggable scale
+
+- The Counter Chart fragment now provides a right-axis drag surface and a pulse on the running endpoint; its average toggle is remembered by the chart controller.
+
+### 2026-12-07 - Add Counter Chart controls
+
+- Added a Counter-only Chart fragment with available time ranges, moving-average and Fit buttons, a resizable plot, and loading/error text. It appears above Balances in the shared inspector.
+
 ### 2026-12-04 - Move Counter format into Appearance
 
 - Display format now appears beside Direction glow in Counter Appearance. The empty Counter Settings fragment was removed; its saved option and action behavior are unchanged.

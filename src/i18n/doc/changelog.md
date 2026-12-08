@@ -1,5 +1,25 @@
 # Frontend localization changelog
 
+### 2026-12-07 - Label Auto and chart quote
+
+- Added Auto, current balance, and Today labels in four languages; replaced Short/Middle/Long option copy with explicit 10/50/200-day labels.
+
+### 2026-12-07 - Label fixed average terms
+
+- Added Off, Short, Middle, Long, and an availability tooltip in all four languages; the chart UI does not show the underlying day counts.
+
+### 2026-12-07 - Remove unused chart gesture text
+
+- Removed the four-language Counter Chart gesture hint after its visible caption was removed. Loading and error messages remain translated.
+
+### 2026-12-07 - Explain Counter scale dragging
+
+- Updated the four-language Chart gesture hint to describe dragging the right scale alongside chart scrolling and wheel zoom.
+
+### 2026-12-07 - Label Counter Chart in four languages
+
+- Added Chart, range, moving-average, Fit, loading, error, gesture, and accessible-name text for English, Simplified Chinese, Traditional Chinese, and Japanese. Saved Counter fields are unchanged.
+
 ### 2026-12-07 - Name the legacy empty palette key state
 
 - Added four-language “Choose a key” text for older profiles whose palette binding is empty. The tutorial's palette guidance stays in its feature-local copy table.

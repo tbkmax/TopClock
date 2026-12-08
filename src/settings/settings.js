@@ -10,6 +10,7 @@ import { getAddonDefinition } from '../addons/registry.js';
 import { createAddonHost } from '../addons/host.js';
 import { createTodoStore } from '../addons/todo-store.js';
 import { counterDisplay } from '../addons/builtins/counter.js';
+import { counterChart } from '../addons/builtins/counter-chart.js';
 import { DEFAULT_HALO_INTENSITY_PERCENT, haloIntensityPercent } from '../addons/builtins/signed-balance-appearance.js';
 import { createTimeZoneOptions, regionZonePicker } from '../addons/builtins/region-picker.js';
 import { languageOptions, localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
@@ -27,6 +28,7 @@ import './settings.css';
 import '../text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
+import '../addons/builtins/counter-chart.css';
 import './settings-workspace.css';
 import './settings-pages.css';
 
@@ -36,6 +38,7 @@ let settingsTicker;
 window.Alpine = Alpine;
 
 Alpine.data('regionZonePicker', regionZonePicker);
+Alpine.data('counterChart', counterChart);
 registerFitTextDirective(Alpine);
 Alpine.data('settingsApp', () => ({
     tab: 'clock',
@@ -332,6 +335,8 @@ Alpine.data('settingsApp', () => ({
     },
     addonHasDetails(kind) { return Boolean(getAddonDefinition(kind)?.detailsViewKey); },
     addonHasManagement(kind) { return Boolean(getAddonDefinition(kind)?.managementViewKey); },
+    addonHasChart(kind) { return Boolean(getAddonDefinition(kind)?.chartViewKey); },
+    addonChartTitleKey(kind) { return getAddonDefinition(kind)?.chartTitleKey ?? ''; },
     addonManagementTitleKey(kind) { return getAddonDefinition(kind)?.managementTitleKey ?? ''; },
     addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
     openAddonDetails(kind) {

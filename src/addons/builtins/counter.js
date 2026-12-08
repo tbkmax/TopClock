@@ -26,6 +26,7 @@ export const counterAddon = {
     iconPath: 'M3 16h4l3-7 4 9 3-6h4M17 5h4v4M21 5l-5 5',
     description: 'Keep a signed time balance.', maxInstances: 1,
     viewKey: 'shared', appearanceViewKey: 'counter-appearance',
+    chartViewKey: 'counter-chart', chartTitleKey: 'addons.counterChart',
     managementViewKey: 'counter-management', managementTitleKey: 'addons.counterBalances',
     // An absent format means hours and keeps untouched instances readable by older builds.
     createOptions: () => ({}),

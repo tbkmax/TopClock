@@ -1,5 +1,5 @@
 use crate::{
-    addons::counter_db::{epoch_ms, tick_ms, CounterCollection, CounterRun},
+    addons::counter_db::{epoch_ms, tick_ms, CounterChartSnapshot, CounterCollection, CounterRun},
     state::ClockState,
 };
 use serde::{Deserialize, Serialize};
@@ -49,6 +49,14 @@ pub(crate) fn get_counter_history(
     limit: u32,
 ) -> Result<Vec<CounterRun>, String> {
     state.counter_db.lock().unwrap().history(limit)
+}
+
+#[tauri::command]
+pub(crate) fn get_counter_chart(
+    state: tauri::State<'_, Arc<ClockState>>,
+    from_utc_ms: i64,
+) -> Result<CounterChartSnapshot, String> {
+    state.counter_db.lock().unwrap().chart(from_utc_ms)
 }
 
 #[tauri::command]

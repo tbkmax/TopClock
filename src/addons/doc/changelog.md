@@ -1,5 +1,21 @@
 # Frontend add-on host changelog
 
+### 2026-12-07 - Expose Auto and live chart readouts
+
+- The Counter Chart adds Auto, a local-midnight daily change quote, and a vertical cursor with synchronized values without changing add-on options or native events.
+
+### 2026-12-07 - Select one fixed Counter average
+
+- The Chart card now stores one Off/Short/Middle/Long term and keeps the older boolean preference synchronized. No add-on option, command, or native event changed.
+
+### 2026-12-07 - Keep Counter Chart display preferences local
+
+- The Counter Chart remembers its moving-average toggle in WebView localStorage and supports a draggable right scale and pulsing running marker without changing add-on options or native events.
+
+### 2026-12-07 - Bundle an optional chart card
+
+- Added a registered chart view slot used by Counter above its Balances card. The definition and fragment composer keep chart content out of the shared inspector controls; no add-on option or action contract changed.
+
 ### 2026-12-04 - Allow an add-on without a Settings fragment
 
 - The fragment registry now permits an omitted Settings view. Counter uses its Appearance view for Display format and Direction glow while the shared Controls card retains its actions; other add-ons keep their registered Settings views.

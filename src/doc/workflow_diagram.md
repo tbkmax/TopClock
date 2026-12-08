@@ -1,5 +1,7 @@
 # Frontend workflows
 
+The selected Counter's Chart card reads existing runs through `get_counter_chart` when opened or after a Counter state event. Range controls set the timestamp window; chart dragging pans, the wheel zooms, right-scale dragging adjusts the vertical range, and Fit restores the selected time window and vertical auto-scale. Double-clicking the right scale restores only vertical auto-fit. The running endpoint is replaced in memory once per second from the host's monotonic Counter session and has a visible pulse. A white quote shows current signed balance; smaller green/red figures show change and percentage since local midnight and update each running second. A vertical line follows the cursor, with balance and selected average at its timestamp. The selector chooses Off, the former range-adaptive Auto, or fixed 10/50/200-day periods. Fixed lines start only after a complete period; calculations include history before the visible range. The choice is remembered in WebView localStorage, defaulting Off when unset. See [the add-on workflow](../addons/doc/workflow_diagram.md).
+
 Settings and tutorial import [window-titlebar.css](../window-titlebar.css). Their page components handle drag, minimize, and close requests through their own Tauri window lifecycle; the shared stylesheet only renders those controls.
 
 The [tutorial workflow](../tutorial/doc/workflow_diagram.md) consumes successful clock/menu/palette action signals and committed Settings events. It does not alter the normal action paths or clock click-through.

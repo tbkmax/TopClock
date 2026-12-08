@@ -26,6 +26,8 @@
 - [x] let user can choose font, make sure this app can run fully offline, so use font from user's PC's font family as default (but also add other modern way but if can't reach just make sure it will not have issues)
 - [x] and make the current animation as default but search for Alpine.js and adding more animation choice (the color or other setting about animation should try to align with DESIGN.md)
 - [x] at the bottom add a reset position button, which put clock to the center to prevent user place clock to some where unreachable (Consider about Multiple Displays support (which reset position will reflect on all display))
+- [x] add default transparency settings (not when mouse on one, is default transparency, which by default is 0%), this transparency is including add-on (not include sub menu and palette)
+- [x] a switch of that only show clock when reach on the hour, and if that is on also have another option to also shows on 30, which default is off, and when that switch on will show 1 minute long and hide, the hide is include add-on, but if turn on mouse palette that will still appear
 
 ### TODO 4: General tab in setting
 - [x] place a button to open where all setting file were locate in this PC
@@ -90,3 +92,17 @@
 
 ### TODO 12: Mouse palette (General and Shortcuts)
 - [x] Run the [mouse palette live Windows acceptance](../src/doc/backlog.md#mouse-palette-live-windows-acceptance), including modifier conflicts, three-ring actions, cancellation, Settings save-and-close, multi-display behavior, click-through, tray, and position restore. The palette is a global control surface configured in General and Shortcuts; it has no Add-on instance. See the [feature record](feature/MOUSE_PALETTE_PLAN.md).
+
+### TODO 13: First install tutorial
+- [x] add a first install interactive tutorial, that will guide how to use assume that user know nothing about this program, and this tutorial will be possible to start again in general page, tutorial list:
+- [x] 1. how to move clock
+- [x] 2. how to open submenu
+- [x] 3. how to open setting
+- [x] 4. how to add add-on (use date and timer as example)
+- [x] 5. how to move add-on's position
+- [x] 6. how to add combine add-on and split combine add-on (Date and timer)
+- [x] 7. how to use submenu to control add-on
+- [x] 8. how to change ctrl to other keys
+- [x] 9. how to use mouse palette (turn it on and use it; mention it can be turned off anytime in General)
+- [x] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
+- [x] Add any of necessary part that I forgot to mention

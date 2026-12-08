@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) supplies four-language Counter Chart headings, quote labels, controls, Off/Auto/10/50/200-day average options, history-availability tooltip, status, and accessibility text. The plot has no persistent gesture caption. Range IDs remain fixed short tokens (`1D` through `All`); the chart formats axis and cursor-readout dates with `Intl.DateTimeFormat` for the effective Settings language. No translated text enters persisted Counter state.
+
 [messages.js](../messages.js) includes a translated off-state hint and the disabled “Choose a key” placeholder for the Settings Mouse palette key. Guide titlebar labels, palette exercise steps, and the completion notice remain in the tutorial feature's [copy.js](../../tutorial/copy.js).
 
 General's Replay tutorial labels have four-language keys in [messages.js](../messages.js). The tutorial's longer step copy stays with the feature in [tutorial/copy.js](../../tutorial/copy.js), using the same saved/system language resolver. This keeps the guide's copy and steps together.

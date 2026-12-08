@@ -1,5 +1,7 @@
 # Rust application backlog
 
+Live-check `get_counter_chart` after Counter actions, Reset, named-balance selection, startup recovery, and an older-build round trip in a disposable Windows profile. Rust unit tests cover the read-only history query and existing v2 downgrade compatibility; native UI event timing remains to verify.
+
 The [native tutorial backlog](../tutorial/doc/backlog.md#first-run-and-replay-verification) tracks first-run, replay, focus, and persistence checks in a live Windows session.
 
 Live-check all interaction modes for Ctrl, Alt, and Shift, including clock/panel click-through, Todo editor and Settings typing, tray actions, and position restore after restart. Native policy and config unit tests cannot prove foreground focus and pointer transitions in a running WebView; see the [input acceptance](../input/doc/backlog.md#interaction-activation-live-acceptance).

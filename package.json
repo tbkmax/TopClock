@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2.12.4",
-    "alpinejs": "^3.17.5"
+    "alpinejs": "^3.17.5",
+    "chart.js": "^4.6.3",
+    "chartjs-plugin-zoom": "^3.0.2"
   }
 }

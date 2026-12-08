@@ -123,6 +123,12 @@
                             <template x-for="addon in selectedAddon() ? [selectedAddon()] : []" :key="addon.id">
                                 <div class="addon-inspector-content" :id="`addon-details-${addon.id}`" x-show="!catalogOpen">
                                     <div class="addon-inspector-heading"><div><div class="section-kicker" x-text="t('addons.yours')"></div><h1 x-text="localizedAddonName(addon)"></h1></div></div>
+                                    <template x-if="addonHasChart(addon.kind)">
+                                        <section class="addon-inspector-block addon-inspector-chart" :aria-labelledby="`addon-chart-${addon.id}`">
+                                            <h2 :id="`addon-chart-${addon.id}`" x-text="t(addonChartTitleKey(addon.kind))"></h2>
+                                            <div class="addon-chart-specific"><!-- addon-view:chart-types --></div>
+                                        </section>
+                                    </template>
                                     <template x-if="addonHasManagement(addon.kind)">
                                         <section class="addon-inspector-block addon-inspector-management" :aria-labelledby="`addon-management-${addon.id}`">
                                             <h2 :id="`addon-management-${addon.id}`" x-text="t(addonManagementTitleKey(addon.kind))"></h2>
