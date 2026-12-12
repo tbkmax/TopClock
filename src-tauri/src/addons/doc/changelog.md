@@ -98,3 +98,6 @@
 ### 2026-11-07 - Separate native validators and action service
 
 - Built-in options and session rules now have named modules, while Timer commands and shortcuts route through one typed action service. Saved fields, command names, events, rollback, and existing cleanup behavior remain compatible. No user migration is required.
+### 2026-12-11 - Publish Timer completion
+
+- A successfully saved Timer countdown completion now enters the shared notification service using a pending UUID that survives restart and prevents a duplicate insert. A failed save restores the running in-memory session for retry; Progress and Todo completion paths remain unchanged.

@@ -1,5 +1,26 @@
 # Settings page changelog
 
+### 2026-12-11 - Center bell and clear notification inbox
+
+- Centered the sidebar bell and removed its top divider. Added a translated Clear all action with confirmation; the native command clears full history and queued snoozes rather than only the loaded cards.
+
+### 2026-12-11 - Match notification preferences to Clock controls
+
+- Reused Clock category cards, divided horizontal rows, selects, and accessible switch buttons for Notifications preferences. Kept the existing preference fields and save behavior.
+
+### 2026-12-11 - Explain Timer Delete scope
+
+- The Timer card's Delete icon now names its broad effect in the accessible label and tooltip: it cancels all Timer snoozes. Inbox cards remain static while the floating popup pulses.
+
+### 2026-12-11 - Enlarge and simplify notification inbox
+
+- Enlarged notification text and action targets, removed read/unread groups and symbols within the page, and left only Acknowledge and Delete on each record. The sidebar badge remains outside the page; Acknowledge marks the record read while Delete removes it.
+
+### 2026-12-11 - Restore Settings startup after notification inbox
+
+- Moved notification list getters onto the Settings Alpine component so spreading the notification method module no longer evaluates them before component state exists. The Clock panel and sidebar controls now initialize normally; a focused frontend test covers this construction path.
+
+
 ### 2026-12-07 - Add live Counter quote and cursor
 
 - The Chart card now offers Auto plus fixed 10/50/200-day choices, shows current balance and local-midnight change/percentage, and draws a vertical cursor with time-aligned balance and average values.
@@ -156,3 +177,6 @@
 #### 2026-11-17 - Group Settings code and explicit native hooks
 
 - Created this folder and its `doc/` folder, moved the Settings page modules here, and separated native event registration, failed-save session readback, and preview rendering from the page coordinator. The Settings page still uses the same commands, saved fields, and preview behavior. No operator action is required.
+### 2026-12-11 - Replace sidebar status with notification inbox
+
+- Added the bell entry, unread and read cards, a compact add-on badge, icon state actions, a settings panel, and a Timer test action. Preference changes use the existing saved Settings flow; history is read from native storage.

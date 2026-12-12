@@ -52,3 +52,6 @@
 
 - Added this folder's architecture, workflow, changelog and backlog documents.
 - No operator action is required.
+### 2026-12-11 - Scope notification popups
+
+- Added a default-core capability for dynamic notification windows. Storage, window placement, and sound remain native; no file or shell permission was added.

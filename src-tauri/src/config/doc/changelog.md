@@ -31,3 +31,7 @@
 - The same saved fields, validation, recovery, and Settings commands now have one source folder. Existing `settings.json` files and frontend command names require no user action.
 
 Earlier configuration history remains in the [Rust application changelog](../../doc/changelog.md).
+### 2026-12-11 - Save notification preferences
+
+- Added validated notification settings with legacy-safe defaults, Timer overrides, five read-retention choices, and 1–120-minute snooze. History remains separate from `settings.json`.
+- Timer completion temporarily saves a pending notification ID with its session so an interrupted database insert can resume after restart without creating a duplicate.

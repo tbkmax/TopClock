@@ -80,3 +80,4 @@ For a Store-installed MSIX, [store_updates.rs](../src/platform/store_updates.rs)
 The [tag-triggered GitHub workflow](../../.github/workflows/release.yml) builds this same executable with `--no-bundle`, then archives it with the portable cleanup scripts. The local MSIX build and Partner Center upload are separate from that GitHub release flow.
 
 If the WebView2 check fails, [webview_runtime.rs](../src/platform/webview_runtime.rs) shows native download guidance and exits before the settings read or webview steps above.
+The package bundles the notification page and its capability. A Timer completion reaches the native service, which creates or reuses one popup WebView per visible clock display. The popup page reads the current active notification after loading and sends typed actions back to Rust; closing or acting on one copy updates every copy. See [native notification workflow](../src/doc/workflow_diagram.md).

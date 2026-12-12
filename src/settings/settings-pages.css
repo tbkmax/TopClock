@@ -42,7 +42,7 @@
     border-radius: 4px;
     background: currentColor;
 }
-.settings-page .setting-row {
+:is(.settings-page, .notification-options) .setting-row {
     min-height: 56px;
     margin-bottom: 3px;
     padding: 10px 0;
@@ -52,10 +52,10 @@
     border-radius: 0;
     background: transparent;
 }
-.settings-page .setting-row:last-child { margin-bottom: 0; border-bottom: 0; }
-.settings-page .control-title,
+:is(.settings-page, .notification-options) .setting-row:last-child { margin-bottom: 0; border-bottom: 0; }
+:is(.settings-page, .notification-options) .control-title,
 .settings-page .shortcut-name { font-size: 14px; line-height: 1.4; }
-.settings-page .select-control { width: min(200px, 48%); min-height: 39px; }
+:is(.settings-page, .notification-options) .select-control { width: min(200px, 48%); min-height: 39px; }
 .settings-page .font-select { width: min(225px, 55%); }
 .settings-page .size-range { width: clamp(120px, 17vw, 240px); }
 .clock-page-grid .setting-row { min-height: 72px; margin-bottom: 0; padding: 16px 0; }
@@ -145,8 +145,8 @@
 @media (max-width: 950px) {
     .settings-page { padding: 30px 28px 40px !important; }
     .settings-page-grid { gap: 20px; }
-    .settings-page .setting-row { flex-wrap: wrap; }
-    .settings-page .select-control { width: 100%; }
+    :is(.settings-page, .notification-options) .setting-row { flex-wrap: wrap; }
+    :is(.settings-page, .notification-options) .select-control { width: 100%; }
     .settings-group { padding: 18px 20px 20px; }
     #panel-shortcuts .settings-group { padding: 24px; }
     #panel-shortcuts .shortcut-row { grid-template-columns: minmax(0, 30%) minmax(90px, 1fr) auto; }

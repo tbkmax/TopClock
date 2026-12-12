@@ -1,5 +1,13 @@
 # Native input changelog
 
+### 2026-12-11 - Allow direct notification actions
+
+- Removed notification popups from the modifier proximity and `ctrl-state` paths. The clock monitor still maintains their display-corner position and ordinary click input after a WebView show.
+
+### 2026-12-11 - Apply interaction key to notification popups
+
+- Added visible notification popups to the clock's proximity test and click-through reconciliation. The monitor forwards effective interaction state so popup actions follow the same Ctrl, Alt, Shift, and activation-mode rules as Todo.
+
 ### 2026-12-07 - Stop recording palette activity
 
 - Palette key, open, cancel, release, and show-failure stages no longer write to a local log. Palette behavior and click-through remain unchanged; no user action is required.

@@ -252,6 +252,7 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
             timer::normalize_finished_progress_timers(&window, &state);
             if !window.is_visible().unwrap_or(false) {
                 addon_panel::sync_for_clock(&window, &state, false);
+                crate::notifications::sync_for_clock(&window, &state);
                 activation.reset();
                 last_active = None;
                 menu_dismissal.update(false, mouse_buttons(), false, 0, hwnd_raw, 0);
@@ -309,6 +310,7 @@ pub(crate) fn start_monitor(window: WebviewWindow, state: Arc<ClockState>) {
                 Instant::now(),
             );
             addon_panel::sync_for_clock(&window, &state, active);
+            crate::notifications::sync_for_clock(&window, &state);
             let menu_geometry = menu_window
                 .as_ref()
                 .and_then(|menu| menu.outer_position().ok().zip(menu.outer_size().ok()));

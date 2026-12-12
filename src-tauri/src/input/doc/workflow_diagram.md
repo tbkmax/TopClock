@@ -1,5 +1,7 @@
 # Native input workflow
 
+When a notification popup is visible, the 30 ms clock poll keeps it inset from the monitor's bottom-right work area and ensures it accepts ordinary clicks. It does not extend the near-clock interaction area or require the configured key. Hiding the clock hides its popup.
+
 On each visible poll, [interaction.rs](../interaction.rs) reads the configured key and activation mode, foreground window, cursor, and native clock bounds. It starts a hold timer on a new press. Immediate activates at once; Brief hold activates at once near the clock or after 250 ms away; Near clock activates only nearby. A visible Todo panel or this clock's menu extends the near area, and a held mouse button retains an active drag. Settings and Todo editor focus suppresses activation while the pointer is away, even after the hold timer expires; moving near can activate on the same press. The effective state drives clock/panel click-through and `ctrl-state`. Hiding a clock resets the timer and re-publishes state when shown.
 
 Each visible clock monitor polls the configured modifier every 30 ms. It reconciles clock and following panel click-through, sends modifier changes to both WebViews, and asks the panel to follow the clock within display bounds. Hiding the clock hides its panel. Clock position persistence is initiated by the frontend drag/layout path, not by this polling loop.

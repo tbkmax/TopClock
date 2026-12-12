@@ -47,3 +47,4 @@ Include a Chinese or Japanese Windows UI language in the installed-package pass 
 - **Dependencies and risks:** Requires a certified Store candidate and test Windows installations; the user declined a self-signed certificate. GitHub publishes a portable ZIP during this validation period.
 - **Verification:** Install two increasing MSIX versions, exercise the app, and run Windows App Certification Kit.
 - **Priority:** High because build success alone cannot establish Store readiness.
+Verify the packaged notification page and capability in both portable and Store builds on one and multiple displays. Check popup focus, transparent corners, sound output, and that no new filesystem permission is granted to the WebView.

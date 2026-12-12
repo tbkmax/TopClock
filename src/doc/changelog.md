@@ -1,5 +1,17 @@
 # Frontend changelog
 
+### 2026-12-11 - Move pulse to the floating card
+
+- Applied the expanding two-ring pulse to the entire floating notification card rather than its Timer icon. The Settings inbox remains static, and reduced-motion preference disables the card pulse.
+
+### 2026-12-11 - Pulse the notification icon and allow direct actions
+
+- Added a two-ring pulse to the Timer icon, with reduced-motion support, and enabled Snooze and Stop without the interaction modifier. The larger translucent card and slide reveal remain.
+
+### 2026-12-11 - Attach notification surface to clocks
+
+- Replaced the opaque popup card with a larger translucent Todo-style surface and slide transition. Timer actions require the configured interaction key, and the popup no longer has a close button. Notification inbox cards are larger and show only Acknowledge and Delete.
+
 ### 2026-12-07 - Add a live quote and chart cursor
 
 - Restored the former adaptive average as Auto, added a current-balance quote and local-midnight change/percentage, and added a vertical chart cursor with synchronized balance and average values. The small daily figures use the design palette's green/red accents.
@@ -468,3 +480,6 @@
 
 - Added this folder's architecture, workflow, changelog, and backlog documents for frontend navigation.
 - No operator action is required.
+### 2026-12-11 - Add notification popup page
+
+- Built a dedicated Timer notification page with Snooze and Stop actions, translated through the shared four-language bundle. The clock, Settings, menu, and palette entry points retain their existing behavior.

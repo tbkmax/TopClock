@@ -42,6 +42,8 @@ pub(crate) struct PersistedConfig {
     pub(crate) displays: HashMap<String, DisplayPreference>,
     #[serde(default)]
     pub(crate) timer_session: TimerSession,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) pending_timer_notification_ids: Vec<String>,
     #[serde(default)]
     pub(crate) progress_timer_sessions: HashMap<String, TimerSession>,
     #[serde(default, rename = "counter_session", skip_serializing)]
@@ -188,6 +190,44 @@ pub(crate) struct ClockSettings {
     pub(crate) progress_countdown_presets: Vec<u16>,
     #[serde(default)]
     pub(crate) progress_preset_warning_dismissed: bool,
+    #[serde(default)]
+    pub(crate) notifications: NotificationSettings,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub(crate) struct AddonNotificationSettings {
+    pub(crate) mode: String,
+    pub(crate) sound: String,
+    pub(crate) always_read: bool,
+}
+
+impl Default for AddonNotificationSettings {
+    fn default() -> Self {
+        Self { mode: "inherit".into(), sound: "inherit".into(), always_read: false }
+    }
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+#[serde(default)]
+pub(crate) struct NotificationSettings {
+    pub(crate) mode: String,
+    pub(crate) sound: String,
+    pub(crate) force_mode: bool,
+    pub(crate) force_sound: bool,
+    pub(crate) retention_seconds: u64,
+    pub(crate) timer_snooze_minutes: u16,
+    pub(crate) addons: HashMap<String, AddonNotificationSettings>,
+}
+
+impl Default for NotificationSettings {
+    fn default() -> Self {
+        Self {
+            mode: "sound_message".into(), sound: "chime".into(),
+            force_mode: false, force_sound: false, retention_seconds: 3600,
+            timer_snooze_minutes: 5, addons: HashMap::new(),
+        }
+    }
 }
 
 fn deserialize_addon_pairs<'de, D>(
@@ -229,6 +269,7 @@ impl Default for ClockSettings {
             timer_preset_warning_dismissed: false,
             progress_countdown_presets: default_countdown_presets(),
             progress_preset_warning_dismissed: false,
+            notifications: NotificationSettings::default(),
         }
     }
 }

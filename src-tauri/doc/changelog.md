@@ -155,3 +155,6 @@
 
 - Added this package's documentation and documentation folders for its maintained subfolders.
 - No operator action is required.
+### 2026-12-11 - Bundle notification popup
+
+- Added the notification page to the Vite build and a narrow capability for its runtime WebViews. The native service stores history separately and generates bundled sounds, so no file-picker or external audio permission is needed.

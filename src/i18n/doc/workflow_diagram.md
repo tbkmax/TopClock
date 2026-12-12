@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+Settings resolves notification message keys for the current language in one chronological inbox. Acknowledge and Delete icon buttons use translated accessible names; Timer Delete uses a separate label that explains cancellation of all Timer snoozes. Clear all renders a translated visible label and asks for translated confirmation that deletion includes pending snoozes. The popup resolves its source, Timer title, message, Snooze, and Stop after loading the active notice; language changes re-render those labels without changing stored records.
+
 The Counter Chart controller requests the current-balance and today-change labels, average option labels, an availability tooltip, and loading/error text through the Settings `t()` method. Timestamp ticks, the cursor date, and percentage digits use the effective locale. Its canvas receives an accessible name from the selected balance's translated fallback or stored custom name. Language changes update the selector and card without changing the native history or saved settings.
 
 When Settings renders Shortcuts with Mouse palette disabled, its existing translation lookup resolves `palette.disabledHint`. An older empty key resolves `palette.chooseKey` in a disabled selector placeholder. Guide text, including the finish notice that Mouse palette can be turned off anytime, continues through the separate tutorial copy table using the same saved or system language choice.
@@ -68,3 +70,4 @@ Only the language preference is durable. The DOM observer and original text node
 The Settings Counter Reset modal resolves `addons.counterResetWarning` through the same `translate` path before dispatching a confirmed native Reset. The text describes history deletion; translation itself never changes database state.
 
 The Counter format select resolves its label and both choices through `translate` in [counter-appearance.html](../../addons/views/counter-appearance.html). A language change updates those labels through Alpine; choosing a format saves `hms` or `dhm` through the existing add-on option route, without translating the stored value.
+The Settings inbox and Timer popup pass a stored notification message key through `translate` using the current effective language. The popup listens for saved settings changes; the inbox follows Settings language changes. Status symbols have translated accessible names and titles while remaining icon-only on screen.

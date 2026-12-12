@@ -3,6 +3,7 @@ mod config;
 mod diagnostics;
 mod displays;
 mod input;
+mod notifications;
 mod platform;
 mod state;
 mod tutorial;
@@ -46,6 +47,14 @@ pub fn run() {
             addons::runtime::get_progress_timer_states,
             addons::runtime::progress_timer_action,
             addons::runtime::progress_timer_set_preset,
+            notifications::list_notifications,
+            notifications::set_notification_read,
+            notifications::acknowledge_notification,
+            notifications::delete_notification,
+            notifications::clear_all_notifications,
+            notifications::notification_action,
+            notifications::get_active_notification,
+            notifications::test_notification,
             addons::counter::counter_action,
             addons::counter::counter_manage,
             addons::counter::get_counter_state,
@@ -91,7 +100,9 @@ pub fn run() {
             let todo_db =
                 addons::todo::TodoDatabase::open(&settings_path.with_file_name("todo.db"))
                     .map_err(std::io::Error::other)?;
-            let state = Arc::new(ClockState::new(config, settings_path, counter_db, todo_db));
+            let notification_db = notifications::NotificationDb::open(&settings_path.with_file_name("notifications.db"))
+                .map_err(std::io::Error::other)?;
+            let state = Arc::new(ClockState::new(config, settings_path, counter_db, todo_db, notification_db));
             if let Err(error) =
                 config::store::save_config(&state.settings_path, &state.config.lock().unwrap())
             {

@@ -23,6 +23,7 @@ import { createSettingsTicker, createTickerMethods } from './settings-ticker.js'
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
+import { notificationMethods } from './settings-notifications.js';
 import '../window-titlebar.css';
 import './settings.css';
 import '../text-glow.css';
@@ -31,6 +32,7 @@ import '../addons/builtins/todo.css';
 import '../addons/builtins/counter-chart.css';
 import './settings-workspace.css';
 import './settings-pages.css';
+import './settings-notifications.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
@@ -42,6 +44,11 @@ Alpine.data('counterChart', counterChart);
 registerFitTextDirective(Alpine);
 Alpine.data('settingsApp', () => ({
     tab: 'clock',
+    notifications: [],
+    notificationRequest: 0,
+    get notificationAttentionCount() { return this.notifications.filter((item) => item.read_at_ms == null || (item.requires_ack && item.acknowledged_at_ms == null)).length; },
+    notificationSettingsOpen: false,
+    clearingNotifications: false,
     systemLocale: 'en',
     language: 'en',
     languageOptions,
@@ -71,6 +78,7 @@ Alpine.data('settingsApp', () => ({
         timer_preset_warning_dismissed: false,
         progress_countdown_presets: [10, 30, 60],
         progress_preset_warning_dismissed: false,
+        notifications: { mode: 'sound_message', sound: 'chime', force_mode: false, force_sound: false, retention_seconds: 3600, timer_snooze_minutes: 5, addons: {} },
     },
     recordingAction: null,
     recordListener: null,
@@ -162,6 +170,7 @@ Alpine.data('settingsApp', () => ({
             onError: (error) => { this.error = this.t('error.save', { error }); },
         });
         this.saveController.setCommitted(this.settings);
+        await this.initNotifications();
         this.addonHost = createAddonHost({
             reactive: Alpine.reactive,
             getSettings: () => this.settings,
@@ -216,6 +225,7 @@ Alpine.data('settingsApp', () => ({
         this.disposeEvents?.();
         this.addonHost?.dispose();
         this.todoStore?.dispose();
+        this.notificationDispose?.();
         this.stopRecording();
     },
 
@@ -382,6 +392,9 @@ Alpine.data('settingsApp', () => ({
     },
 
     syncLanguage() {
+        this.settings.notifications ??= { mode: 'sound_message', sound: 'chime', force_mode: false, force_sound: false, retention_seconds: 3600, timer_snooze_minutes: 5, addons: {} };
+        this.settings.notifications.addons ??= {};
+        this.settings.notifications.addons.timer ??= { mode: 'inherit', sound: 'inherit', always_read: false };
         const language = resolveLanguage(this.settings.language, this.systemLocale);
         if (this.language !== language) this.timeZoneOptions = createTimeZoneOptions(this.timeZones, language);
         this.language = language;
@@ -465,6 +478,7 @@ Alpine.data('settingsApp', () => ({
     ...addonMethods,
     ...updateMethods,
     ...shortcutMethods,
+    ...notificationMethods,
 
     selectTab(nextTab, focus = false) {
         this.stopRecording();

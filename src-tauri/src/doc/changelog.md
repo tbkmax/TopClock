@@ -1,5 +1,21 @@
 # Rust application changelog
 
+### 2026-12-11 - Register notification Clear all
+
+- Registered the Settings-only bulk command to remove notification history, pending Timer alerts, and active popup copies through the notification service.
+
+### 2026-12-11 - Cancel snoozes on Timer Delete
+
+- The notification service now removes all unacknowledged Timer snoozes when a Timer inbox record is deleted. The database write is atomic, and an active snoozed popup is hidden if its row was removed.
+
+### 2026-12-11 - Inset notification popups from display corners
+
+- Popup placement now uses the bottom-right of each monitor's work area, with space from both edges and ordinary click input. The clock and Todo panel retain their configured modifier behavior.
+
+### 2026-12-11 - Follow clocks with notification popups
+
+- Registered only action-bearing notification commands after removing popup Close. Per-clock popups now attach to their clocks and follow the configured interaction key, while the Settings inbox keeps a single chronological list.
+
 ### 2026-12-07 - Expose read-only Counter chart history
 
 - Registered a Settings chart query that reads all selected-balance runs beyond the existing history-list limit and reconstructs the opening balance for a requested window. No storage schema or saved setting changed; the v2 downgrade compatibility test still passes.
@@ -287,3 +303,6 @@
 
 - Added this folder's architecture, workflow, changelog and backlog documents for native behavior.
 - No operator action is required.
+### 2026-12-11 - Add native notification service
+
+- Added a separate SQLite notification history and queue, one synchronized Timer popup per active clock display, generated bundled sounds, read and acknowledgment actions, snooze, and retention. Duplicate popup actions are guarded by the active notification ID; no external audio file or executable is loaded.

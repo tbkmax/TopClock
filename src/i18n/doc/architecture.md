@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+The notification inbox and popup use the same four-language message keys in [messages.js](../messages.js). The popup keeps Timer Snooze and Stop; the inbox uses Acknowledge and Delete labels for accessible icon buttons, plus Clear all and its permanent-deletion confirmation. A Timer-specific Delete label states that all Timer snoozes are canceled, including unrelated ones. Removed Close, Mark read, Earlier, and read-state symbol labels after those controls left the UI. Native records keep message keys so changing language translates existing notices without rewriting SQLite.
+
 [messages.js](../messages.js) supplies four-language Counter Chart headings, quote labels, controls, Off/Auto/10/50/200-day average options, history-availability tooltip, status, and accessibility text. The plot has no persistent gesture caption. Range IDs remain fixed short tokens (`1D` through `All`); the chart formats axis and cursor-readout dates with `Intl.DateTimeFormat` for the effective Settings language. No translated text enters persisted Counter state.
 
 [messages.js](../messages.js) includes a translated off-state hint and the disabled “Choose a key” placeholder for the Settings Mouse palette key. Guide titlebar labels, palette exercise steps, and the completion notice remain in the tutorial feature's [copy.js](../../tutorial/copy.js).
@@ -31,3 +33,4 @@ The translations are local bundle data and require no network access. `ClockSett
 The `addons.counterResetWarning` row tells users in all four explicit languages that confirmed Reset clears the named selected balance and its history. The confirmation modal belongs to [Settings](../../settings/doc/architecture.md); this folder supplies only its text.
 
 `addons.counterFormat`, `addons.counterFormatHours`, and `addons.counterFormatDays` label the Counter's two manual display formats in all four languages. [Counter Appearance](../../addons/views/counter-appearance.html) binds these keys; the persisted `hms` and `dhm` values are language-independent.
+`messages.js` also owns the four-language notification inbox, preference, Timer popup, action, and accessibility labels. Native history stores stable message keys so changing the app language re-renders messages without rewriting records. User-supplied messages are not part of this first Timer producer.

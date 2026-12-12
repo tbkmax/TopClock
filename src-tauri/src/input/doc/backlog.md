@@ -1,5 +1,7 @@
 # Native input backlog
 
+Live-check notification popup Snooze and Stop without holding Ctrl, Alt, or Shift, including after opening Settings and after the popup WebView is reused. Confirm the clock and Todo panel still use their configured interaction key. Native tests cannot observe WebView2 input routing.
+
 ## Interaction activation live acceptance
 
 In a live Windows session, exercise all three modes with Ctrl, Alt, and Shift while the pointer is far away, within 60 physical pixels of the clock, across the Todo panel, and inside the clock menu. Confirm Brief hold activates immediately near and after 250 ms far; Near clock activates near even if Settings still has focus, then deactivates after leaving the area. Type capitals and symbols in Settings and the Todo editor with the pointer away; those windows must keep keyboard input. Check an overlapping clock, mouse drag, release, repeated presses, two displays, tray actions, and position restore. Pure policy tests cannot prove WebView focus or physical hit testing.

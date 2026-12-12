@@ -62,8 +62,24 @@ pub(crate) fn valid_settings(settings: &ClockSettings) -> bool {
         && valid_shortcut_string(&settings.shortcuts.timer_reset)
         && valid_countdown_presets(&settings.timer_countdown_presets)
         && valid_countdown_presets(&settings.progress_countdown_presets)
+        && valid_notification_settings(&settings.notifications)
         && settings.default_transparency_percent <= 100
         && settings.counter_halo_intensity_percent <= 100
         && valid_addons(&settings.addons)
         && valid_pairs(&settings.addons, &settings.addon_pairs)
+}
+
+fn valid_notification_settings(settings: &super::model::NotificationSettings) -> bool {
+    fn mode(value: &str) -> bool { matches!(value, "sound" | "message" | "sound_message") }
+    fn sound(value: &str) -> bool { matches!(value, "chime" | "pulse" | "bell") }
+    mode(&settings.mode) && sound(&settings.sound)
+        && matches!(settings.retention_seconds, 0 | 3600 | 86400 | 604800 | 2592000)
+        && (1..=120).contains(&settings.timer_snooze_minutes)
+        && settings.addons.len() <= 16
+        && settings.addons.iter().all(|(kind, value)| {
+            !kind.is_empty() && kind.len() <= 32
+                && kind.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
+                && (value.mode == "inherit" || mode(&value.mode))
+                && (value.sound == "inherit" || sound(&value.sound))
+        })
 }

@@ -5,6 +5,7 @@ use crate::{
     config::model::ClockPosition,
     config::store::save_config,
     input::interaction::{set_click_through, start_monitor},
+    notifications,
     state::ClockState,
     windows::addon_panel,
 };
@@ -25,6 +26,7 @@ pub(crate) fn reconcile_displays(
         let active = std::mem::take(&mut *state.active_displays.lock().unwrap());
         for display in active.values() {
             addon_panel::remove_for_clock(app, state, &display.label);
+            notifications::remove_for_clock(app, &display.label);
             if let Some(window) = app.get_webview_window(&display.label) {
                 if display.label == "main" {
                     let _ = window.hide();
@@ -33,6 +35,7 @@ pub(crate) fn reconcile_displays(
                 }
             }
         }
+        *state.active_notification.lock().unwrap() = None;
         state.menu_open.lock().unwrap().clear();
         return Ok(displays);
     }
@@ -71,6 +74,7 @@ pub(crate) fn reconcile_displays(
             .any(|display| display.id == id && display.enabled)
         {
             addon_panel::remove_for_clock(app, state, &old.label);
+            notifications::remove_for_clock(app, &old.label);
             if let Some(window) = app.get_webview_window(&old.label) {
                 if old.label == "main" {
                     let _ = window.hide();
@@ -82,6 +86,9 @@ pub(crate) fn reconcile_displays(
             active.remove(&id);
             *state.active_displays.lock().unwrap() = active.clone();
         }
+    }
+    if active.is_empty() {
+        *state.active_notification.lock().unwrap() = None;
     }
     for display in displays.iter().filter(|display| display.enabled) {
         if let Some(old) = active.get_mut(&display.id) {

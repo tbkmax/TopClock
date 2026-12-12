@@ -1,5 +1,9 @@
 # Display changelog
 
+### 2026-12-11 - Retire notification popups with clocks
+
+- Display removal and disable now destroy each clock's attached notification popup so an orphan alert does not remain on the desktop. Notification records remain in SQLite.
+
 ### 2026-11-28 - Tie panels to displays and explicit position saves
 
 - Reconciled one optional Todo panel per enabled clock. Replaced automatic poll, disconnect, and quit position saves with a clock command used after drag or stable layout adjustment.

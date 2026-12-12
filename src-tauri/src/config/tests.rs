@@ -74,6 +74,7 @@ fn settings_and_position_round_trip_together() {
         position: Some(ClockPosition { x: -120, y: 240 }),
         displays: HashMap::new(),
         timer_session: TimerSession::default(),
+        pending_timer_notification_ids: Vec::new(),
         progress_timer_sessions: HashMap::new(),
         legacy_counter_session: CounterSession::default(),
     };

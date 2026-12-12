@@ -1,5 +1,17 @@
 # Frontend localization changelog
 
+### 2026-12-11 - Translate notification Clear all
+
+- Added a visible Clear all label and permanent-deletion confirmation in all four languages, including pending snoozes.
+
+### 2026-12-11 - Name broad Timer Delete behavior
+
+- Added four-language tooltip and accessible text explaining that deleting a Timer notification cancels all Timer snoozes.
+
+### 2026-12-11 - Remove retired notification labels
+
+- Removed translation keys for the popup Close button and the inbox's Mark read, Earlier, and read-state symbols after those controls were removed. Remaining notice text and action labels stay available in four languages.
+
 ### 2026-12-07 - Label Auto and chart quote
 
 - Added Auto, current balance, and Today labels in four languages; replaced Short/Middle/Long option copy with explicit 10/50/200-day labels.
@@ -102,3 +114,6 @@
 #### 2026-11-17 - Key static translations explicitly
 
 - Created this folder and its `doc/` folder, separated message data from localization behavior, and replaced English-text lookup with stable markup keys. Existing saved language values and the four bundled languages remain compatible. No operator action is required.
+### 2026-12-11 - Translate notification surfaces
+
+- Added four-language inbox, settings, Timer popup, action, and accessible status labels. Native messages are stored as keys so existing cards follow the selected language.

@@ -8,10 +8,16 @@ use crate::{
 };
 use std::{
     collections::HashMap,
-    sync::Arc,
+    sync::{
+        atomic::{AtomicU64, Ordering},
+        Arc,
+    },
     time::{SystemTime, UNIX_EPOCH},
 };
 use tauri::{Emitter, Manager, WebviewWindow};
+use uuid::Uuid;
+
+static LAST_PENDING_NOTIFICATION_SECOND: AtomicU64 = AtomicU64::new(0);
 
 pub(crate) fn epoch_ms() -> u64 {
     SystemTime::now()
@@ -99,15 +105,60 @@ pub(crate) fn normalize_finished_timer(window: &WebviewWindow, state: &Arc<Clock
     let mut config = state.config.lock().unwrap();
     if let Some((mode, duration)) = timer_options(&config.settings.addons) {
         let mode = mode.to_owned();
+        let prior_session = config.timer_session.clone();
+        let prior_pending = config.pending_timer_notification_ids.clone();
         if config.timer_session.normalize(epoch_ms(), &mode, duration) {
-            if let Err(error) = save_config(&state.settings_path, &config) {
-                eprintln!("Unable to save completed timer: {error}");
+            config
+                .pending_timer_notification_ids
+                .push(Uuid::new_v4().to_string());
+            match save_config(&state.settings_path, &config) {
+                Ok(()) => {}
+                Err(error) => {
+                    config.timer_session = prior_session;
+                    config.pending_timer_notification_ids = prior_pending;
+                    eprintln!("Unable to save completed timer: {error}");
+                }
             }
             let _ = window
                 .app_handle()
                 .emit("timer-state-changed", &config.timer_session);
         }
     }
+    let pending = config.pending_timer_notification_ids.clone();
+    drop(config);
+    if !pending.is_empty() {
+        let second = epoch_ms() / 1000;
+        if LAST_PENDING_NOTIFICATION_SECOND.swap(second, Ordering::Relaxed) != second {
+            for id in pending {
+                match crate::notifications::publish_with_id(
+                    &window.app_handle(),
+                    state,
+                    id.clone(),
+                    "timer",
+                    "notifications.timerFinished",
+                    true,
+                    false,
+                ) {
+                    Ok(()) => {
+                        let mut config = state.config.lock().unwrap();
+                        if let Some(index) = config
+                            .pending_timer_notification_ids
+                            .iter()
+                            .position(|pending| pending == &id)
+                        {
+                            config.pending_timer_notification_ids.remove(index);
+                            if let Err(error) = save_config(&state.settings_path, &config) {
+                                config.pending_timer_notification_ids.insert(index, id);
+                                eprintln!("Unable to clear pending Timer notification: {error}");
+                            }
+                        }
+                    }
+                    Err(error) => eprintln!("Unable to publish completed timer: {error}"),
+                }
+            }
+        }
+    }
+    crate::notifications::tick(&window.app_handle(), state);
 }
 
 pub(crate) fn normalize_finished_progress_timers(window: &WebviewWindow, state: &Arc<ClockState>) {

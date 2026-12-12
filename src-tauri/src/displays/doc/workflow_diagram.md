@@ -1,5 +1,7 @@
 # Display workflow
 
+Removing or disabling a display destroys its clock's notification popup as well as its Todo panel. If no active clocks remain, the transient active popup ID clears; the durable notification stays in the inbox. Reconnecting a display creates a clock but does not change its saved position.
+
 When a clock becomes active, reconciliation creates its optional hidden Todo panel; when the display is disabled or removed, it destroys the panel first. Clock digit dragging moves only the clock window and calls `save_clock_position` after release. Layout changes can adjust the native top-left to hold the visible digits still, then save the settled unmodified offset. The panel follows in the input monitor and never calls the position save command.
 
 The display manager connects durable per-display preferences with transient clock windows. See the [parent workflow](../../doc/workflow_diagram.md) for application startup.

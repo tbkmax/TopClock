@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Live-check notification card and popup text in English, Simplified Chinese, Traditional Chinese, and Japanese, including the larger buttons, Clear all and its confirmation at narrow Settings widths, broad Timer Delete tooltip, and popup at the display corner on a narrow monitor. Translation lookup tests cannot prove WebView clipping or layout.
+
 Check Counter Chart labels, the Off/Auto/10/50/200-day selector, live quote, cursor readout, availability tooltip, conditional loading/error text, and date/number formatting in all four languages at the minimum Settings width, including the accessible name after selecting or renaming a balance. Translation tests verify key completeness but not live WebView layout.
 
 Check the disabled “Choose a key” placeholder and tutorial finish guidance in all four languages, especially at narrow Settings and guide widths.
@@ -31,3 +33,4 @@ The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-l
 - [ ] Check the longer Counter Reset warning in the live Settings modal for all four languages at the fixed window size, including focus and button visibility. The message data is bundled and frontend tests pass; visual layout remains unverified.
 
 The [parent frontend backlog](../../doc/backlog.md) tracks the remaining interactive language checks in the Windows webviews, including template insertion and long labels. No further folder-specific implementation item is open.
+Live-check notification cards, status symbols, add-on badges, settings selectors, and Timer popup text in English, Simplified Chinese, Traditional Chinese, and Japanese. Confirm long labels fit the native popup and the narrow Settings window.

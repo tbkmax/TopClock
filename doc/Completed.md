@@ -18,6 +18,7 @@
 - [x] Shortcut tab, list all the shortcut
 - [x] General tab is for setting like turn on open this when PC open or that kind of settings
 - [x] add when user hold ctrl right click also will show setting
+- [x] increase setting window size to discord like, which mainly for future better add-on report (I will want to let add-on counter can show graph and other better TODO list display, this just mention for design not ask for do in this time), which I expect in add-on will have right side discord user like which function as now's layout configure, and remove edit let user click specific add-on will show the detail or any information in middle (which right side only handle layout, on/off, adding add-on). Follow DESIGN.md. For clock, Shortcuts, General as spent sometimes to design improvements (please search internet if there is Alpine.js example for references) based on larger setting window size (now can have better separation of setting to put related setting together to let UI more readable for user), for layout should generate few possible direction design for decisions
 
 ### TODO 3: Clock tab in setting
 - [x] 24 or 12 hour time should be this page, and for 12 let user choose have AM PM or not

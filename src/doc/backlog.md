@@ -1,5 +1,7 @@
 # Frontend backlog
 
+Live-check the translucent notification surface at the inset bottom-right of each monitor, in each language. Verify the whole-card pulse and slide reveal, reduced-motion behavior, readable text, ordinary clicks on larger actions, and no close button. Confirm Settings cards remain static. See the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) for multi-display and queue checks.
+
 Live-check the Counter Chart card in the Windows Settings WebView: Auto and fixed average availability, matching values across ranges and panned views, cursor balance/average readout, local-midnight daily change and percentage, positive/negative colors, Fit at the minimum window width, right-axis drag and double-click auto-fit, remembered term after restart, running pulse and Stop removal, Reset, balance selection, translated labels, and sleep or wall-clock changes. Frontend and Rust tests cover data math and history compatibility; they cannot prove native WebView pointer interaction.
 
 Check the shared titlebar in both Settings and the guide in a live WebView, including drag, minimize, close, and focus on a small monitor.
@@ -225,3 +227,4 @@ TODO 2's Ctrl + right-click dropdown menu item for opening the Settings window a
 - **Dependencies and risks:** Use a disposable settings profile for the downgrade check. Preserve click-through and timer sessions.
 - **Verification:** Run `npm run tauri:dev` on Windows, compare selected Settings controls with the desktop clock, and restart after saving.
 - **Priority:** High before release because this layout and drag behavior depends on native WebView input.
+Live-check Timer notifications on one and multiple displays with the clock near the screen bottom, Settings open, and Ctrl interaction. Verify that two simultaneous popup copies share one action, and that tray, click-through, and saved clock positions still work. The native and frontend builds do not prove WebView2 focus or transparent popup rendering.

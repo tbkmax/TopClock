@@ -1,5 +1,7 @@
 # Display backlog
 
+Live-check disconnect, disable, reconnect, and mixed-DPI movement while a notification popup is open. Confirm no orphan popup remains and the stored alert can still be acknowledged from Settings.
+
 ## Following panel and anchor acceptance
 
 Check display disable/reconnect, clock drag, reset positions, restart restore, and mixed-DPI panel fitting with physical monitors. Verify a long Ctrl hold never persists a temporary modifier-only clock layout.

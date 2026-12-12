@@ -35,3 +35,4 @@ Verify a Progress preset restart with two running countdowns in live Windows Web
 - **Dependencies and risks:** Requires an interactive Windows test profile and a controlled file lock or permissions setup.
 - **Verification:** Run `npm run tauri:dev` with disposable data and observe command result, events, and restart state.
 - **Priority:** High for persistence confidence before release; unit tests cannot create a full AppHandle action failure path here.
+Live-check Timer notification publication after a real countdown, including pause/resume, restart, failed settings-file save, Snooze, and Stop. Confirm only Timer produces a notification and a completed Timer does not restart when its alarm is acknowledged.
