@@ -20,8 +20,15 @@ export const notificationMethods = {
     notificationTime(item) {
         return new Intl.DateTimeFormat(this.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.delivered_at_ms ?? item.created_at_ms));
     },
-    notificationSource(item) { return item.kind === 'timer' ? this.t('addons.timer') : item.kind; },
-    notificationMessage(item) { return this.t(item.message_key); },
+    notificationSource(item) { return item.kind === 'timer' ? this.t('addons.timer') : item.kind === 'counter' ? this.t('addons.counter') : item.kind; },
+    notificationMessage(item) {
+        const key = item.message_key === 'notifications.counterAfkPrompt'
+            ? this.settings.counter_afk_continue_on_return !== false
+                ? 'notifications.counterAfkPromptContinue'
+                : 'notifications.counterAfkPromptStop'
+            : item.message_key;
+        return this.t(key, { minutes: this.settings.counter_afk_grace_minutes ?? 5 });
+    },
     async notificationCommand(command, id) {
         try { await invoke(command, { id }); await this.reloadNotifications(); }
         catch (error) { this.error = String(error); }

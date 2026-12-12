@@ -1,5 +1,6 @@
 mod actions;
 pub(crate) mod counter;
+pub(crate) mod counter_afk;
 pub(crate) mod counter_db;
 mod date;
 mod instance;

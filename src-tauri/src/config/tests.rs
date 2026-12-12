@@ -59,6 +59,32 @@ fn counter_halo_preference_is_shared_and_legacy_safe() {
 }
 
 #[test]
+fn counter_afk_defaults_on_and_rejects_invalid_timeout() {
+    let mut raw = serde_json::to_value(ClockSettings::default()).unwrap();
+    raw.as_object_mut().unwrap().remove("counter_afk_stop_enabled");
+    raw.as_object_mut().unwrap().remove("counter_afk_idle_minutes");
+    raw.as_object_mut().unwrap().remove("counter_afk_grace_minutes");
+    raw.as_object_mut().unwrap().remove("counter_afk_continue_on_return");
+    let legacy: ClockSettings = serde_json::from_value(raw).unwrap();
+    assert!(legacy.counter_afk_stop_enabled);
+    assert_eq!(legacy.counter_afk_idle_minutes, 60);
+    assert_eq!(legacy.counter_afk_grace_minutes, 5);
+    assert!(legacy.counter_afk_continue_on_return);
+    let mut settings = legacy;
+    settings.counter_afk_stop_enabled = false;
+    settings.counter_afk_idle_minutes = 240;
+    settings.counter_afk_grace_minutes = 60;
+    assert!(valid_settings(&settings));
+    settings.counter_afk_grace_minutes = 0;
+    assert!(!valid_settings(&settings));
+    settings.counter_afk_grace_minutes = 5;
+    settings.counter_afk_continue_on_return = false;
+    assert!(valid_settings(&settings));
+    settings.counter_afk_idle_minutes = 0;
+    assert!(!valid_settings(&settings));
+}
+
+#[test]
 fn settings_and_position_round_trip_together() {
     let mut settings = ClockSettings::default();
     settings.outline_width = 3.5;

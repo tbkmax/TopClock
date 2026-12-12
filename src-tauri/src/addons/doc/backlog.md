@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+- [ ] **Live Counter AFK acceptance:** In a disposable profile, test default 60/5 minutes and shorter saved idle/grace values; timely return under both choices with visible feedback; input at or after expiry; a grace or return-choice edit during the question; sleep/resume, lock, screen saver, display off, manual Stop and selection races, failed database writes, and restart. Check signed balances, chart timestamps, Settings, tray, Ctrl interaction, and position restore. Priority: high because a wrong cutoff changes saved time.
+
 Live-check chart query results in a disposable profile after long histories, sleep/resume, a system-clock correction, an unclean restart, Reset, and an older v2 build round trip. The new unit test covers more than 1,000 runs and window-opening reconstruction; the existing downgrade test checks unchanged tables, but a real older executable remains a separate acceptance check.
 
 - [ ] When the owner approves the compatibility exit after an adoption review, implement the [final Counter schema migration](../../../../doc/feature/COUNTER_COMPATIBILITY_ROLLOUT.md#final-migration-to-one-schema-future-work-not-implemented). Support both pure v1/v2 and staged databases, preserve all balances and history, remap overlapping run/event IDs, then remove the temporary two-path storage code. No fixed number of releases triggers this work.

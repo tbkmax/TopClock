@@ -1,5 +1,21 @@
 # Frontend changelog
 
+### 2026-12-12 - Show detected return before closing
+
+- The Counter question now transforms into a result with a check mark before it disappears. Reduced-motion preference keeps the result readable without movement.
+
+### 2026-12-12 - Refine Counter AFK notification
+
+- Removed internal popup scrolling, made the reveal and edge pulse visible, and added copy for both return choices.
+
+### 2026-12-12 - Follow the saved Counter prompt duration
+
+- The popup countdown and translated text now follow the Counter grace setting, including changes during an open prompt.
+
+### 2026-12-12 - Show Counter AFK question
+
+- Added a five-minute Counter popup and Settings controls. No operator action is required.
+
 ### 2026-12-11 - Move pulse to the floating card
 
 - Applied the expanding two-ring pulse to the entire floating notification card rather than its Timer icon. The Settings inbox remains static, and reduced-motion preference disables the card pulse.

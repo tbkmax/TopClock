@@ -7,8 +7,8 @@ button { font: inherit; cursor: pointer; }
 .popup-surface { width: 100%; height: 100%; pointer-events: none; opacity: 0; transform: translateY(-10px) scale(.97); transform-origin: top center; transition: opacity 160ms ease, transform 200ms cubic-bezier(.2,.8,.2,1); }
 .popup-open .popup-surface { opacity: 1; transform: translateY(0) scale(1); }
 .popup-card { position: relative; width: 100%; height: 100%; pointer-events: auto; }
-.popup-card-content { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; overflow-y: auto; }
-.popup-card::before, .popup-card::after { content: ''; position: absolute; inset: -2px; border: 2px solid #faff69; border-radius: 14px; opacity: 0; pointer-events: none; }
+.popup-card-content { position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; overflow: hidden; }
+.popup-card::before, .popup-card::after { content: ''; position: absolute; z-index: 2; inset: -2px; border: 2px solid #faff69; border-radius: 14px; opacity: 0; pointer-events: none; }
 .popup-open .popup-card { animation: popup-card-emphasis 2.8s cubic-bezier(.175,.885,.32,1.1) infinite; }
 .popup-open .popup-card::before, .popup-open .popup-card::after { animation: popup-card-pulse 2.8s cubic-bezier(.175,.885,.32,1.1) infinite; }
 .popup-open .popup-card::after { animation-delay: 450ms; }
@@ -29,4 +29,19 @@ button { font: inherit; cursor: pointer; }
 .popup-action:focus-visible { outline: 2px solid #faff69; outline-offset: 2px; }
 .popup-error { margin: 0; color: #ff9b9b; font-size: 13px; }
 .generic-variant { flex: 1; margin: 10px 0; color: #fff; font-size: 17px; line-height: 1.45; }
-@media (prefers-reduced-motion: reduce) { .popup-surface { transition: none; transform: none; } .popup-open .popup-card, .popup-open .popup-card::before, .popup-open .popup-card::after { animation: none; } }
+.counter-afk-variant { position: relative; flex: 1; min-height: 0; display: grid; align-items: center; }
+.popup-open .counter-afk-variant { animation: counter-afk-reveal 650ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes counter-afk-reveal { from { opacity: .45; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.counter-afk-question { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; transition: opacity 260ms ease, transform 260ms ease; }
+.counter-afk-confirmation { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; opacity: 0; transform: translateY(14px) scale(.92); transition: opacity 320ms ease, transform 500ms cubic-bezier(.175,.885,.32,1.1); pointer-events: none; }
+.counter-afk-check { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #faff69; color: #0a0a0a; font-size: 30px; font-weight: 700; }
+.counter-afk-confirmation strong { min-width: 0; color: #fff; font-size: 20px; line-height: 1.35; }
+.popup-resolved .counter-afk-question { opacity: 0; transform: translateY(-12px) scale(.96); }
+.popup-resolved .counter-afk-confirmation { opacity: 1; transform: translateY(0) scale(1); }
+.popup-resolved .popup-card { animation: counter-return-pop 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes counter-return-pop { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+.counter-afk-timer { align-self: flex-end; color: #faff69; font-size: 26px; font-variant-numeric: tabular-nums; font-weight: 800; }
+.counter-afk-track { height: 8px; overflow: hidden; border-radius: 99px; background: #32363b; }
+.counter-afk-progress { height: 100%; background: #faff69; transition: width 1s linear; }
+@media (max-height: 280px) { .popup-card-content { gap:5px; padding:10px 12px; } .counter-afk-question { gap:6px; } .counter-afk-variant .popup-copy h1 { font-size:17px; } .counter-afk-variant .popup-copy p { font-size:13px; line-height:1.3; } .counter-afk-timer { font-size:21px; } }
+@media (prefers-reduced-motion: reduce) { .popup-surface { transition: none; transform: none; } .popup-open .popup-card, .popup-open .popup-card::before, .popup-open .popup-card::after, .popup-open .counter-afk-variant, .popup-resolved .popup-card { animation: none; } .counter-afk-question, .counter-afk-confirmation { transition: none; } }

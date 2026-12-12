@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+- [ ] **Live-check Counter AFK controls:** In the separate card, toggle AFK and Continue on return, save idle values 1 and 240 and grace values 1 and 60, switch add-ons, and restart. Check Reset to defaults with AFK both on and off, and confirm the last visible row has no bottom divider. Confirm the compact labels, switch style, validation, format, glow, and paired row behavior. Priority: medium because wrong saves change AFK behavior.
+
 Live-check the Counter Chart's live quote and signed daily change at local midnight, positive/negative colors, toolbar wrapping, horizontal range control scrolling, Auto and fixed average selector, plot cursor readout, chart drag/wheel behavior, right-axis drag and double-click reset, running pulse, conditional loading text, and translated labels at the smallest Settings window. Confirm chart teardown and remembered average term when selecting another add-on and returning.
 
 Live-check Counter's Display format and Direction glow together in the bottom Appearance card, including both format choices, 0/50/100% glow, and keyboard access at the minimum Settings width. Confirm Controls still contains Count up/down, Stop, and Reset.

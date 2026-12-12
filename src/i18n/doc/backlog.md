@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+The [frontend backlog](../../doc/backlog.md) tracks checking AFK text after a language change. Check both return-choice prompts, the grace label at one and sixty minutes, the Reset to defaults button, and both detected-return results in each language. Confirm the compact Settings card has no clipped labels.
+
 Live-check notification card and popup text in English, Simplified Chinese, Traditional Chinese, and Japanese, including the larger buttons, Clear all and its confirmation at narrow Settings widths, broad Timer Delete tooltip, and popup at the display corner on a narrow monitor. Translation lookup tests cannot prove WebView clipping or layout.
 
 Check Counter Chart labels, the Off/Auto/10/50/200-day selector, live quote, cursor readout, availability tooltip, conditional loading/error text, and date/number formatting in all four languages at the minimum Settings width, including the accessible name after selecting or renaming a balance. Translation tests verify key completeness but not live WebView layout.

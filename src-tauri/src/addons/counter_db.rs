@@ -613,6 +613,53 @@ impl CounterDatabase {
         now_tick_ms.saturating_sub(self.active_tick_ms.unwrap_or(now_tick_ms))
     }
 
+    pub(crate) fn active_start_tick(&self) -> Option<u64> {
+        self.active_tick_ms
+    }
+
+    /// Close at a monotonic cutoff. The transaction keeps the balance, run
+    /// duration, and transition timestamp aligned even when handled later.
+    pub(crate) fn stop_at(
+        &mut self,
+        now_epoch_ms: u64,
+        now_tick_ms: u64,
+        cutoff_tick_ms: u64,
+        cutoff_epoch_ms: u64,
+        reason: &str,
+    ) -> Result<Option<CounterCollection>, String> {
+        let state = self.read_state()?;
+        if !state.running {
+            return Ok(None);
+        }
+        let started_tick = self.active_tick_ms.unwrap_or(now_tick_ms);
+        if cutoff_tick_ms < started_tick || (cutoff_tick_ms == started_tick && reason != "afk") {
+            return Ok(None);
+        }
+        let cutoff_tick = cutoff_tick_ms.min(now_tick_ms);
+        let elapsed = cutoff_tick - started_tick;
+        let started_epoch: i64 = if state.id == DEFAULT_COUNTER_ID {
+            self.connection.query_row("SELECT started_at_utc_ms FROM counter_run WHERE id=?1",
+                [state.active_run_id], |row| row.get(0)).map_err(database_error)?
+        } else {
+            self.connection.query_row("SELECT started_at_utc_ms FROM counter_profile_run WHERE id=?1 AND counter_id=?2",
+                params![state.active_run_id, state.id], |row| row.get(0)).map_err(database_error)?
+        };
+        let cutoff_epoch_ms = cutoff_epoch_ms.max(started_epoch.max(0) as u64);
+        let tx = self.transaction()?;
+        Self::stage(
+            &tx,
+            "stop",
+            cutoff_epoch_ms,
+            elapsed,
+            true,
+            Some(reason),
+            &Uuid::new_v4().to_string(),
+        )?;
+        tx.commit().map_err(database_error)?;
+        self.committed(None, now_tick_ms);
+        Ok(Some(self.collection(now_epoch_ms, now_tick_ms)?))
+    }
+
     pub(crate) fn committed(&mut self, active_run_id: Option<i64>, now_tick_ms: u64) {
         self.active_tick_ms = active_run_id.map(|_| now_tick_ms);
     }
@@ -934,6 +981,61 @@ mod tests {
 
     fn test_path() -> PathBuf {
         std::env::temp_dir().join(format!("topclock-counter-{}.db", Uuid::new_v4()))
+    }
+
+    #[test]
+    fn afk_stop_keeps_only_time_before_last_input_and_ignores_stale_events() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        db.apply("start_positive", 1_000, 100, true, None, None).unwrap();
+        let thirty_minutes = 30 * 60_000;
+        let end_tick = 100 + 95 * 60_000;
+        let stopped = db.stop_at(1_000 + 95 * 60_000, end_tick,
+            100 + thirty_minutes, 1_000 + thirty_minutes, "afk")
+            .unwrap().unwrap();
+        assert_eq!(stopped.profiles[0].session.value_ms, thirty_minutes as i64);
+        assert!(!stopped.profiles[0].session.running);
+        let run = &db.history(1).unwrap()[0];
+        assert_eq!(run.measured_duration_ms, Some(thirty_minutes as i64));
+        assert_eq!(run.ended_at_utc_ms, Some((1_000 + thirty_minutes) as i64));
+        assert_eq!(run.close_reason.as_deref(), Some("afk"));
+        db.apply("start_negative", 1_000 + 96 * 60_000, end_tick + 60_000, true, None, None).unwrap();
+        assert!(db.stop_at(1_000 + 97 * 60_000, end_tick + 120_000,
+            end_tick, 1_000 + 95 * 60_000, "sleep").unwrap().is_none());
+        assert!(db.snapshot(1_000 + 97 * 60_000, end_tick + 120_000).unwrap().running);
+        let negative = db.stop_at(1_000 + 97 * 60_000, end_tick + 120_000,
+            end_tick + 90_000, 1_000 + 96 * 60_000 + 30_000, "afk")
+            .unwrap().unwrap();
+        assert_eq!(negative.profiles[0].session.value_ms, thirty_minutes as i64 - 30_000);
+        drop(db);
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn afk_stop_targets_selected_named_balance() {
+        let path = test_path();
+        let mut db = CounterDatabase::open(&path, &CounterSession::default(), false).unwrap();
+        let named_id = db
+            .manage("add", None, None, false, 1_000, 100)
+            .unwrap()
+            .selected_id;
+        db.apply("start_positive", 1_000, 100, true, None, None)
+            .unwrap();
+        let stopped = db
+            .stop_at(91_000, 90_100, 30_100, 31_000, "afk")
+            .unwrap()
+            .unwrap();
+        assert_eq!(stopped.selected_id, named_id);
+        let named = stopped.profiles.iter().find(|profile| profile.id == named_id).unwrap();
+        let default = stopped.profiles.iter().find(|profile| profile.id == DEFAULT_COUNTER_ID).unwrap();
+        assert_eq!(named.session.value_ms, 30_000);
+        assert!(!named.session.running);
+        assert_eq!(default.session.value_ms, 0);
+        let run = &db.history(1).unwrap()[0];
+        assert_eq!(run.measured_duration_ms, Some(30_000));
+        assert_eq!(run.ended_at_utc_ms, Some(31_000));
+        drop(db);
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

@@ -50,7 +50,7 @@ On first launch, a guided tutorial walks through the controls. You can replay it
 - 🖥️ **Multiple Displays** — Show the clock on each display and save a separate position for each one.
 - ⌨️ **Ctrl-Driven Interaction** — Hold <kbd>Ctrl</kbd> to move the clock, change the time format, or open its menu.
 - 🎨 **Clock Customization** — Choose layouts, 12- or 24-hour time, fonts, colors, size, transparency, and animations.
-- 🧩 **Built-in Add-ons** — Place a date, region clocks, timer, counter, progress bars, or todo list alongside the clock.
+- 🧩 **Built-in Add-ons** — Place a date, region clocks, timer, [counter with away detection](doc/feature/COUNTER_AFK.md), progress bars, or todo list alongside the clock.
 - 🖱️ **Optional Shortcuts & Mouse Palette** — Reach common actions by keyboard or a menu around the pointer.
 - 🌐 **Language Choices** — Follow Windows or choose English, Simplified Chinese, Traditional Chinese, or Japanese.
 - 🔒 **Private & Offline** — Everyday use needs no internet connection, and settings stay on your device.

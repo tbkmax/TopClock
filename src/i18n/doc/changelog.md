@@ -1,5 +1,25 @@
 # Frontend localization changelog
 
+### 2026-12-12 - Translate AFK reset action
+
+- Added Reset to defaults text for the Counter Away detection card in all four languages.
+
+### 2026-12-12 - Localize detected-return feedback
+
+- Added a returned-and-stopped result and revised Continued text for the popup transformation. Removed unused gray helper strings from the Settings card.
+
+### 2026-12-12 - Translate Counter return choice
+
+- Added four-language Behavior card, switch, prompt alternatives, and Continued inbox result.
+
+### 2026-12-12 - Translate adjustable Counter grace
+
+- Added a four-language grace label and replaced fixed five-minute copy with the saved minute value.
+
+### 2026-12-12 - Translate Counter AFK flow
+
+- Added four-language settings, warning, and inbox result text. No operator action is required.
+
 ### 2026-12-11 - Translate notification Clear all
 
 - Added a visible Clear all label and permanent-deletion confirmation in all four languages, including pending snoozes.

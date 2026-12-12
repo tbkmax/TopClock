@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+The [native Counter backlog](../../../src-tauri/src/addons/doc/backlog.md) tracks multi-window AFK checks. Verify the optional Behavior slot disappears when selecting another add-on and leaves Appearance last.
+
 Live-check chart teardown and re-creation when switching Counter to another add-on and back, including a remembered Auto or fixed average choice, live quote, cursor readout, running pulse, and a hidden or minimized Settings window. The [Settings checklist](../../settings/doc/backlog.md) tracks the full visual acceptance.
 
 Confirm the built Counter inspector has no empty Settings fragment, keeps its Controls actions, and shows Display format in Appearance. Recheck other add-ons' registered Settings fields after the optional-view change.

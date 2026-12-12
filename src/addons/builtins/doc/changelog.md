@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-12-12 - Register the Counter behavior card
+
+- Counter now declares the reusable Behavior card slot for its AFK preferences; its actions and instance options remain the same.
+
 ### 2026-12-07 - Restore Auto and show live chart values
 
 - Added the former adaptive window as Auto beside fixed 10/50/200-day choices. Added a local-midnight daily change and percentage, a live white balance quote, and a cursor evaluator shared with the plotted average. The chart now draws a vertical cursor line and shows the balance and average at the same time.

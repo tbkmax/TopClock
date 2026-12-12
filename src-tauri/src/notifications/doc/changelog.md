@@ -1,5 +1,21 @@
 # Native notification changelog
 
+### 2026-12-12 - Announce a detected return before hiding
+
+- Saved the return result before notifying popup copies, then held the priority slot briefly for a result animation. Expiry still closes immediately.
+
+### 2026-12-12 - Give Counter prompt more room
+
+- Increased the Counter popup height to fit its translated copy and countdown without an internal scrollbar. Continued responses retain a distinct inbox result, and startup labels orphaned questions Canceled.
+
+### 2026-12-12 - Follow Counter grace preference
+
+- Counter questions keep their existing inbox and priority behavior while the popup displays the configured response duration.
+
+### 2026-12-12 - Add priority Counter prompt
+
+- The local popup asks whether the user is present, records the prompt in the inbox, and restores interrupted Timer alerts. Old prompts do not replay after restart. No operator action is required.
+
 ### Added
 
 #### 2026-12-11 - Clear all notification history and snoozes

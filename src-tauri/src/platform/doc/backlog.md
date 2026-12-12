@@ -1,5 +1,7 @@
 # Platform service backlog
 
+- [ ] **Verify Windows away signals:** In a disposable profile, confirm suspend, lock, screen saver, and display off reach Counter with accurate cutoffs. Check remote sessions, clock corrections, and tick wrap. Priority: high because missed events leave Counter running.
+
 ## Installed-package acceptance
 
 - **Title:** Verify platform services from a Store-installed MSIX.

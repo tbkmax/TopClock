@@ -1,5 +1,7 @@
 # Windows platform services
 
+[activity.rs](../activity.rs) is a reusable read-only Windows presence observer. It reads the session's last-input tick and screen saver flag and receives suspend, session lock, and display-off messages through one hidden window. It sends only times and reason codes to Counter, with no input content, app names, or activity log.
+
 This folder contains small OS-facing services that do not own the clock, display, or add-on state. The [Rust application architecture](../../doc/architecture.md) covers their callers and Tauri command registration.
 
 | File | Responsibility |

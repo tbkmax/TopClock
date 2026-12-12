@@ -1,5 +1,7 @@
 # Platform service workflow
 
+`GetLastInputInfo` is compared with `GetTickCount64` using wrap-safe arithmetic. A hidden window forwards power, lock, and display-off transitions with captured times. Counter applies the stop policy; a failed last-input read cannot correct a balance.
+
 The platform services are called by startup, Settings, tray, and update commands. See the [parent workflow](../../doc/workflow_diagram.md) for the complete application path.
 
 ## Service relationships

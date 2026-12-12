@@ -36,6 +36,12 @@ import './settings-notifications.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
+const COUNTER_AFK_DEFAULTS = Object.freeze({
+    counter_afk_stop_enabled: true,
+    counter_afk_idle_minutes: 60,
+    counter_afk_grace_minutes: 5,
+    counter_afk_continue_on_return: true,
+});
 let settingsTicker;
 window.Alpine = Alpine;
 
@@ -73,6 +79,7 @@ Alpine.data('settingsApp', () => ({
         addons: [],
         addon_pairs: [],
         counter_halo_intensity_percent: DEFAULT_HALO_INTENSITY_PERCENT,
+        ...COUNTER_AFK_DEFAULTS,
         timer_reset_warning_dismissed: false,
         timer_countdown_presets: [10, 30, 60],
         timer_preset_warning_dismissed: false,
@@ -346,6 +353,8 @@ Alpine.data('settingsApp', () => ({
     addonHasDetails(kind) { return Boolean(getAddonDefinition(kind)?.detailsViewKey); },
     addonHasManagement(kind) { return Boolean(getAddonDefinition(kind)?.managementViewKey); },
     addonHasChart(kind) { return Boolean(getAddonDefinition(kind)?.chartViewKey); },
+    addonHasBehavior(kind) { return Boolean(getAddonDefinition(kind)?.behaviorViewKey); },
+    addonBehaviorTitleKey(kind) { return getAddonDefinition(kind)?.behaviorTitleKey ?? ''; },
     addonChartTitleKey(kind) { return getAddonDefinition(kind)?.chartTitleKey ?? ''; },
     addonManagementTitleKey(kind) { return getAddonDefinition(kind)?.managementTitleKey ?? ''; },
     addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
@@ -359,6 +368,10 @@ Alpine.data('settingsApp', () => ({
     closeAddonDetails() { this.activeAddonDetailsKind = null; },
 
     ...createTickerMethods(() => settingsTicker),
+    resetCounterAfkDefaults() {
+        Object.assign(this.settings, COUNTER_AFK_DEFAULTS);
+        this.save();
+    },
     counterHaloIntensity() { return haloIntensityPercent(this.settings.counter_halo_intensity_percent); },
     setCounterHaloIntensity(value) {
         if (!Number.isInteger(value) || value < 0 || value > 100) return;

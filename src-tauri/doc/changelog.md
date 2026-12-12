@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-12 - Enable Counter AFK observation
+
+- Enabled local Windows input, power, session, and display APIs. Existing installs receive the default-on preference; no operator action is required.
+
 ### 2026-12-07 - Match tutorial and Settings window chrome
 
 - Made the tutorial window undecorated so its bundled page can show the shared Settings-style titlebar. Its size and first-run lifecycle are unchanged.

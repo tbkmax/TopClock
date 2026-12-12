@@ -6,7 +6,7 @@ import { counterAddon } from './builtins/counter.js';
 import { todoAddon } from './builtins/todo.js';
 
 /** @typedef {{kind:string, label:string, labelKey:string, description:string, iconPath:string, maxInstances:number,
- * viewKey:string, settingsViewKey?:string, appearanceViewKey?:string, chartViewKey?:string, chartTitleKey?:string, managementViewKey?:string, managementTitleKey?:string,
+ * viewKey:string, settingsViewKey?:string, appearanceViewKey?:string, behaviorViewKey?:string, behaviorTitleKey?:string, chartViewKey?:string, chartTitleKey?:string, managementViewKey?:string, managementTitleKey?:string,
  * detailsViewKey?:string, createOptions:function, describe:function,
  * display:function, actions:function, editor:object}} AddonDefinition */
 const definitions = [dateAddon, regionClockAddon, timerAddon, progressAddon, counterAddon, todoAddon];
@@ -18,6 +18,7 @@ for (const definition of definitions) {
         || typeof definition.iconPath !== 'string' || !definition.iconPath.trim()
         || !Number.isInteger(definition.maxInstances)
         || Boolean(definition.managementViewKey) !== Boolean(definition.managementTitleKey)
+        || Boolean(definition.behaviorViewKey) !== Boolean(definition.behaviorTitleKey)
         || Boolean(definition.chartViewKey) !== Boolean(definition.chartTitleKey)
         || ['createOptions', 'describe', 'display', 'actions'].some((key) => typeof definition[key] !== 'function')
         || !definition.editor || typeof definition.editor !== 'object') {

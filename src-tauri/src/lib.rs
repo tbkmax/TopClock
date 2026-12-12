@@ -120,6 +120,7 @@ pub fn run() {
             let state = app.state::<Arc<ClockState>>().inner().clone();
             let window = app.get_webview_window("main").expect("clock window");
             input::interaction::start_monitor(window, state.clone());
+            addons::counter_afk::start_monitor(app.handle().clone(), state.clone());
             displays::reconcile_displays(app.handle(), &state).map_err(std::io::Error::other)?;
             tutorial::show_on_first_run(app.handle(), &state);
             displays::start_display_manager(app.handle().clone(), state.clone());

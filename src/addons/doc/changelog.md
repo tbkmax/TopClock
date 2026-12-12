@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-12-12 - Compose a separate Counter AFK card
+
+- Added an optional Behavior view slot so Counter AFK settings have their own card without adding Counter-specific markup to the shared inspector.
+
+### 2026-12-12 - Display native AFK corrections
+
+- Counter views use the existing collection event after an AFK stop. Instance options and action names are unchanged. No operator action is required.
+
 ### 2026-12-07 - Expose Auto and live chart readouts
 
 - The Counter Chart adds Auto, a local-midnight daily change quote, and a vertical cursor with synchronized values without changing add-on options or native events.

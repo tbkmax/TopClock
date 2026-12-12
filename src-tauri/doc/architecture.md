@@ -1,5 +1,7 @@
 # Tauri package architecture
 
+Windows API features in [Cargo.toml](../Cargo.toml) support the local Counter AFK observer. No network permission or external service is added.
+
 The tutorial window now uses `decorations: false` so its bundled page renders the same titlebar style as Settings. [tutorial.json](../capabilities/tutorial.json) grants only its additional drag and minimize window operations; native tutorial commands still own first-run, replay, and completion.
 
 [tauri.conf.json](../tauri.conf.json) now declares a small, movable, always-on-top tutorial WebView, bundled from [tutorial.html](../../tutorial.html). It is shown on a fresh configuration or from General; the [native tutorial module](../src/tutorial/doc/architecture.md) owns its visibility and first-run flag. The package needs no new dependency or filesystem capability.

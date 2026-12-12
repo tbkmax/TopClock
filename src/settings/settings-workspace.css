@@ -31,6 +31,14 @@
 .addon-inspector-common .size-range { width:100%; height:24px; margin:0; background-size:100% 6px; background-position:center; background-repeat:no-repeat; }
 .addon-inspector-common > label.counter-format-label { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
 .addon-inspector-common .counter-format-label .select-control { width:min(240px,100%); min-height:44px; font-size:14px; }
+.counter-afk-settings .setting-row { min-height:64px; margin:0; padding:12px 0; border:0; border-bottom:1px solid #2b2b2b; border-radius:0; background:transparent; }
+.counter-afk-settings .counter-afk-last-row { border-bottom:0; }
+.counter-afk-actions { display:flex; justify-content:flex-end; margin-top:16px; }
+.counter-afk-actions .action-button { min-height:40px; padding:10px 16px; font-size:13px; }
+.counter-afk-settings .counter-afk-copy { min-width:0; }
+.counter-afk-settings .control-title { font-size:14px; line-height:1.4; }
+.counter-afk-settings .switch { flex:none; }
+.counter-afk-settings .select-control { width:88px; min-height:40px; font-size:14px; }
 .addon-inspector-specific .addon-instance-controls { display:flex; flex-direction:column; align-items:flex-start; gap:32px; margin-top:0; }
 .addon-inspector-specific .addon-instance-controls + .addon-instance-controls { margin-top:36px; }
 .addon-inspector-specific .addon-instance-controls label { width:min(var(--addon-control-width),100%); gap:14px; color:#e2e2e2; font-size:14px; line-height:1.45; }

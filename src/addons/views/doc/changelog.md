@@ -1,5 +1,25 @@
 # Bundled view changelog
 
+### 2026-12-12 - Refine Away detection card
+
+- Removed the bottom divider from the last visible setting row and added an always-visible Reset to defaults button.
+
+### 2026-12-12 - Keep AFK card focused on controls
+
+- Removed the two gray descriptions and the longer hint from the separate card. The feature guide now carries those details.
+
+### 2026-12-12 - Move AFK settings into their own card
+
+- Moved idle and grace controls out of Appearance, used the shared switch style, and added a default-on Continue on return choice.
+
+### 2026-12-12 - Edit Counter grace minutes
+
+- Added the response-window input next to the existing idle threshold and made the hint follow its value.
+
+### 2026-12-12 - Add Counter AFK controls
+
+- Added the AFK switch, timeout input, and false-positive explanation. No operator action is required.
+
 ### 2026-12-07 - Add quote and cursor values to Counter Chart
 
 - The chart now shows a white live balance, color-coded today change and percentage, a vertical cursor line, and a time-aligned balance and moving-average readout. The selector adds Auto and uses explicit 10/50/200-day labels.

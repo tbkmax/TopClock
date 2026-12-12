@@ -1,5 +1,7 @@
 # Configuration architecture
 
+`ClockSettings.counter_afk_stop_enabled` defaults to true, `counter_afk_idle_minutes` to 60, `counter_afk_grace_minutes` to 5, and `counter_afk_continue_on_return` to true for older JSON. [validation.rs](../validation.rs) accepts 1–240 idle minutes and 1–60 grace minutes. The return switch changes only the response path; expiry still stops and corrects the run. These app-wide Counter fields do not enter instance options or `topclock.db`.
+
 `PersistedConfig.tutorial_seen` is separate from the flattened `ClockSettings`: new configurations start false, and older files missing the field deserialize as true. [tutorial/mod.rs](../../tutorial/mod.rs) marks it true before hiding the guide. The `set_tutorial_language` command updates only the language field through the existing validated save and broadcast path, so a welcome-screen choice does not overwrite other Settings edits.
 
 `ShortcutSettings.interaction_activation_mode` stores `immediate`, `hold`, or `near` for the selected Ctrl, Alt, or Shift key; missing fields default to `immediate`. [validation.rs](../validation.rs) rejects other values. The model reads the prior `shift_activation_mode` key as an alias and maps its removed `near_hold` value to `near`, then writes only the new field. The [input monitor](../../input/doc/architecture.md) owns runtime timing and proximity; the saved setting contains no transient key state.

@@ -1,5 +1,17 @@
 # Configuration changelog
 
+### 2026-12-12 - Choose the response behavior
+
+- Added a default-on Continue on return preference for Counter AFK. Older settings files receive the default; expiry still stops and removes idle time.
+
+### 2026-12-12 - Save Counter grace duration
+
+- Added a validated 1–60-minute response window, defaulting to five minutes for older settings files.
+
+### 2026-12-12 - Save Counter AFK preference
+
+- Added a default-on Counter setting and bounded idle timeout. Older files load with 60 minutes; no migration or operator action is required.
+
 ### 2026-12-07 - Save tutorial seen state and welcome language
 
 - Fresh configurations offer the guide once, while older files without the field remain uninterrupted. The welcome language saves through the normal validated settings path; no migration or operator action is required.

@@ -31,7 +31,7 @@ const POPUP_SPECS: &[PopupSpec] = &[PopupSpec {
     kind: "timer",
     width: 460,
     height: 234,
-}];
+}, PopupSpec { kind: "counter", width: 460, height: 300 }];
 fn popup_size(kind: &str) -> (u32, u32) {
     POPUP_SPECS
         .iter()
@@ -123,6 +123,9 @@ impl NotificationDb {
             test INTEGER NOT NULL DEFAULT 0
         ); CREATE INDEX IF NOT EXISTS notifications_due ON notifications(delivered_at_ms,due_at_ms);")
             .map_err(|e| e.to_string())?;
+        // A prior process cannot still be waiting for an AFK response.
+        connection.execute("UPDATE notifications SET message_key='notifications.counterAfkCanceled', acknowledged_at_ms=COALESCE(acknowledged_at_ms,created_at_ms), read_at_ms=COALESCE(read_at_ms,created_at_ms) WHERE kind='counter' AND message_key='notifications.counterAfkPrompt' AND acknowledged_at_ms IS NULL", [])
+            .map_err(|e| e.to_string())?;
         Ok(Self { connection })
     }
 
@@ -168,7 +171,7 @@ impl NotificationDb {
     }
 
     fn next_due(&self, now: i64) -> Result<Option<Notice>, String> {
-        self.connection.query_row(&format!("{SELECT} WHERE delivered_at_ms IS NULL AND due_at_ms<=?1 ORDER BY due_at_ms,id LIMIT 1"),
+        self.connection.query_row(&format!("{SELECT} WHERE delivered_at_ms IS NULL AND acknowledged_at_ms IS NULL AND due_at_ms<=?1 ORDER BY due_at_ms,id LIMIT 1"),
             [now], row_notice).optional().map_err(|e| e.to_string())
     }
 
@@ -243,6 +246,12 @@ impl NotificationDb {
             }
         }
         tx.commit().map_err(|e| e.to_string())
+    }
+
+    fn finish_notice(&mut self, id: &str, message_key: Option<&str>) -> Result<(), String> {
+        self.connection.execute("UPDATE notifications SET message_key=COALESCE(?2,message_key), acknowledged_at_ms=COALESCE(acknowledged_at_ms,?3), read_at_ms=COALESCE(read_at_ms,?3) WHERE id=?1",
+            params![id, message_key, now_ms()]).map_err(|e| e.to_string())?;
+        Ok(())
     }
 
     fn prune(&mut self, retention: u64) -> Result<bool, String> {
@@ -332,6 +341,92 @@ pub(crate) fn publish_with_id(
     publish_record(app, state, id, kind, message_key, requires_ack, test, true)
 }
 
+/// Show a time-sensitive add-on question through the shared popup and inbox.
+/// A visible notice is restored after this priority notice is dismissed.
+pub(crate) fn publish_priority(
+    app: &tauri::AppHandle,
+    state: &Arc<ClockState>,
+    kind: &str,
+    message_key: &str,
+) -> Result<String, String> {
+    let mut active = state.active_notification.lock().unwrap();
+    let settings = state.config.lock().unwrap().settings.notifications.clone();
+    let mut notice = new_notice(&settings, kind, message_key, now_ms(), true, false);
+    if notice.mode == "sound" { notice.mode = "sound_message".into(); }
+    state.notification_db.lock().unwrap().insert(&notice)?;
+    if let Some(previous) = active.take() {
+        *state.interrupted_notification.lock().unwrap() = Some(previous);
+        hide_popups(app);
+    }
+    let id = notice.id.clone();
+    drop(active);
+    changed(app);
+    if let Err(error) = deliver_next_preferred(app, state, Some(&id)) {
+        let _ = finish_priority(app, state, &id, Some("notifications.counterAfkCanceled"));
+        return Err(error);
+    }
+    Ok(id)
+}
+
+pub(crate) fn finish_priority(
+    app: &tauri::AppHandle,
+    state: &Arc<ClockState>,
+    id: &str,
+    outcome_key: Option<&str>,
+) -> Result<(), String> {
+    let mut active = state.active_notification.lock().unwrap();
+    let mut db = state.notification_db.lock().unwrap();
+    if db.get(id)?.is_some() { db.finish_notice(id, outcome_key)?; }
+    let was_active = active.as_deref() == Some(id);
+    if was_active {
+        *active = None;
+        hide_popups(app);
+    }
+    let previous = state.interrupted_notification.lock().unwrap().take();
+    let restore = previous.as_deref().map(|id| db.get(id)).transpose()?.flatten()
+        .filter(|notice| notice.acknowledged_at_ms.is_none());
+    drop(db);
+    if active.is_none() {
+        if let Some(notice) = restore {
+            *active = Some(notice.id.clone());
+            if show_on_clock_displays(app, &notice).is_err() { *active = None; }
+        }
+    }
+    drop(active);
+    changed(app);
+    deliver_next(app, state)
+}
+
+/// Persist a return result before briefly showing it in visible popup copies.
+/// The caller finishes the priority notice after the presentation interval.
+pub(crate) fn announce_priority_resolution(
+    app: &tauri::AppHandle,
+    state: &Arc<ClockState>,
+    id: &str,
+    outcome_key: &str,
+) -> Result<bool, String> {
+    let active = state.active_notification.lock().unwrap();
+    if active.as_deref() != Some(id) {
+        return Ok(false);
+    }
+    let mut db = state.notification_db.lock().unwrap();
+    if db.get(id)?.is_none() {
+        return Ok(false);
+    }
+    db.finish_notice(id, Some(outcome_key))?;
+    drop(db);
+    drop(active);
+    changed(app);
+    let payload = serde_json::json!({ "id": id, "message_key": outcome_key });
+    let mut animated = false;
+    for (label, popup) in app.webview_windows() {
+        if label.starts_with("notification-") && popup.is_visible().unwrap_or(false) {
+            animated |= app.emit_to(&label, "notification-resolved", &payload).is_ok();
+        }
+    }
+    Ok(animated)
+}
+
 fn publish_record(
     app: &tauri::AppHandle,
     state: &Arc<ClockState>,
@@ -387,13 +482,21 @@ fn changed(app: &tauri::AppHandle) {
 }
 
 fn deliver_next(app: &tauri::AppHandle, state: &Arc<ClockState>) -> Result<(), String> {
+    deliver_next_preferred(app, state, None)
+}
+
+fn deliver_next_preferred(app: &tauri::AppHandle, state: &Arc<ClockState>, preferred_id: Option<&str>) -> Result<(), String> {
     let mut active = state.active_notification.lock().unwrap();
     if active.is_some() {
         return Ok(());
     }
-    let Some(notice) = state.notification_db.lock().unwrap().next_due(now_ms())? else {
+    let db = state.notification_db.lock().unwrap();
+    let preferred = preferred_id.map(|id| db.get(id)).transpose()?.flatten()
+        .filter(|notice| notice.delivered_at_ms.is_none() && notice.acknowledged_at_ms.is_none());
+    let Some(notice) = preferred.or(db.next_due(now_ms())?) else {
         return Ok(());
     };
+    drop(db);
     let show_message = notice.mode != "sound";
     // Publish the active ID before creating a WebView so its first read cannot miss it.
     if show_message {
@@ -519,14 +622,18 @@ pub(crate) fn sync_for_clock(clock: &WebviewWindow, state: &ClockState) {
     if let Ok(hwnd) = popup.hwnd() {
         set_click_through(hwnd.0 as HWND, false);
     }
-    if !popup.is_visible().unwrap_or(false)
-        && state.active_notification.lock().unwrap().is_some()
-        && popup.show().is_ok()
-    {
-        if let Ok(hwnd) = popup.hwnd() {
-            set_click_through(hwnd.0 as HWND, false);
+    if !popup.is_visible().unwrap_or(false) {
+        let active_id = state.active_notification.lock().unwrap().clone();
+        let notice = active_id.as_deref()
+            .and_then(|id| state.notification_db.lock().unwrap().get(id).ok().flatten());
+        if let Some(notice) = notice {
+            if popup.show().is_ok() {
+                if let Ok(hwnd) = popup.hwnd() {
+                    set_click_through(hwnd.0 as HWND, false);
+                }
+                let _ = app.emit_to(popup.label(), "notification-show", notice);
+            }
         }
-        let _ = app.emit_to(popup.label(), "notification-reveal", ());
     }
 }
 
@@ -573,6 +680,11 @@ pub(crate) fn acknowledge_notification(
     let Some(notice) = db.get(&id)? else {
         return Ok(());
     };
+    if notice.kind == "counter" && notice.message_key == "notifications.counterAfkPrompt" {
+        drop(db);
+        drop(active);
+        return finish_priority(&app, state.inner(), &id, None);
+    }
     if notice.acknowledged_at_ms.is_some() {
         return Ok(());
     }
@@ -595,6 +707,14 @@ pub(crate) fn delete_notification(
 ) -> Result<(), String> {
     let mut active = state.active_notification.lock().unwrap();
     let mut db = state.notification_db.lock().unwrap();
+    if db.get(&id)?.is_some_and(|notice| notice.kind == "counter" && notice.message_key == "notifications.counterAfkPrompt") {
+        drop(db);
+        drop(active);
+        finish_priority(&app, state.inner(), &id, None)?;
+        state.notification_db.lock().unwrap().delete(&id)?;
+        changed(&app);
+        return Ok(());
+    }
     db.delete(&id)?;
     let active_removed = if let Some(active_id) = active.as_deref() {
         db.get(active_id)?.is_none()
@@ -639,6 +759,7 @@ pub(crate) fn clear_all_notifications(
     }
     drop(config);
     *active = None;
+    *state.interrupted_notification.lock().unwrap() = None;
     hide_popups(&app);
     drop(active);
     changed(&app);
@@ -686,6 +807,11 @@ pub(crate) fn notification_action(
         .unwrap()
         .get(&id)?
         .ok_or("Notification missing")?;
+    if notice.kind == "counter" && notice.message_key == "notifications.counterAfkPrompt" {
+        if action != "acknowledge" { return Err("Unsupported notification action".into()); }
+        drop(active);
+        return finish_priority(&app, state.inner(), &id, None);
+    }
     if notice.kind != "timer" && action != "acknowledge" {
         return Err("Unsupported notification action".into());
     }
@@ -791,6 +917,21 @@ mod tests {
         let path =
             std::env::temp_dir().join(format!("topclock-notification-{}.db", Uuid::new_v4()));
         (NotificationDb::open(&path).unwrap(), path)
+    }
+
+    #[test]
+    fn expired_counter_question_is_history_only_after_restart() {
+        let (mut db, path) = database();
+        let notice = new_notice(&NotificationSettings::default(), "counter",
+            "notifications.counterAfkPrompt", now_ms(), true, false);
+        db.insert(&notice).unwrap();
+        drop(db);
+        let db = NotificationDb::open(&path).unwrap();
+        assert!(db.get(&notice.id).unwrap().unwrap().acknowledged_at_ms.is_some());
+        assert_eq!(db.get(&notice.id).unwrap().unwrap().message_key, "notifications.counterAfkCanceled");
+        assert!(db.next_due(now_ms()).unwrap().is_none());
+        drop(db);
+        std::fs::remove_file(path).unwrap();
     }
 
     #[test]

@@ -1,5 +1,7 @@
 # Native add-on architecture
 
+[counter_afk.rs](../counter_afk.rs) owns Counter's saved idle threshold, grace duration, and return choice. The worker reads these on each observation. Timely input keeps counting by default; the alternate choice calls the existing cutoff transaction. After either timely return result, it pauses for at most 1.3 seconds while a visible popup confirms detection; Windows events remain queued with their original timestamps. Expiry always stops at the last input. A grace edit adjusts an open prompt's deadline. [counter_db.rs](../counter_db.rs) closes a run at a monotonic cutoff, saving signed balance, measured duration, run end, and event together. The Windows observer and notification service remain shared infrastructure.
+
 [counter_db.rs](../counter_db.rs) now offers a read-only chart projection over the selected Default or named balance. It returns every run intersecting a requested timestamp lower bound, the earliest run time, revision, and an opening balance derived by subtracting the returned completed run durations from the durable state. The existing 1,000-run history-list command remains unchanged. The chart projection adds no SQLite table or schema version and leaves the v2-compatible Default tables and named-balance storage intact.
 
 ## Named Counter balances

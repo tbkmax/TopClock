@@ -41,9 +41,11 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.deepEqual(addonDefinitions.filter(({ managementViewKey }) => managementViewKey).map(({ kind }) => kind), ['counter', 'todo']);
     assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), ['counter']);
     assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['counter']);
+    assert.deepEqual(addonDefinitions.filter(({ behaviorViewKey }) => behaviorViewKey).map(({ kind }) => kind), ['counter']);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, undefined);
     assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
     assert.ok(addonDefinitions.every(({ managementTitleKey }) => !managementTitleKey || messages[managementTitleKey]?.length === 4));
+    assert.ok(addonDefinitions.every(({ behaviorTitleKey }) => !behaviorTitleKey || messages[behaviorTitleKey]?.length === 4));
     assert.deepEqual(addonCatalog.map(({ iconPath }) => iconPath), addonDefinitions.map(({ iconPath }) => iconPath));
 });
 

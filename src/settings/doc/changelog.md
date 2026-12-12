@@ -1,5 +1,25 @@
 # Settings page changelog
 
+### 2026-12-12 - Reset Away detection preferences
+
+- Reused the AFK draft defaults for the card reset action and removed the final setting-row divider.
+
+### 2026-12-12 - Remove AFK helper text
+
+- The Counter Behavior card now contains only labeled controls; longer guidance moved to the Counter feature guide.
+
+### 2026-12-12 - Separate Counter AFK settings
+
+- Added a Behavior card using DESIGN.md setting rows and switches, including the default-on return choice. The inbox now explains the active choice.
+
+### 2026-12-12 - Edit the Counter response window
+
+- Counter Appearance now saves the grace duration beside idle minutes; the inbox renders its translated value.
+
+### 2026-12-12 - Edit Counter AFK and label its alerts
+
+- Added AFK controls and a translated Counter inbox source. No operator action is required.
+
 ### 2026-12-11 - Center bell and clear notification inbox
 
 - Centered the sidebar bell and removed its top divider. Added a translated Clear all action with confirmation; the native command clears full history and queued snoozes rather than only the loaded cards.

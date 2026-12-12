@@ -1,5 +1,7 @@
 # Notification workflows
 
+A Counter question is inserted in `notifications.db`, takes the active popup, and shows a countdown using the saved grace duration. Changing that duration during a question updates the countdown and native deadline. On timely return, the result is written to SQLite before `notification-resolved` changes the visible question into a confirmation. After up to 1.3 seconds, the popup closes and an interrupted Timer alert is restored if still unacknowledged. A return under Continue records Continued; a return under Stop records Returned stopped; expiry closes immediately with Stopped. Startup marks orphaned AFK questions Canceled so stale instructions do not remain in the inbox.
+
 The [service](../mod.rs) owns records and actions. Settings and popup WebViews are clients of native commands; neither stores its own durable copy.
 
 ```mermaid

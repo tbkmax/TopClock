@@ -180,6 +180,14 @@ pub(crate) struct ClockSettings {
     pub(crate) addon_pairs: Vec<crate::addons::AddonPair>,
     #[serde(default = "default_counter_halo_intensity_percent")]
     pub(crate) counter_halo_intensity_percent: u8,
+    #[serde(default = "default_counter_afk_stop_enabled")]
+    pub(crate) counter_afk_stop_enabled: bool,
+    #[serde(default = "default_counter_afk_idle_minutes")]
+    pub(crate) counter_afk_idle_minutes: u16,
+    #[serde(default = "default_counter_afk_grace_minutes")]
+    pub(crate) counter_afk_grace_minutes: u16,
+    #[serde(default = "default_counter_afk_continue_on_return")]
+    pub(crate) counter_afk_continue_on_return: bool,
     #[serde(default)]
     pub(crate) timer_reset_warning_dismissed: bool,
     #[serde(default = "default_countdown_presets")]
@@ -264,6 +272,10 @@ impl Default for ClockSettings {
             addons: Vec::new(),
             addon_pairs: Vec::new(),
             counter_halo_intensity_percent: default_counter_halo_intensity_percent(),
+            counter_afk_stop_enabled: default_counter_afk_stop_enabled(),
+            counter_afk_idle_minutes: default_counter_afk_idle_minutes(),
+            counter_afk_grace_minutes: default_counter_afk_grace_minutes(),
+            counter_afk_continue_on_return: default_counter_afk_continue_on_return(),
             timer_reset_warning_dismissed: false,
             timer_countdown_presets: default_countdown_presets(),
             timer_preset_warning_dismissed: false,
@@ -284,4 +296,20 @@ fn default_countdown_presets() -> Vec<u16> {
 
 fn default_counter_halo_intensity_percent() -> u8 {
     50
+}
+
+fn default_counter_afk_stop_enabled() -> bool {
+    true
+}
+
+fn default_counter_afk_idle_minutes() -> u16 {
+    60
+}
+
+fn default_counter_afk_grace_minutes() -> u16 {
+    5
+}
+
+fn default_counter_afk_continue_on_return() -> bool {
+    true
 }

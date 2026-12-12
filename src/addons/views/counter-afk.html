@@ -1,0 +1,27 @@
+<template x-if="addon.kind === 'counter'">
+    <div class="counter-afk-settings">
+        <div class="setting-row" :class="{ 'counter-afk-last-row': !settings.counter_afk_stop_enabled }">
+            <div class="counter-afk-copy"><div class="control-title" x-text="t('addons.counterAfkStop')"></div></div>
+            <button type="button" class="switch" role="switch" :aria-checked="settings.counter_afk_stop_enabled" :class="{ on: settings.counter_afk_stop_enabled }" :aria-label="t('addons.counterAfkStop')" @click="settings.counter_afk_stop_enabled = !settings.counter_afk_stop_enabled; save()"><span></span></button>
+        </div>
+        <template x-if="settings.counter_afk_stop_enabled">
+            <div class="counter-afk-options">
+                <div class="setting-row">
+                    <label class="counter-afk-copy" :for="`counter-afk-idle-${addon.id}`"><span class="control-title" x-text="t('addons.counterAfkIdle')"></span></label>
+                    <input class="select-control" type="number" min="1" max="240" step="1" :id="`counter-afk-idle-${addon.id}`" :value="settings.counter_afk_idle_minutes" @change="settings.counter_afk_idle_minutes = Math.max(1, Math.min(240, Math.round(Number($event.target.value) || 60))); save()">
+                </div>
+                <div class="setting-row">
+                    <label class="counter-afk-copy" :for="`counter-afk-grace-${addon.id}`"><span class="control-title" x-text="t('addons.counterAfkGrace')"></span></label>
+                    <input class="select-control" type="number" min="1" max="60" step="1" :id="`counter-afk-grace-${addon.id}`" :value="settings.counter_afk_grace_minutes" @change="settings.counter_afk_grace_minutes = Math.max(1, Math.min(60, Math.round(Number($event.target.value) || 5))); save()">
+                </div>
+                <div class="setting-row counter-afk-last-row">
+                    <div class="counter-afk-copy"><div class="control-title" x-text="t('addons.counterAfkContinue')"></div></div>
+                    <button type="button" class="switch" role="switch" :aria-checked="settings.counter_afk_continue_on_return" :class="{ on: settings.counter_afk_continue_on_return }" :aria-label="t('addons.counterAfkContinue')" @click="settings.counter_afk_continue_on_return = !settings.counter_afk_continue_on_return; save()"><span></span></button>
+                </div>
+            </div>
+        </template>
+        <div class="counter-afk-actions">
+            <button type="button" class="action-button" @click="resetCounterAfkDefaults()" x-text="t('addons.counterAfkResetDefaults')"></button>
+        </div>
+    </div>
+</template>

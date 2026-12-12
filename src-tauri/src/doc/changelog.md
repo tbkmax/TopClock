@@ -1,5 +1,21 @@
 # Rust application changelog
 
+### 2026-12-12 - Hold Counter return confirmation
+
+- The native AFK worker now saves and announces a detected return before the popup is dismissed.
+
+### 2026-12-12 - Apply the Counter return choice
+
+- The AFK worker now distinguishes a timely return from expiry and keeps the running session by default.
+
+### 2026-12-12 - Apply saved Counter grace duration
+
+- The existing AFK worker now follows the Counter response-window setting, including edits during a prompt.
+
+### 2026-12-12 - Wire Counter AFK stop
+
+- Started the local AFK worker and connected Counter to TopClock notifications. Older settings default to AFK stop on; no operator action is required.
+
 ### 2026-12-11 - Register notification Clear all
 
 - Registered the Settings-only bulk command to remove notification history, pending Timer alerts, and active popup copies through the notification service.

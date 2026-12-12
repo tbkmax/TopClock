@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+The Counter Away detection card's Reset to defaults button has a four-language label in [messages.js](../messages.js).
+
+[messages.js](../messages.js) supplies four-language Counter AFK control labels, prompt, and stopped/continued/canceled inbox text. The live question selects copy for the saved return choice and interpolates `{minutes}` from the saved grace setting; detected-return results have fixed text in the popup and inbox. Long explanatory strings are absent from the Settings card and live in [the feature guide](../../../doc/feature/COUNTER_AFK.md). Saved settings and native notices retain stable language-independent fields and message keys.
+
 The notification inbox and popup use the same four-language message keys in [messages.js](../messages.js). The popup keeps Timer Snooze and Stop; the inbox uses Acknowledge and Delete labels for accessible icon buttons, plus Clear all and its permanent-deletion confirmation. A Timer-specific Delete label states that all Timer snoozes are canceled, including unrelated ones. Removed Close, Mark read, Earlier, and read-state symbol labels after those controls left the UI. Native records keep message keys so changing language translates existing notices without rewriting SQLite.
 
 [messages.js](../messages.js) supplies four-language Counter Chart headings, quote labels, controls, Off/Auto/10/50/200-day average options, history-availability tooltip, status, and accessibility text. The plot has no persistent gesture caption. Range IDs remain fixed short tokens (`1D` through `All`); the chart formats axis and cursor-readout dates with `Intl.DateTimeFormat` for the effective Settings language. No translated text enters persisted Counter state.

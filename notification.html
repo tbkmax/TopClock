@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TopClock Notification</title></head>
 <body>
-  <main id="app" x-data="notificationPopup" :class="{ 'popup-open': isOpen }" x-cloak>
+  <main id="app" x-data="notificationPopup" :class="{ 'popup-open': isOpen, 'popup-resolved': Boolean(resolutionKey) }" x-cloak>
     <section class="popup-surface" x-show="notice">
       <div class="popup-card todo-panel-glass">
         <div class="popup-card-content">
@@ -13,10 +13,18 @@
               <div class="popup-copy"><h1 x-text="t('notifications.timerTitle')"></h1><p x-text="t(notice.message_key)"></p></div>
             </div>
           </template>
-          <template x-if="notice && notice.kind !== 'timer'"><p class="generic-variant" x-text="t(notice.message_key)"></p></template>
+          <template x-if="notice?.kind === 'counter'"><div class="counter-afk-variant">
+            <div class="counter-afk-question">
+              <div class="popup-copy"><h1 x-text="t('notifications.counterAfkTitle')"></h1><p x-text="t(continueOnReturn ? 'notifications.counterAfkPromptContinue' : 'notifications.counterAfkPromptStop', { minutes: graceMinutes })"></p></div>
+              <div class="counter-afk-timer" role="timer" x-text="counterTime()"></div>
+              <div class="counter-afk-track" aria-hidden="true"><div class="counter-afk-progress" :style="`width: ${counterProgress()}%`"></div></div>
+            </div>
+            <div class="counter-afk-confirmation" role="status" aria-live="polite"><span class="counter-afk-check" aria-hidden="true">✓</span><strong x-text="resolutionKey ? t(resolutionKey) : ''"></strong></div>
+          </div></template>
+          <template x-if="notice && notice.kind !== 'timer' && notice.kind !== 'counter'"><p class="generic-variant" x-text="t(notice.message_key)"></p></template>
           <div class="popup-actions">
             <template x-if="notice?.kind === 'timer'"><div class="popup-actions"><button type="button" class="popup-action secondary" @click="act('snooze')" :disabled="busy" x-text="t('notifications.snooze')"></button><button type="button" class="popup-action primary" @click="act('stop')" :disabled="busy" x-text="t('notifications.stop')"></button></div></template>
-            <button type="button" class="popup-action primary" x-show="notice?.kind !== 'timer'" @click="act('acknowledge')" :disabled="busy" :aria-label="t('notifications.acknowledge')">✓</button>
+            <button type="button" class="popup-action primary" x-show="notice?.kind !== 'timer' && notice?.kind !== 'counter'" @click="act('acknowledge')" :disabled="busy" :aria-label="t('notifications.acknowledge')">✓</button>
           </div>
           <p class="popup-error" x-show="error" x-text="error" role="alert"></p>
         </div>

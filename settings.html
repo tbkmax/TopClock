@@ -222,6 +222,12 @@
                                             </span>
                                         </div>
                                     </section>
+                                    <template x-if="addonHasBehavior(addon.kind)">
+                                        <section class="addon-inspector-block addon-inspector-behavior" :aria-labelledby="`addon-behavior-${addon.id}`">
+                                            <h2 :id="`addon-behavior-${addon.id}`" x-text="t(addonBehaviorTitleKey(addon.kind))"></h2>
+                                            <div class="addon-behavior-specific"><!-- addon-view:behavior-types --></div>
+                                        </section>
+                                    </template>
                                     <section class="addon-inspector-block addon-inspector-appearance" :aria-labelledby="`addon-appearance-${addon.id}`">
                                         <h2 :id="`addon-appearance-${addon.id}`" x-text="t('clock.groupAppearance')"></h2>
                                         <div class="addon-instance-controls addon-inspector-common">

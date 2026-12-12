@@ -1,5 +1,21 @@
 # Native add-on changelog
 
+### 2026-12-12 - Hold detected-return feedback briefly
+
+- Both timely return paths now announce a result and allow the popup transform before dismissal. A response after expiry still takes the expiry path.
+
+### 2026-12-12 - Keep Counter running on timely return
+
+- A response during the AFK prompt now keeps the current session by default. The saved alternate choice retains stop-and-correct behavior; timeout still stops and corrects. Added boundary tests for both choices.
+
+### 2026-12-12 - Use saved Counter grace minutes
+
+- The AFK worker reads the validated response duration instead of a fixed five-minute constant, including during an open question.
+
+### 2026-12-12 - Stop Counter after unattended time
+
+- Added default-on AFK stop and a five-minute response prompt. Confirmed idle time is removed from the current run; Windows away states stop at the transition. Default and named-balance tables remain compatible. No operator action is required.
+
 ### 2026-12-07 - Add a read-only Counter chart projection
 
 - Added a selected-balance run query with an opening value for a requested time window. It is independent of the 1,000-run history-list cap and changes no database schema, action transaction, or older-build Default compatibility.

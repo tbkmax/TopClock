@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+The Counter Away detection card resolves its Reset to defaults label through the current Settings language. Resetting preferences stores only language-independent fields.
+
+Settings and the popup resolve AFK labels, grace minutes, and return-choice copy in the current language. A timely return shows the translated result during the popup transform; its stored inbox key changes to returned-stopped or continued. Expiry and cancellation use their own result keys without saving translated text.
+
 Settings resolves notification message keys for the current language in one chronological inbox. Acknowledge and Delete icon buttons use translated accessible names; Timer Delete uses a separate label that explains cancellation of all Timer snoozes. Clear all renders a translated visible label and asks for translated confirmation that deletion includes pending snoozes. The popup resolves its source, Timer title, message, Snooze, and Stop after loading the active notice; language changes re-render those labels without changing stored records.
 
 The Counter Chart controller requests the current-balance and today-change labels, average option labels, an availability tooltip, and loading/error text through the Settings `t()` method. Timestamp ticks, the cursor date, and percentage digits use the effective locale. Its canvas receives an accessible name from the selected balance's translated fallback or stored custom name. Language changes update the selector and card without changing the native history or saved settings.

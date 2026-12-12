@@ -1,5 +1,7 @@
 # Rust application backlog
 
+The [Counter backlog](../addons/doc/backlog.md) tracks both return choices, sleep, lock, timing, and persistence checks; the [notification backlog](../notifications/doc/backlog.md) tracks popup preemption, detected-return feedback, and the adjustable countdown.
+
 Live-check bottom-right notification popup placement, ordinary click actions, broad Timer snooze cancellation after Delete, and Clear all during delivery and after restart alongside the existing clock, Settings, tray, and position-restore checks. The [notification backlog](../notifications/doc/backlog.md) tracks the multi-display and queue cases that Rust unit tests cannot prove.
 
 Live-check `get_counter_chart` after Counter actions, Reset, named-balance selection, startup recovery, and an older-build round trip in a disposable Windows profile. Rust unit tests cover the read-only history query and existing v2 downgrade compatibility; native UI event timing remains to verify.

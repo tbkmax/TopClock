@@ -1,5 +1,7 @@
 # Settings page backlog
 
+The [Counter view backlog](../../addons/views/doc/backlog.md) covers the compact Behavior card, return choice, reset action, and persistence of idle and grace minutes; the [native notification backlog](../../../src-tauri/src/notifications/doc/backlog.md) covers popup delivery and return feedback.
+
 Live-check Counter Chart above Balances in the fixed Windows Settings window: Auto and fixed average gating, matching values across ranges and after panning, cursor line and readout, local-midnight quote rollover, positive/negative colors and zero-baseline percent, chart drag/wheel navigation, right-scale drag and double-click reset, Fit after panning, y-axis auto-scale, remembered average term after app restart, running pulse, Stop, Reset, selection between named balances, and reopening Settings. Exercise all supported languages and the smallest monitor-fitted width; confirm other inspector cards and clock/tray controls remain reachable.
 
 Check an older profile with an empty Mouse palette key: Shortcuts should prompt for a key, General should keep the palette off until a distinct key is chosen, and selecting a key alone should not silently toggle the feature.

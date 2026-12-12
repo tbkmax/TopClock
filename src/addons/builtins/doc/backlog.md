@@ -2,7 +2,7 @@
 
 Check the Counter Chart's calendar range boundaries, Auto versus fixed average values, local-midnight rollover, zero-baseline percentage, cursor values, conditional loading text, and live update cost after a large number of runs in a Windows WebView. Verify averages remain continuous while panning and switching ranges, the selected period survives Settings and app restarts, the right scale drag stays responsive, and the pulse disappears on Stop or when the endpoint leaves the viewport. Unit tests cover transition slopes, idle gaps, time weighting, range availability, and matching average values across visible ranges; the [Settings backlog](../../../settings/doc/backlog.md) owns interaction and layout acceptance.
 
-Check Counter's two format choices and Direction glow in Appearance after restart; verify the Controls actions remain available with no Counter Settings fragment.
+Check Counter's two format choices and Direction glow in Appearance after restart; verify the separate AFK Behavior card and Controls actions remain available with no Counter Settings fragment.
 
 Confirm a selected Counter shows Direction glow in Appearance at 0%, 50%, and 100%, while the Add catalog no longer offers Counter Details. Reopen Settings to verify persistence.
 

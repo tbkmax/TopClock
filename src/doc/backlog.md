@@ -1,5 +1,7 @@
 # Frontend backlog
 
+The [Counter view backlog](../addons/views/doc/backlog.md) tracks the Behavior card and changed grace durations; the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) tracks popup ordering, fit, and the return-result transition.
+
 Live-check the translucent notification surface at the inset bottom-right of each monitor, in each language. Verify the whole-card pulse and slide reveal, reduced-motion behavior, readable text, ordinary clicks on larger actions, and no close button. Confirm Settings cards remain static. See the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) for multi-display and queue checks.
 
 Live-check the Counter Chart card in the Windows Settings WebView: Auto and fixed average availability, matching values across ranges and panned views, cursor balance/average readout, local-midnight daily change and percentage, positive/negative colors, Fit at the minimum window width, right-axis drag and double-click auto-fit, remembered term after restart, running pulse and Stop removal, Reset, balance selection, translated labels, and sleep or wall-clock changes. Frontend and Rust tests cover data math and history compatibility; they cannot prove native WebView pointer interaction.
