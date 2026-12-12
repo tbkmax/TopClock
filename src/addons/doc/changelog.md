@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-12 - Keep add-on views in assembled Settings
+
+- Add-on views continue to appear in Settings after its panel source was split. The compiled page still uses the existing registered views; no user action is required.
+
 ### 2026-12-12 - Compose a separate Counter AFK card
 
 - Added an optional Behavior view slot so Counter AFK settings have their own card without adding Counter-specific markup to the shared inspector.

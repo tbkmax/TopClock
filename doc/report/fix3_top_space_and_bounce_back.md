@@ -23,7 +23,7 @@ When dragging the clock near the top (or any) edge of the screen:
 ## Solution Implemented
 
 1. **Direct Pointer Dragging (Eliminates the "Virtual Title Bar")**:
-   - Replaced `appWindow.startDragging()` with direct pointer coordinate tracking in [src/main.js](../../src/main.js) and [index.html](../../index.html).
+   - Replaced `appWindow.startDragging()` with direct pointer coordinate tracking in [src/main.js](../../src/main.js) and [index.html](../../windows/index.html).
    - Moves the window using `appWindow.setPosition` synchronized with `requestAnimationFrame`.
    - **Result**: Windows OS title bar dragging is completely bypassed. Zero Aero Snap, zero edge resistance, and zero bounce-back.
 

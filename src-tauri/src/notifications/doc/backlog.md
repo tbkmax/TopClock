@@ -1,5 +1,7 @@
 # Native notification backlog
 
+Include `windows/notification.html` first load in the existing live popup acceptance, with Timer and Counter variants. Verify ordinary clicks, delivery, dismissal, and behavior after restart.
+
 - [ ] **Live-check AFK and Timer popup ordering:** With a disposable profile and two displays, show a Timer alert, trigger AFK, then respond and expire it under both return choices. Verify no internal scrollbar, visible question-to-result transform for each return choice, approximately 1.3-second hold, default and changed countdown durations, restored Timer action, sound-only visual override, clear-all/delete, and restart cleanup. Priority: high because a hidden prompt could change Counter time.
 
 - [ ] **Live-check Clear all during delivery and restart.** With an active popup and a hidden future snooze, Clear all from Settings, restart, and confirm neither returns. Repeat while Timer completion is being published; a later new completion should still notify. The database test covers durable row deletion, but not WebView closure or timing across the config and SQLite files.

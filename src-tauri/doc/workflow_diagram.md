@@ -83,3 +83,5 @@ The [tag-triggered GitHub workflow](../../.github/workflows/release.yml) builds 
 
 If the WebView2 check fails, [webview_runtime.rs](../src/platform/webview_runtime.rs) shows native download guidance and exits before the settings read or webview steps above.
 The package bundles the notification page and its capability. A Timer completion reaches the native service, which creates or reuses one popup WebView per visible clock display. The popup page reads the current active notification after loading and sends typed actions back to Rust; closing or acting on one copy updates every copy. See [native notification workflow](../src/doc/workflow_diagram.md).
+
+The Vite build emits the eight HTML entries under `dist/windows/`; the configured and runtime-created Tauri WebViews load those paths. Settings is assembled from [panel fragments](../../windows/settings/README.md) before bundling. Only the bundled page paths changed; native window lifecycle and saved settings flows remain the same.

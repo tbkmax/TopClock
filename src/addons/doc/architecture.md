@@ -1,5 +1,7 @@
 # Frontend add-on host architecture
 
+The add-on view build transform still runs after the new [Settings panel assembly](../../../windows/settings/README.md), so registered view slots inside the Add-ons panel resolve in the final Settings entry. The add-on registry and runtime contract are unchanged.
+
 The Counter host consumes the existing `counter-state-changed` collection after an AFK correction; a timely return under the default preference needs no state event because the run continues. It does not read Windows activity or calculate a cutoff; the native Counter database remains authoritative.
 
 The Counter definition registers an optional `chartViewKey` and translated title beside the existing management slot. [The fragment composer](../build-fragments.js) bundles the chart only into Settings, above Balances. [Counter chart](../builtins/counter-chart.js) reads the selected collection through Settings state, queries native run history separately, and never writes chart state to add-on options. Its live quote, daily change, and cursor are view-local; its single Off/Auto/10/50/200-day average selection uses WebView localStorage. Manual scale and range stay transient. Other add-ons do not acquire chart code or a new persisted field.

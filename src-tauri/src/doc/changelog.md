@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-12 - Match native WebViews to moved pages
+
+- Runtime-created clock, Todo panel, and notification WebViews now load bundled pages from `windows/`. Native actions and saved positions are unchanged; no user action is required.
+
 ### 2026-12-12 - Hold Counter return confirmation
 
 - The native AFK worker now saves and announces a detected return before the popup is dismissed.

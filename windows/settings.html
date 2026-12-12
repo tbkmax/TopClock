@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-text="app.settingsTitle">TopClock Settings</title>
+</head>
+<body>
+    <div id="settings-app" x-data="settingsApp" x-cloak>
+        <header class="titlebar" @mousedown="startDrag($event)">
+            <div class="brand-mark" aria-hidden="true">:</div>
+            <div class="titlebar-name">TOPCLOCK <span data-i18n-text="app.settingsBrand"> / SETTINGS</span></div>
+            <div class="window-actions">
+                <button class="window-action" type="button" title="Minimize" aria-label="Minimize" @mousedown.stop @click="minimize()" data-i18n-title="app.minimize" data-i18n-aria-label="app.minimize">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+                </button>
+                <button class="window-action close-action" type="button" title="Close settings" aria-label="Close settings" @mousedown.stop @click="close()" data-i18n-title="app.closeSettings" data-i18n-aria-label="app.closeSettings">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="settings-layout">
+            <aside class="sidebar" aria-label="Settings sections" data-i18n-aria-label="app.settingsSections">
+                <div class="sidebar-kicker" data-i18n-text="app.workspace">WORKSPACE</div>
+                <nav class="tab-list" role="tablist" aria-orientation="vertical" aria-label="Settings tabs" @keydown="onTabKeydown($event)" data-i18n-aria-label="app.settingsTabs">
+                    <button type="button" id="tab-clock" class="tab-button" role="tab" aria-controls="panel-clock" :tabindex="tab === 'clock' ? 0 : -1" :class="{ active: tab === 'clock' }" :aria-selected="tab === 'clock'" @click="selectTab('clock')" data-i18n-title="tab.clock">
+                        <span class="tab-glyph">◷</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.clock">Clock</span><span class="tab-arrow">›</span>
+                    </button>
+                    <button type="button" id="tab-addons" class="tab-button" role="tab" aria-controls="panel-addons" :tabindex="tab === 'addons' ? 0 : -1" :class="{ active: tab === 'addons' }" :aria-selected="tab === 'addons'" @click="selectTab('addons')" data-i18n-title="tab.addons">
+                        <span class="tab-glyph">＋</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.addons">Add-ons</span><span class="tab-arrow">›</span>
+                    </button>
+                    <button type="button" id="tab-shortcuts" class="tab-button" role="tab" aria-controls="panel-shortcuts" :tabindex="tab === 'shortcuts' ? 0 : -1" :class="{ active: tab === 'shortcuts' }" :aria-selected="tab === 'shortcuts'" @click="selectTab('shortcuts')" data-i18n-title="tab.shortcuts">
+                        <span class="tab-glyph">⌨</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.shortcuts">Shortcuts</span><span class="tab-arrow">›</span>
+                    </button>
+                    <button type="button" id="tab-general" class="tab-button" role="tab" aria-controls="panel-general" :tabindex="tab === 'general' ? 0 : -1" :class="{ active: tab === 'general' }" :aria-selected="tab === 'general'" :aria-label="t(updateAvailable ? 'tab.generalUpdate' : 'tab.general')" @click="selectTab('general')" data-i18n-title="tab.general">
+                        <span class="tab-glyph">⚙</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.general">General</span><span class="tab-update-badge" x-show="updateAvailable" title="Update available" aria-hidden="true" data-i18n-title="tab.updateAvailable">!</span><span class="tab-arrow">›</span>
+                    </button>
+                </nav>
+                <div class="sidebar-bottom">
+                    <button type="button" class="notification-entry" :class="{ active: tab === 'notifications' }" @click="notificationSettingsOpen = false; selectTab('notifications')" :aria-label="t('notifications.openInbox')" :title="t('notifications.openInbox')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9ZM10 21h4"/></svg>
+                        <span class="notification-entry-badge" x-show="tab !== 'notifications' && notificationAttentionCount" x-text="notificationAttentionCount" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </aside>
+
+            <main class="settings-content">
+                <!-- settings-view:notifications -->
+                <!-- settings-view:clock -->
+
+                <!-- settings-view:addons -->
+
+                <!-- settings-view:shortcuts -->
+
+                <!-- settings-view:general -->
+                <div class="error-toast" x-show="error" x-transition.opacity x-text="error" x-cloak role="alert"></div>
+            </main>
+        </div>
+    </div>
+    <script type="module" src="/src/settings/settings.js"></script>
+</body>
+</html>

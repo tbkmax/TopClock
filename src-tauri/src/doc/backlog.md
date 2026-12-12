@@ -1,5 +1,7 @@
 # Rust application backlog
 
+Live-check the moved `windows/*.html` pages in a running Windows build, especially secondary clocks, following Todo panels, and notification popups. Verify click-through, modifier input, tray routes, persistence, and position restore with a disposable profile.
+
 The [Counter backlog](../addons/doc/backlog.md) tracks both return choices, sleep, lock, timing, and persistence checks; the [notification backlog](../notifications/doc/backlog.md) tracks popup preemption, detected-return feedback, and the adjustable countdown.
 
 Live-check bottom-right notification popup placement, ordinary click actions, broad Timer snooze cancellation after Delete, and Clear all during delivery and after restart alongside the existing clock, Settings, tray, and position-restore checks. The [notification backlog](../notifications/doc/backlog.md) tracks the multi-display and queue cases that Rust unit tests cannot prove.

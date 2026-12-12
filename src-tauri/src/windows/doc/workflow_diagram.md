@@ -1,5 +1,7 @@
 # Window and tray workflow
 
+When reconciliation creates a Todo panel, [addon_panel.rs](../addon_panel.rs) loads `windows/addon-panel.html` from the Vite bundle before the existing ready, position, and modifier flows. The configured menu, Settings, and editor windows likewise load `windows/*.html` paths.
+
 After Settings is shown, fitted, and focused, `show_settings` sends `open-settings` to the tutorial WebView. The guide uses it only on its Open Settings step. Existing tray, menu, shortcut, and palette routes still converge on the same helper.
 
 Opening Settings through the tray, menu, shortcut, or palette reaches `show_settings`. It reads the current monitor work area, limits the existing outer size to that area, clamps its position within the area, then focuses the already shown and restored window. A missing monitor or geometry read leaves the normal show path available. The Settings WebView retains its own selected add-on state and save queue; this native step changes only window geometry.

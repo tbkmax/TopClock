@@ -13,7 +13,7 @@ struct PanelSpec {
 }
 const PANELS: &[PanelSpec] = &[PanelSpec {
     kind: "todo",
-    page: "addon-panel.html",
+    page: "windows/addon-panel.html",
 }];
 const SCREEN_INSET: i32 = 8;
 const SIDE_GAP: i32 = 8;

@@ -1,5 +1,7 @@
 # Rust workflows
 
+During startup and later display reconciliation, native builders load the page paths emitted by [Vite](../../../vite.config.js) under `dist/windows/`. The main clock, secondary clocks, Settings, and auxiliary windows keep their existing state and event flows.
+
 The AFK worker reads the saved idle and grace minutes, return choice, and local Windows signals, then publishes a prompt. Timely input keeps the run by default or commits a corrected Stop under the alternate choice. It saves and announces either return result, pauses up to 1.3 seconds for the popup transform, then restores any interrupted notice. Expiry always commits a corrected Stop before `counter-state-changed` and closes without a return animation. It reevaluates an open prompt against current settings each observation.
 
 Notification delivery reserves one active ID and creates a transparent popup near the bottom-right of each visible clock display's work area. The clock monitors maintain corner placement and ordinary click input. Stop or Snooze from any copy resolves that active ID once. Settings Delete removes the selected record and, for Timer, all unacknowledged Timer snoozes in one transaction; if the active row was removed, all popup copies close before delivery continues. Settings Clear all removes all history and pending snoozes, clears the saved Timer publication queue, and closes popup copies. Display removal destroys its popup while leaving the SQLite record intact. See [the notification workflow](../notifications/doc/workflow_diagram.md).

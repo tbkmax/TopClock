@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-12 - Organize window pages and Settings panels
+
+- Window entries now build from `windows/`, and Settings panels have separate source files. The assembled UI and saved settings behavior remain the same; no user action is required.
+
 ### 2026-12-12 - Show detected return before closing
 
 - The Counter question now transforms into a result with a check mark before it disappears. Reduced-motion preference keeps the result readable without movement.
@@ -422,31 +426,31 @@
 
 ### 2026-10-26 - Dedicated Shortcuts tab with conflict detection and modifier selection
 
-- Added a dedicated "Shortcuts" tab to the Settings sidebar and panel in [settings.html](../../settings.html) following DESIGN.md dark theme tokens.
+- Added a dedicated "Shortcuts" tab to the Settings sidebar and panel in [settings.html](../../windows/settings.html) following DESIGN.md dark theme tokens.
 - Provided configurable interaction modifier key (`Ctrl`, `Alt`, `Shift`) and hotkeys for core actions (`open_settings`, `quit`).
 - Implemented interactive key capture recording, "Clear" unbind functionality ("None"), and "Reset All Shortcuts to Default".
 - Added real-time internal shortcut conflict detection flagging duplicate key combinations with warning banners and badges.
 - Visually separated TopClock default shortcuts from Add-on shortcuts, enforcing that add-on shortcuts can only be edited when the add-on is active.
-- Added toggle switch for Timer add-on in [settings.html](../../settings.html) to control add-on activation state.
-- Bound desktop clock keyboard listeners in [main.js](../main.js) and menu badges in [index.html](../../index.html) to dynamically reflect configured shortcuts.
+- Added toggle switch for Timer add-on in [settings.html](../../windows/settings.html) to control add-on activation state.
+- Bound desktop clock keyboard listeners in [main.js](../main.js) and menu badges in [index.html](../../windows/index.html) to dynamically reflect configured shortcuts.
 
 ### 2026-10-26 - Settings option in Ctrl + right-click dropdown menu
 
-- Added a "Settings" action to the clock's Ctrl + right-click dropdown menu in [index.html](../../index.html), invoking `open_settings` to display and focus the Settings window.
-- Added a subtle hairline divider between Settings and Quit actions in [index.html](../../index.html) and styled `.menu-icon.settings-icon`, `.menu-icon.quit-icon`, and `.menu-divider` in [style.css](../style.css).
+- Added a "Settings" action to the clock's Ctrl + right-click dropdown menu in [index.html](../../windows/index.html), invoking `open_settings` to display and focus the Settings window.
+- Added a subtle hairline divider between Settings and Quit actions in [index.html](../../windows/index.html) and styled `.menu-icon.settings-icon`, `.menu-icon.quit-icon`, and `.menu-divider` in [style.css](../style.css).
 - Updated `scheduleResize()` in [main.js](../main.js) to dynamically calculate dropdown menu height using `$refs.dropdownMenu`, ensuring complete visibility of menu items without window clipping.
 
 ### 2026-10-25 - Lightweight GitHub Release update reminder
 
 - Added dynamic version indicator to the Settings sidebar and General preferences tab using `getVersion()` from `@tauri-apps/api/app`.
 - Switched update mechanism to lightweight GitHub Releases API polling, replacing heavy in-app dropper plugins to eliminate Windows Defender false positives.
-- Added an automatic update check toggle switch ("Automatically check for updates") in [settings.html](../../settings.html) that persists via `update_settings`.
-- Added "Check for updates" and "Download Update ↗" buttons opening the browser directly in [settings.html](../../settings.html) and [settings.css](../settings/settings.css).
-- Set default development fallback version to `0.0.0` in [settings.js](../settings/settings.js) and [settings.html](../../settings.html).
+- Added an automatic update check toggle switch ("Automatically check for updates") in [settings.html](../../windows/settings.html) that persists via `update_settings`.
+- Added "Check for updates" and "Download Update ↗" buttons opening the browser directly in [settings.html](../../windows/settings.html) and [settings.css](../settings/settings.css).
+- Set default development fallback version to `0.0.0` in [settings.js](../settings/settings.js) and [settings.html](../../windows/settings.html).
 
 ### 2026-10-24 - Project rename to TopClock in UI
 
-- Updated page titles in [index.html](../../index.html) and [settings.html](../../settings.html) to `TopClock` and `TopClock Settings`.
+- Updated page titles in [index.html](../../windows/index.html) and [settings.html](../../windows/settings.html) to `TopClock` and `TopClock Settings`.
 - Updated settings titlebar brand text to `TOPCLOCK / SETTINGS` and description text.
 
 ### 2026-10-22 - Larger clock sizes
@@ -479,7 +483,7 @@
 
 ### 2026-10-25 - Custom pointer dragging and tight window fit
 
-- Replaced native OS titlebar drag (`startDragging`) with direct pointer coordinate dragging via `requestAnimationFrame` in [main.js](../main.js) and [index.html](../../index.html), bypassing Windows caption clamping and Aero Snap so the window can be placed flush at screen edges without bouncing back.
+- Replaced native OS titlebar drag (`startDragging`) with direct pointer coordinate dragging via `requestAnimationFrame` in [main.js](../main.js) and [index.html](../../windows/index.html), bypassing Windows caption clamping and Aero Snap so the window can be placed flush at screen edges without bouncing back.
 - Removed top padding from `#app` and `.clock-container` in [style.css](../style.css) so clock numerals can be placed flush against the top edge of the display without an artificial gap.
 - Tightened window sizing in [main.js](../main.js) to wrap directly around the clock container instead of forcing an oversized transparent box, dynamically expanding height only when the dropdown menu is opened.
 - Preserved initial window position on first resize so the clock does not drift to the right on application launch. No operator action is required.

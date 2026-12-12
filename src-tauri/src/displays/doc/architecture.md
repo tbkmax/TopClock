@@ -1,5 +1,7 @@
 # Display architecture
 
+[manager.rs](../manager.rs) now loads additional clocks from [windows/index.html](../../../../windows/index.html), matching the configured main clock page. Display identity, position storage, and click-through policy are unchanged.
+
 Display reconciliation also destroys the matching `notification-*` popup before removing a clock. The [notification service](../../notifications/doc/architecture.md) owns popup records and placement; display preferences still save only clock positions.
 
 The display manager now creates or removes a following Todo panel with each enabled clock. [addon_panel.rs](../../windows/addon_panel.rs) owns its separate geometry and display fitting. [positions.rs](../positions.rs) exposes `save_clock_position` for a completed digit drag or settled unmodified clock layout; the input poll, display removal, and quit path no longer save arbitrary transient window corners. Reset positions remains an explicit Settings action.

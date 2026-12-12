@@ -14,6 +14,7 @@ import { clockContentOpacity } from './clock-visibility.js';
 import { createSettingsTicker } from './settings/settings-ticker.js';
 import { subscribeSettingsEvents } from './settings/settings-events.js';
 import { readAddonSessions } from './settings/settings-recovery.js';
+import { composeSettingsFragments } from '../windows/settings/assemble.js';
 
 test('clock visibility combines the schedule, transparency, proximity, and modifier', () => {
     const settings = { default_transparency_percent: 40, show_only_on_hour: true, show_on_half_hour: false };
@@ -35,7 +36,10 @@ test('clock visibility combines the schedule, transparency, proximity, and modif
 });
 
 test('explicit markup keys have complete translations and matching variables', () => {
-    const htmlFiles = ['../index.html', '../settings.html', '../menu.html', '../palette.html'];
+    const htmlFiles = ['index', 'settings', 'menu', 'palette', 'todo-editor', 'addon-panel', 'tutorial', 'notification']
+        .map((name) => `../windows/${name}.html`);
+    htmlFiles.push(...readdirSync(new URL('../windows/settings/', import.meta.url))
+        .filter((name) => name.endsWith('.html')).map((name) => `../windows/settings/${name}`));
     const views = new URL('./addons/views/', import.meta.url);
     htmlFiles.push(...readdirSync(views).filter((name) => name.endsWith('.html')).map((name) => `./addons/views/${name}`));
     for (const path of htmlFiles) {
@@ -52,6 +56,17 @@ test('explicit markup keys have complete translations and matching variables', (
             assert.deepEqual([...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(), englishVars, `${key}: variables differ`);
         }
     }
+});
+
+test('Settings panels assemble as one Alpine page with all tab targets', () => {
+    const shell = readFileSync(new URL('../windows/settings.html', import.meta.url), 'utf8');
+    const assembled = composeSettingsFragments(shell);
+    assert.equal((assembled.match(/x-data="settingsApp"/g) || []).length, 1);
+    for (const id of ['panel-clock', 'panel-addons', 'panel-shortcuts', 'panel-general']) {
+        assert.equal((assembled.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, id);
+    }
+    assert.match(assembled, /class="tab-panel notification-page"/);
+    assert.ok(!assembled.includes('<!-- settings-view:'));
 });
 
 test('static localization switches marked text and preserves nested elements', () => {

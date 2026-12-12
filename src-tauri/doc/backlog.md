@@ -1,5 +1,7 @@
 # Tauri package backlog
 
+Before release, run a packaged Windows smoke check for all eight moved page URLs, including first-launch tutorial and popup windows. Confirm tray, Ctrl interactions, Settings persistence, and clock position restore; build output checks alone cannot verify WebView2 loading.
+
 The [native add-on backlog](../src/addons/doc/backlog.md) owns the packaged-app AFK live checks.
 
 Verify the undecorated tutorial window's titlebar, drag, minimize, close, and focus in direct and packaged Windows builds, including a small monitor.

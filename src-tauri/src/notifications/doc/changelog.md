@@ -1,5 +1,9 @@
 # Native notification changelog
 
+### 2026-12-12 - Load popup from the window directory
+
+- Notification popups use their moved bundled page. Inbox records and popup actions are unchanged; no user action is required.
+
 ### 2026-12-12 - Announce a detected return before hiding
 
 - Saved the return result before notifying popup copies, then held the priority slot briefly for a result animation. Expiry still closes immediately.

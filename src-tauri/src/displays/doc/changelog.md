@@ -1,5 +1,9 @@
 # Display changelog
 
+### 2026-12-12 - Load secondary clocks from the window directory
+
+- Additional display clocks use the moved bundled page. Position restore and interaction behavior are unchanged; no user action is required.
+
 ### 2026-12-11 - Retire notification popups with clocks
 
 - Display removal and disable now destroy each clock's attached notification popup so an orphan alert does not remain on the desktop. Notification records remain in SQLite.

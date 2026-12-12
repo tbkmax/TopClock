@@ -1,5 +1,9 @@
 # Window and tray changelog
 
+### 2026-12-12 - Load Todo panel from the window directory
+
+- The following Todo panel uses its moved bundled page. Its visible behavior and saved clock geometry are unchanged; no user action is required.
+
 ### 2026-12-07 - Report Settings opening to the guide
 
 - The live tutorial recognizes Settings opened through the tray or clock menu. Window fitting and normal Settings behavior are unchanged.

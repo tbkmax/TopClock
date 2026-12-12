@@ -1,5 +1,7 @@
 # Settings workflows
 
+Vite inserts the five [Settings panel fragments](../../../windows/settings/README.md) into one entry before add-on view composition. At runtime, tab selection shows a panel inside the same Alpine component; it does not navigate to another WebView or fetch markup.
+
 Counter AFK edits in the separate Behavior card, including the 1–60-minute grace duration and Continue on return switch, use the queued Settings save and readback route. Reset to defaults sets the AFK switch on, idle threshold to 60 minutes, grace duration to five minutes, and Continue on return on, then queues the same save. It remains available while AFK is off. The card keeps only control labels. Native settings, notice, and Counter collection events refresh the page; it does not track input. The inbox interpolates the current saved duration and return choice for an active question.
 
 When Alpine constructs Settings, it spreads notification methods without reading inbox state. Its attention-count getter is created with the component itself, after `notifications` is defined. Native list reads still start in `initNotifications`, after the ordinary settings load; a failed list read reports an error without preventing the Clock tab from rendering.

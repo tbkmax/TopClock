@@ -200,3 +200,7 @@
 ### 2026-12-11 - Replace sidebar status with notification inbox
 
 - Added the bell entry, unread and read cards, a compact add-on badge, icon state actions, a settings panel, and a Timer test action. Preference changes use the existing saved Settings flow; history is read from native storage.
+
+### 2026-12-12 - Split Settings panel source
+
+- Notifications, Clock, Add-ons, Shortcuts, and General now have separate source fragments compiled into one Settings page. Runtime tab behavior and saved preferences are unchanged; no user action is required.

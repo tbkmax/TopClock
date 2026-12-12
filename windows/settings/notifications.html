@@ -1,0 +1,71 @@
+                <section class="tab-panel notification-page" x-show="tab === 'notifications'" x-cloak :aria-label="t('notifications.title')">
+                    <div class="notification-page-head">
+                        <div><div class="section-kicker" x-text="t('notifications.kicker')"></div><h1 x-text="notificationSettingsOpen ? t('notifications.settingsTitle') : t('notifications.title')"></h1></div>
+                        <div class="notification-page-actions">
+                            <button type="button" class="notification-clear-button" x-show="!notificationSettingsOpen" :disabled="clearingNotifications" @click="clearNotifications()" x-text="t('notifications.clearAll')"></button>
+                            <button type="button" class="notification-settings-button" @click="notificationSettingsOpen = !notificationSettingsOpen" :aria-label="notificationSettingsOpen ? t('notifications.back') : t('notifications.openSettings')" :title="notificationSettingsOpen ? t('notifications.back') : t('notifications.openSettings')"><span x-text="notificationSettingsOpen ? '←' : '⚙'" aria-hidden="true"></span></button>
+                        </div>
+                    </div>
+                    <div class="notification-page-body" x-show="!notificationSettingsOpen">
+                        <div class="notification-empty" x-show="!notifications.length" x-text="t('notifications.empty')"></div>
+                        <div class="notification-stack" x-show="notifications.length">
+                            <template x-for="item in notifications" :key="item.id">
+                                <article class="notification-card">
+                                    <div class="notification-card-top"><span class="notification-kind"><span aria-hidden="true">◷</span><span x-text="notificationSource(item)"></span></span><time x-text="notificationTime(item)"></time></div>
+                                    <div class="notification-message" x-text="notificationMessage(item)"></div>
+                                    <div class="notification-card-actions">
+                                        <button type="button" class="notification-acknowledge" x-show="item.acknowledged_at_ms == null" @click="notificationCommand('acknowledge_notification', item.id)" :aria-label="t('notifications.acknowledge')" :title="t('notifications.acknowledge')">✓</button>
+                                        <button type="button" class="notification-delete" @click="notificationCommand('delete_notification', item.id)" :aria-label="t(item.kind === 'timer' ? 'notifications.deleteTimer' : 'notifications.delete')" :title="t(item.kind === 'timer' ? 'notifications.deleteTimer' : 'notifications.delete')">×</button>
+                                    </div>
+                                </article>
+                            </template>
+                        </div>
+                    </div>
+                    <div class="notification-page-body notification-options settings-page-grid clock-page-grid" x-show="notificationSettingsOpen">
+                        <section class="settings-group accent-yellow" aria-labelledby="notification-general-title">
+                            <h2 id="notification-general-title" x-text="t('notifications.global')"></h2>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.delivery')"></div>
+                                <select class="select-control" x-model="settings.notifications.mode" @change="save()" :aria-label="t('notifications.delivery')"><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.sound')"></div>
+                                <select class="select-control" x-model="settings.notifications.sound" @change="save()" :aria-label="t('notifications.sound')"><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.forceDelivery')"></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.notifications.force_mode" :aria-label="t('notifications.forceDelivery')" :class="{ on: settings.notifications.force_mode }" @click="settings.notifications.force_mode = !settings.notifications.force_mode; save()"><span></span></button>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.forceSound')"></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.notifications.force_sound" :aria-label="t('notifications.forceSound')" :class="{ on: settings.notifications.force_sound }" @click="settings.notifications.force_sound = !settings.notifications.force_sound; save()"><span></span></button>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.retention')"></div>
+                                <select class="select-control" x-model.number="settings.notifications.retention_seconds" @change="save()" :aria-label="t('notifications.retention')"><option value="3600" x-text="t('notifications.oneHour')"></option><option value="86400" x-text="t('notifications.oneDay')"></option><option value="604800" x-text="t('notifications.oneWeek')"></option><option value="2592000" x-text="t('notifications.oneMonth')"></option><option value="0" x-text="t('notifications.never')"></option></select>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-blue" aria-labelledby="notification-timer-title">
+                            <h2 id="notification-timer-title" x-text="t('addons.timer')"></h2>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.delivery')"></div>
+                                <select class="select-control" x-model="settings.notifications.addons.timer.mode" @change="save()" :disabled="settings.notifications.force_mode" :aria-label="`${t('addons.timer')}: ${t('notifications.delivery')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.sound')"></div>
+                                <select class="select-control" x-model="settings.notifications.addons.timer.sound" @change="save()" :disabled="settings.notifications.force_sound" :aria-label="`${t('addons.timer')}: ${t('notifications.sound')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.snoozeMinutes')"></div>
+                                <input class="notification-number" type="number" min="1" max="120" x-model.number="settings.notifications.timer_snooze_minutes" @change="save()" :aria-label="t('notifications.snoozeMinutes')">
+                            </div>
+                            <div class="setting-row">
+                                <div class="control-title" x-text="t('notifications.alwaysRead')"></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.notifications.addons.timer.always_read" :aria-label="t('notifications.alwaysRead')" :class="{ on: settings.notifications.addons.timer.always_read }" @click="settings.notifications.addons.timer.always_read = !settings.notifications.addons.timer.always_read; save()"><span></span></button>
+                            </div>
+                            <div class="setting-row notification-test-row">
+                                <button type="button" class="notification-test-button" @click="testNotification()" x-text="t('notifications.test')"></button>
+                            </div>
+                        </section>
+                    </div>
+                </section>

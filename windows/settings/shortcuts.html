@@ -1,0 +1,86 @@
+                <section id="panel-shortcuts" class="tab-panel settings-page" role="tabpanel" aria-labelledby="tab-shortcuts" tabindex="0" x-show="tab === 'shortcuts'" x-cloak>
+                    <div class="section-kicker" data-i18n-text="shortcuts.section">SHORTCUTS / 03</div>
+                    <h1 data-i18n-text="tab.shortcuts">Shortcuts</h1>
+                    <section class="settings-group accent-yellow shortcut-interaction-block" aria-labelledby="shortcut-interaction-title">
+                        <h2 id="shortcut-interaction-title" data-i18n-text="shortcuts.interactionGroup">Interaction</h2>
+                        <div class="shortcut-row">
+                            <div class="shortcut-info">
+                                <div class="shortcut-name" data-i18n-text="shortcuts.modifier">Interaction Modifier</div>
+                            </div>
+                            <div class="shortcut-action">
+                                <select class="select-control modifier-select" :value="settings.shortcuts.interaction_modifier" @change="setInteractionModifier($event.target.value); $event.target.value = settings.shortcuts.interaction_modifier" aria-label="Interaction Modifier" data-i18n-aria-label="shortcuts.modifier">
+                                    <option value="Ctrl">Ctrl</option>
+                                    <option value="Alt">Alt</option>
+                                    <option value="Shift">Shift</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-info"><div class="shortcut-name" x-text="t('shortcuts.interactionActivation')"></div></div>
+                            <div class="shortcut-action">
+                                <select class="select-control modifier-select interaction-mode-select" :value="settings.shortcuts.interaction_activation_mode || 'immediate'" @change="setInteractionActivationMode($event.target.value)" :aria-label="t('shortcuts.interactionActivation')">
+                                    <option value="immediate" x-text="t('shortcuts.interactionImmediate')"></option>
+                                    <option value="hold" x-text="t('shortcuts.interactionHold')"></option>
+                                    <option value="near" x-text="t('shortcuts.interactionNear')"></option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="shortcut-row">
+                            <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div><div class="shortcut-desc" x-show="!settings.palette_enabled" x-text="t('palette.disabledHint')"></div></div>
+                            <div class="shortcut-action">
+                                <select class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">
+                                    <option value="" disabled hidden x-text="t('palette.chooseKey')"></option>
+                                    <option value="Ctrl">Ctrl</option><option value="Alt">Alt</option><option value="Shift">Shift</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <template x-if="hotkeyErrors.length"><div class="conflict-alert" role="alert"><div><div class="conflict-title" data-i18n-text="shortcuts.unavailable">System-wide shortcut unavailable</div><template x-for="message in hotkeyErrors" :key="message"><div class="conflict-text" x-text="message"></div></template></div></div></template>
+
+                    <!-- Conflict alert banner -->
+                    <template x-if="hasAnyConflict">
+                        <div class="conflict-alert" role="alert">
+                            <span class="conflict-icon">⚠️</span>
+                            <div>
+                                <div class="conflict-title" data-i18n-text="shortcuts.conflict">Shortcut conflict detected</div>
+                                <div class="conflict-text" data-i18n-text="shortcuts.conflictDescription">Multiple actions share the same key combination. Conflicting shortcuts are highlighted below.</div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <section class="settings-group accent-blue shortcut-system-block" aria-labelledby="shortcut-system-title">
+                        <h2 id="shortcut-system-title" data-i18n-text="shortcuts.systemGroup">System shortcuts</h2>
+                        <template x-for="group in visibleShortcutGroups()" :key="group.id">
+                            <div class="shortcut-action-group">
+                                <template x-for="action in group.actions" :key="action.key">
+                                    <div class="shortcut-row" :class="{ 'disabled-row': !shortcutActionAvailable(action) || !settings.shortcuts[`${action.key}_enabled`], 'has-conflict': getConflict(action.key) }">
+                                        <div class="shortcut-info">
+                                            <div class="shortcut-name" x-text="t(`shortcuts.${shortcutActionKey(action.key)}`)"></div>
+                                            <template x-if="getConflict(action.key)"><div class="conflict-badge" x-text="t('shortcuts.alsoAssigned', { name: getConflictLabel(action.key) })"></div></template>
+                                        </div>
+                                        <div class="keys-container" :class="{ recording: recordingAction === action.key, disabled: !shortcutActionAvailable(action) }">
+                                            <template x-if="recordingAction === action.key"><span class="recording-badge" x-text="t('shortcuts.pressKeys')"></span></template>
+                                            <template x-if="recordingAction !== action.key">
+                                                <div class="keys-list">
+                                                    <template x-for="(key, index) in formatShortcutKeys(settings.shortcuts[action.key])" :key="index"><span class="key-pill" :class="{ 'none-pill': key === t('shortcuts.none') }" x-text="key"></span></template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <div class="shortcut-action">
+                                            <button type="button" class="switch shortcut-switch" role="switch" :aria-checked="settings.shortcuts[`${action.key}_enabled`]" :class="{ on: settings.shortcuts[`${action.key}_enabled`] }" :disabled="!shortcutActionAvailable(action) || !settings.shortcuts[action.key]" :aria-label="t(shortcutEnableKey(action.key))" @click="toggleShortcut(action.key)"><span></span></button>
+                                            <div class="shortcut-buttons">
+                                                <button type="button" class="action-button record-btn" :class="{ active: recordingAction === action.key }" :disabled="!shortcutActionAvailable(action) || settings.shortcuts[`${action.key}_enabled`]" :title="t('shortcuts.turnOffToChange')" @click="recordingAction === action.key ? stopRecording() : startRecording(action.key)" x-text="t(recordingAction === action.key ? 'addons.cancel' : 'shortcuts.change')"></button>
+                                                <button type="button" class="action-button clear-btn" :title="t('shortcuts.turnOffToClear')" :disabled="!shortcutActionAvailable(action) || settings.shortcuts[`${action.key}_enabled`] || !settings.shortcuts[action.key]" @click="clearShortcut(action.key)" data-i18n-text="shortcuts.clear">Clear</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                        <div class="shortcut-footer">
+                            <button type="button" class="action-button reset-shortcuts-btn" @click="resetAllShortcuts()">
+                                <span data-i18n-text="shortcuts.resetAll">Reset All Shortcuts to Default</span>
+                            </button>
+                        </div>
+                    </section>
+                </section>

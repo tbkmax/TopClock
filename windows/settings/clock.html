@@ -1,0 +1,75 @@
+                <section id="panel-clock" class="tab-panel settings-page" role="tabpanel" aria-labelledby="tab-clock" tabindex="0" x-show="tab === 'clock'" x-cloak>
+                    <div class="section-kicker" data-i18n-text="clock.section">DISPLAY / 01</div>
+                    <h1 data-i18n-text="clock.title">Make time yours<span class="yellow-period">.</span></h1>
+                    <div class="settings-page-grid clock-page-grid">
+                        <section class="settings-group accent-yellow" aria-labelledby="clock-time-title">
+                            <h2 id="clock-time-title" data-i18n-text="clock.groupTime">Time</h2>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.timeLayout">Time layout</div></div>
+                                <select class="select-control" x-model="settings.time_layout" @change="save()" aria-label="Time layout" data-i18n-aria-label="clock.timeLayout"><template x-for="layout in layouts" :key="layout.value"><option :value="layout.value" x-text="layout.label"></option></template></select>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.twentyFour">24-hour time</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.twenty_four_hour" :class="{ on: settings.twenty_four_hour }" aria-label="24-hour time" @click="settings.twenty_four_hour = !settings.twenty_four_hour; save()" data-i18n-aria-label="clock.twentyFour"><span></span></button>
+                            </div>
+                            <div class="setting-row" x-show="!settings.twenty_four_hour && settings.time_layout.includes('h')">
+                                <div><div class="control-title" data-i18n-text="clock.showAmPm">Show AM / PM</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.show_ampm" :class="{ on: settings.show_ampm }" aria-label="Show AM or PM" @click="settings.show_ampm = !settings.show_ampm; save()" data-i18n-aria-label="clock.showAmPmAccessible"><span></span></button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.colonAnimation">Colon animation</div></div>
+                                <select class="select-control" x-model="settings.colon_animation" @change="save()" aria-label="Colon animation" data-i18n-aria-label="clock.colonAnimation"><template x-for="animation in colonAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.numberAnimation">Number change animation</div></div>
+                                <select class="select-control" x-model="settings.number_animation" @change="save()" aria-label="Number change animation" data-i18n-aria-label="clock.numberAnimation"><template x-for="animation in numberAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-blue" aria-labelledby="clock-appearance-title">
+                            <h2 id="clock-appearance-title" data-i18n-text="clock.groupAppearance">Appearance</h2>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.fontFamily">Font family</div><div class="control-description" x-show="fontListError || fontsLoading" x-text="fontListError ? t('clock.fontUnavailable') : t('clock.loadingFonts')"></div></div>
+                                <select class="select-control font-select" x-model="settings.font_family" @change="save()" :disabled="fontsLoading || fontListError" :title="settings.font_family" aria-label="Font family" data-i18n-aria-label="clock.fontFamily">
+                                    <template x-for="family in fontFamilies" :key="family"><option :value="family" x-text="family"></option></template>
+                                </select>
+                            </div>
+                            <div class="setting-row size-row">
+                                <div><div class="control-title" data-i18n-text="clock.size">Clock size</div></div>
+                                <div class="slider-area"><input class="size-range" type="range" min="24" max="200" :value="settings.font_size" :style="rangeStyle(settings.font_size, 24, 200)" @input="settings.font_size = Number($event.target.value); save()" aria-label="Clock size" data-i18n-aria-label="clock.size"><span class="size-value" x-text="`${settings.font_size} px`"></span></div>
+                            </div>
+                            <div class="control-grid">
+                                <label class="control-card color-card">
+                                    <span class="control-title" data-i18n-text="clock.fontColor">Font color</span>
+                                    <span class="color-control"><input type="color" :value="settings.font_color" @input="settings.font_color = $event.target.value; save()" aria-label="Font color" data-i18n-aria-label="clock.fontColor"><span x-text="settings.font_color.toUpperCase()"></span></span>
+                                </label>
+                                <label class="control-card color-card">
+                                    <span class="control-title" data-i18n-text="clock.outlineColor">Outline color</span>
+                                    <span class="color-control"><input type="color" :value="settings.outline_color" @input="settings.outline_color = $event.target.value; save()" aria-label="Outline color" data-i18n-aria-label="clock.outlineColor"><span x-text="settings.outline_color.toUpperCase()"></span></span>
+                                </label>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.outlineThickness">Outline thickness</div></div>
+                                <div class="slider-area"><input class="size-range" type="range" min="0" max="4" step="0.5" :value="settings.outline_width" :style="rangeStyle(settings.outline_width, 0, 4)" @input="settings.outline_width = Number($event.target.value); save()" aria-label="Outline thickness" data-i18n-aria-label="clock.outlineThickness"><span class="size-value" x-text="`${settings.outline_width} px`"></span></div>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-emerald clock-visibility" aria-labelledby="clock-visibility-title">
+                            <h2 id="clock-visibility-title" data-i18n-text="clock.groupVisibility">Visibility</h2>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.defaultTransparency">Default transparency</div></div>
+                                <div class="slider-area"><input class="size-range" type="range" min="0" max="100" step="1" :value="settings.default_transparency_percent" :style="rangeStyle(settings.default_transparency_percent, 0, 100)" @input="settings.default_transparency_percent = Number($event.target.value); save()" aria-label="Default transparency" data-i18n-aria-label="clock.defaultTransparency"><span class="size-value" x-text="`${settings.default_transparency_percent}%`"></span></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.showOnlyOnHour">Show only on the hour</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.show_only_on_hour" :class="{ on: settings.show_only_on_hour }" aria-label="Show only on the hour" @click="settings.show_only_on_hour = !settings.show_only_on_hour; save()" data-i18n-aria-label="clock.showOnlyOnHour"><span></span></button>
+                            </div>
+                            <div class="setting-row" x-show="settings.show_only_on_hour" x-cloak>
+                                <div><div class="control-title" data-i18n-text="clock.showOnHalfHour">Also show on the half hour</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.show_on_half_hour" :class="{ on: settings.show_on_half_hour }" aria-label="Also show on the half hour" @click="settings.show_on_half_hour = !settings.show_on_half_hour; save()" data-i18n-aria-label="clock.showOnHalfHour"><span></span></button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="clock.position">Clock position</div></div>
+                                <button type="button" class="action-button" :disabled="resettingPositions" @click="resetClockPositions()" x-text="t(resettingPositions ? 'clock.resetting' : 'clock.resetPositions')"></button>
+                            </div>
+                        </section>
+                    </div>
+                </section>

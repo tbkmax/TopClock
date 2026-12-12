@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs';
 import { createAddon } from '../model.js';
 import { addonCatalog, addonDefinitions } from '../registry.js';
 import { composeAddonFragments } from '../build-fragments.js';
+import { composeSettingsFragments } from '../../../windows/settings/assemble.js';
 import { messages } from '../../i18n/messages.js';
 
 test('bundled add-on views reject unknown slots and never use runtime HTML injection', () => {
     for (const page of ['index.html', 'settings.html']) {
-        const html = composeAddonFragments(readFileSync(new URL(`../../../${page}`, import.meta.url), 'utf8'));
+        const source = readFileSync(new URL(`../../../windows/${page}`, import.meta.url), 'utf8');
+        const html = composeAddonFragments(page === 'settings.html' ? composeSettingsFragments(source) : source);
         assert.doesNotMatch(html, /<!-- addon-view:/);
         assert.doesNotMatch(html, /\bx-html\s*=/);
         assert.match(html, /addon-instance|addon-line/);

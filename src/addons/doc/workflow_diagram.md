@@ -1,5 +1,7 @@
 # Frontend add-on host workflows
 
+Vite first inserts the [Settings Add-ons panel](../../../windows/settings/addons.html) into the Settings entry, then the existing add-on transform replaces its registered view slots. The resulting static markup enters the same Alpine Settings scope.
+
 After an AFK stop, the native collection event updates clock, menu, and Settings through [state.js](../state.js). A timely return under the default preference dismisses the question while the existing running snapshot continues to tick; no frontend action is added.
 
 When Settings selects Counter, the optional chart fragment asks Rust for that selected balance's runs. `counter-state-changed` replaces the host snapshot, which triggers a fresh chart read after count actions, Reset, and selection changes. The chart's live endpoint and white quote use the same monotonic receipt anchor as the clock display; the endpoint pulses while running. Local midnight supplies the daily change baseline, and cursor movement shows the balance and selected average at one timestamp. Range and zoom are view-local; right-axis dragging sets a manual vertical range until auto-fit or Fit. The selected average term, including Auto, is read from and written to WebView localStorage; the legacy on/off key remains synchronized for older builds. Reopening the card retains the term without changing the native settings schema.

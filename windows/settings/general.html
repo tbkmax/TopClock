@@ -1,0 +1,75 @@
+                <section id="panel-general" class="tab-panel settings-page" role="tabpanel" aria-labelledby="tab-general" tabindex="0" x-show="tab === 'general'" x-cloak>
+                    <div class="section-kicker" data-i18n-text="general.section">PREFERENCES / 04</div>
+                    <h1 data-i18n-text="tab.general">General</h1>
+                    <div class="settings-page-grid general-page-grid">
+                        <div class="settings-group accent-yellow">
+                            <section class="display-section" aria-labelledby="display-section-title">
+                                <div class="display-section-heading">
+                                    <h2 id="display-section-title" data-i18n-text="general.displays">Clocks on displays</h2>
+                                </div>
+                                <div class="display-list">
+                                    <template x-for="display in displays" :key="display.id">
+                                        <div class="display-row">
+                                            <div class="display-row-text"><div class="control-title" x-text="displayLabel(display)"></div></div>
+                                            <button type="button" class="switch" role="switch" :aria-checked="display.enabled" :aria-label="t('general.showOnDisplay', { name: displayLabel(display) })" :class="{ on: display.enabled }" @click="toggleDisplay(display)"><span></span></button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </section>
+                        </div>
+                        <section class="settings-group accent-blue" aria-labelledby="general-behavior-title">
+                            <h2 id="general-behavior-title" data-i18n-text="general.appBehavior">App behavior</h2>
+                            <div class="setting-row">
+                                <div><div class="control-title" x-text="t('palette.title')"></div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.palette_enabled" :class="{ on: settings.palette_enabled }" :aria-label="t('palette.title')" @click="togglePalette()"><span></span></button>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="general.language">Language</div></div>
+                                <select class="select-control" x-model="settings.language" @change="save()" aria-label="Language" data-i18n-aria-label="general.language">
+                                    <template x-for="option in languageOptions" :key="option.value"><option :value="option.value" x-text="option.value === 'system' ? t('general.system') : option.name"></option></template>
+                                </select>
+                            </div>
+                            <div class="setting-row">
+                                <div><div class="control-title" data-i18n-text="general.launch">Launch when I sign in</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="startupEnabled" :class="{ on: startupEnabled }" aria-label="Launch when I sign in" @click="toggleStartup()" data-i18n-aria-label="general.launch"><span></span></button>
+                            </div>
+                            <div class="setting-row" x-show="!isPackaged">
+                                <div><div class="control-title" data-i18n-text="general.autoUpdates">Automatically check for updates</div></div>
+                                <button type="button" class="switch" role="switch" :aria-checked="settings.auto_check_updates" :class="{ on: settings.auto_check_updates }" aria-label="Automatically check for updates" @click="settings.auto_check_updates = !settings.auto_check_updates; save()" data-i18n-aria-label="general.autoUpdates"><span></span></button>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-emerald" aria-labelledby="general-update-title">
+                            <h2 id="general-update-title" data-i18n-text="general.softwareUpdates">Software Updates</h2>
+                            <div class="setting-row update-row">
+                                <div>
+                                    <div class="control-description" role="status" aria-live="polite" x-text="updateStatusText"></div>
+                                </div>
+                                <div class="update-actions">
+                                    <template x-if="updateAvailable">
+                                        <button type="button" class="action-button primary-action" :disabled="isInstallingUpdate" @click="isPackaged ? installStoreUpdate() : openRelease()">
+                                            <span x-text="t(isPackaged ? (isInstallingUpdate ? 'general.installingUpdate' : 'general.installUpdate') : 'general.viewGithubRelease')"></span>
+                                        </button>
+                                    </template>
+                                    <template x-if="!updateAvailable">
+                                        <button type="button" class="action-button" :disabled="isCheckingUpdate || isInstallingUpdate" @click="checkForUpdates(true)">
+                                            <span x-text="t(isCheckingUpdate ? 'general.checking' : isPackaged ? 'general.checkStore' : 'general.checkGithub')"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-blue" aria-labelledby="general-files-title">
+                            <h2 id="general-files-title" data-i18n-text="general.settingsFiles">Settings files</h2>
+                            <div class="setting-row">
+                                <button type="button" class="action-button" @click="openSettingsFolder()" data-i18n-text="general.openFolder">Open folder</button>
+                            </div>
+                        </section>
+                        <section class="settings-group accent-yellow" aria-labelledby="general-tutorial-title">
+                            <h2 id="general-tutorial-title" data-i18n-text="general.tutorial">Tutorial</h2>
+                            <div class="setting-row">
+                                <div class="control-title" data-i18n-text="general.tutorialDescription">Practice the clock and add-on controls again.</div>
+                                <button type="button" class="action-button" @click="replayTutorial()" data-i18n-text="general.replayTutorial">Replay tutorial</button>
+                            </div>
+                        </section>
+                    </div>
+                </section>

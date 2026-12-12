@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-12 - Load pages from the window directory
+
+- Configured WebViews now load bundled `windows/*.html` pages, including an explicit main clock URL. Runtime-created clocks, Todo panels, and notification popups use matching paths. No user data migration is required.
+
 ### 2026-12-12 - Enable Counter AFK observation
 
 - Enabled local Windows input, power, session, and display APIs. Existing installs receive the default-on preference; no operator action is required.

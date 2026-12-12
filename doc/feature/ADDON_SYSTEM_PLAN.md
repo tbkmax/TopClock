@@ -4,7 +4,7 @@ Status: implemented in the working tree on 2026-10-27; build and unit checks pas
 
 ## Before implementation
 
-- [The Add-ons tab](../../settings.html) has a Timer toggle and a placeholder World clocks card. There is no date, region clock, timer display, add-on ordering, or placement control.
+- [The Add-ons tab](../../windows/settings.html) has a Timer toggle and a placeholder World clocks card. There is no date, region clock, timer display, add-on ordering, or placement control.
 - [Rust settings](../../src-tauri/src/config/model.rs) persist `timer_addon_enabled` and timer shortcut strings. The timer shortcuts currently have settings controls but no action handler.
 - [The clock UI](../../src/main.js) resizes the transparent window to its content and keeps its right edge fixed. [Native input handling](../../src-tauri/src/main.rs) enables pointer input only while the configured modifier is held or the clock menu is open. Shortcut matching in the webview requires keyboard focus.
 - The repository's [visual language](../DESIGN.md) uses a black settings surface and yellow accent. The desktop clock is otherwise transparent and uses the configurable clock appearance.
@@ -43,6 +43,6 @@ The first implementation deliberately excludes third-party executable add-ons. S
 
 1. Add its catalog entry and display formatter to [addons.js](../../src/addons/model.js). The clock's above/below stack and Settings dashboard ordering, placement, size, enable and removal controls are shared, so they do not need a new layout path.
 2. Add one options validation branch in [addons.rs](../../src-tauri/src/addons/mod.rs), plus a focused validation test. This keeps untrusted settings JSON at the native boundary and does not change `PersistedConfig` or window construction.
-3. Add only the new type-specific controls to [settings.html](../../settings.html) and their update method to [settings.js](../../src/settings/settings.js). A display-only add-on needs no new Tauri command. An interactive add-on should use a narrowly scoped native command and, if it needs a system-wide action, an explicit shortcut registration entry.
+3. Add only the new type-specific controls to [settings.html](../../windows/settings.html) and their update method to [settings.js](../../src/settings/settings.js). A display-only add-on needs no new Tauri command. An interactive add-on should use a narrowly scoped native command and, if it needs a system-wide action, an explicit shortcut registration entry.
 
 This extension path is for built-in code shipped with TopClock. The shared instance shape avoids a backend schema migration for another simple display add-on; its options still require native validation.

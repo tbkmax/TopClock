@@ -124,7 +124,7 @@ pub(crate) fn reconcile_displays(
             app.get_webview_window("main")
                 .ok_or("Main clock window is unavailable")?
         } else {
-            WebviewWindowBuilder::new(app, &label, WebviewUrl::App("index.html".into()))
+            WebviewWindowBuilder::new(app, &label, WebviewUrl::App("windows/index.html".into()))
                 .title("TopClock")
                 .inner_size(380.0, 110.0)
                 .resizable(false)

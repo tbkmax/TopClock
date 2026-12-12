@@ -552,7 +552,7 @@ fn show_on_clock_displays(app: &tauri::AppHandle, notice: &Notice) -> Result<boo
             WebviewWindowBuilder::new(
                 app,
                 &popup_label,
-                WebviewUrl::App("notification.html".into()),
+                WebviewUrl::App("windows/notification.html".into()),
             )
             .title("TopClock Notification")
             .inner_size(width as f64, height as f64)
