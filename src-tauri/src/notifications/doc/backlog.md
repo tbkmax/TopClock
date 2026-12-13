@@ -1,5 +1,9 @@
 # Native notification backlog
 
+## Service refactor live acceptance
+
+- [ ] **Verify the new service gate in a running app.** With a disposable profile, publish Timer and Counter alerts during two-display delivery, delete or acknowledge an active item, run Clear all while Timer publication is pending, then disconnect both displays and restart. Confirm one action per alert, restored priority ordering, no orphan popup, and durable inbox state. Rust tests cover the service's reservation and preemption transitions, but cannot prove WebView timing or cross-file crash boundaries. Preserve the current command and event names, SQLite format, and popup behavior; priority is high before release because the gate now owns the window handshake.
+
 Include `windows/notification.html` first load in the existing live popup acceptance, with Timer and Counter variants. Verify ordinary clicks, delivery, dismissal, and behavior after restart.
 
 - [ ] **Live-check AFK and Timer popup ordering:** With a disposable profile and two displays, show a Timer alert, trigger AFK, then respond and expire it under both return choices. Verify no internal scrollbar, visible question-to-result transform for each return choice, approximately 1.3-second hold, default and changed countdown durations, restored Timer action, sound-only visual override, clear-all/delete, and restart cleanup. Priority: high because a hidden prompt could change Counter time.

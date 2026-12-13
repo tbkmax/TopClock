@@ -35,7 +35,7 @@ pub(crate) fn reconcile_displays(
                 }
             }
         }
-        *state.active_notification.lock().unwrap() = None;
+        notifications::clear_active_for_no_clocks(state);
         state.menu_open.lock().unwrap().clear();
         return Ok(displays);
     }
@@ -88,7 +88,7 @@ pub(crate) fn reconcile_displays(
         }
     }
     if active.is_empty() {
-        *state.active_notification.lock().unwrap() = None;
+        notifications::clear_active_for_no_clocks(state);
     }
     for display in displays.iter().filter(|display| display.enabled) {
         if let Some(old) = active.get_mut(&display.id) {

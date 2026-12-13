@@ -2,7 +2,7 @@
 
 ## Counter compatibility exit (release decision pending)
 
-- [ ] After reviewing Microsoft Partner Center adoption and GitHub/developer downgrade needs, decide when to end compatibility with the immediately preceding v2 Counter build. The example of five releases is not a fixed deadline. Implement the [final unified-schema migration plan](feature/COUNTER_COMPATIBILITY_ROLLOUT.md#final-migration-to-one-schema-future-work-not-implemented), preserving both pure v1/v2 and staged databases, then remove the temporary dual-storage code and document that older builds will no longer open the database. Do not perform this removal automatically.
+- [ ] After reviewing Microsoft Partner Center adoption and GitHub/developer downgrade needs, decide when to end compatibility with the immediately preceding v2 Counter build. The example of five releases is not a fixed deadline. Implement the [final unified-schema migration plan](feature/COUNTER_COMPATIBILITY_ROLLOUT.md#final-migration-to-one-schema-future-work-not-implemented), preserving both pure v1/v2 and staged databases, then remove the temporary dual-storage code, organize the remaining runtime responsibilities, and document that older builds will no longer open the database. Do not perform this removal automatically.
 
 This backlog tracks upcoming features, configurability milestones, and planned improvements for TopClock.
 

@@ -1,5 +1,24 @@
 # Script workflow
 
+## Code line ranking
+
+The ranking tool resolves the selected project root, filters source/configuration files, counts physical lines, groups counts by immediate parent directory, then prints descending directory and file rankings.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant CLI as Measure-TopClockCodeLines.ps1
+    participant Disk as Project files
+    participant Output as PowerShell console
+    User->>CLI: Optional -RootPath and -Top
+    CLI->>Disk: Enumerate eligible files and count lines
+    Disk-->>CLI: Paths and line counts
+    CLI->>CLI: Aggregate directories and sort rankings
+    CLI->>Output: Print directory, file and overall totals
+```
+
+This is a read-only report; it does not modify project files. Eligibility and exclusions are documented in [the scripts architecture](architecture.md#code-line-ranking).
+
 ## Runtime measurement
 
 The [long-run launcher](../Test-TopClockLongRun.ps1) creates a dated run directory and delegates sampling to the flow below. A `STOP` file ends sampling on the next iteration. On return or failure, it records the end state, requests local Windows events since startup of the test, and calls the [report generator](../New-TopClockMemoryReport.ps1). The generator reads completed CSV rows and metadata, flags coverage problems, estimates memory trends, then writes HTML, JSON and a ZIP. After a forced terminal close, the same generator reads the available rows from the saved directory; the previous `Running` state identifies an interrupted capture.

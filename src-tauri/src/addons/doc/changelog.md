@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-12 - Separate Counter database tests from runtime code
+
+- Moved the existing Counter database tests to a sibling test module. Runtime schema, transactions, saved data, and command behavior are unchanged; no operator action is required.
+
 ### 2026-12-12 - Remember Timer start until Reset
 
 - Timer and Timer preset starts now set the existing session start flag. A paused zero-millisecond run still requires reset confirmation before changing mode; Reset clears the flag. Saved settings and command names are unchanged.

@@ -1,5 +1,9 @@
 # Scripts architecture
 
+## Code line ranking
+
+[Measure-TopClockCodeLines.ps1](../Measure-TopClockCodeLines.ps1) scans project files with selected source and configuration extensions, counts physical lines, and prints the largest directories and files plus a total. It ignores `doc/` folders and generated/dependency directories (`.git`, `.tools`, `dist`, `gen`, `node_modules`, and `target`). Run it from any directory with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Measure-TopClockCodeLines.ps1`; `-Top` changes the number of ranked entries and `-RootPath` selects a project root. Directory totals group source files by their immediate parent directory.
+
 ## Runtime diagnostics
 
 For an unattended test, start the candidate clock, then double-click [Test-TopClockLongRun.cmd](../Test-TopClockLongRun.cmd). [Test-TopClockLongRun.ps1](../Test-TopClockLongRun.ps1) defaults to eight hours with one sample every 30 seconds. It attaches to the running instance. Use `-ClockProcessId` to distinguish multiple copies, `-Hours 24` for a full day, and `-Scenario` to describe displays, add-ons and how Settings is used. For example, from the repository root:

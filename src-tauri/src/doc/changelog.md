@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-12 - Centralize notification state
+
+- Startup now gives the notification database and active popup state to one service owner. Display reconciliation uses its clear-active entry point; native command names and user behavior are unchanged. No user action is required.
+
 ### 2026-12-12 - Match native WebViews to moved pages
 
 - Runtime-created clock, Todo panel, and notification WebViews now load bundled pages from `windows/`. Native actions and saved positions are unchanged; no user action is required.

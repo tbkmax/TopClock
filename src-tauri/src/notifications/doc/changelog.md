@@ -1,5 +1,13 @@
 # Native notification changelog
 
+### 2026-12-12 - Give notification state one service owner
+
+- Grouped the SQLite connection and transient popup IDs behind one service gate, with private storage, command, popup, and sound modules. Added transition tests for delivery and Counter preemption. Saved notification data, commands, events, and popup behavior are unchanged; no user action is required.
+
+### 2026-12-12 - Separate notification unit tests
+
+- Moved existing unit tests into a sibling Rust file. Notification delivery, storage, and popup behavior are unchanged; no user action is required.
+
 ### 2026-12-12 - Load popup from the window directory
 
 - Notification popups use their moved bundled page. Inbox records and popup actions are unchanged; no user action is required.

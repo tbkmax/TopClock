@@ -2,7 +2,7 @@
 
 The live display acceptance should include first load of `windows/index.html` on secondary monitors after this URL move. Confirm click-through and position restore after reconnect and restart.
 
-Live-check disconnect, disable, reconnect, and mixed-DPI movement while a notification popup is open. Confirm no orphan popup remains and the stored alert can still be acknowledged from Settings.
+Live-check disconnect, disable, reconnect, and mixed-DPI movement while a notification popup is open. Confirm no orphan popup remains, the service's active slot clears when the last clock disappears, and the stored alert can still be acknowledged from Settings.
 
 ## Following panel and anchor acceptance
 

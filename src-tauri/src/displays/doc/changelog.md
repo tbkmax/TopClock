@@ -1,5 +1,9 @@
 # Display changelog
 
+### 2026-12-12 - Clear the popup slot through its service
+
+- When no clocks remain, display reconciliation now clears the transient notification ID through the notification service. Popup removal and durable inbox behavior are unchanged; no user action is required.
+
 ### 2026-12-12 - Load secondary clocks from the window directory
 
 - Additional display clocks use the moved bundled page. Position restore and interaction behavior are unchanged; no user action is required.

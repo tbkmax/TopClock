@@ -1,5 +1,11 @@
 # Scripts changelog
 
+## Added
+
+### 2026-12-12 - Rank project code by physical line count
+
+- Added [Measure-TopClockCodeLines.ps1](../Measure-TopClockCodeLines.ps1) to show largest source directories and files, along with the total counted lines and file count. It skips documentation folders and generated/dependency output.
+
 ## Changed
 
 ### 2026-11-08 - Move add-on HTML composition to its owning folder

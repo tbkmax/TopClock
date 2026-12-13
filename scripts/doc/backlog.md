@@ -2,6 +2,8 @@
 
 Add-on HTML composition and its remaining live checks are tracked in the [view backlog](../../src/addons/views/doc/backlog.md). This folder's unfinished work concerns Windows diagnostics and release tooling below.
 
+The code line ranking CLI is complete; no follow-up work is currently identified.
+
 ## Store candidate memory soak
 
 - **Problem and outcome** — The new tools enable local measurement. Partner Center's 1.0.0.0 memory/crash signatures are still uncategorized.
