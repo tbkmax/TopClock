@@ -78,7 +78,7 @@ The saved fields are validated by [configuration validation](../config/validatio
 
 When the Settings sector is selected, the palette-only command checks visibility. Hidden or minimized Settings is shown; visible Settings receives a close request so its page can flush unsaved edits before hiding. This route does not change the other Settings open commands.
 
-For a Timer or Progress choice requiring confirmation, the palette calls `open_palette_confirmation` in [menu_window.rs](../windows/menu_window.rs). That request stores the selected instance/choice IDs and uses the cursor as the menu anchor. [menu.js](../../../src/menu.js) resolves the current choice and shows the same confirmation panel used by Ctrl-right-click. Cancel makes no native change; Confirm enters the existing validated action transaction.
+For a Timer or Progress choice requiring confirmation, the palette calls `open_palette_confirmation` in [menu_window.rs](../windows/menu_window.rs). That request stores the selected instance/choice IDs and uses the cursor as the menu anchor. [menu.js](../../../src/menu/menu.js) resolves the current choice and shows the same confirmation panel used by Ctrl-right-click. Cancel makes no native change; Confirm enters the existing validated action transaction.
 
 ## Clock menu enabled-state transaction
 

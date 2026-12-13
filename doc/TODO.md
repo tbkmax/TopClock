@@ -22,7 +22,7 @@
 - [ ] Add-on Todo List improve: ToDo state: planned, in progress, completed
 - [ ] Add-on Todo List improve: Gantt Chart: 
 - [ ] Counter storage compatibility exit: Keep the old v2 tables as the real Default balance during the middle releases so an accidental launch of the immediately preceding build still works. After checking Microsoft Partner Center adoption and considering GitHub/developer installs, choose a final release deliberately; the example of five updates is not a fixed deadline. Migrate pure v1/v2 and staged databases into one schema without losing names, selection, balances, or history; remove the temporary two-storage-path code only after migration and downgrade-boundary tests. Follow [the implementation and removal plan](feature/COUNTER_COMPATIBILITY_ROLLOUT.md).
-- [ ] every add-on will have `only display when pressing Interaction Modifier mode`, default is off, and is separate with different add-on
+- [x] every add-on will have `only display when pressing Interaction Modifier mode`, default is off, and is separate with different add-on
 
 ### TODO 6: Rename project, fix Readme, add icon (Completed)
 
@@ -40,5 +40,6 @@
 
 ### TODO 13: First install tutorial  (Partially archive in Completed)
 - [ ] fix other languages specific name didn't fit same in tutorial and real name 
+- [ ] add more language supports
 
 ### TODO 14: Notification Tab (Completed)

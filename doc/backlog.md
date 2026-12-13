@@ -29,8 +29,8 @@ This backlog tracks upcoming features, configurability milestones, and planned i
   - **Transition speed** (e.g. 150ms instant to 500ms smooth fade).
 - **Scope:**
   - `src-tauri/src/main.rs`: Dynamic distance calculation threshold in `start_monitor()`.
-  - `src/style.css`: Dynamic CSS variable `--faded-opacity`.
-  - `src/main.js`: Reactive bindings for proximity preferences.
+  - `src/clock/style.css`: Dynamic CSS variable `--faded-opacity`.
+  - `src/clock/main.js`: Reactive bindings for proximity preferences.
 - **Acceptance criteria:**
   - Setting trigger distance to `0` disables proximity fade entirely.
   - Setting faded opacity to `0%` renders the clock completely invisible when hovered.
@@ -69,7 +69,7 @@ This backlog tracks upcoming features, configurability milestones, and planned i
   - Optional date subtitle badge (e.g. `Mon, Oct 21`).
   - Custom timezone offset or UTC display.
 - **Scope:**
-  - `src/time-format.js`: Timezone-aware time parts and date formatting.
+  - `src/clock/time-format.js`: Timezone-aware time parts and date formatting.
   - `index.html`: Conditional rendering of the date.
 - **Acceptance criteria:**
   - Selected date and timezone persist and render correctly after restart.
@@ -86,7 +86,7 @@ This backlog tracks upcoming features, configurability milestones, and planned i
 - **Desired outcome:** A Settings item opens the existing Settings window.
 - **Scope:**
   - `index.html`: Add the menu item.
-  - `src/main.js`: Invoke the existing `open_settings` command.
+  - `src/clock/main.js`: Invoke the existing `open_settings` command.
 - **Acceptance criteria:**
   - Ctrl + right-click then Settings opens and focuses the existing window without changing click-through behavior.
 - **Dependencies and risks:** Keep the current menu and tray behavior.

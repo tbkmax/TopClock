@@ -1,0 +1,5 @@
+# Clock page backlog
+
+- [ ] **Title:** Verify clock behavior in a running Windows build. **Problem or opportunity:** Unit tests and Vite cannot verify native click-through, physical drag, tray/menu access, or display restoration. **Desired outcome:** The reorganized clock behaves as before. **Scope:** [main.js](../main.js), the [native input module](../../../src-tauri/src/input/doc/architecture.md), and display windows. **Acceptance criteria:** Check Ctrl, Alt, and Shift activation, digit drag versus add-on clicks, menu dismissal, proximity fade, settings previews and persistence, tray actions, and saved position after restart on one and multiple displays. **Dependencies and risks:** Use a disposable settings profile for persistence checks; preserve click-through. **Verification:** Run `npm run tauri:dev` and repeat in a packaged build. **Priority:** High before release because input and position behavior require a real WebView.
+
+The wider [frontend backlog](../../doc/backlog.md) tracks related cross-window checks.

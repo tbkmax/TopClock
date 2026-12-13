@@ -1,5 +1,7 @@
 # Frontend backlog
 
+The page-folder move is complete. Live Windows checks below still cover click-through, tray/menu actions, modifier interactions, settings persistence, and position restore; automated tests and a Vite build cannot establish those behaviors.
+
 The [Counter view backlog](../addons/views/doc/backlog.md) tracks the Behavior card and changed grace durations; the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) tracks popup ordering, fit, and the return-result transition.
 
 Live-check the translucent notification surface at the inset bottom-right of each monitor, in each language. Verify the whole-card pulse and slide reveal, reduced-motion behavior, readable text, ordinary clicks on larger actions, and no close button. Confirm Settings cards remain static. See the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) for multi-display and queue checks.
@@ -35,7 +37,7 @@ Verify Ctrl reveal and repeated release, task complete/detail/edit, clear-slot p
 - **Title:** Check the menu's full shadow on each display edge.
 - **Problem or opportunity:** The shared paint inset is measured in the WebView, but automated builds cannot verify transparent-window compositing or scroll clipping.
 - **Desired outcome:** Menu and expanded submenus show their full shadow while staying inside the screen.
-- **Scope:** [surface inset](../floating-surface.css), [measurement](../floating-surface.js), [menu](../menu.js), and [native menu fitting](../../src-tauri/src/windows/menu_window.rs).
+- **Scope:** [surface inset](../ui/floating-surface.css), [measurement](../ui/floating-surface.js), [menu](../menu/menu.js), and [native menu fitting](../../src-tauri/src/windows/menu_window.rs).
 - **Acceptance criteria:** Open and expand the menu at all display edges, with short and long add-on names and enough rows to scroll. Confirm pointer access, focus, click-through, and clock position remain correct on standard and mixed DPI displays. Confirm dragging an add-on does not move the clock, while dragging the digits does.
 - **Dependencies and risks:** Needs physical Windows/WebView checks; a display too small for the entire menu uses the existing scroll behavior.
 - **Verification:** Run `npm run tauri:dev` with a disposable profile and repeat in a packaged build.
@@ -50,7 +52,7 @@ Verify Ctrl reveal and repeated release, task complete/detail/edit, clear-slot p
 - [ ] **Title:** Verify Clock visibility in running Windows builds.
   **Problem or opportunity:** Automated policy tests and the Vite build cannot show real WebView opacity, native input interaction, or a real minute boundary.
   **Desired outcome:** The clock and add-ons follow the saved schedule and transparency without interrupting access to controls.
-  **Scope:** [Clock](../main.js), [Settings](../../windows/settings.html), [visibility policy](../clock-visibility.js), and [native configuration](../../src-tauri/src/config/doc/architecture.md).
+  **Scope:** [Clock](../clock/main.js), [Settings](../../windows/settings.html), [visibility policy](../clock/clock-visibility.js), and [native configuration](../../src-tauri/src/config/doc/architecture.md).
   **Acceptance criteria:** Check 0%, partial, and 100% baseline transparency; proximity fade; full modifier reveal; a whole minute at :00 and optional :30; multi-display consistency; menu, palette, tray, drag, click-through, persistence, failed-save recovery, and position restore. Verify the desktop clock reflects drafts while editing and a rejected percentage retains the previous settings.
   **Dependencies and risks:** Use a disposable settings profile for destructive persistence checks. Preserve the native click-through rule and existing display preferences.
   **Verification:** Run `npm run tauri:dev`, observe both minute boundaries, restart, and repeat the relevant controls in an installed package.
@@ -80,7 +82,7 @@ The 2026-11-17 Settings and localization refactor is implemented. Its native Win
 - **Title:** Verify expanded switches and persistent second-level menu choices in Windows.
 - **Problem or opportunity:** Automated tests and the Vite build do not prove WebView focus, physical clicks, or native menu sizing.
 - **Desired outcome:** Every added instance appears under **Add-on >**, paired members have separate Combined-marked switches, and Mode/Set choices remain usable without reopening the menu.
-- **Scope:** [menu](../menu.js), [add-on controller](../addons/controller.js), and [native settings command](../../src-tauri/src/config/commands.rs).
+- **Scope:** [menu](../menu/menu.js), [add-on controller](../addons/controller.js), and [native settings command](../../src-tauri/src/config/commands.rs).
 - **Acceptance criteria:** Check enabled and disabled instances, two same-kind Progress instances, a pair, Timer and Counter session behavior on disable, successful and failed saves, confirmation, Escape, outside click, click-through restoration, Settings and tray actions, Ctrl drag, position restore, and a second display. First-level actions should still close the menu. Expand Add-on, Timer Mode/Set, and Progress Set to confirm no temporary scrollbar or pre-resize row flash appears; check the 120 ms reveal, reduced-motion behavior, and scrolling when many entries exceed the display height.
 - **Dependencies and risks:** Requires an interactive Windows WebView and a disposable settings profile. A simultaneous pending full Settings write may still replace a menu toggle; the normal debounce is 80 ms, and this task does not alter the broader whole-settings save contract.
 - **Verification:** Run `npm run tauri:dev` and record the observed results before release.
@@ -90,7 +92,7 @@ The 2026-11-17 Settings and localization refactor is implemented. Its native Win
 
 - **Title:** Verify Counter controls, color, and persistence in the running desktop app.
 - **Problem and desired outcome:** Automated formatter and native session tests cannot prove WebView menu layout, input behavior, or shutdown persistence. Counter should show the same signed balance in every desktop clock, and stop at the saved value when TopClock quits.
-- **Scope:** [Counter definition](../addons/builtins/counter.js), [shared views](../addons/views/doc/architecture.md), [Settings](../settings/settings.js), [menu](../menu.js), and [native session](../../src-tauri/src/addons/counter.rs).
+- **Scope:** [Counter definition](../addons/builtins/counter.js), [shared views](../addons/views/doc/architecture.md), [Settings](../settings/settings.js), [menu](../menu/menu.js), and [native session](../../src-tauri/src/addons/counter.rs).
 - **Acceptance criteria:** In a disposable settings profile, Count up, Count down, and Stop from the submenu; verify blue/red running and light blue/red stopped text in the desktop clock on light and dark backgrounds, with zero using the configured text color; verify the blue/red glyph glow follows active up/down direction independently of sign and disappears on Stop. In the selected Counter's Appearance card, drag the shared Direction glow setting from 0% through the 50% default to 100%, compare 50% with the clock's Ctrl glow, save and reopen Settings, and restart to check persistence. Confirm Counter Details is absent from the inspector and catalog. An older settings file without the field should show 50%; a Counter-aware older build should retain the instance when it ignores the shared field. Reverse through zero; confirm and cancel Reset only in Settings; remove and re-add a running Counter without losing elapsed time; quit while Counter is absent and re-add after restart to check its stopped saved balance; quit by menu, tray, and shortcut; check per-second `H:MM:SS` updates through 100 and 1,000 hours, manually select `D:HH:MM` with minutes retained, restart to verify the saved choice, and confirm older empty options default to hours and the native window grows with wider text, screen reader label, and existing Timer/Progress independence. Pair Counter with Date, Region clock, and Timer in both left/right positions; check the glow stays on Counter text alone and the shared switch and size do not change its balance. Check click-through, Ctrl drag, position restore, and a second display.
 - **Dependencies and risks:** Requires a live Windows WebView and preferably two displays. Confirm the 4px/8px Counter glow is close to the glyphs yet visible at 50% and 100% in both desktop clock and preview after CSS bundling, including against light backgrounds. A pre-Counter binary cannot retain an unknown Counter instance if it saves the newer settings file.
 - **Verification:** Run `npm run tauri:dev` with disposable data and inspect each path. Record outcomes before release.
@@ -127,7 +129,7 @@ The Details modal and catalog button alignment were visually checked in a 760 ×
 ## Context menu live Windows acceptance
 
 - **Problem and desired outcome:** Automated layout and mocked-native browser checks pass, but the actual WebView must show an unclipped shadow and dismiss on outside input without leaving click-through disabled or shifting saved positions.
-- **Scope:** [main.js](../main.js), [clock-layout.js](../clock-layout.js), [style.css](../style.css), [index.html](../../windows/index.html), and [interaction.rs](../../src-tauri/src/input/interaction.rs).
+- **Scope:** [main.js](../clock/main.js), [clock-layout.js](../clock/clock-layout.js), [style.css](../clock/style.css), [index.html](../../windows/index.html), and [interaction.rs](../../src-tauri/src/input/interaction.rs).
 - **Acceptance criteria:** Complete the [five-step native checklist](../../doc/report/CONTEXT_MENU_FIX.md#residual-risks-and-verification), including menu actions, tray, all mouse buttons, modifier hold/release, Escape, Alt-Tab, settings persistence and restart, and mixed-DPI/negative-origin displays. Distinguish off-screen placement from WebView clipping.
 - **Dependencies and risks:** Requires an interactive Windows desktop; 30 ms polling can miss short nonactivating clicks and samples pointer location after the exact press. The enlarged menu surface and native resize timing need live checks. Physical display-edge fitting remains a separate limitation.
 - **Verification:** Run `npm run tauri:dev`; record results against the report. Browser rendering alone cannot verify Windows input delivery.
@@ -185,7 +187,7 @@ TODO 4's Settings files button and multiple-display controls are implemented. Ma
 - **Title:** Exercise clock controls on mixed-DPI displays and after display reconnection.
 - **Problem or opportunity:** The current development session exposes one physical display, so independent drag, hot-plug, and click-through were not observed live on multiple monitors.
 - **Desired outcome:** Each clock keeps its own unrestricted position; shared appearance, add-ons, Timer, and menu actions stay synchronized.
-- **Scope:** [main.js](../main.js), [settings.js](../settings/settings.js), and the native display manager in [display module](../../src-tauri/src/displays/mod.rs).
+- **Scope:** [main.js](../clock/main.js), [settings.js](../settings/settings.js), and the native display manager in [display module](../../src-tauri/src/displays/mod.rs).
 - **Acceptance criteria:** Move a secondary clock without moving the primary; change an add-on or style and see every clock update; unplug and reconnect a display and recover its position and visibility choice. General keeps each switch paired with the correct display label after reconnection and shows no Windows device prefix.
 - **Dependencies and risks:** Include different scale factors and display order changes; preserve click-through and tray access if all displays are unchecked. The Clock tab now resets visible clocks to their display centers; a display switched off in General keeps its saved position.
 - **Verification:** Run `npm run tauri:dev` with two physical monitors and exercise each case.
@@ -200,7 +202,7 @@ Settings save rollback, shared shortcut rows, keyboard tab navigation, and focus
 - **Title:** Check tab navigation and save recovery in the running Settings window.
 - **Problem or opportunity:** The frontend tests and Vite build pass, but the Alpine template and Tauri window were not exercised interactively after the refactor.
 - **Desired outcome:** Settings remains operable by pointer and keyboard, and a failed write never leaves a clock showing an unsaved preview.
-- **Scope:** [settings.html](../../windows/settings.html), [settings.js](../settings/settings.js), [settings-persistence.js](../settings/settings-persistence.js), [settings-shortcuts.js](../settings/settings-shortcuts.js), and the clock preview in [main.js](../main.js).
+- **Scope:** [settings.html](../../windows/settings.html), [settings.js](../settings/settings.js), [settings-persistence.js](../settings/settings-persistence.js), [settings-shortcuts.js](../settings/settings-shortcuts.js), and the clock preview in [main.js](../clock/main.js).
 - **Acceptance criteria:** Arrow, Home, End, and Tab navigation reach the intended tab and panel; all four shortcut rows can be enabled, recorded, cleared, and show conflicts; a Settings change appears on every clock and persists after reopening; a simulated write failure restores native settings and Timer state in Settings and every clock.
 - **Dependencies and risks:** Requires a live Tauri Windows session and a controlled way to cause a settings write failure without harming the user's settings file.
 - **Verification:** Run `npm run tauri:dev`, exercise the controls, and use a temporary test configuration for the failure case.
@@ -213,7 +215,7 @@ TODO 2's Ctrl + right-click dropdown menu item for opening the Settings window a
 - **Title:** Constrain unusually tall add-on stacks to the visible monitor.
 - **Problem or opportunity:** The stack prevents rows from overlapping, but many large region clocks can make the window taller than a small display.
 - **Desired outcome:** Users can still see and control every enabled add-on on a small monitor.
-- **Scope:** [main.js](../main.js), [style.css](../style.css), and the Add-ons dashboard in [settings.html](../../windows/settings.html).
+- **Scope:** [main.js](../clock/main.js), [style.css](../clock/style.css), and the Add-ons dashboard in [settings.html](../../windows/settings.html).
 - **Acceptance criteria:** With 16 allowed instances and the largest clock size, the main clock remains reachable, rows do not overlap, and Settings explains any automatic size reduction or limit.
 - **Dependencies and risks:** Preserve the clock anchor and native click-through while fitting content; do not silently remove an add-on or reintroduce position clamping. See the [edge-spacing report](../../doc/report/fix3_top_space_and_bounce_back.md).
 - **Verification:** Test small and mixed-DPI monitors with above and below stacks, including the balanced gap around the main clock, dragging, menu opening and position restore.

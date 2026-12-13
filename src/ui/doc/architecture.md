@@ -1,0 +1,5 @@
+# Shared frontend UI architecture
+
+This folder contains presentation helpers used by more than one WebView. [floating-surface.js](../floating-surface.js) measures content plus the host's computed padding, while [floating-surface.css](../floating-surface.css) reserves paint space for the transparent menu, Todo panel, and notification surfaces. [switch.css](../switch.css) styles menu and Settings switches; [text-glow.css](../text-glow.css) styles clock and Counter glyph glow; [window-titlebar.css](../window-titlebar.css) styles Settings and tutorial titlebars. See the [parent frontend architecture](../../doc/architecture.md).
+
+Only the measurement helper has JavaScript behavior. No file here owns settings, events, window permissions, native bounds, input handling, or persistence. Consumers import exactly the styles they need; Vite bundles those imports into their existing page entries. New shared UI code belongs here when at least two pages use the same contract, keeping feature-specific behavior with its feature owner.

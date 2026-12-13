@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-12 - Group frontend page owners
+
+- Clock, menu, notification, and Todo window modules now live with their page styles. Reused UI helpers have a shared folder. The same eight windows build and no settings migration or user action is required.
+
 ### 2026-12-12 - Organize window pages and Settings panels
 
 - Window entries now build from `windows/`, and Settings panels have separate source files. The assembled UI and saved settings behavior remain the same; no user action is required.
@@ -432,13 +436,13 @@
 - Added real-time internal shortcut conflict detection flagging duplicate key combinations with warning banners and badges.
 - Visually separated TopClock default shortcuts from Add-on shortcuts, enforcing that add-on shortcuts can only be edited when the add-on is active.
 - Added toggle switch for Timer add-on in [settings.html](../../windows/settings.html) to control add-on activation state.
-- Bound desktop clock keyboard listeners in [main.js](../main.js) and menu badges in [index.html](../../windows/index.html) to dynamically reflect configured shortcuts.
+- Bound desktop clock keyboard listeners in [main.js](../clock/main.js) and menu badges in [index.html](../../windows/index.html) to dynamically reflect configured shortcuts.
 
 ### 2026-10-26 - Settings option in Ctrl + right-click dropdown menu
 
 - Added a "Settings" action to the clock's Ctrl + right-click dropdown menu in [index.html](../../windows/index.html), invoking `open_settings` to display and focus the Settings window.
-- Added a subtle hairline divider between Settings and Quit actions in [index.html](../../windows/index.html) and styled `.menu-icon.settings-icon`, `.menu-icon.quit-icon`, and `.menu-divider` in [style.css](../style.css).
-- Updated `scheduleResize()` in [main.js](../main.js) to dynamically calculate dropdown menu height using `$refs.dropdownMenu`, ensuring complete visibility of menu items without window clipping.
+- Added a subtle hairline divider between Settings and Quit actions in [index.html](../../windows/index.html) and styled `.menu-icon.settings-icon`, `.menu-icon.quit-icon`, and `.menu-divider` in [style.css](../clock/style.css).
+- Updated `scheduleResize()` in [main.js](../clock/main.js) to dynamically calculate dropdown menu height using `$refs.dropdownMenu`, ensuring complete visibility of menu items without window clipping.
 
 ### 2026-10-25 - Lightweight GitHub Release update reminder
 
@@ -483,9 +487,9 @@
 
 ### 2026-10-25 - Custom pointer dragging and tight window fit
 
-- Replaced native OS titlebar drag (`startDragging`) with direct pointer coordinate dragging via `requestAnimationFrame` in [main.js](../main.js) and [index.html](../../windows/index.html), bypassing Windows caption clamping and Aero Snap so the window can be placed flush at screen edges without bouncing back.
-- Removed top padding from `#app` and `.clock-container` in [style.css](../style.css) so clock numerals can be placed flush against the top edge of the display without an artificial gap.
-- Tightened window sizing in [main.js](../main.js) to wrap directly around the clock container instead of forcing an oversized transparent box, dynamically expanding height only when the dropdown menu is opened.
+- Replaced native OS titlebar drag (`startDragging`) with direct pointer coordinate dragging via `requestAnimationFrame` in [main.js](../clock/main.js) and [index.html](../../windows/index.html), bypassing Windows caption clamping and Aero Snap so the window can be placed flush at screen edges without bouncing back.
+- Removed top padding from `#app` and `.clock-container` in [style.css](../clock/style.css) so clock numerals can be placed flush against the top edge of the display without an artificial gap.
+- Tightened window sizing in [main.js](../clock/main.js) to wrap directly around the clock container instead of forcing an oversized transparent box, dynamically expanding height only when the dropdown menu is opened.
 - Preserved initial window position on first resize so the clock does not drift to the right on application launch. No operator action is required.
 
 ### 2026-10-22 - Hour display padding and spacing

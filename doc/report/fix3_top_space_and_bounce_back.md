@@ -23,13 +23,13 @@ When dragging the clock near the top (or any) edge of the screen:
 ## Solution Implemented
 
 1. **Direct Pointer Dragging (Eliminates the "Virtual Title Bar")**:
-   - Replaced `appWindow.startDragging()` with direct pointer coordinate tracking in [src/main.js](../../src/main.js) and [index.html](../../windows/index.html).
+   - Replaced `appWindow.startDragging()` with direct pointer coordinate tracking in [src/clock/main.js](../../src/clock/main.js) and [index.html](../../windows/index.html).
    - Moves the window using `appWindow.setPosition` synchronized with `requestAnimationFrame`.
    - **Result**: Windows OS title bar dragging is completely bypassed. Zero Aero Snap, zero edge resistance, and zero bounce-back.
 
 2. **Tight Window Fit**:
-   - In [src/style.css](../../src/style.css), removed `padding-top` from `#app` and `.clock-container` so the digits sit flush against the top of the window ($Y = 0$).
-   - In [src/main.js](../../src/main.js), dynamically size the native window to the exact dimensions of the clock container (expanding height only when the right-click menu is open).
+   - In [src/clock/style.css](../../src/clock/style.css), removed `padding-top` from `#app` and `.clock-container` so the digits sit flush against the top of the window ($Y = 0$).
+   - In [src/clock/main.js](../../src/clock/main.js), dynamically size the native window to the exact dimensions of the clock container (expanding height only when the right-click menu is open).
    - Preserved initial launch position on startup to prevent rightward position drift.
 
 3. **OS Maximize Disabled**:

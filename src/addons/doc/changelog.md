@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-12 - Give Todo windows a folder
+
+- The Todo panel and editor page files now live under `todo-ui/`; their add-on data and native actions are unchanged. The new folder includes its own four documentation files. No user action is required.
+
 ### 2026-12-12 - Keep add-on views in assembled Settings
 
 - Add-on views continue to appear in Settings after its panel source was split. The compiled page still uses the existing registered views; no user action is required.

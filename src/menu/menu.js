@@ -1,12 +1,12 @@
 import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { createAddonHost } from './addons/host.js';
-import { pendingPaletteChoice } from './palette/palette-model.js';
-import { floatingSurfaceWindowSize } from './floating-surface.js';
-import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
-import { reportTutorialAction } from './tutorial/report.js';
-import './floating-surface.css';
+import { createAddonHost } from '../addons/host.js';
+import { pendingPaletteChoice } from '../palette/palette-model.js';
+import { floatingSurfaceWindowSize } from '../ui/floating-surface.js';
+import { localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
+import { reportTutorialAction } from '../tutorial/report.js';
+import '../ui/floating-surface.css';
 import './menu.css';
 
 window.Alpine = Alpine;

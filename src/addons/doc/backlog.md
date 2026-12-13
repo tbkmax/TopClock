@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+The Todo page-folder move is complete. Keep the existing live Todo panel and editor acceptance items below open until checked in a running Windows build.
+
 Live-check registered add-on controls in the assembled Settings page after the window URL move. The static composition test covers slots and controls, while native WebView interaction remains to verify.
 
 The [native Counter backlog](../../../src-tauri/src/addons/doc/backlog.md) tracks multi-window AFK checks. Verify the optional Behavior slot disappears when selecting another add-on and leaves Appearance last.

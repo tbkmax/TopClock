@@ -1,0 +1,5 @@
+# Todo window UI architecture
+
+The separate [panel entry](../../../../windows/addon-panel.html) loads [addon-panel.js](../addon-panel.js) and [addon-panel.css](../addon-panel.css); the focused [editor entry](../../../../windows/todo-editor.html) loads [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css). These are two Alpine WebViews for one built-in Todo add-on. The panel reads the event-backed [Todo store](../../todo-store.js), measures the [shared floating surface](../../../ui/doc/architecture.md), and reports its size. The editor reads a pending native edit request after event subscription, so a cold page can still populate its form.
+
+The Todo definition, fragments, registry, and store remain under the [parent add-on folder](../../doc/architecture.md). Rust owns task persistence, native window placement, and effective modifier input. This folder owns only transient panel and form presentation. No second data store, command path, or saved field was introduced by moving these pages.

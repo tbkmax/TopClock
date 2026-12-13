@@ -1,7 +1,7 @@
 import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
+import { localizeDocument, resolveLanguage, translate } from '../../i18n/index.js';
 import './todo-editor.css';
 
 const emptyInput = () => ({ name: '', description: '', due_date: '', repeat_kind: 'none', repeat_days: [] });

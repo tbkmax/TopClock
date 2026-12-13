@@ -5,7 +5,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { languageOptions, resolveLanguage } from '../i18n/index.js';
 import { tutorialText } from './copy.js';
 import { settingStepCompleted, stepAlreadySatisfied, steps } from './steps.js';
-import '../window-titlebar.css';
+import '../ui/window-titlebar.css';
 import './tutorial.css';
 
 const tutorialWindow = getCurrentWindow();

@@ -1,4 +1,4 @@
-import { timeParts } from '../../time-format.js';
+import { timeParts } from '../../clock/time-format.js';
 import { translate } from '../../i18n/index.js';
 
 export function regionName(addon) {

@@ -1,12 +1,12 @@
 import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { displayAddon } from './addons/model.js';
-import { createTodoStore } from './addons/todo-store.js';
-import { floatingSurfaceWindowSize } from './floating-surface.js';
-import { localizeDocument, resolveLanguage, translate } from './i18n/index.js';
-import './floating-surface.css';
-import './addons/builtins/todo.css';
+import { displayAddon } from '../model.js';
+import { createTodoStore } from '../todo-store.js';
+import { floatingSurfaceWindowSize } from '../../ui/floating-surface.js';
+import { localizeDocument, resolveLanguage, translate } from '../../i18n/index.js';
+import '../../ui/floating-surface.css';
+import '../builtins/todo.css';
 import './addon-panel.css';
 
 const canvas = document.createElement('canvas');

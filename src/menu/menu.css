@@ -1,4 +1,4 @@
-@import './switch.css';
+@import '../ui/switch.css';
 :root {
     color-scheme: dark;
     --primary: #faff69;

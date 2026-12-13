@@ -1,9 +1,9 @@
 import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { resolveLanguage, translate } from './i18n/index.js';
-import './floating-surface.css';
-import './addons/builtins/todo.css';
+import { resolveLanguage, translate } from '../i18n/index.js';
+import '../ui/floating-surface.css';
+import '../addons/builtins/todo.css';
 import './notification.css';
 
 Alpine.data('notificationPopup', () => ({
