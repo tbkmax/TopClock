@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-12-12 - Add inspector bulk fold controls
+
+- Added icon-only Expand all and Fold all buttons at the top right of each selected add-on inspector. Both use the existing per-instance remembered state and slide animation; no native setting changes are required.
+
+### 2026-12-12 - Fold Add-ons inspector sections
+
+- Chart, management, Controls or Settings, Behavior, and Appearance sections now slide open and closed independently. Each add-on instance remembers its folded sections when Settings reopens; new instances start fully open. No native settings migration or user action is required.
+
 ### 2026-12-12 - Reset Away detection preferences
 
 - Reused the AFK draft defaults for the card reset action and removed the final setting-row divider.

@@ -19,10 +19,30 @@
 .addon-inspector { --addon-control-width:340px; padding:40px 40px 48px; }
 .addon-inspector-content { width:100%; }
 .addon-inspector-heading { display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:32px; }
+.addon-inspector-heading-copy { min-width:0; }
 .addon-inspector-heading h1 { margin:5px 0 0; font-size:30px; }
-.addon-inspector-block { margin-bottom:28px; padding:28px 30px 32px; border:1px solid #313131; border-radius:12px; background:#161616; }
-.addon-inspector-block h2 { display:flex; align-items:center; gap:11px; margin:0 0 26px; color:#8bb5ff; font-size:18px; line-height:1.4; font-weight:700; }
+.addon-inspector-bulk-actions { display:flex; flex:none; align-items:center; gap:8px; }
+.addon-inspector-bulk-button { display:grid; place-items:center; width:40px; height:40px; padding:0; border:1px solid #3a3a3a; border-radius:8px; background:#1a1a1a; color:#b8c9e2; cursor:pointer; }
+.addon-inspector-bulk-button svg { width:19px; height:19px; }
+.addon-inspector-bulk-button:hover,.addon-inspector-bulk-button:focus-visible { border-color:#8bb5ff; background:#273346; color:#fff; }
+.addon-inspector-bulk-button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+.addon-inspector-block { margin-bottom:28px; padding:28px 30px 32px; border:1px solid #313131; border-radius:12px; background:#161616; transition:padding-bottom 240ms ease; }
+.addon-inspector-block h2 { display:flex; align-items:center; gap:11px; margin:0 0 26px; color:#8bb5ff; font-size:18px; line-height:1.4; font-weight:700; transition:margin-bottom 240ms ease; }
 .addon-inspector-block h2::before { content:''; width:4px; height:20px; flex:none; border-radius:4px; background:currentColor; }
+.addon-inspector-toggle { display:flex; align-items:center; justify-content:space-between; gap:16px; flex:1; min-width:0; min-height:44px; padding:0; border:0; background:transparent; color:inherit; text-align:left; font:inherit; cursor:pointer; }
+.addon-inspector-toggle:hover,.addon-inspector-toggle:focus-visible { color:#c2d8ff; }
+.addon-inspector-toggle:focus-visible { outline:2px solid #faff69; outline-offset:5px; border-radius:3px; }
+.addon-inspector-chevron { display:grid; place-items:center; flex:none; width:24px; height:24px; color:#aaa; font-size:25px; line-height:1; transform:rotate(0); transition:transform 240ms ease; }
+.addon-inspector-reveal { display:grid; grid-template-rows:1fr; opacity:1; visibility:visible; transition:grid-template-rows 240ms ease,opacity 200ms ease,visibility 0s; }
+.addon-inspector-reveal-inner { min-height:0; overflow:hidden; transform:translateY(0); transition:transform 240ms ease; }
+.addon-inspector-block.is-collapsed { padding-bottom:24px; }
+.addon-inspector-block.is-collapsed h2 { margin-bottom:0; }
+.addon-inspector-block.is-collapsed .addon-inspector-chevron { transform:rotate(-90deg); }
+.addon-inspector-block.is-collapsed .addon-inspector-reveal { grid-template-rows:0fr; opacity:0; visibility:hidden; transition:grid-template-rows 240ms ease,opacity 200ms ease,visibility 0s 240ms; }
+.addon-inspector-block.is-collapsed .addon-inspector-reveal-inner { transform:translateY(-12px); }
+@media (prefers-reduced-motion: reduce) {
+    .addon-inspector-block,.addon-inspector-block h2,.addon-inspector-chevron,.addon-inspector-reveal,.addon-inspector-block.is-collapsed .addon-inspector-reveal,.addon-inspector-reveal-inner { transition:none; }
+}
 .addon-inspector-common { display:flex; flex-direction:column; align-items:stretch; gap:28px; margin:0; }
 .addon-inspector-common label { font-size:14px; line-height:1.5; }
 .addon-inspector-common .addon-modifier-toggle { flex-direction:row-reverse; justify-content:space-between; align-self:flex-start; width:min(var(--addon-control-width),100%); min-width:0; min-height:40px; gap:16px; }

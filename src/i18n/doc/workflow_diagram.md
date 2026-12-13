@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+The Add-ons inspector asks `translate` for the two bulk disclosure button names with the selected add-on's localized name. A language change updates their accessible labels and hover titles without changing the per-instance fold state or native settings.
+
 The Counter Away detection card resolves its Reset to defaults label through the current Settings language. Resetting preferences stores only language-independent fields.
 
 Settings and the popup resolve AFK labels, grace minutes, and return-choice copy in the current language. A timely return shows the translated result during the popup transform; its stored inbox key changes to returned-stopped or continued. Expiry and cancellation use their own result keys without saving translated text.

@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-12 - Name inspector bulk controls
+
+- Added four-language accessible names and hover titles for the icon-only Expand all and Fold all buttons, including the selected add-on name. No user action is required.
+
 ### 2026-12-12 - Translate AFK reset action
 
 - Added Reset to defaults text for the Counter Away detection card in all four languages.

@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) supplies four-language accessible names and hover titles for the Add-ons inspector's icon-only Expand all and Fold all controls. Each name includes the selected add-on's localized name; only the visual fold state is stored, never translated text. The [Settings architecture](../../settings/doc/architecture.md) owns the controls and persistence.
+
 The Counter Away detection card's Reset to defaults button has a four-language label in [messages.js](../messages.js).
 
 [messages.js](../messages.js) supplies four-language Counter AFK control labels, prompt, and stopped/continued/canceled inbox text. The live question selects copy for the saved return choice and interpolates `{minutes}` from the saved grace setting; detected-return results have fixed text in the popup and inbox. Long explanatory strings are absent from the Settings card and live in [the feature guide](../../../doc/feature/COUNTER_AFK.md). Saved settings and native notices retain stable language-independent fields and message keys.

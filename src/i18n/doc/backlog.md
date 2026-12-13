@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Live-check the Add-ons inspector's icon-only Expand all and Fold all buttons in all four languages. Confirm each hover title and screen-reader name identifies the selected add-on, including a long translated or custom name; the frontend translation test checks key coverage but not WebView announcement or clipping.
+
 The [frontend backlog](../../doc/backlog.md) tracks checking AFK text after a language change. Check both return-choice prompts, the grace label at one and sixty minutes, the Reset to defaults button, and both detected-return results in each language. Confirm the compact Settings card has no clipped labels.
 
 Live-check notification card and popup text in English, Simplified Chinese, Traditional Chinese, and Japanese, including the larger buttons, Clear all and its confirmation at narrow Settings widths, broad Timer Delete tooltip, and popup at the display corner on a narrow monitor. Translation lookup tests cannot prove WebView clipping or layout.

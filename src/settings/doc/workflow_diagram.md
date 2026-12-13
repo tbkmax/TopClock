@@ -1,5 +1,24 @@
 # Settings workflows
 
+## Add-on inspector folding
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Card as Add-ons inspector card
+    participant App as settingsApp
+    participant Store as Settings localStorage
+    User->>Card: Activate section heading
+    Card->>App: toggleInspectorSection(instance ID, section key)
+    App->>Store: Write folded keys for each instance
+    App-->>Card: Update expanded, hidden, and inert state
+    Card-->>User: Slide body open or closed
+```
+
+[settings-inspector.js](../settings-inspector.js) restores only known section keys, so a new instance starts with every section open. The state belongs to the Settings WebView; folding never calls `update_settings` or changes a native add-on. [addons.html](../../../windows/settings/addons.html) keeps folded bodies mounted, and [settings-workspace.css](../settings-workspace.css) removes motion under reduced-motion preference. After native settings load or a committed settings event, Settings discards state for removed instance IDs. A failed localStorage write leaves the current Settings session usable.
+
+The heading's icon-only Expand all and Fold all buttons call `setAllInspectorSections` with the visible section keys for the selected add-on. [settings-inspector.js](../settings-inspector.js) applies that choice in one state update and one localStorage write; sections of other instances keep their remembered state. Individual headings still toggle independently afterward.
+
 Vite inserts the five [Settings panel fragments](../../../windows/settings/README.md) into one entry before add-on view composition. At runtime, tab selection shows a panel inside the same Alpine component; it does not navigate to another WebView or fetch markup.
 
 Counter AFK edits in the separate Behavior card, including the 1–60-minute grace duration and Continue on return switch, use the queued Settings save and readback route. Reset to defaults sets the AFK switch on, idle threshold to 60 minutes, grace duration to five minutes, and Continue on return on, then queues the same save. It remains available while AFK is off. The card keeps only control labels. Native settings, notice, and Counter collection events refresh the page; it does not track input. The inbox interpolates the current saved duration and return choice for an active question.

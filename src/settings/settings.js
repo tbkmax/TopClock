@@ -23,6 +23,7 @@ import { createSettingsTicker, createTickerMethods } from './settings-ticker.js'
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
+import { isInspectorSectionOpen, readInspectorFolds, retainInspectorFolds, setInspectorSectionsOpen, toggleInspectorSection, writeInspectorFolds } from './settings-inspector.js';
 import { notificationMethods } from './settings-notifications.js';
 import '../ui/window-titlebar.css';
 import './settings.css';
@@ -123,6 +124,28 @@ Alpine.data('settingsApp', () => ({
     suppressResetPrompt: false,
     activeAddonDetailsKind: null,
     selectedAddonId: null,
+    inspectorFolds: readInspectorFolds(),
+    isInspectorSectionOpen(id, section) {
+        return isInspectorSectionOpen(this.inspectorFolds, id, section);
+    },
+    toggleInspectorSection(id, section) {
+        this.inspectorFolds = toggleInspectorSection(this.inspectorFolds, id, section);
+        writeInspectorFolds(this.inspectorFolds);
+    },
+    inspectorSections(addon) {
+        return [
+            ...(this.addonHasChart(addon.kind) ? ['chart'] : []),
+            ...(this.addonHasManagement(addon.kind) ? ['management'] : []),
+            'options',
+            ...(this.addonHasBehavior(addon.kind) ? ['behavior'] : []),
+            'appearance',
+        ];
+    },
+    setAllInspectorSections(addon, open) {
+        this.inspectorFolds = setInspectorSectionsOpen(
+            this.inspectorFolds, addon.id, this.inspectorSections(addon), open);
+        writeInspectorFolds(this.inspectorFolds);
+    },
     presetInput: '',
     draggedAddonId: null,
     addonPointer: null,
@@ -148,6 +171,8 @@ Alpine.data('settingsApp', () => ({
         settingsTicker = createSettingsTicker(settingsWindow, () => this.updateSettingsTime());
         this.systemLocale = await invoke('get_system_locale').catch(() => navigator.language || 'en');
         this.settings = await invoke('get_settings');
+        this.inspectorFolds = retainInspectorFolds(this.inspectorFolds, this.settings.addons || []);
+        writeInspectorFolds(this.inspectorFolds);
         this.syncLanguage();
         this.saveController = createSettingsPersistence({
             write: (settings) => invoke('update_settings', { settings }),
@@ -208,6 +233,8 @@ Alpine.data('settingsApp', () => ({
             onSettingsChanged: (settings) => {
                 if (!this.saveController.hasPending()) {
                     this.settings = settings;
+                    this.inspectorFolds = retainInspectorFolds(this.inspectorFolds, settings.addons || []);
+                    writeInspectorFolds(this.inspectorFolds);
                     this.syncLanguage();
                     this.saveController.setCommitted(settings);
                 }

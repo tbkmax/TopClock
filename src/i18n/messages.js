@@ -235,6 +235,8 @@ export const messages = {
     'addons.desktopLayout': ['DESKTOP LAYOUT', '桌面布局', '桌面版面', 'デスクトップの配置'],
     'addons.add': ['ADD ADD-ONS', '添加附加功能', '新增附加功能', 'アドオンを追加'],
     'addons.yours': ['YOUR ADD-ONS', '你的附加功能', '你的附加功能', '追加済みアドオン'],
+    'addons.expandAllSections': ['Expand all sections for {name}', '展开{name}的所有分区', '展開{name}的所有區塊', '{name}のすべてのセクションを開く'],
+    'addons.foldAllSections': ['Fold all sections for {name}', '折叠{name}的所有分区', '收合{name}的所有區塊', '{name}のすべてのセクションを折りたたむ'],
     'addons.empty': ['Add a date, region clock, timer, or progress bar to get started.', '添加日期、地区时钟、计时器或进度条以开始。', '新增日期、地區時鐘、計時器或進度條以開始。', '日付、地域時計、タイマー、進捗バーを追加してください。'],
     'addons.addButton': ['Add', '添加', '新增', '追加'],
     'addons.added': ['Added', '已添加', '已新增', '追加済み'],
