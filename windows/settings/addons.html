@@ -23,13 +23,13 @@
                                         </section>
                                     </template>
                                     <section class="addon-inspector-block addon-inspector-options" :class="{ 'counter-controls-card': addon.kind === 'counter', 'is-collapsed': !isInspectorSectionOpen(addon.id, 'options') }" :aria-labelledby="`addon-settings-${addon.id}`">
-                                        <h2 :id="`addon-settings-${addon.id}`"><button type="button" class="addon-inspector-toggle" :aria-expanded="isInspectorSectionOpen(addon.id, 'options')" :aria-controls="`addon-settings-body-${addon.id}`" @click="toggleInspectorSection(addon.id, 'options')"><span x-text="t(addon.kind === 'counter' ? 'addons.counterControls' : 'app.settings')"></span><span class="addon-inspector-chevron" aria-hidden="true">⌄</span></button></h2>
+                                        <h2 :id="`addon-settings-${addon.id}`"><button type="button" class="addon-inspector-toggle" :aria-expanded="isInspectorSectionOpen(addon.id, 'options')" :aria-controls="`addon-settings-body-${addon.id}`" @click="toggleInspectorSection(addon.id, 'options')"><span x-text="t(addonInspectorTitleKey(addon.kind))"></span><span class="addon-inspector-chevron" aria-hidden="true">⌄</span></button></h2>
                                         <div class="addon-inspector-reveal" :id="`addon-settings-body-${addon.id}`" :aria-hidden="!isInspectorSectionOpen(addon.id, 'options')" :inert="!isInspectorSectionOpen(addon.id, 'options')"><div class="addon-inspector-reveal-inner">
                                         <div class="addon-inspector-specific"><!-- addon-view:settings-types --></div>
-                                        <div class="addon-instance-actions" :class="{ 'counter-action-row': addon.kind === 'counter' }" x-show="addonActions(addon).length || addonHasDetails(addon.kind)" x-cloak>
-                                            <template x-if="addonActions(addon).length"><span class="addon-timer-actions"><template x-for="action in addonActions(addon)" :key="action.id"><button type="button" class="action-button" :class="{ 'primary-action': action.primary }" :disabled="!action.enabled" @click="runAddonAction(addon, action)" x-text="t(action.labelKey)"></button></template></span></template>
-                                            <span class="addon-utility-actions" x-show="addonHasDetails(addon.kind) || addon.kind === 'counter'">
-                                                <button type="button" class="action-button" x-show="addonHasDetails(addon.kind)" @click="openAddonDetails(addon.kind)" x-text="t('addons.details')"></button>
+                                        <div class="addon-instance-actions" :class="{ 'counter-action-row': addon.kind === 'counter' }" x-show="(addon.kind !== 'timer' && addonActions(addon).length) || addonHasDetails(addon)" x-cloak>
+                                            <template x-if="addon.kind !== 'timer' && addonActions(addon).length"><span class="addon-timer-actions"><template x-for="action in addonActions(addon)" :key="action.id"><button type="button" class="action-button" :class="{ 'primary-action': action.primary }" :disabled="!action.enabled" @click="runAddonAction(addon, action)" x-text="t(action.labelKey)"></button></template></span></template>
+                                            <span class="addon-utility-actions" x-show="addonHasDetails(addon) || addon.kind === 'counter'">
+                                                <button type="button" class="action-button" x-show="addonHasDetails(addon)" @click="openAddonDetails(addon)" x-text="t('addons.details')"></button>
                                                 <template x-if="addon.kind === 'counter'"><button type="button" class="action-button counter-reset-action" :disabled="!addon.enabled" @click="requestCounterReset()" x-text="t('addons.reset')"></button></template>
                                             </span>
                                         </div>
@@ -89,10 +89,11 @@
                     </div>
                     <template x-if="pendingTimerChange">
                         <div class="addon-modal-backdrop" role="presentation" @keydown.escape.window="cancelTimerChange()">
-                            <div class="addon-modal" role="dialog" aria-modal="true" aria-labelledby="timer-reset-title" x-init="$nextTick(() => $refs.timerResetCancel.focus())">
+                            <div class="addon-modal timer-reset-modal" role="dialog" aria-modal="true" aria-labelledby="timer-reset-title" aria-describedby="timer-reset-description" x-init="$nextTick(() => $refs.timerResetCancel.focus())">
+                                <div class="timer-reset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 1 1.5 5M4 5v6h6"/></svg></div>
                                 <h2 id="timer-reset-title" x-text="t('addons.timerModeResetTitle')"></h2>
-                                <p x-text="t('addons.timerModeResetWarning')"></p>
-                                <label><input type="checkbox" x-model="suppressResetPrompt"><span x-text="t('addons.dontShowAgain')"></span></label>
+                                <p id="timer-reset-description" x-text="t('addons.timerModeResetWarning')"></p>
+                                <div class="timer-modal-switch-row"><span id="timer-reset-suppress-label" x-text="t('addons.dontShowAgain')"></span><button type="button" class="switch" role="switch" :aria-checked="suppressResetPrompt" aria-labelledby="timer-reset-suppress-label" :class="{ on: suppressResetPrompt }" @click="suppressResetPrompt = !suppressResetPrompt"><span></span></button></div>
                                 <div class="addon-modal-actions"><button type="button" class="action-button" x-ref="timerResetCancel" @click="cancelTimerChange()" x-text="t('addons.cancel')"></button><button type="button" class="action-button primary-action" @click="confirmTimerChange()" x-text="t('addons.resetAndChange')"></button></div>
                             </div>
                         </div>
@@ -108,7 +109,7 @@
                     </template>
                     <template x-if="activeAddonDetailsKind">
                         <div class="addon-modal-backdrop" role="presentation" @keydown.escape.window="closeAddonDetails()">
-                            <div class="addon-modal" x-ref="addonDetails" role="dialog" aria-modal="true" aria-labelledby="addon-details-title">
+                            <div class="addon-modal" :class="{ 'timer-details-modal': activeAddonDetailsKind === 'timer' }" x-ref="addonDetails" role="dialog" aria-modal="true" aria-labelledby="addon-details-title">
                                 <!-- addon-view:details-types -->
                                 <div class="addon-modal-actions"><button type="button" class="action-button primary-action" @click="closeAddonDetails()" x-text="t('addons.hideSettings')"></button></div>
                             </div>

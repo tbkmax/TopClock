@@ -79,7 +79,9 @@ fn update_timer_menu_change(
             config.settings.timer_preset_warning_dismissed
         }
     };
-    if (config.timer_session.running || config.timer_session.elapsed(now_ms) > 0)
+    if (config.timer_session.running
+        || config.timer_session.has_started
+        || config.timer_session.elapsed(now_ms) > 0)
         && !confirmed_reset
         && !warning_dismissed
     {
@@ -97,6 +99,7 @@ fn update_timer_menu_change(
             let seconds = u64::from(minutes) * 60;
             config.settings.addons[index].options["duration_seconds"] = serde_json::json!(seconds);
             config.timer_session.toggle(now_ms, "countdown", seconds);
+            config.timer_session.has_started = true;
             if dont_show_again && confirmed_reset {
                 config.settings.timer_preset_warning_dismissed = true;
             }
@@ -284,6 +287,22 @@ fn update_progress_preset(
 mod tests {
     use super::*;
     use crate::addons::legacy_timer;
+
+    #[test]
+    fn paused_zero_elapsed_timer_still_needs_mode_reset_confirmation() {
+        let mut config = PersistedConfig::default();
+        config.settings.addons.push(legacy_timer());
+        config.timer_session.has_started = true;
+        assert!(update_timer_menu_change(
+            &mut config,
+            TimerMenuChange::Mode("stopwatch"),
+            false,
+            false,
+            1_000
+        )
+        .is_err());
+        assert_eq!(config.settings.addons[0].options["mode"], "countdown");
+    }
 
     #[test]
     fn timer_menu_changes_confirm_and_keep_progress_independent() {

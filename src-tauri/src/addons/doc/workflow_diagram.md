@@ -1,5 +1,7 @@
 # Native add-on workflows
 
+Timer Start records `has_started` in the saved session. Pause retains it even when elapsed time rounds to zero, so Settings keeps the live face and locks the duration wheels. Reset clears it and returns to the editable setup state. The existing mode and preset transactions require reset confirmation for a started session unless their warning preference was dismissed; a confirmed mode change clears the session.
+
 After the saved idle minutes without input (60 by default), Counter asks if the user is present. Timely input during the saved grace minutes (five by default) keeps the session running by default; the alternate return choice stops at the last input. Both paths publish a durable result, show the return animation briefly, then dismiss the prompt. Prompt expiry stops at that cutoff without a return animation. A grace edit changes the deadline of an open question on the next observation. Sleep, lock, screen saver, and display off close at the transition. A stale event cannot stop a newer run.
 
 `get_counter_chart` reads the currently selected profile under the existing database lock. It selects runs whose end is at or after `from_utc_ms`, includes an open run, and reconstructs the balance at the beginning of that returned sequence from the durable balance and completed signed durations. The frontend supplies the live endpoint from its current Counter session. Count, Stop, Reset, and selection retain their existing transactions and events; the chart query performs no write or migration.
@@ -46,7 +48,7 @@ Removing Counter through Settings changes only the add-on list. Its database sta
 The Counter inspector saves `options.format` through the ordinary settings update route. [counter.rs](../counter.rs) accepts `hms`, `dhm`, or older empty instance options; an invalid value rejects the save. The Counter Details slider saves the app-wide `counter_halo_intensity_percent` through that route. [configuration validation](../../config/validation.rs) checks 0–100, while [config model](../../config/model.rs) defaults a missing field to 50. Neither preference changes CounterSession or the action event above.
 
 
-For a Timer mode or preset choice, [actions.rs](../actions.rs) rechecks the enabled Timer and session under the config lock, then requires confirmation if a running or elapsed session would be discarded unless that choice's warning was dismissed. A mode choice writes the new mode and an idle session; a preset choice writes its duration and a running session. If saving fails, prior settings and Timer session are restored with no event. Success emits both settings and Timer session events. Progress continues using its per-ID transaction and session map.
+For a Timer mode or preset choice, [actions.rs](../actions.rs) rechecks the enabled Timer and session under the config lock, then requires confirmation if a started, running, or elapsed session would be discarded unless that choice's warning was dismissed. A mode choice writes the new mode and an idle session; a preset choice writes its duration and a running session. If saving fails, prior settings and Timer session are restored with no event. Success emits both settings and Timer session events. Progress continues using its per-ID transaction and session map.
 
 ## Pair validation
 

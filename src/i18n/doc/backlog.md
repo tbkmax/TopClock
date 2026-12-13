@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+Live-check Timer wheel labels and click-to-type hints, icon hover titles, accessible action names, mode reset copy, both Details warning switches, and the Controls heading in all four languages at the minimum Settings width.
+
 Live-check the Add-ons inspector's icon-only Expand all and Fold all buttons in all four languages. Confirm each hover title and screen-reader name identifies the selected add-on, including a long translated or custom name; the frontend translation test checks key coverage but not WebView announcement or clipping.
 
 The [frontend backlog](../../doc/backlog.md) tracks checking AFK text after a language change. Check both return-choice prompts, the grace label at one and sixty minutes, the Reset to defaults button, and both detected-return results in each language. Confirm the compact Settings card has no clipped labels.

@@ -1,5 +1,7 @@
 # Frontend localization architecture
 
+[messages.js](../messages.js) supplies four-language Timer Controls heading, hour/second labels, duration group name, click-to-type hint, and accessible increase/decrease names for the icon and wheel UI. The Timer view reuses existing translated mode and Start/Pause/Reset names. The mode reset title, body, and warning preference now describe mode switching alone because duration editing is locked after Start until Reset. The old pause-to-edit hint was removed. Numeric duration and saved mode codes remain language-independent.
+
 [messages.js](../messages.js) supplies four-language accessible names and hover titles for the Add-ons inspector's icon-only Expand all and Fold all controls. Each name includes the selected add-on's localized name; only the visual fold state is stored, never translated text. The [Settings architecture](../../settings/doc/architecture.md) owns the controls and persistence.
 
 The Counter Away detection card's Reset to defaults button has a four-language label in [messages.js](../messages.js).

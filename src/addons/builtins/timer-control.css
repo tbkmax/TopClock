@@ -1,0 +1,59 @@
+.timer-control { width:min(340px,100%); margin:0 auto; touch-action:pan-y; }
+.timer-mode-tabs { display:flex; width:fit-content; gap:6px; margin:0 auto 26px; padding:5px; border:1px solid #353535; border-radius:999px; background:#202020; }
+.timer-mode-tab { display:grid; place-items:center; width:62px; height:42px; padding:0; border:0; border-radius:999px; background:transparent; color:#999; cursor:pointer; transition:background .18s,color .18s,transform .18s; }
+.timer-mode-tab svg { width:23px; height:23px; }
+.timer-mode-tab:hover { color:#fff; }
+.timer-mode-tab.is-active { background:#43462a; color:#faff69; box-shadow:inset 0 0 0 1px #6f7543; }
+.timer-mode-tab:focus-visible,.timer-wheel-neighbor:focus-visible,.timer-wheel-value:focus-visible,.timer-round-action:focus-visible { outline:2px solid #faff69; outline-offset:3px; }
+.timer-mode-panel.is-countdown { animation:timer-panel-from-left .2s ease-out; }
+.timer-mode-panel.is-stopwatch { animation:timer-panel-from-right .2s ease-out; }
+.timer-wheel-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 auto 22px; padding:8px 11px 10px; border:1px solid #333; border-radius:16px; background:linear-gradient(180deg,#202020,#191919 50%,#202020); }
+.timer-wheel-column { display:flex; flex-direction:column; align-items:center; min-width:0; touch-action:none; user-select:none; }
+.timer-wheel-neighbor { width:100%; height:36px; padding:0; border:0; background:transparent; color:#747474; font-variant-numeric:tabular-nums; font-size:22px; cursor:pointer; }
+.timer-wheel-neighbor:hover { color:#d3d3d3; }
+.timer-wheel-value,.timer-wheel-input { box-sizing:border-box; width:100%; height:54px; border:0; border-top:1px solid #555; border-bottom:1px solid #555; background:transparent; color:#fff; font-variant-numeric:tabular-nums; font-size:34px; font-weight:600; line-height:1; text-align:center; }
+.timer-wheel-value { display:grid; place-items:center; cursor:text; }
+.timer-wheel-input { padding:0 3px; border-radius:0; background:#313520; outline:0; }
+.timer-wheel-input:focus-visible { border-top-color:#faff69; border-bottom-color:#faff69; outline:2px solid #faff69; outline-offset:-2px; }
+.timer-wheel-label { margin-top:7px; color:#aaa; font-size:11px; line-height:1.3; }
+.timer-live-face { position:relative; display:grid; place-items:center; width:min(230px,100%); aspect-ratio:1; margin:0 auto; border-radius:50%; }
+.timer-live-ring { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+.timer-live-ring circle { fill:none; stroke-width:9; }
+.timer-ring-track { stroke:#414141; }
+.timer-ring-progress { stroke:#faff69; stroke-dasharray:628.319; transition:stroke-dashoffset 220ms linear; }
+.timer-live-face-inner { position:relative; display:grid; place-items:center; width:calc(100% - 24px); aspect-ratio:1; border-radius:50%; background:#161616; }
+.timer-live-face-inner span { color:#fff; font-variant-numeric:tabular-nums; font-size:42px; font-weight:300; letter-spacing:-1.5px; white-space:nowrap; }
+.timer-live-face.is-stopwatch .timer-ring-progress { display:none; }
+.timer-live-face.is-finished .timer-ring-progress { stroke:#e6ad50; }
+.timer-control-actions { display:flex; align-items:center; justify-content:space-between; width:min(230px,100%); margin:26px auto 0; }
+.timer-round-action { display:grid; place-items:center; width:62px; height:62px; padding:0; border:2px solid transparent; border-radius:50%; cursor:pointer; transition:filter .15s,transform .15s; }
+.timer-round-action:hover:not(:disabled) { filter:brightness(1.2); transform:scale(1.04); }
+.timer-round-action:disabled { opacity:.4; cursor:not-allowed; }
+.timer-round-action svg { width:25px; height:25px; }
+.timer-secondary-action { border-color:#4b4b4b; background:#303030; color:#e6e6e6; }
+.timer-primary-action { border-color:#687333; background:#37401e; color:#dfff68; }
+.addon-modal.timer-reset-modal { width:min(400px,calc(100% - 32px)); padding:28px; border-color:#52563a; background:#1b1d18; }
+.timer-reset-icon { display:grid; place-items:center; width:48px; height:48px; margin-bottom:18px; border:1px solid #626b3e; border-radius:14px; background:#303720; color:#e7f56c; }
+.timer-reset-icon svg { width:25px; height:25px; }
+.timer-reset-modal h2 { margin:0; color:#fff; font-size:20px; }
+.timer-reset-modal p { margin:10px 0 22px; color:#c0c0b7; font-size:13px; line-height:1.55; }
+.timer-modal-switch-row,.timer-detail-switch-row { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:58px; color:#e2e2e2; font-size:13px; line-height:1.45; }
+.timer-modal-switch-row { padding:13px 0; border-top:1px solid #3d4032; border-bottom:1px solid #3d4032; }
+.timer-modal-switch-row > span,.timer-detail-switch-row > span { min-width:0; }
+.timer-reset-modal .addon-modal-actions { margin-top:24px; }
+.addon-modal.timer-details-modal { width:min(440px,calc(100% - 32px)); padding:28px; }
+.timer-details-content h2 { margin:0; color:#fff; font-size:20px; }
+.timer-details-content > p { margin:8px 0 22px; color:#aaa; font-size:13px; }
+.timer-details-content .progress-preset-list { gap:8px; min-height:42px; }
+.timer-details-content .progress-preset-chip { padding:6px 8px 6px 11px; border-radius:8px; background:#252525; font-size:12px; }
+.timer-details-content .progress-preset-chip button { min-width:22px; min-height:22px; }
+.timer-details-content .progress-preset-form { align-items:end; gap:10px; margin-top:19px; }
+.timer-details-content .progress-preset-form label { gap:8px; color:#ddd; font-size:12px; }
+.timer-details-content .progress-preset-form .addon-number { min-height:40px; font-size:14px; }
+.timer-details-content .progress-preset-form .action-button { min-height:40px; }
+.timer-detail-preferences { margin-top:26px; border-top:1px solid #363636; }
+.timer-detail-switch-row { padding:12px 0; }
+.timer-detail-switch-row + .timer-detail-switch-row { border-top:1px solid #363636; }
+@keyframes timer-panel-from-left { from { opacity:.5; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+@keyframes timer-panel-from-right { from { opacity:.5; transform:translateX(12px); } to { opacity:1; transform:translateX(0); } }
+@media (prefers-reduced-motion:reduce) { .timer-mode-panel { animation:none; } .timer-mode-tab,.timer-round-action,.timer-ring-progress { transition:none; } }

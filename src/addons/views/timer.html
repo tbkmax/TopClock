@@ -1,18 +1,39 @@
-<div class="addon-instance-controls" x-show="addon.kind === 'timer'">
-    <label><span x-text="t('addons.timerMode')"></span>
-        <select class="select-control" :value="addon.options.mode"
-            @change="timerChange('mode', $event.target.value); $event.target.value = addon.options.mode"
-            :aria-label="t('addons.timerMode')">
-            <option value="countdown" x-text="t('addons.countdown')"></option>
-            <option value="stopwatch" x-text="t('addons.stopwatch')"></option>
-        </select>
-    </label>
-    <label x-show="addon.options.mode === 'countdown'">
-        <span x-text="t('addons.minutes')"></span>
-        <input class="addon-number" type="number" min="1" max="5999"
-            :value="Math.round(addon.options.duration_seconds / 60)"
-            @change="timerChange('duration_seconds', Math.max(60, Math.min(359940, Math.round(Number($event.target.value) || 1) * 60))); $event.target.value = Math.round(addon.options.duration_seconds / 60)"
-            :disabled="addon.enabled && timerSession?.running" :aria-label="t('addons.countdownMinutes')">
-    </label>
-    <small x-show="addon.enabled && timerSession?.running && addon.options.mode === 'countdown'" x-text="t('addons.pauseBeforeDurationChange')"></small>
+<div class="timer-control" x-show="addon.kind === 'timer'" x-effect="timerSyncNumberEdit(addon)" @pointerdown="timerModeStart($event)" @pointerup="timerModeEnd($event, addon)" @pointercancel="timerModeGesture = null">
+    <div class="timer-mode-tabs" role="group" :aria-label="t('addons.timerMode')">
+        <button type="button" class="timer-mode-tab" :aria-pressed="addon.options.mode === 'countdown'" :class="{ 'is-active': addon.options.mode === 'countdown' }" :aria-label="t('addons.countdown')" :title="t('addons.countdown')" @click="timerChange('mode', 'countdown')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8M12 5v2M18.5 7.5l1.5-1.5M12 9a7 7 0 1 0 7 7 7 0 0 0-7-7ZM12 12v4l2 1"/></svg>
+        </button>
+        <button type="button" class="timer-mode-tab" :aria-pressed="addon.options.mode === 'stopwatch'" :class="{ 'is-active': addon.options.mode === 'stopwatch' }" :aria-label="t('addons.stopwatch')" :title="t('addons.stopwatch')" @click="timerChange('mode', 'stopwatch')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M12 5v3M19 7l2-2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 10v4l3 2"/></svg>
+        </button>
+    </div>
+    <div class="timer-mode-panel" :class="addon.options.mode === 'countdown' ? 'is-countdown' : 'is-stopwatch'">
+        <div class="timer-wheel-group" x-show="addon.options.mode === 'countdown' && timerCanEditDuration()" role="group" :aria-label="t('addons.timerDuration')">
+            <template x-for="unit in timerWheelUnits" :key="unit.id">
+                <div class="timer-wheel-column" role="group" :aria-label="t(unit.labelKey)" @wheel.prevent="timerWheelScroll($event, addon, unit)" @pointerdown.stop="timerWheelStart($event, unit)" @pointerup.stop="timerWheelEnd($event, addon)" @pointercancel.stop="timerWheelGesture = null">
+                    <button type="button" class="timer-wheel-neighbor" :aria-label="t('addons.timerWheelPrevious', { unit: t(unit.labelKey) })" @click="timerWheelStep(addon, unit, -1)" x-text="String(timerWheelNeighbor(addon.options.duration_seconds, unit, -1)).padStart(2, '0')"></button>
+                    <div class="timer-wheel-value" x-show="timerNumberEditUnit !== unit.id" tabindex="0" role="spinbutton" :aria-label="t(unit.labelKey)" :title="t('addons.timerTypeValue', { unit: t(unit.labelKey) })" :aria-valuemin="0" :aria-valuemax="unit.max" :aria-valuenow="timerWheelValue(addon.options.duration_seconds, unit)" @keydown.arrow-up.prevent="timerWheelStep(addon, unit, 1)" @keydown.arrow-down.prevent="timerWheelStep(addon, unit, -1)" @keydown.enter.prevent="timerBeginNumberEdit(addon, unit, $event.currentTarget)" @keydown.space.prevent="timerBeginNumberEdit(addon, unit, $event.currentTarget)" x-text="String(timerWheelValue(addon.options.duration_seconds, unit)).padStart(2, '0')"></div>
+                    <input class="timer-wheel-input" x-show="timerNumberEditUnit === unit.id" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" x-model="timerNumberEditValue" :aria-label="t(unit.labelKey)" @keydown.enter.prevent.stop="timerCommitNumberEdit(addon, unit, $event.currentTarget, true)" @keydown.escape.prevent.stop="timerCancelNumberEdit($event.currentTarget)" @blur="timerCommitNumberEdit(addon, unit, $event.currentTarget)">
+                    <button type="button" class="timer-wheel-neighbor" :aria-label="t('addons.timerWheelNext', { unit: t(unit.labelKey) })" @click="timerWheelStep(addon, unit, 1)" x-text="String(timerWheelNeighbor(addon.options.duration_seconds, unit, 1)).padStart(2, '0')"></button>
+                    <span class="timer-wheel-label" x-text="t(unit.labelKey)"></span>
+                </div>
+            </template>
+        </div>
+        <div class="timer-live-face" x-show="addon.options.mode === 'stopwatch' || !timerCanEditDuration()" :class="{ 'is-stopwatch': addon.options.mode === 'stopwatch', 'is-finished': timerSession?.finished }" role="timer" :aria-label="`${t(addon.options.mode === 'countdown' ? 'addons.countdown' : 'addons.stopwatch')}: ${timerControlText(addon)}`">
+            <svg class="timer-live-ring" viewBox="0 0 230 230" aria-hidden="true">
+                <circle class="timer-ring-track" cx="115" cy="115" r="100"></circle>
+                <circle class="timer-ring-progress" cx="115" cy="115" r="100" :style="`stroke-dashoffset: ${timerControlRingOffset(addon)}`"></circle>
+            </svg>
+            <div class="timer-live-face-inner"><span x-text="timerControlText(addon)"></span></div>
+        </div>
+        <div class="timer-control-actions">
+            <button type="button" class="timer-round-action timer-secondary-action" :disabled="!addon.enabled" :aria-label="t('addons.reset')" :title="t('addons.reset')" @click="runAddonAction(addon, { id: 'reset' })">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.5 5M4 5v6h6"/></svg>
+            </button>
+            <button type="button" class="timer-round-action timer-primary-action" :disabled="!addon.enabled" :aria-label="t(timerSession?.running ? 'addons.pause' : 'addons.start')" :title="t(timerSession?.running ? 'addons.pause' : 'addons.start')" @click="runAddonAction(addon, { id: 'toggle' })">
+                <svg x-show="!timerSession?.running" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+                <svg x-show="timerSession?.running" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+            </button>
+        </div>
+    </div>
 </div>

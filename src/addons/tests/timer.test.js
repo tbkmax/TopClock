@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAddon } from '../model.js';
 import { createAddonController } from '../controller.js';
-import { timerText } from '../builtins/timer.js';
+import { timerAddon, timerDurationEditable, timerText } from '../builtins/timer.js';
+import { TIMER_WHEEL_UNITS, setTimerDurationPart, stepTimerDuration, timerWheelNeighbor, timerWheelValue } from '../builtins/timer-wheel.js';
 
 test('Timer menu separates mode and own presets with reset confirmation', async () => {
     const timer = createAddon('timer');
@@ -36,5 +37,57 @@ test('Timer menu separates mode and own presets with reset confirmation', async 
 
 test('Timer display formats a saved countdown session', () => {
     const timer = { options: { mode: 'countdown', duration_seconds: 300 } };
-    assert.equal(timerText(timer, { running: false, elapsed_ms: 1000 }, new Date('2026-10-29T13:04:05.000Z').getTime()), '04:59');
+    assert.equal(timerText(timer, { running: false, elapsed_ms: 1000 }, new Date('2026-10-29T13:04:05.000Z').getTime()), '4:59');
+    timer.options.duration_seconds = 60;
+    assert.equal(timerText(timer, null, 0), '1:00');
+    timer.options.duration_seconds = 30;
+    assert.equal(timerText(timer, null, 0), '0:30');
+});
+
+test('Typing a wheel value updates one duration part within bounds', () => {
+    const [hours, minutes, seconds] = TIMER_WHEEL_UNITS;
+    assert.equal(setTimerDurationPart(300, hours, '87'), 313500);
+    assert.equal(setTimerDurationPart(300, minutes, '45'), 2700);
+    assert.equal(setTimerDurationPart(300, seconds, '07'), 307);
+    assert.equal(setTimerDurationPart(300, minutes, '60'), 300);
+    assert.equal(setTimerDurationPart(300, hours, '100'), 300);
+    assert.equal(setTimerDurationPart(1, seconds, '0'), 1);
+    assert.equal(setTimerDurationPart(3600, minutes, '0'), 3600);
+});
+
+test('Timer wheels edit hours, minutes, and seconds within the native duration range', () => {
+    const [hours, minutes, seconds] = TIMER_WHEEL_UNITS;
+    assert.deepEqual(TIMER_WHEEL_UNITS.map((unit) => timerWheelValue(3661, unit)), [1, 1, 1]);
+    assert.equal(stepTimerDuration(3600, minutes, -1), 7140);
+    assert.equal(timerWheelNeighbor(59, seconds, 1), 0);
+    assert.equal(stepTimerDuration(59, seconds, 1), 59);
+    assert.equal(stepTimerDuration(1, seconds, -1), 1);
+    assert.equal(stepTimerDuration(359999, hours, 1), 3599);
+});
+
+test('Countdown duration remains locked after Pause until Reset', () => {
+    assert.equal(timerDurationEditable(null), true);
+    assert.equal(timerDurationEditable({ running: true, elapsed_ms: 0, has_started: true }), false);
+    assert.equal(timerDurationEditable({ running: false, elapsed_ms: 0, has_started: true }), false);
+    assert.equal(timerDurationEditable({ running: false, elapsed_ms: 1000 }), false);
+    assert.equal(timerDurationEditable({ running: false, elapsed_ms: 0, finished: true }), false);
+    assert.equal(timerDurationEditable({ running: false, elapsed_ms: 0, has_started: false }), true);
+    assert.equal(timerAddon.detailsVisible({ options: { mode: 'countdown' } }), true);
+    assert.equal(timerAddon.detailsVisible({ options: { mode: 'stopwatch' } }), false);
+});
+
+test('A paused zero-elapsed Timer still asks before menu reset', () => {
+    const timer = createAddon('timer');
+    const sections = timerAddon.menu.sections(timer, {
+        settings: {
+            addons: [timer],
+            timer_countdown_presets: [5],
+            timer_reset_warning_dismissed: false,
+            timer_preset_warning_dismissed: false,
+        },
+        state: { timerSession: { running: false, elapsed_ms: 0, has_started: true } },
+        nowMs: 1000,
+    });
+    assert.equal(sections[0].choices[1].confirm.required, true);
+    assert.equal(sections[1].choices[0].confirm.required, true);
 });

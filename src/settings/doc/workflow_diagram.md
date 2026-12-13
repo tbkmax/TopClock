@@ -1,5 +1,7 @@
 # Settings workflows
 
+Timer Controls uses the existing selected add-on, host snapshot, save queue, and mode reset confirmation. The generic inspector asks the definition for its heading and Details visibility; Timer's fragment sends icon actions through `runAddonAction`. Before Start and after Reset, clicking a wheel center opens a transient text draft; Enter or blur commits a valid value through `timerChange`, and Escape discards it. During a run, Pause, and completion, the live face replaces the wheel. The visible-window ticker updates its SVG progress ring, while hidden Settings does not run a separate Timer interval. The reset dialog's “Don't show again” switch and both Details warning switches save through the existing preferences.
+
 ## Add-on inspector folding
 
 ```mermaid

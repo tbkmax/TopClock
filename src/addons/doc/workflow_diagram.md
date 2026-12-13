@@ -1,5 +1,7 @@
 # Frontend add-on host workflows
 
+Timer's Controls fragment sends its icon Start/Pause and Reset actions through the existing `settings-button` host role. The inspector title and countdown-only Details visibility come from the definition; other add-ons still use the shared action row. Wheel and typed duration edits use the existing Settings save queue only before Start or after Reset. The same Timer formatter supplies the Settings face and the desktop add-on without a leading zero in the first displayed field. Mode changes use the existing native menu-choice transaction and reset confirmation. The menu and Mouse palette contributions do not change.
+
 The [Todo UI workflow](../todo-ui/doc/workflow_diagram.md) covers the panel and editor WebViews. They continue to consume this folder's event-backed store and native commands; the page files have only moved into their own folder.
 
 Vite first inserts the [Settings Add-ons panel](../../../windows/settings/addons.html) into the Settings entry, then the existing add-on transform replaces its registered view slots. The resulting static markup enters the same Alpine Settings scope.

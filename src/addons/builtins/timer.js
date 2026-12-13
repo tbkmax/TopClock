@@ -1,8 +1,13 @@
 import { addPreset, removePreset, presetChoices } from './countdown-presets.js';
+import { TIMER_WHEEL_UNITS, setTimerDurationPart, timerWheelNeighbor, timerWheelValue, stepTimerDuration } from './timer-wheel.js';
 
 export function timerElapsed(session, nowMs) {
     if (!session) return 0;
     return session.elapsed_ms + (session.running ? Math.max(0, nowMs - (session.started_at_ms ?? nowMs)) : 0);
+}
+export function timerDurationEditable(session) {
+    return !session?.running && !session?.finished && !session?.has_started
+        && !(session?.elapsed_ms > 0);
 }
 export function timerText(addon, session, nowMs) {
     const elapsed = timerElapsed(session, nowMs);
@@ -14,13 +19,15 @@ export function timerText(addon, session, nowMs) {
     const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
     return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
-        : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        : `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 export const timerAddon = {
     kind: 'timer', label: 'Timer', labelKey: 'addons.timer',
     iconPath: 'M9 2h6M12 5v3M19 7l2-2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 10v4l3 2',
     description: 'Count down or use a stopwatch.', maxInstances: 1,
     viewKey: 'shared', settingsViewKey: 'timer', detailsViewKey: 'timer-details',
+    detailsVisible: (addon) => addon.options.mode === 'countdown',
+    inspectorTitleKey: 'addons.controls',
     detailsInit(settingsPage) { settingsPage.presetInput = ''; },
     createOptions: () => ({ mode: 'countdown', duration_seconds: 300 }),
     describe: (_addon, { t }) => ({ name: t('addons.timer'), subtitle: t('addons.timerSubtitle') }),
@@ -48,7 +55,7 @@ export const timerAddon = {
                 { id: 'mode', labelKey: 'addons.mode', choices: ['countdown', 'stopwatch'].map((value) => ({
                     id: `mode-${value}`, value, selected: value === mode, labelKey: `addons.${value}`,
                     confirm: {
-                        required: value !== mode && (session?.running || elapsed > 0) && !settings.timer_reset_warning_dismissed,
+                        required: value !== mode && (session?.running || session?.has_started || elapsed > 0) && !settings.timer_reset_warning_dismissed,
                         titleKey: 'addons.timerModeResetTitle', bodyKey: 'addons.timerModeResetWarning',
                         acceptKey: 'addons.resetAndChange', allowDismiss: true,
                     },
@@ -56,6 +63,7 @@ export const timerAddon = {
                 ...(mode === 'countdown' ? [{ id: 'set', labelKey: 'addons.setPreset', choices: presetChoices(
                     settings.timer_countdown_presets, session, settings.timer_preset_warning_dismissed, nowMs,
                     { titleKey: 'addons.presetResetTitle', bodyKey: 'addons.timerPresetResetWarning', acceptKey: 'addons.resetAndStart' },
+                    { countStarted: true },
                 ) }] : []),
             ];
         },
@@ -63,24 +71,117 @@ export const timerAddon = {
 };
 
 export const timerEditorMethods = {
+    timerWheelUnits: TIMER_WHEEL_UNITS,
+    timerWheelValue,
+    timerWheelNeighbor,
+    timerSyncNumberEdit(addon) {
+        if (this.timerNumberEditUnit && (addon.kind !== 'timer'
+            || addon.options.mode !== 'countdown' || !this.timerCanEditDuration())) {
+            this.timerNumberEditUnit = null;
+        }
+    },
+    timerBeginNumberEdit(addon, unit, source) {
+        if (addon.options.mode !== 'countdown' || !this.timerCanEditDuration()) return;
+        this.timerNumberEditUnit = unit.id;
+        this.timerNumberEditValue = String(timerWheelValue(addon.options.duration_seconds, unit));
+        const column = source.closest('.timer-wheel-column');
+        this.$nextTick(() => {
+            const input = column?.querySelector('.timer-wheel-input');
+            input?.focus();
+            input?.select();
+        });
+    },
+    timerCommitNumberEdit(addon, unit, source, restoreFocus = false) {
+        if (this.timerNumberEditUnit !== unit.id) return;
+        const duration = setTimerDurationPart(addon.options.duration_seconds, unit, this.timerNumberEditValue);
+        this.timerNumberEditUnit = null;
+        this.timerNumberEditValue = '';
+        if (duration !== addon.options.duration_seconds) this.timerChange('duration_seconds', duration);
+        if (restoreFocus) this.$nextTick(() => source.closest('.timer-wheel-column')?.querySelector('.timer-wheel-value')?.focus());
+    },
+    timerCancelNumberEdit(source = null) {
+        if (!this.timerNumberEditUnit) return;
+        this.timerNumberEditUnit = null;
+        this.timerNumberEditValue = '';
+        if (source) this.$nextTick(() => source.closest('.timer-wheel-column')?.querySelector('.timer-wheel-value')?.focus());
+    },
+    timerCanEditDuration() { return timerDurationEditable(this.timerSession); },
+    timerControlText(addon) { return timerText(addon, this.timerSession, this.todoNowMs); },
+    timerControlProgress(addon) {
+        if (addon.options.mode !== 'countdown') return 0;
+        const duration = addon.options.duration_seconds * 1000;
+        return Math.max(0, Math.min(100, 100 * (1 - timerElapsed(this.timerSession, this.todoNowMs) / duration)));
+    },
+    timerControlRingOffset(addon) {
+        return 628.319 * (1 - this.timerControlProgress(addon) / 100);
+    },
+    timerWheelStep(addon, unit, direction) {
+        if (addon.options.mode !== 'countdown' || this.pendingTimerChange
+            || this.timerNumberEditUnit || !this.timerCanEditDuration()) return;
+        const duration = stepTimerDuration(addon.options.duration_seconds, unit, direction);
+        if (duration !== addon.options.duration_seconds) this.timerChange('duration_seconds', duration);
+    },
+    timerWheelScroll(event, addon, unit) {
+        if (this.timerNumberEditUnit) {
+            this.timerWheelScrollState = null;
+            return;
+        }
+        const previous = this.timerWheelScrollState;
+        const delta = previous?.unit === unit.id ? previous.delta + event.deltaY : event.deltaY;
+        if (Math.abs(delta) < 40) {
+            this.timerWheelScrollState = { unit: unit.id, delta };
+            return;
+        }
+        this.timerWheelScrollState = { unit: unit.id, delta: 0 };
+        this.timerWheelStep(addon, unit, delta > 0 ? 1 : -1);
+    },
+    timerWheelStart(event, unit) {
+        if (event.button !== 0) return;
+        if (event.target.closest('button, input')) return;
+        (event.target.closest('.timer-wheel-value') || event.currentTarget).setPointerCapture(event.pointerId);
+        this.timerWheelGesture = { pointerId: event.pointerId, y: event.clientY, unit };
+    },
+    timerWheelEnd(event, addon) {
+        const gesture = this.timerWheelGesture;
+        this.timerWheelGesture = null;
+        if (!gesture || gesture.pointerId !== event.pointerId) return;
+        const delta = event.clientY - gesture.y;
+        if (Math.abs(delta) >= 18) {
+            const steps = Math.min(8, Math.max(1, Math.round(Math.abs(delta) / 42)));
+            this.timerWheelStep(addon, gesture.unit, (delta < 0 ? 1 : -1) * steps);
+        } else if (event.target.closest('.timer-wheel-value')) {
+            this.timerBeginNumberEdit(addon, gesture.unit, event.target);
+        }
+    },
+    timerModeStart(event) {
+        if (event.button !== 0) return;
+        this.timerModeGesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    },
+    timerModeEnd(event, addon) {
+        const gesture = this.timerModeGesture;
+        this.timerModeGesture = null;
+        if (!gesture || gesture.pointerId !== event.pointerId) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+        this.timerChange('mode', dx < 0 ? 'stopwatch' : 'countdown');
+    },
     timerChange(field, value) {
         const timer = this.settings.addons.find((addon) => addon.kind === 'timer');
         if (!timer || timer.options[field] === value) return;
-        if (field === 'mode' && timer.enabled) {
+        if (field === 'duration_seconds') {
+            if (this.timerCanEditDuration()) this.applyTimerChange(field, value);
+            return;
+        }
+        if (field !== 'mode') return;
+        if (timer.enabled) {
             const elapsed = timerElapsed(this.timerSession, Date.now());
-            if ((this.timerSession?.running || elapsed > 0) && !this.settings.timer_reset_warning_dismissed) {
+            if ((this.timerSession?.running || this.timerSession?.has_started || elapsed > 0) && !this.settings.timer_reset_warning_dismissed) {
                 this.pendingTimerChange = { field, value };
                 this.suppressResetPrompt = false;
                 return;
             }
             this.applyTimerMode(value, false);
-            return;
-        }
-        if (timer.enabled && this.timerSession?.running) return;
-        const elapsed = timerElapsed(this.timerSession, Date.now());
-        if (timer.enabled && elapsed > 0 && !this.settings.timer_reset_warning_dismissed) {
-            this.pendingTimerChange = { field, value };
-            this.suppressResetPrompt = false;
             return;
         }
         this.applyTimerChange(field, value);
@@ -105,25 +206,14 @@ export const timerEditorMethods = {
         const timer = this.settings.addons.find((addon) => addon.kind === 'timer');
         if (!timer) return;
         timer.options[field] = value;
-        const session = { running: false, elapsed_ms: 0, started_at_ms: null, finished: false };
+        const session = { running: false, elapsed_ms: 0, started_at_ms: null, finished: false, has_started: false };
         this.addonHost.setTimer(session);
         this.save();
     },
 
     confirmTimerChange() {
         if (!this.pendingTimerChange) return;
-        if (this.pendingTimerChange.field === 'mode') {
-            this.applyTimerMode(this.pendingTimerChange.value, true);
-            return;
-        }
-        if (this.timerSession?.running) {
-            this.error = this.t('addons.pauseBeforeChange');
-            this.pendingTimerChange = null;
-            return;
-        }
-        if (this.suppressResetPrompt) this.settings.timer_reset_warning_dismissed = true;
-        this.applyTimerChange(this.pendingTimerChange.field, this.pendingTimerChange.value);
-        this.pendingTimerChange = null;
+        this.applyTimerMode(this.pendingTimerChange.value, true);
     },
 
     cancelTimerChange() { this.pendingTimerChange = null; },

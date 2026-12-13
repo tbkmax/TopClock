@@ -1,5 +1,7 @@
 # Frontend add-on host architecture
 
+The shared Add-ons inspector reads an optional `inspectorTitleKey` from a compiled definition for its existing options card. Timer uses “Controls,” Counter keeps “Counter controls,” and other add-ons keep “Settings.” A definition can also declare `detailsVisible(addon)`; Timer uses it to show Details only in countdown mode without a timer-specific condition in the shared inspector. The fragment composer and action registry stay shared; Timer's icon controls use the same host actions and native session as the menu and desktop clock. [Built-in Timer behavior](../builtins/doc/architecture.md) owns wheel and typed duration calculations and formats `1:00` without a leading zero; [view markup](../views/doc/architecture.md) owns the Settings-only face. The desktop add-on consumes the same formatter.
+
 The Todo panel and focused editor page modules now live in [todo-ui/](../todo-ui/doc/architecture.md). The shared Todo store, definition, fragments, and native action contract remain in their existing add-on owners. This page move does not add another Todo state store or action route.
 
 The add-on view build transform still runs after the new [Settings panel assembly](../../../windows/settings/README.md), so registered view slots inside the Add-ons panel resolve in the final Settings entry. The add-on registry and runtime contract are unchanged.

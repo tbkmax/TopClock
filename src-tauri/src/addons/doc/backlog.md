@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+Live-check Timer Start/Pause/Reset and preset starts after restart with a disposable profile. Confirm a paused countdown keeps its live face and locked duration until Reset, including a very short run, and that mode reset confirmation and warning dismissal stay aligned with the menu and Settings.
+
 - [ ] **Live Counter AFK acceptance:** In a disposable profile, test default 60/5 minutes and shorter saved idle/grace values; timely return under both choices with visible feedback; input at or after expiry; a grace or return-choice edit during the question; sleep/resume, lock, screen saver, display off, manual Stop and selection races, failed database writes, and restart. Check signed balances, chart timestamps, Settings, tray, Ctrl interaction, and position restore. Priority: high because a wrong cutoff changes saved time.
 
 Live-check chart query results in a disposable profile after long histories, sleep/resume, a system-clock correction, an unclean restart, Reset, and an older v2 build round trip. The new unit test covers more than 1,000 runs and window-opening reconstruction; the existing downgrade test checks unchanged tables, but a real older executable remains a separate acceptance check.

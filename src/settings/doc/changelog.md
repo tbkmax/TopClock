@@ -1,5 +1,17 @@
 # Settings page changelog
 
+### 2026-12-12 - Enter Timer duration directly
+
+- Added a transient, focused input for each Timer wheel center value so larger durations can be entered without repeated clicks. The existing save queue persists only validated seconds.
+
+### 2026-12-12 - Refine Timer control states and dialogs
+
+- The countdown wheel and live face now alternate instead of stacking. Details is countdown-only, and the mode reset dialog uses the shared switch style for “Don't show again.” The native Timer action and Settings save routes remain in use.
+
+### 2026-12-12 - Show Timer Controls in the inspector
+
+- The Timer card now uses the definition's Controls title, live countdown face, and icon actions in its registered fragment. The shared text action row still serves other add-ons and keeps Timer Details accessible.
+
 ### 2026-12-12 - Add inspector bulk fold controls
 
 - Added icon-only Expand all and Fold all buttons at the top right of each selected add-on inspector. Both use the existing per-instance remembered state and slide animation; no native setting changes are required.

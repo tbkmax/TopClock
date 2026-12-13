@@ -31,6 +31,7 @@ import '../ui/text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
 import '../addons/builtins/counter-chart.css';
+import '../addons/builtins/timer-control.css';
 import './settings-workspace.css';
 import './settings-pages.css';
 import './settings-notifications.css';
@@ -121,6 +122,11 @@ Alpine.data('settingsApp', () => ({
     counterNameDraft: '',
     pendingCounterReset: null,
     pendingTimerChange: null,
+    timerWheelGesture: null,
+    timerWheelScrollState: null,
+    timerNumberEditUnit: null,
+    timerNumberEditValue: '',
+    timerModeGesture: null,
     suppressResetPrompt: false,
     activeAddonDetailsKind: null,
     selectedAddonId: null,
@@ -377,7 +383,11 @@ Alpine.data('settingsApp', () => ({
     editAddonOption(addon, field, value) {
         if (getAddonDefinition(addon.kind)?.editor.setOption?.(addon, field, value)) this.save();
     },
-    addonHasDetails(kind) { return Boolean(getAddonDefinition(kind)?.detailsViewKey); },
+    addonHasDetails(addon) {
+        const definition = getAddonDefinition(addon.kind);
+        return Boolean(definition?.detailsViewKey) && (definition.detailsVisible?.(addon) ?? true);
+    },
+    addonInspectorTitleKey(kind) { return getAddonDefinition(kind)?.inspectorTitleKey ?? 'app.settings'; },
     addonHasManagement(kind) { return Boolean(getAddonDefinition(kind)?.managementViewKey); },
     addonHasChart(kind) { return Boolean(getAddonDefinition(kind)?.chartViewKey); },
     addonHasBehavior(kind) { return Boolean(getAddonDefinition(kind)?.behaviorViewKey); },
@@ -385,11 +395,11 @@ Alpine.data('settingsApp', () => ({
     addonChartTitleKey(kind) { return getAddonDefinition(kind)?.chartTitleKey ?? ''; },
     addonManagementTitleKey(kind) { return getAddonDefinition(kind)?.managementTitleKey ?? ''; },
     addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
-    openAddonDetails(kind) {
-        const definition = getAddonDefinition(kind);
-        if (!definition?.detailsViewKey) return;
+    openAddonDetails(addon) {
+        const definition = getAddonDefinition(addon.kind);
+        if (!this.addonHasDetails(addon)) return;
         definition.detailsInit?.(this);
-        this.activeAddonDetailsKind = kind;
+        this.activeAddonDetailsKind = addon.kind;
         this.$nextTick(() => this.$refs.addonDetails?.querySelector('[data-detail-initial-focus]')?.focus());
     },
     closeAddonDetails() { this.activeAddonDetailsKind = null; },

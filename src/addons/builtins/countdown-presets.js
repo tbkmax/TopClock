@@ -1,11 +1,11 @@
-export function presetChoices(minutesList, session, warningDismissed, nowMs, confirm) {
+export function presetChoices(minutesList, session, warningDismissed, nowMs, confirm, { countStarted = false } = {}) {
     const elapsed = (session?.elapsed_ms || 0) + (session?.running
         ? Math.max(0, nowMs - (session.started_at_ms ?? nowMs)) : 0);
     return (minutesList || []).map((minutes) => ({
         id: `preset-${minutes}`, value: minutes,
         labelKey: 'addons.presetMinutes', labelVars: { minutes },
         confirm: {
-            required: (session?.running || elapsed > 0) && !warningDismissed,
+            required: (session?.running || elapsed > 0 || countStarted && session?.has_started) && !warningDismissed,
             ...confirm, bodyVars: { minutes }, allowDismiss: true,
         },
     }));

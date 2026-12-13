@@ -1,5 +1,17 @@
 # Frontend add-on host changelog
 
+### 2026-12-12 - Share concise Timer text
+
+- The compiled Timer formatter now shows `1:00` rather than `01:00` in Settings and on the desktop add-on. Typed wheel edits still save through the existing host and Settings path.
+
+### 2026-12-12 - Show Timer Details only for countdown
+
+- Added an optional definition hook for Details visibility, keeping Timer's mode rule out of the shared inspector markup. Timer controls still use the same native action and save boundaries.
+
+### 2026-12-12 - Name Timer Controls through the registry
+
+- Added an optional inspector title key so Timer and Counter label the shared card as controls without a kind check in the Settings template. Timer actions still dispatch through the add-on host.
+
 ### 2026-12-12 - Give Todo windows a folder
 
 - The Todo panel and editor page files now live under `todo-ui/`; their add-on data and native actions are unchanged. The new folder includes its own four documentation files. No user action is required.

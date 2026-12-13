@@ -1,5 +1,5 @@
 <template x-if="activeAddonDetailsKind === 'timer'">
-    <div class="addon-detail-content">
+    <div class="addon-detail-content timer-details-content">
         <h2 id="addon-details-title" x-text="t('addons.timerCountdownPresets')"></h2>
         <p x-text="t('addons.timerPresetsHint')"></p>
         <div class="progress-preset-list">
@@ -10,7 +10,9 @@
             <label><span x-text="t('addons.countdownMinutes')"></span><input data-detail-initial-focus class="addon-number" type="number" min="1" max="5999" step="1" x-model="presetInput"></label>
             <button type="submit" class="action-button" :disabled="settings.timer_countdown_presets.length >= 8" x-text="t('addons.addButton')"></button>
         </form>
-        <label class="progress-preset-warning"><input type="checkbox" :checked="!settings.timer_preset_warning_dismissed" @change="setTimerPresetWarning($event.target.checked)"><span x-text="t('addons.warnBeforeTimerPresetReset')"></span></label>
-        <label class="progress-preset-warning"><input type="checkbox" :checked="!settings.timer_reset_warning_dismissed" @change="setTimerModeWarning($event.target.checked)"><span x-text="t('addons.warnBeforeTimerModeReset')"></span></label>
+        <div class="timer-detail-preferences">
+            <div class="timer-detail-switch-row"><span id="timer-preset-warning-label" x-text="t('addons.warnBeforeTimerPresetReset')"></span><button type="button" class="switch" role="switch" :aria-checked="!settings.timer_preset_warning_dismissed" aria-labelledby="timer-preset-warning-label" :class="{ on: !settings.timer_preset_warning_dismissed }" @click="setTimerPresetWarning(settings.timer_preset_warning_dismissed)"><span></span></button></div>
+            <div class="timer-detail-switch-row"><span id="timer-mode-warning-label" x-text="t('addons.warnBeforeTimerModeReset')"></span><button type="button" class="switch" role="switch" :aria-checked="!settings.timer_reset_warning_dismissed" aria-labelledby="timer-mode-warning-label" :class="{ on: !settings.timer_reset_warning_dismissed }" @click="setTimerModeWarning(settings.timer_reset_warning_dismissed)"><span></span></button></div>
+        </div>
     </div>
 </template>

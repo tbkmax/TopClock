@@ -1,5 +1,17 @@
 # Built-in definitions changelog
 
+### 2026-12-12 - Accept typed Timer wheel values
+
+- Added validated direct entry for each hour, minute, and second wheel column. Timer display now omits the first field's leading zero, including on the desktop clock; saved seconds and native actions are unchanged.
+
+### 2026-12-12 - Lock Timer wheels until Reset
+
+- Kept the countdown editor hidden after Pause and completion, using the native start flag and an elapsed-session fallback for older saved state. The Settings ring now animates between ticker updates; Timer Details is available only in countdown mode.
+
+### 2026-12-12 - Add Timer wheel and live face behavior
+
+- Added hour, minute, and second wheel calculations and a Settings-only live countdown face. Kept the saved duration in seconds and reused the existing reset, mode, and action paths.
+
 ### 2026-12-12 - Register the Counter behavior card
 
 - Counter now declares the reusable Behavior card slot for its AFK preferences; its actions and instance options remain the same.

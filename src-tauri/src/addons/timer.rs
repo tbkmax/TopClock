@@ -45,11 +45,31 @@ pub(super) fn apply_action(
     duration: u64,
 ) -> Result<(), String> {
     match action {
-        "toggle" => session.toggle(now_ms, mode, duration),
+        "toggle" => {
+            session.toggle(now_ms, mode, duration);
+            session.has_started = true;
+        }
         "reset" => *session = TimerSession::default(),
         _ => return Err("Unknown timer action".into()),
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn timer_remembers_a_paused_start_until_reset() {
+        let mut session = TimerSession::default();
+        apply_action(&mut session, "toggle", 1_000, "countdown", 300).unwrap();
+        apply_action(&mut session, "toggle", 1_000, "countdown", 300).unwrap();
+        assert!(!session.running);
+        assert_eq!(session.elapsed_ms, 0);
+        assert!(session.has_started);
+        apply_action(&mut session, "reset", 1_000, "countdown", 300).unwrap();
+        assert!(!session.has_started);
+    }
 }
 
 pub(crate) fn reconcile_settings(

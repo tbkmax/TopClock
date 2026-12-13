@@ -6,8 +6,8 @@ import { counterAddon } from './builtins/counter.js';
 import { todoAddon } from './builtins/todo.js';
 
 /** @typedef {{kind:string, label:string, labelKey:string, description:string, iconPath:string, maxInstances:number,
- * viewKey:string, settingsViewKey?:string, appearanceViewKey?:string, behaviorViewKey?:string, behaviorTitleKey?:string, chartViewKey?:string, chartTitleKey?:string, managementViewKey?:string, managementTitleKey?:string,
- * detailsViewKey?:string, createOptions:function, describe:function,
+ * viewKey:string, settingsViewKey?:string, inspectorTitleKey?:string, appearanceViewKey?:string, behaviorViewKey?:string, behaviorTitleKey?:string, chartViewKey?:string, chartTitleKey?:string, managementViewKey?:string, managementTitleKey?:string,
+ * detailsViewKey?:string, detailsVisible?:function, createOptions:function, describe:function,
  * display:function, actions:function, editor:object}} AddonDefinition */
 const definitions = [dateAddon, regionClockAddon, timerAddon, progressAddon, counterAddon, todoAddon];
 const knownActions = new Set(['toggle', 'reset', 'start_positive', 'start_negative', 'stop', 'add']);
@@ -15,6 +15,8 @@ const kinds = new Set();
 for (const definition of definitions) {
     if (kinds.has(definition.kind) || !definition.viewKey
         || (definition.settingsViewKey !== undefined && (typeof definition.settingsViewKey !== 'string' || !definition.settingsViewKey))
+        || (definition.inspectorTitleKey !== undefined && (typeof definition.inspectorTitleKey !== 'string' || !definition.inspectorTitleKey))
+        || (definition.detailsVisible !== undefined && typeof definition.detailsVisible !== 'function')
         || typeof definition.iconPath !== 'string' || !definition.iconPath.trim()
         || !Number.isInteger(definition.maxInstances)
         || Boolean(definition.managementViewKey) !== Boolean(definition.managementTitleKey)

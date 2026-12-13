@@ -1,5 +1,17 @@
 # Bundled view changelog
 
+### 2026-12-12 - Type Timer wheel values
+
+- Clicking a wheel's center number now opens an inline numeric field, with Enter to save and Escape to cancel. The compact setup view and existing gesture controls remain.
+
+### 2026-12-12 - Separate countdown setup and live states
+
+- The countdown now shows either editable wheels or the smooth live ring, according to its reset state. The secondary action uses a Reset icon in both modes, Details appears only for countdown, and the warning controls in Details and the reset dialog use Settings switches.
+
+### 2026-12-12 - Replace Timer fields with Controls
+
+- Replaced the mode select and minute-only input with icon mode choices, three rolling number wheels, a Settings-only countdown face, and icon-only timer actions. Presets remain in Details; the menu and Mouse palette are unchanged.
+
 ### 2026-12-12 - Refine Away detection card
 
 - Removed the bottom divider from the last visible setting row and added an always-visible Reset to defaults button.

@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+The Timer Controls view asks Settings `t()` for its icon names, wheel units, duration group label, center-value typing hint, and mode reset dialog and switch text. Changing the Settings language updates those labels without changing the saved seconds or native Timer session.
+
 The Add-ons inspector asks `translate` for the two bulk disclosure button names with the selected add-on's localized name. A language change updates their accessible labels and hover titles without changing the per-instance fold state or native settings.
 
 The Counter Away detection card resolves its Reset to defaults label through the current Settings language. Resetting preferences stores only language-independent fields.

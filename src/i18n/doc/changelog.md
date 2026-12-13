@@ -1,5 +1,17 @@
 # Frontend localization changelog
 
+### 2026-12-12 - Explain Timer direct entry
+
+- Added a four-language hint on each wheel center value to show that clicking opens numeric entry.
+
+### 2026-12-12 - Clarify Timer reset copy
+
+- Mode reset and warning text now refers only to switching modes; duration editing requires Reset. Removed the obsolete pause-before-duration hint while retaining four-language switch labels.
+
+### 2026-12-12 - Name Timer icon and wheel controls
+
+- Added four-language Controls, duration, hour, second, and wheel increase/decrease labels. Existing Timer action and mode translations remain in use.
+
 ### 2026-12-12 - Name inspector bulk controls
 
 - Added four-language accessible names and hover titles for the icon-only Expand all and Fold all buttons, including the selected add-on name. No user action is required.

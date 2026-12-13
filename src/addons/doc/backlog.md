@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+Live-check Timer icon actions against the clock menu and Mouse palette after switching modes and reopening Settings. Confirm native session events keep the Settings countdown face and desktop digits synchronized, including unpadded `1:00` on the desktop add-on, and that Details appears only in countdown mode.
+
 The Todo page-folder move is complete. Keep the existing live Todo panel and editor acceptance items below open until checked in a running Windows build.
 
 Live-check registered add-on controls in the assembled Settings page after the window URL move. The static composition test covers slots and controls, while native WebView interaction remains to verify.

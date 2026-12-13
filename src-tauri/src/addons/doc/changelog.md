@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-12 - Remember Timer start until Reset
+
+- Timer and Timer preset starts now set the existing session start flag. A paused zero-millisecond run still requires reset confirmation before changing mode; Reset clears the flag. Saved settings and command names are unchanged.
+
 ### 2026-12-12 - Hold detected-return feedback briefly
 
 - Both timely return paths now announce a result and allow the popup transform before dismissal. A response after expiry still takes the expiry path.
