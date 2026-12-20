@@ -1,5 +1,17 @@
 # Built-in add-on definitions
 
+## Shared delete-project checkbox (2026-12-20)
+
+[todo.css](../todo.css) imports the Todo checkbox style so the Settings delete-project dialog uses the same visual control as the editor without a second copy of its CSS.
+
+## Roomier Todo Tasks layout (2026-12-20)
+
+[todo.css](../todo.css) follows the [TopClock spacing guide](../../../../doc/design/SPACING.md) for the Settings Tasks list: a 24/16/24px sequence separates project navigation, search, filters, and results. Rows use 16px vertical and 24px horizontal padding, a common name/metadata/Details keyline, and larger completion and action targets. The list remains height-limited and scrollable while each row grows for wrapped content.
+
+## Todo spacing rhythm (2026-12-20)
+
+[todo.css](../todo.css) uses the shared [Todo spacing scale](../../todo-ui/spacing.css) for panel rows, Settings task rows, controls, and dialogs. Larger gaps and insets use 8px steps; labels, icons, and within-row details use 4px steps following [Material spacing methods](https://m2.material.io/design/layout/spacing-methods.html#baseline-grid). Rows and dialogs can still grow for wrapped text and translated labels.
+
 ## Todo on-top display card (2026-12-13)
 
 [todo.js](../todo.js) gives the Todo options card its own translated “On-top display” heading. Its existing `horizon_weeks` option still limits visible panel tasks and is also read by native recurrence generation; the saved schema and panel filter are unchanged.
@@ -14,11 +26,11 @@
 
 ## Todo UI refinement (2026-12-13)
 
-[todo.css](../todo.css) styles the floating Todo title to wrap after its existing font-size calculation reaches a readable floor. Settings Todo rows place project and due metadata below the full title; the transfer dialog sits over the whole Settings page and follows the dark/yellow [design tokens](../../../../doc/DESIGN.md).
+[todo.css](../todo.css) styles the floating Todo title to wrap after its existing font-size calculation reaches a readable floor. Settings Todo rows place project and due metadata below the full title; the transfer dialog sits over the whole Settings page and follows the dark/yellow [design tokens](../../../../doc/design/DESIGN.md).
 
 [timer.js](../timer.js) provides Settings-only countdown face text and progress from the existing Timer session and Settings ticker. It formats the first visible time field without a leading zero, so a minute reads `1:00` on both the desktop add-on and Settings face. [timer-wheel.js](../timer-wheel.js) maps the saved 1–359,999-second duration into wrapping 0–99 hours and 0–59 minutes/seconds columns, rejecting zero; it also validates a typed replacement for one column. The editor collects wheel, direct-entry, and horizontal mode gestures, then uses the established `timerChange` path. The wheels appear only before Start or after Reset; an active, paused, or finished countdown shows the live face instead. [timer-control.css](../timer-control.css) uses an SVG stroke transition to smooth the 200 ms progress updates. No Timer option, native command, or menu action changes.
 
-[counter.js](../counter.js) declares the Counter Chart view without changing its saved options or actions. [counter-chart-data.js](../counter-chart-data.js) owns available ranges, calendar-aware time windows, reconstruction of signed run segments, interpolation, fixed trailing elapsed-time-weighted averages of 10, 50, and 200 continuous 24-hour days, and the restored range-adaptive Auto window. It also derives today's change from the selected balance at local midnight; percentage uses the absolute baseline and is undefined when that baseline is zero and change is nonzero. The full history feeds both the plotted average and an exact value evaluator for the cursor. [counter-chart.js](../counter-chart.js) owns the Settings-only Chart.js instance, native history read, live quote, cursor readout and vertical line, right-axis manual scaling, and cleanup; [counter-chart.css](../counter-chart.css) uses the [design palette](../../../../doc/DESIGN.md) green/red for the small daily change while the main balance stays white. The selected Off/Auto/10/50/200-day display choice uses WebView localStorage, outside `settings.json` and SQLite; the older boolean key remains synchronized for downgrade compatibility. Time range and manual axis positions stay in memory. Chart.js ships in the Settings bundle, with no runtime network request.
+[counter.js](../counter.js) declares the Counter Chart view without changing its saved options or actions. [counter-chart-data.js](../counter-chart-data.js) owns available ranges, calendar-aware time windows, reconstruction of signed run segments, interpolation, fixed trailing elapsed-time-weighted averages of 10, 50, and 200 continuous 24-hour days, and the restored range-adaptive Auto window. It also derives today's change from the selected balance at local midnight; percentage uses the absolute baseline and is undefined when that baseline is zero and change is nonzero. The full history feeds both the plotted average and an exact value evaluator for the cursor. [counter-chart.js](../counter-chart.js) owns the Settings-only Chart.js instance, native history read, live quote, cursor readout and vertical line, right-axis manual scaling, and cleanup; [counter-chart.css](../counter-chart.css) uses the [design palette](../../../../doc/design/DESIGN.md) green/red for the small daily change while the main balance stays white. The selected Off/Auto/10/50/200-day display choice uses WebView localStorage, outside `settings.json` and SQLite; the older boolean key remains synchronized for downgrade compatibility. Time range and manual axis positions stay in memory. Chart.js ships in the Settings bundle, with no runtime network request.
 
 [counter.js](../counter.js) declares an Appearance fragment for Display format and Direction glow and an optional Behavior card fragment for AFK preferences, with no Settings or Details fragment. Glow remains app-wide and defaults to 50% in older files; format remains a shared instance option for all balances. Its action descriptors are unchanged, so the Controls card and menu still offer the same actions.
 

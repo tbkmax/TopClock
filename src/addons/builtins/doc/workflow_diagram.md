@@ -1,5 +1,17 @@
 # Built-in definition workflow
 
+## Delete-project checkbox styling (2026-12-20)
+
+Shared Todo checkbox stylesheet → Settings delete-project label → existing completed-task deletion choice.
+
+## Todo Tasks spacing flow (2026-12-20)
+
+Project navigation → 24px → search → 16px → filters → 24px → scrollable task list. Each row aligns completion, task summary, actions, and a lower Details disclosure on stable columns.
+
+## Todo spacing flow (2026-12-20)
+
+Shared Todo spacing scale → floating panel rows, Settings controls and task rows, project/tag/transfer dialogs → content-driven row height and wrapping at narrow widths.
+
 ## Todo horizon flow (2026-12-13)
 
 Todo option → translated On-top display card → saved `horizon_weeks` → panel date filter and native recurrence preparation.

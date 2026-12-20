@@ -1,5 +1,17 @@
 # Settings page changelog
 
+### 2026-12-20 - Update Todo defaults and deletion choice
+
+- Made newest-created the sort fallback in All and project views, preserving explicit saved choices, and matched the delete-project checkbox to the editor.
+
+### 2026-12-20 - Separate Todo Tasks groups
+
+- Replaced the uniform Tasks gap with larger, relationship-based spacing between navigation, search, filters, results, and archive actions.
+
+### 2026-12-20 - Align Todo inspector spacing
+
+- Regularized Todo section, task row, Add control, and horizon spacing in Settings while preserving the inset focus outline.
+
 ### 2026-12-13 - Keep Todo weeks focus visible
 
 - Inset the Todo options control so its yellow focus outline is not clipped by the inspector reveal body.

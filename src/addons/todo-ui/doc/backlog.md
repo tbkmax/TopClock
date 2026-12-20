@@ -1,5 +1,11 @@
 # Todo window UI backlog
 
+- [ ] Live-check the shared checkbox's focus, checked, disabled, and reduced-motion states in editor and project-deletion views.
+
+- [ ] Confirm the shared Todo spacing values still suit the floating panel and focused editor after Tasks adopted larger section gaps.
+
+- [ ] Check the taller editor form with long dependency names and all four languages at the smallest native window size; confirm one scrollbar and reachable Save action.
+
 - [ ] In the native editor, check checkbox focus, disabled recurrence choices, long dependency text, and reduced-motion behavior.
 
 - [ ] In the native editor, check long dependency names, checkbox targeting, graph growth, and one scrollbar with many related tasks.

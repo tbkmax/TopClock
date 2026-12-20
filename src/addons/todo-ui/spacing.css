@@ -1,0 +1,9 @@
+/* Shared Todo spacing rhythm: 8px layout steps, 4px component steps. */
+:where(.todo-panel, .todo-settings, .todo-management, .todo-editor, .todo-transfer, .todo-transfer-overlay, .todo-delete-project-warning) {
+    --todo-space-1: 4px;
+    --todo-space-2: 8px;
+    --todo-space-3: 12px;
+    --todo-space-4: 16px;
+    --todo-space-5: 24px;
+    --todo-space-6: 32px;
+}

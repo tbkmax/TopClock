@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+- [ ] Confirm new Todos appear first in All and named projects while explicit Manual order still follows saved positions.
+
 ## Todo UI live acceptance
 
 - [ ] Live-check search across project names, descriptions, archived tasks, and quoted multiword tags in Settings.

@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+### 2026-12-20 - Default Todo queries to newest
+
+- Made newest-created order the shared Todo query default; manual order remains available and preserves saved positions.
+
 ### 2026-12-13 - Refine Todo list UI
 
 - Added one reusable Todo query parser for global text and `#tag` search. Search and sort continue to operate on the event-backed Todo snapshot.

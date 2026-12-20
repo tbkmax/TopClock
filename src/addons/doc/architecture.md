@@ -1,5 +1,9 @@
 # Frontend add-on host architecture
 
+## Todo default sort (2026-12-20)
+
+[todo-query.js](../todo-query.js) exports `DEFAULT_TODO_SORT` as `created` and applies it when callers do not specify a sort. Manual ordering remains an explicit sort choice and continues to read each project's saved `manual_order` values.
+
 ## Todo UI refinement (2026-12-13)
 
 The pure [Todo query selector](../todo-query.js) parses one global search string into plain words and explicit `#tag` terms (including quoted multiword tags). It matches task title, description, and project names for plain words; tag terms match assigned tags. Queries span all projects without changing saved manual order.

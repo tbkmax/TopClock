@@ -1,5 +1,17 @@
 # Settings workflows
 
+## Todo default and delete choice (2026-12-20)
+
+Select All or a project → saved sort if present, otherwise newest-created → active and archived queries. Open project deletion → shared styled native checkbox → existing completed-task deletion choice.
+
+## Todo Tasks spacing (2026-12-20)
+
+Tasks inspector disclosure → project/search/filter groups with graduated margins → scrollable result rows → archive and tag actions. Existing search, sort, and Todo store calls are unchanged.
+
+## Todo inspector spacing (2026-12-20)
+
+Todo management and options fragments → 4px-based section and control spacing → shared Add-ons inspector disclosure and Settings save flow.
+
 ## Todo display card (2026-12-13)
 
 Open Todo options disclosure → inset weeks input and helper → existing `editAddonOption` save path.

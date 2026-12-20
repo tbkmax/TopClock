@@ -1,5 +1,17 @@
 # Built-in definitions changelog
 
+### 2026-12-20 - Share Todo checkbox style
+
+- Loaded the editor's checkbox style for the delete-project dialog while keeping its existing behavior.
+
+### 2026-12-20 - Give Todo Tasks room to breathe
+
+- Increased separation between project navigation, query controls, and results; inset task content and enlarged row actions while keeping long titles and the list scrollbar usable.
+
+### 2026-12-20 - Align Todo spacing
+
+- Moved Todo panel, management controls, task rows, and dialogs onto shared 4px and 8px spacing steps; enlarged compact action targets without changing task behavior.
+
 ### 2026-12-13 - Name Todo display settings
 
 - Gave the Todo options card an On-top display heading without changing its saved weeks option.

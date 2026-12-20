@@ -9,6 +9,10 @@ test('Settings composes Todo getters after its own state exists', () => {
     assert.equal(component.todoSort, 'priority');
     component.todoSorts.none = 'due';
     assert.equal(component.todoSort, 'due');
+    component.selectedTodoProject = 'all';
+    assert.equal(component.todoSort, 'created');
+    component.selectedTodoProject = 'new-project';
+    assert.equal(component.todoSort, 'created');
     assert.equal(typeof component.createTodoProject, 'function');
 });
 

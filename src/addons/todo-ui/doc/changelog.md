@@ -1,5 +1,14 @@
 # Todo window UI changelog
 
+### 2026-12-20 - Share Todo checkbox styling
+
+- Moved the editor's checkbox appearance into one reusable style for the editor and delete-project dialog.
+
+### 2026-12-20 - Share Todo spacing steps
+
+- Added a Todo-local spacing scale and aligned editor padding, form gaps, line heights, checkbox placement, and graph indentation to it.
+- Added a 32px step for larger Tasks section spacing.
+
 ### 2026-12-13 - Unify editor checkboxes
 
 - Replaced mixed chip and browser checkboxes with one animated square style across alerts, weekdays, tags, and dependencies, while keeping native input and label behavior.

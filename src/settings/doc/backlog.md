@@ -1,5 +1,11 @@
 # Settings page backlog
 
+- [ ] In native Settings, verify new projects default to Newest created, saved sorts persist, and the delete-project checkbox shows checked and keyboard-focus states.
+
+- [ ] Live-check the Tasks group spacing and row action reachability in the native Settings window, including narrow and translated layouts.
+
+- [ ] Live-check Todo task rows, Add button, project strip, and horizon card at minimum Settings width after the spacing update.
+
 - [ ] Check the Todo weeks input focus outline and number spinner at the minimum Settings width in the native WebView.
 
 - [ ] Check modal focus and return, project deletion with completed tasks kept or removed, tag operations across projects, and No project manual reorder in the running WebView.

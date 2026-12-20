@@ -90,11 +90,11 @@
 .addon-inspector-specific .progress-add-range { margin-top:20px; }
 .addon-inspector-specific .progress-hide-option { margin-top:24px; gap:16px; font-size:14px; }
 .addon-inspector-specific .todo-settings { gap:12px; padding:4px; }
-.addon-inspector-specific .todo-horizon { display:grid; grid-template-columns:max-content max-content; align-items:center; gap:14px 12px; font-size:14px; }
+.addon-inspector-specific .todo-horizon { display:grid; grid-template-columns:max-content max-content; align-items:center; gap:16px 8px; font-size:14px; line-height:20px; }
 .addon-inspector-specific .todo-horizon > span:first-child { grid-column:1/-1; }
-.addon-inspector-specific .todo-horizon-hint { margin:0; color:#999; font-size:12px; line-height:1.45; }
-.addon-inspector-specific .todo-add-button,.addon-inspector-specific .todo-archive-button { min-height:42px; padding:10px 16px; font-size:13px; }
-.addon-inspector-specific .todo-settings-task { min-height:52px; gap:12px; padding:12px 14px; }
+.addon-inspector-specific .todo-horizon-hint { margin:0; color:#999; font-size:12px; line-height:16px; }
+.addon-inspector-specific .todo-add-button,.addon-inspector-specific .todo-archive-button { min-height:40px; padding:8px 16px; font-size:13px; }
+.addon-inspector-specific .todo-settings-task { min-height:56px; gap:12px; padding:12px 16px; }
 .addon-inspector .addon-instance-actions { gap:12px; margin-top:32px; }
 .addon-inspector .addon-instance-actions .action-button { min-height:40px; padding:10px 16px; font-size:13px; }
 .addon-inspector .addon-utility-actions { display:inline-flex; align-items:center; gap:8px; margin-left:auto; }
@@ -134,9 +134,14 @@
 .counter-select:disabled { color:#faff69; opacity:1; }
 .counter-row-actions .counter-delete { width:36px; height:36px; }
 .counter-delete:disabled { opacity:.35; cursor:not-allowed; }
-.todo-management { padding:0; gap:18px; }
-.addon-management-specific .todo-add-button,.addon-management-specific .todo-archive-button { min-height:42px; padding:10px 16px; font-size:13px; }
-.addon-management-specific .todo-settings-task { min-height:52px; gap:12px; padding:12px 14px; }
+.todo-management { padding:0; gap:0; }
+.todo-management > .todo-project-tabs { margin-bottom:24px; }
+.todo-management > .todo-search-wrap { margin-bottom:16px; }
+.todo-management > .todo-query-controls { margin-bottom:24px; }
+.todo-management > .todo-secondary-actions { margin-top:32px; margin-bottom:16px; }
+.todo-management > .todo-settings-hint { padding:24px; border:1px solid #343434; border-radius:8px; background:#191919; }
+.addon-management-specific .todo-archive-button { min-height:40px; padding:8px 16px; font-size:13px; }
+.addon-management-specific .todo-query-controls .todo-add-button { min-height:48px; padding:0; }
 
 .addon-inspector .addon-catalog-section { margin:0; border:0; border-radius:0; background:transparent; overflow:visible; }
 .addon-catalog-heading { padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #303030; }

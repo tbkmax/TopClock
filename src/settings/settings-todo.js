@@ -1,4 +1,4 @@
-import { queryTodos } from '../addons/todo-query.js';
+import { DEFAULT_TODO_SORT, queryTodos } from '../addons/todo-query.js';
 
 const sortKey = (id) => id == null ? 'none' : id;
 const readSorts = () => { try { return JSON.parse(localStorage.getItem('topclock-todo-sorts') || '{}'); } catch { return {}; } };
@@ -40,7 +40,7 @@ export const todoMethods = {
         this.todoArchiveOpen = true;
         this.refreshTodoArchive();
     },
-    get todoSort() { return this.todoSorts[sortKey(this.selectedTodoProject)] || 'manual'; },
+    get todoSort() { return this.todoSorts[sortKey(this.selectedTodoProject)] || DEFAULT_TODO_SORT; },
     setTodoSort(sort) {
         this.todoSorts = { ...this.todoSorts, [sortKey(this.selectedTodoProject)]: sort };
         try { localStorage.setItem('topclock-todo-sorts', JSON.stringify(this.todoSorts)); } catch { /* Current session still works. */ }

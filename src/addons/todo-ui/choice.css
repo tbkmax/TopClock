@@ -1,0 +1,13 @@
+/* Shared Todo checkbox used by the focused editor and Settings dialogs. */
+.todo-choice { position:relative; display:inline-flex; align-items:flex-start; gap:var(--todo-space-2); min-width:0; padding:var(--todo-space-1) var(--todo-space-2); line-height:20px; cursor:pointer; }
+.todo-choice input[type=checkbox] { position:absolute; top:var(--todo-space-1); left:var(--todo-space-2); width:20px; height:20px; margin:0; opacity:0; cursor:pointer; }
+.todo-choice input[type=checkbox]:focus { outline:none; }
+.todo-choice-box { flex:none; display:grid; place-items:center; width:20px; height:20px; border:1px solid #a4a6ad; border-radius:4px; background:#202125; transition:background 180ms ease,border-color 180ms ease,transform 180ms ease; }
+.todo-choice-box svg { width:12px; height:10px; fill:none; stroke:#111215; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:17; stroke-dashoffset:17; transition:stroke-dashoffset 180ms ease; }
+.todo-choice input[type=checkbox]:checked + .todo-choice-box { border-color:#e8e8e8; background:#e8e8e8; transform:scale(1.04); }
+.todo-choice input[type=checkbox]:checked + .todo-choice-box svg { stroke-dashoffset:0; }
+.todo-choice input[type=checkbox]:focus-visible + .todo-choice-box { outline:2px solid #faff69; outline-offset:2px; }
+.todo-choice input[type=checkbox]:disabled + .todo-choice-box { opacity:.5; }
+.todo-choice:has(input[type=checkbox]:disabled) { cursor:default; opacity:.65; }
+.todo-choice-text { min-width:0; color:#e8e8e8; font-size:13px; line-height:20px; overflow-wrap:anywhere; }
+@media (prefers-reduced-motion:reduce) { .todo-choice-box,.todo-choice-box svg { transition:none; } }

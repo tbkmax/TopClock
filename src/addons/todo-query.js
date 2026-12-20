@@ -1,5 +1,6 @@
 const localDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 const priorityRank = { high: 0, medium: 1, low: 2 };
+export const DEFAULT_TODO_SORT = 'created';
 
 // A single search field accepts ordinary words and explicit #tag terms.
 // Quoted terms keep spaces together, such as #"Deep work".
@@ -15,7 +16,7 @@ export function parseTodoSearch(search = '') {
 
 // Pure Settings selector. Native SQLite remains the writer; sort changes never
 // rewrite the persisted manual order.
-export function queryTodos(tasks, projects, { projectId = 'all', search = '', filter = 'all', sort = 'manual', now = new Date() } = {}) {
+export function queryTodos(tasks, projects, { projectId = 'all', search = '', filter = 'all', sort = DEFAULT_TODO_SORT, now = new Date() } = {}) {
     const today = localDate(now);
     const mondayOffset = (now.getDay() + 6) % 7;
     const sunday = localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + 6));

@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Todo sort default (2026-12-20)
+
+Unspecified sort → shared `created` default → newest task first; explicit manual sort → saved per-project position. Search and due filters use the selected sort without changing stored task order.
+
 ## Todo UI refinement (2026-12-13)
 
 Settings search string → `parseTodoSearch` terms → `queryTodos` over active or archived tasks → sorted task rows. Search state stays in Settings; native Todo remains the writer.

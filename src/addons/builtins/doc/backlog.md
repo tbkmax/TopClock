@@ -1,5 +1,11 @@
 # Built-in definitions backlog
 
+- [ ] Check delete-project checkbox alignment, focus, and long translated label text in the native Settings dialog.
+
+- [ ] Compare the roomier Tasks layout with the native Settings window at the smallest supported width, including long translated task names, manual reorder actions, archive, and list scrolling.
+
+- [ ] Inspect Todo panel rows, task actions, search, and project/tag/transfer dialogs at minimum Settings width and with long translated text after the spacing update.
+
 - [ ] Check the On-top display heading and horizon helper at minimum Settings width in each language.
 
 - [ ] Check long tag/project names, modal height, focus styles, and button wrapping at the minimum Settings size.

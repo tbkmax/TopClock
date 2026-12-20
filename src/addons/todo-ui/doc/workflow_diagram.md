@@ -1,5 +1,13 @@
 # Todo window UI workflow
 
+## Shared checkbox flow (2026-12-20)
+
+Editor or delete-project label → native checkbox state → shared visual square/check in `choice.css`; Settings and editor keep their own save and cancel handlers.
+
+## Spacing scale flow (2026-12-20)
+
+Shared 4px-based Todo scale → editor field gaps and padding, checkbox targets, dependency rows, and footer; 24px and 32px steps separate larger groups in the Settings Todo list. Wrapped text increases height within the one page scroll area.
+
 ## Editor checkbox flow (2026-12-13)
 
 Pointer or keyboard → native checkbox inside label → existing Alpine model or change handler → visual square and check; disabled recurrence choices remain inactive.

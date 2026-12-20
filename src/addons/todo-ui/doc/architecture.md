@@ -1,5 +1,13 @@
 # Todo window UI architecture
 
+## Shared Todo checkbox (2026-12-20)
+
+[choice.css](../choice.css) owns the square checkbox appearance for both the focused editor and the Settings delete-project dialog. Each label retains a native checkbox for focus, activation, and Alpine binding; the visible box is decorative. The shared style includes disabled and reduced-motion behavior.
+
+## Todo spacing scale (2026-12-20)
+
+[spacing.css](../spacing.css) defines the 4px, 8px, 12px, 16px, 24px, and 32px steps used by the built-in Todo surface and focused editor. [todo-editor.css](../todo-editor.css) uses them for form rows, labels, checkboxes, and footer; text lines use 4px-based heights, and dependency tree indentation advances by 16px per level. The editor keeps one scroll area as content grows. The [TopClock spacing guide](../../../../doc/design/SPACING.md) explains how to choose a step by the relationship between elements.
+
 ## Shared editor checkboxes (2026-12-13)
 
 [todo-editor.css](../todo-editor.css) gives overdue alerts, repeat weekdays, tags, and dependency choices the same square check control inspired by the [Uiverse checkbox](https://uiverse.io/vishnupprajapat/wicked-catfish-29). Each choice keeps its native checkbox for keyboard input and its text label for a larger pointer target. Reduced motion disables the check animation.
