@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+- [ ] Check Counter average disabled choices and compact chart toolbar, plus Date, Progress, and Todo dropdown placement in the native Settings inspector.
+
 - [ ] In native Settings, check the Counter and Progress slider bubbles at their minimum and maximum values, with pointer and keyboard input, reduced motion, narrow layouts, and all supported languages. Verify add-on values persist after reopening.
 
 - [ ] Confirm the Todo horizon label, number control, and helper fit without clipping in all four languages.

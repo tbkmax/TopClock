@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-20 - Use shared dropdowns in Settings
+
+- Replaced the visible native select menus with the shared floating dropdown presentation across Settings. Existing selection and save handlers remain in place; Region search is unchanged.
+
 ### 2026-12-20 - Round slider tracks and align control spacing
 
 - Rounded the filled and unfilled track ends on every Settings slider. Set the control target to 48px and aligned label, related control, and Combined rail action gaps to the spacing guide while retaining clear card insets.

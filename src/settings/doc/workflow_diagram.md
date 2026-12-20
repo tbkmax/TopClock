@@ -1,5 +1,7 @@
 # Settings workflows
 
+Native select → shared dropdown trigger and floating choice panel → native `change` → existing Settings handler or model → serialized save when that setting requires one. Region search follows its existing specialized picker flow.
+
 ## Numeric slider interaction
 
 ```mermaid

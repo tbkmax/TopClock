@@ -1,5 +1,7 @@
 # Built-in definitions backlog
 
+- [ ] Check Todo query and transfer controls and Counter chart average trigger at minimum Settings width in a live Windows WebView.
+
 - [ ] Check delete-project checkbox alignment, focus, and long translated label text in the native Settings dialog.
 
 - [ ] Compare the roomier Tasks layout with the native Settings window at the smallest supported width, including long translated task names, manual reorder actions, archive, and list scrolling.

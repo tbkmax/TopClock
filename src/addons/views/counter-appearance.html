@@ -1,7 +1,7 @@
 <template x-if="addon.kind === 'counter'">
     <label class="counter-format-label">
         <span x-text="t('addons.counterFormat')"></span>
-        <select class="select-control" :value="addon.options.format || 'hms'"
+        <select x-dropdown="addon.options.format || 'hms'" class="select-control" :value="addon.options.format || 'hms'"
             @change="editAddonOption(addon, 'format', $event.target.value)"
             :aria-label="t('addons.counterFormat')">
             <option value="hms" x-text="t('addons.counterFormatHours')"></option>

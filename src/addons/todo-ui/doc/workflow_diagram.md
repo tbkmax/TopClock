@@ -1,5 +1,7 @@
 # Todo window UI workflow
 
+Editor native select → shared `x-dropdown` trigger and floating options → native `change` → existing Todo form state. The directive is owned by [shared UI](../../../ui/doc/workflow_diagram.md); Todo still owns the selected value and save action.
+
 ## Shared checkbox flow (2026-12-20)
 
 Editor or delete-project label → native checkbox state → shared visual square/check in `choice.css`; Settings and editor keep their own save and cancel handlers.

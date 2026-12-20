@@ -1,5 +1,9 @@
 # Todo window UI changelog
 
+### 2026-12-20 - Use shared dropdown control
+
+- The focused editor now imports the shared dropdown directive and style; its native select values and form actions remain the same.
+
 ### 2026-12-20 - Share Todo checkbox styling
 
 - Moved the editor's checkbox appearance into one reusable style for the editor and delete-project dialog.

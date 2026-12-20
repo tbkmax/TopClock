@@ -17,8 +17,8 @@
     </div>
   </div>
   <div class="todo-query-controls">
-    <select x-model="todoFilter" x-todo-dropdown="todoFilter" :aria-label="t('addons.todoFilter')"><option value="all" x-text="t('addons.todoFilterAll')"></option><option value="today" x-text="t('addons.todoFilterToday')"></option><option value="overdue" x-text="t('addons.todoFilterOverdue')"></option><option value="week" x-text="t('addons.todoFilterWeek')"></option><option value="undated" x-text="t('addons.todoFilterUndated')"></option></select>
-    <select :value="todoSort" x-todo-dropdown="todoSort" @change="setTodoSort($event.target.value)" :aria-label="t('addons.todoSort')"><option value="manual" x-text="t('addons.todoSortManual')"></option><option value="due" x-text="t('addons.todoSortDue')"></option><option value="priority" x-text="t('addons.todoSortPriority')"></option><option value="created" x-text="t('addons.todoSortCreated')"></option></select>
+    <select x-model="todoFilter" x-dropdown="todoFilter" :aria-label="t('addons.todoFilter')"><option value="all" x-text="t('addons.todoFilterAll')"></option><option value="today" x-text="t('addons.todoFilterToday')"></option><option value="overdue" x-text="t('addons.todoFilterOverdue')"></option><option value="week" x-text="t('addons.todoFilterWeek')"></option><option value="undated" x-text="t('addons.todoFilterUndated')"></option></select>
+    <select :value="todoSort" x-dropdown="todoSort" @change="setTodoSort($event.target.value)" :aria-label="t('addons.todoSort')"><option value="manual" x-text="t('addons.todoSortManual')"></option><option value="due" x-text="t('addons.todoSortDue')"></option><option value="priority" x-text="t('addons.todoSortPriority')"></option><option value="created" x-text="t('addons.todoSortCreated')"></option></select>
     <button type="button" class="todo-add-button" @click="openTodoEditor()" :aria-label="t('addons.todoAdd')" :title="t('addons.todoAdd')">+</button>
   </div>
   <div class="todo-settings-list" x-show="todoTasks.length" x-cloak><template x-for="task in todoTasks" :key="task.id"><div class="todo-settings-task">
@@ -42,7 +42,7 @@
   <p class="todo-settings-hint" x-show="!todoTasks.length" x-text="t('addons.todoEmpty')"></p>
   <div class="todo-delete-project-warning" x-show="pendingTodoDelete" x-cloak role="dialog" aria-modal="true" :aria-label="t('addons.todoDelete')">
     <p x-text="t('addons.todoDeleteConfirm', { name: pendingTodoDelete?.name || '' })"></p>
-    <label x-show="pendingTodoDelete?.repeat_kind !== 'none' && pendingTodoDelete?.completed_at_ms == null"><span x-text="t('addons.todoDeleteScope')"></span><select x-model="todoDeleteScope" x-todo-dropdown="todoDeleteScope"><option value="one" x-text="t('addons.todoThisOccurrence')"></option><option value="future" x-text="t('addons.todoThisAndFuture')"></option></select></label>
+    <label x-show="pendingTodoDelete?.repeat_kind !== 'none' && pendingTodoDelete?.completed_at_ms == null"><span x-text="t('addons.todoDeleteScope')"></span><select x-model="todoDeleteScope" x-dropdown="todoDeleteScope"><option value="one" x-text="t('addons.todoThisOccurrence')"></option><option value="future" x-text="t('addons.todoThisAndFuture')"></option></select></label>
     <div><button type="button" @click="deleteTodo()" x-text="t('addons.todoDelete')"></button><button type="button" @click="pendingTodoDelete = null" x-text="t('palette.cancel')"></button></div>
   </div>
   <div class="todo-secondary-actions"><button type="button" class="action-button todo-archive-button" @click="toggleTodoArchive()" :aria-expanded="todoArchiveOpen" x-text="t(todoArchiveOpen ? 'addons.todoHideArchive' : 'addons.todoArchive')"></button><button type="button" class="action-button todo-tags-button" @click="openTodoTagManage($event)" x-text="t('addons.todoTags')"></button></div>

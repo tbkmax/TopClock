@@ -1,5 +1,7 @@
 # Settings page architecture
 
+Settings' native selects now use the [shared floating dropdown](../../ui/doc/architecture.md), including Clock, Shortcuts, General, Notifications, Counter, Date, Progress, and Todo controls. Existing `x-model`, `:value`, change handlers, and persistence remain authoritative. The searchable Region picker keeps its own UI. The trigger inherits each select's sizing classes so wide page and inspector layouts still set widths locally.
+
 The eight numeric Settings sliders use one [range control stylesheet](../range-control.css) and [motion helper](../range-control.js). Their Clock and Add-ons markup wraps each native range input with an `aria-hidden` value bubble; the bubble sits over the track only while dragging or using keyboard focus. [settings.js](../settings.js) derives fill and bubble position from each saved value and range, while the helper tilts the bubble during pointer movement. Native inputs keep their existing labels, steps, save handlers, and Settings persistence path. The rounded native track and 48px control area keep the temporary bubble inside the row, including near card edges. Reduced-motion preference removes transitions. The colors follow [DESIGN.md](../../../doc/design/DESIGN.md); slider label gaps use 8px, related Progress controls use 16px, and the Combined slider-to-Split gap uses 24px from [SPACING.md](../../../doc/design/SPACING.md).
 
 ## Todo sort and project deletion controls (2026-12-20)
@@ -24,7 +26,7 @@ The Settings root now owns project edit, project delete warning, and tag managem
 
 ## Todo project creation and dropdowns (2026-12-13)
 
-[Settings](../../../windows/settings.html) hosts the Todo project-creation dialog beside the existing transfer dialog, outside the clipped Add-ons inspector. [settings-todo.js](../settings-todo.js) owns only transient open/focus state and reuses its existing native project creation method. The shared [Todo dropdown directive](../../addons/todo-ui/doc/architecture.md) renders the Settings selectors without changing their models.
+[Settings](../../../windows/settings.html) hosts the Todo project-creation dialog beside the existing transfer dialog, outside the clipped Add-ons inspector. [settings-todo.js](../settings-todo.js) owns only transient open/focus state and reuses its existing native project creation method. The [shared dropdown directive](../../ui/doc/architecture.md) renders the Settings selectors without changing their models.
 
 ## Todo UI refinement (2026-12-13)
 

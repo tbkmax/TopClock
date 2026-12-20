@@ -26,7 +26,7 @@ import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
 import { registerRangeControlMotion } from './range-control.js';
-import { registerTodoDropdown } from '../addons/todo-ui/dropdown.js';
+import { registerDropdown } from '../ui/dropdown.js';
 import { isInspectorSectionOpen, readInspectorFolds, retainInspectorFolds, setInspectorSectionsOpen, toggleInspectorSection, writeInspectorFolds } from './settings-inspector.js';
 import { notificationMethods } from './settings-notifications.js';
 import '../ui/window-titlebar.css';
@@ -34,7 +34,7 @@ import './settings.css';
 import '../ui/text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
-import '../addons/todo-ui/dropdown.css';
+import '../ui/dropdown.css';
 import '../addons/builtins/counter-chart.css';
 import '../addons/builtins/timer-control.css';
 import './settings-workspace.css';
@@ -57,7 +57,7 @@ Alpine.data('regionZonePicker', regionZonePicker);
 Alpine.data('counterChart', counterChart);
 registerFitTextDirective(Alpine);
 registerRangeControlMotion();
-registerTodoDropdown(Alpine);
+registerDropdown(Alpine);
 Alpine.data('settingsApp', () => composeSettingsMethods({
     tab: 'clock',
     notifications: [],

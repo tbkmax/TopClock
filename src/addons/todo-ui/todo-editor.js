@@ -4,15 +4,15 @@ import { listen } from '@tauri-apps/api/event';
 import { localizeDocument, resolveLanguage, translate } from '../../i18n/index.js';
 import { createTodoStore } from '../todo-store.js';
 import { connectedTodoRows } from '../todo-graph.js';
-import { registerTodoDropdown } from './dropdown.js';
+import { registerDropdown } from '../../ui/dropdown.js';
 import './todo-editor.css';
-import './dropdown.css';
+import '../../ui/dropdown.css';
 
 const emptyInput = (projectId = null) => ({ name: '', description: '', due_date: '', due_time: '',
     repeat_kind: 'none', repeat_days: [], repeat_end_date: '', project_id: projectId || '',
     priority: 'medium', status: 'no', tags: [], prerequisites: [], notify_overdue: false });
 window.Alpine = Alpine;
-registerTodoDropdown(Alpine);
+registerDropdown(Alpine);
 Alpine.data('todoEditor', () => ({
     input: emptyInput(), editingId: null, editScope: 'one', language: 'en', systemLocale: 'en', days: [],
     busy: false, error: '', requestRevision: 0, unlisten: null, unlistenSettings: null,

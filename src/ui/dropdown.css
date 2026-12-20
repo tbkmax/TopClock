@@ -1,0 +1,20 @@
+.dropdown-native { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; opacity:0 !important; pointer-events:none !important; }
+.dropdown-trigger { display:flex; align-items:center; justify-content:space-between; gap:7px; min-width:0; min-height:38px; padding:7px 10px; border:1px solid #45464a; border-radius:8px; background:rgba(36,36,36,.78); color:#f5f5f5; font:inherit; text-align:left; cursor:pointer; backdrop-filter:blur(12px) saturate(140%); }
+.dropdown-trigger > span:first-child { min-width:0; overflow-wrap:anywhere; line-height:1.25; }
+.dropdown-trigger:hover,.dropdown-trigger[aria-expanded=true] { border-color:#898d64; background:rgba(45,46,43,.92); }
+.dropdown-trigger:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+.dropdown-trigger:disabled { opacity:.5; cursor:default; }
+.dropdown-chevron { flex:none; color:#faff69; font-size:17px; line-height:1; }
+.dropdown-panel { position:fixed; z-index:1200; display:flex; flex-direction:column; gap:2px; overflow-y:auto; box-sizing:border-box; padding:7px; border:1px solid rgba(255,255,255,.22); border-radius:12px; background:rgba(27,29,29,.91); color:#fff; box-shadow:0 16px 42px #000b,inset 0 1px #ffffff20; backdrop-filter:blur(24px) saturate(160%); scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; animation:dropdown-in 160ms ease-out; }
+.dropdown-panel::-webkit-scrollbar { width:8px; }
+.dropdown-panel::-webkit-scrollbar-track { background:transparent; }
+.dropdown-panel::-webkit-scrollbar-thumb { border:2px solid transparent; border-radius:999px; background:#3a3a3a; background-clip:padding-box; }
+.dropdown-panel::-webkit-scrollbar-thumb:hover { background:#5a5a5a; background-clip:padding-box; }
+.dropdown-panel[hidden] { display:none; }
+.dropdown-option { display:block; flex:none; width:100%; padding:9px 11px; border:0; border-radius:7px; background:transparent; color:#eee; font:inherit; text-align:left; overflow-wrap:anywhere; cursor:pointer; }
+.dropdown-option:hover,.dropdown-option:focus-visible { background:#ffffff20; color:#fff; outline:none; }
+.dropdown-option[aria-selected=true] { color:#faff69; background:#faff691a; }
+.dropdown-option:disabled { opacity:.45; cursor:default; }
+@keyframes dropdown-in { from { opacity:0; transform:translateY(-7px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce) { .dropdown-panel { animation:none; } }
+@media (prefers-reduced-transparency:reduce) { .dropdown-trigger { background:#242424; backdrop-filter:none; } .dropdown-panel { background:#202122; backdrop-filter:none; } }

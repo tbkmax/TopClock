@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-20 - Share add-on dropdown presentation
+
+- Counter, Date, Progress, and Todo Settings selects now use the shared floating menu while retaining their existing values and handlers.
+
 ### 2026-12-20 - Reduce persistent slider numbers
 
 - Counter and Progress options now show the numeric value only while their slider is being edited. Labels stay visible, and the saved ranges and add-on behavior remain unchanged.

@@ -8,7 +8,7 @@
                                 <div class="shortcut-name" data-i18n-text="shortcuts.modifier">Interaction Modifier</div>
                             </div>
                             <div class="shortcut-action">
-                                <select class="select-control modifier-select" :value="settings.shortcuts.interaction_modifier" @change="setInteractionModifier($event.target.value); $event.target.value = settings.shortcuts.interaction_modifier" aria-label="Interaction Modifier" data-i18n-aria-label="shortcuts.modifier">
+                                <select x-dropdown="settings.shortcuts.interaction_modifier" class="select-control modifier-select" :value="settings.shortcuts.interaction_modifier" @change="setInteractionModifier($event.target.value); $event.target.value = settings.shortcuts.interaction_modifier" aria-label="Interaction Modifier" data-i18n-aria-label="shortcuts.modifier">
                                     <option value="Ctrl">Ctrl</option>
                                     <option value="Alt">Alt</option>
                                     <option value="Shift">Shift</option>
@@ -18,7 +18,7 @@
                         <div class="shortcut-row">
                             <div class="shortcut-info"><div class="shortcut-name" x-text="t('shortcuts.interactionActivation')"></div></div>
                             <div class="shortcut-action">
-                                <select class="select-control modifier-select interaction-mode-select" :value="settings.shortcuts.interaction_activation_mode || 'immediate'" @change="setInteractionActivationMode($event.target.value)" :aria-label="t('shortcuts.interactionActivation')">
+                                <select x-dropdown="settings.shortcuts.interaction_activation_mode || 'immediate'" class="select-control modifier-select interaction-mode-select" :value="settings.shortcuts.interaction_activation_mode || 'immediate'" @change="setInteractionActivationMode($event.target.value)" :aria-label="t('shortcuts.interactionActivation')">
                                     <option value="immediate" x-text="t('shortcuts.interactionImmediate')"></option>
                                     <option value="hold" x-text="t('shortcuts.interactionHold')"></option>
                                     <option value="near" x-text="t('shortcuts.interactionNear')"></option>
@@ -28,7 +28,7 @@
                         <div class="shortcut-row">
                             <div class="shortcut-info"><div class="shortcut-name" x-text="t('palette.shortcut')"></div><div class="shortcut-desc" x-show="!settings.palette_enabled" x-text="t('palette.disabledHint')"></div></div>
                             <div class="shortcut-action">
-                                <select class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">
+                                <select x-dropdown="settings.shortcuts.palette_key" class="select-control modifier-select" :value="settings.shortcuts.palette_key" @change="setPaletteKey($event.target.value); $event.target.value = settings.shortcuts.palette_key" :aria-label="t('palette.shortcut')">
                                     <option value="" disabled hidden x-text="t('palette.chooseKey')"></option>
                                     <option value="Ctrl">Ctrl</option><option value="Alt">Alt</option><option value="Shift">Shift</option>
                                 </select>

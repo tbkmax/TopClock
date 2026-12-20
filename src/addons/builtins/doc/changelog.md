@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-12-20 - Size shared dropdowns in add-on cards
+
+- Updated Todo and Counter chart styles to fit the shared trigger in their existing Settings layouts.
+
 ### 2026-12-20 - Share Todo checkbox style
 
 - Loaded the editor's checkbox style for the delete-project dialog while keeping its existing behavior.

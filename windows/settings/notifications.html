@@ -27,11 +27,11 @@
                             <h2 id="notification-general-title" x-text="t('notifications.global')"></h2>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.delivery')"></div>
-                                <select class="select-control" x-model="settings.notifications.mode" @change="save()" :aria-label="t('notifications.delivery')"><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
+                                <select x-dropdown="settings.notifications.mode" class="select-control" x-model="settings.notifications.mode" @change="save()" :aria-label="t('notifications.delivery')"><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
                             </div>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.sound')"></div>
-                                <select class="select-control" x-model="settings.notifications.sound" @change="save()" :aria-label="t('notifications.sound')"><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
+                                <select x-dropdown="settings.notifications.sound" class="select-control" x-model="settings.notifications.sound" @change="save()" :aria-label="t('notifications.sound')"><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
                             </div>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.forceDelivery')"></div>
@@ -43,18 +43,18 @@
                             </div>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.retention')"></div>
-                                <select class="select-control" x-model.number="settings.notifications.retention_seconds" @change="save()" :aria-label="t('notifications.retention')"><option value="3600" x-text="t('notifications.oneHour')"></option><option value="86400" x-text="t('notifications.oneDay')"></option><option value="604800" x-text="t('notifications.oneWeek')"></option><option value="2592000" x-text="t('notifications.oneMonth')"></option><option value="0" x-text="t('notifications.never')"></option></select>
+                                <select x-dropdown="settings.notifications.retention_seconds" class="select-control" x-model.number="settings.notifications.retention_seconds" @change="save()" :aria-label="t('notifications.retention')"><option value="3600" x-text="t('notifications.oneHour')"></option><option value="86400" x-text="t('notifications.oneDay')"></option><option value="604800" x-text="t('notifications.oneWeek')"></option><option value="2592000" x-text="t('notifications.oneMonth')"></option><option value="0" x-text="t('notifications.never')"></option></select>
                             </div>
                         </section>
                         <section class="settings-group accent-blue" aria-labelledby="notification-timer-title">
                             <h2 id="notification-timer-title" x-text="t('addons.timer')"></h2>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.delivery')"></div>
-                                <select class="select-control" x-model="settings.notifications.addons.timer.mode" @change="save()" :disabled="settings.notifications.force_mode" :aria-label="`${t('addons.timer')}: ${t('notifications.delivery')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
+                                <select x-dropdown="settings.notifications.addons.timer.mode" class="select-control" x-model="settings.notifications.addons.timer.mode" @change="save()" :disabled="settings.notifications.force_mode" :aria-label="`${t('addons.timer')}: ${t('notifications.delivery')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="sound_message" x-text="t('notifications.soundMessage')"></option><option value="sound" x-text="t('notifications.soundOnly')"></option><option value="message" x-text="t('notifications.messageOnly')"></option></select>
                             </div>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.sound')"></div>
-                                <select class="select-control" x-model="settings.notifications.addons.timer.sound" @change="save()" :disabled="settings.notifications.force_sound" :aria-label="`${t('addons.timer')}: ${t('notifications.sound')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
+                                <select x-dropdown="settings.notifications.addons.timer.sound" class="select-control" x-model="settings.notifications.addons.timer.sound" @change="save()" :disabled="settings.notifications.force_sound" :aria-label="`${t('addons.timer')}: ${t('notifications.sound')}`"><option value="inherit" x-text="t('notifications.useGeneral')"></option><option value="chime" x-text="t('notifications.chime')"></option><option value="pulse" x-text="t('notifications.pulse')"></option><option value="bell" x-text="t('notifications.bell')"></option></select>
                             </div>
                             <div class="setting-row">
                                 <div class="control-title" x-text="t('notifications.snoozeMinutes')"></div>

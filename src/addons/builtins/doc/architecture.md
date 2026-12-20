@@ -1,5 +1,7 @@
 # Built-in add-on definitions
 
+[todo.css](../todo.css) now sizes the shared dropdown trigger in Todo query and transfer controls. [counter-chart.css](../counter-chart.css) sizes the same trigger for the compact chart average control. The select value and add-on behavior stay with their existing owners.
+
 ## Shared delete-project checkbox (2026-12-20)
 
 [todo.css](../todo.css) imports the Todo checkbox style so the Settings delete-project dialog uses the same visual control as the editor without a second copy of its CSS.

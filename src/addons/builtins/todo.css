@@ -46,7 +46,7 @@
 .todo-project-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:var(--todo-space-1); }
 .todo-query-controls select, .todo-transfer select { min-width:100px; flex:1; border:1px solid #45464a; border-radius:6px; background:#202125; color:#fff; padding:var(--todo-space-2) var(--todo-space-3); font:inherit; }
 .todo-query-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px; align-items:stretch; gap:var(--todo-space-3); }
-.todo-query-controls .todo-dropdown-trigger { width:100%; min-height:48px; padding:var(--todo-space-3) var(--todo-space-4); font-size:12px; }
+.todo-query-controls .dropdown-trigger { width:100%; min-height:48px; padding:var(--todo-space-3) var(--todo-space-4); font-size:12px; }
 .todo-query-controls .todo-add-button { display:grid; place-items:center; align-self:stretch; width:48px; min-height:48px; border:1px solid #faff69; border-radius:8px; background:#faff69; color:#0a0a0a; padding:0; font-size:23px; line-height:1; font-weight:500; cursor:pointer; }
 .todo-management .todo-settings-task { grid-template-columns:48px minmax(0,1fr) auto; column-gap:var(--todo-space-4); row-gap:0; padding:var(--todo-space-4) var(--todo-space-5); }
 .todo-management .todo-check { display:grid; place-items:center; width:48px; height:48px; font-size:20px; line-height:1; }
@@ -69,7 +69,7 @@
 .todo-transfer h3 { margin:0; color:#fff; font-size:17px; line-height:1.4; overflow-wrap:anywhere; }
 .todo-transfer > label { display:flex; flex-direction:column; align-items:flex-start; gap:var(--todo-space-2); color:#ccc; font-size:12px; }
 .todo-transfer select { width:100%; flex:none; padding:var(--todo-space-2) var(--todo-space-3); color-scheme:dark; }
-.todo-transfer .todo-dropdown-trigger { width:100%; }
+.todo-transfer .dropdown-trigger { width:100%; }
 .todo-project-create input[type=text] { width:100%; box-sizing:border-box; border:1px solid #45464a; border-radius:8px; background:#202125; color:#fff; padding:var(--todo-space-2) var(--todo-space-3); font:inherit; }
 .todo-project-create input[type=text]:focus-visible { outline:2px solid #faff69; }
 .todo-project-create input[type=color] { width:44px; height:32px; border:0; padding:0; background:transparent; cursor:pointer; }

@@ -1,5 +1,7 @@
 # Built-in definition workflow
 
+Shared dropdown trigger → built-in CSS applies local sizing → native select emits the same existing change event. These styles do not write settings.
+
 ## Delete-project checkbox styling (2026-12-20)
 
 Shared Todo checkbox stylesheet → Settings delete-project label → existing completed-task deletion choice.

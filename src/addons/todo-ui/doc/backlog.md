@@ -1,5 +1,7 @@
 # Todo window UI backlog
 
+- [ ] Check focused editor dropdown focus, translated choices, and disabled recurrence controls in a live Windows WebView after the shared UI move.
+
 - [ ] Live-check the shared checkbox's focus, checked, disabled, and reduced-motion states in editor and project-deletion views.
 
 - [ ] Confirm the shared Todo spacing values still suit the floating panel and focused editor after Tasks adopted larger section gaps.

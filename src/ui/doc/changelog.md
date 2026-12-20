@@ -2,6 +2,14 @@
 
 ### Changed
 
+#### 2026-12-20 - Match dropdown scrollbars to Settings
+
+- Styled long dropdown lists with a thin dark scrollbar and a Windows WebView fallback, replacing the bright browser default.
+
+#### 2026-12-20 - Share floating dropdown controls
+
+- Moved the Todo select decorator into shared UI and applied it to Settings selects. The native selects still handle values and saves; the focused Todo editor retains the same menu.
+
 #### 2026-12-12 - Create shared UI folder and documentation
 
 - Collected the existing floating-surface helper and styles used by multiple windows. Their rendering and window-measurement contracts are unchanged. No migration or user action is required.

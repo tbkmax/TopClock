@@ -1,5 +1,7 @@
 # Bundled view composition
 
+Settings add-on select → shared floating options → native `change` → the fragment's existing Settings method or local chart state. The dropdown owns presentation and focus only.
+
 The Add-on range fragments send the same input values to Settings methods as before. Their shared [visual interaction](../../../settings/doc/workflow_diagram.md#numeric-slider-interaction) reveals a value over the track while dragging or using keyboard focus, then hides it; the bubble does not write settings.
 
 ## Todo display setting (2026-12-13)

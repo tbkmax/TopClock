@@ -60,7 +60,7 @@
         <div class="todo-transfer-overlay" x-show="todoTransferId" x-cloak @click.self="closeTodoTransfer()" @keydown.escape.stop="closeTodoTransfer()">
             <div class="todo-transfer" role="dialog" aria-modal="true" :aria-label="t('addons.todoTransfer')" @keydown.tab="trapTodoDialogFocus($event)">
                 <h3 x-text="t('addons.todoTransferNamed', { name: todoTransferName })"></h3>
-                <label><span x-text="t('addons.todoTransferTarget')"></span><select x-ref="todoTransferTarget" x-model="todoTransferProjectId" x-todo-dropdown="todoTransferProjectId" :aria-label="t('addons.todoTransferTarget')"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
+                <label><span x-text="t('addons.todoTransferTarget')"></span><select x-ref="todoTransferTarget" x-model="todoTransferProjectId" x-dropdown="todoTransferProjectId" :aria-label="t('addons.todoTransferTarget')"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
                 <label class="todo-transfer-connected"><input type="checkbox" x-model="todoMoveConnected"><span x-text="t('addons.todoMoveConnected')"></span></label>
                 <div class="todo-transfer-actions"><button type="button" @click="closeTodoTransfer()" x-text="t('palette.cancel')"></button><button type="button" class="todo-transfer-submit" @click="transferTodo()" x-text="t('addons.todoTransfer')"></button></div>
             </div>
@@ -95,7 +95,7 @@
                 <label><span x-text="t('addons.todoSearchTags')"></span><input x-ref="todoTagManageSearch" type="search" x-model="todoTagManageQuery" :placeholder="t('addons.todoSearchTags')"></label>
                 <form class="todo-tag-create-form" @submit.prevent="createTodoTag()">
                     <label><span x-text="t('addons.todoTagName')"></span><input x-ref="todoTagCreateName" type="text" maxlength="40" x-model="newTodoTagName" required></label>
-                    <label x-show="selectedTodoProject === 'all'"><span x-text="t('addons.todoProjects')"></span><select x-model="todoTagCreateProjectId" x-todo-dropdown="todoTagCreateProjectId"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
+                    <label x-show="selectedTodoProject === 'all'"><span x-text="t('addons.todoProjects')"></span><select x-model="todoTagCreateProjectId" x-dropdown="todoTagCreateProjectId"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
                     <button type="submit" x-text="t('addons.todoAddTag')"></button>
                 </form>
                 <div class="todo-tag-manage-list"><template x-for="tag in managedTodoTags" :key="tag.id"><div class="todo-tag-manage-row">

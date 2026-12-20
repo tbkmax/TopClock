@@ -18,7 +18,7 @@
             <label class="counter-chart-average-control" :class="{ active: averageAvailable(averageTerm) }"
                 :title="t('addons.counterAverageHistory')">
                 <span x-text="t('addons.counterMovingAverage')"></span>
-                <select x-model="averageTerm" @change="setAverageTerm($event.target.value)"
+                <select x-dropdown="averageTerm" x-model="averageTerm" @change="setAverageTerm($event.target.value)"
                     :aria-label="t('addons.counterMovingAverage')">
                     <option value="off" x-text="t('addons.counterAverageOff')"></option>
                     <option value="auto" x-text="t('addons.counterAverageAuto')"></option>

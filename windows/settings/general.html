@@ -25,7 +25,7 @@
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="general.language">Language</div></div>
-                                <select class="select-control" x-model="settings.language" @change="save()" aria-label="Language" data-i18n-aria-label="general.language">
+                                <select x-dropdown="settings.language" class="select-control" x-model="settings.language" @change="save()" aria-label="Language" data-i18n-aria-label="general.language">
                                     <template x-for="option in languageOptions" :key="option.value"><option :value="option.value" x-text="option.value === 'system' ? t('general.system') : option.name"></option></template>
                                 </select>
                             </div>

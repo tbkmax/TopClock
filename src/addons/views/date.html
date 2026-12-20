@@ -1,6 +1,6 @@
 <div class="addon-instance-controls" x-show="addon.kind === 'date'">
     <label data-i18n-text="addons.dateFormat">Date format
-        <select class="select-control" :value="addon.options.format"
+        <select x-dropdown="addon.options.format" class="select-control" :value="addon.options.format"
             @change="editAddonOption(addon, 'format', $event.target.value)" aria-label="Date format" data-i18n-aria-label="addons.dateFormat">
             <option value="ymd" data-i18n-text="addons.ymd">Year-Month-Day</option>
             <option value="md" data-i18n-text="addons.md">Month-Day</option>

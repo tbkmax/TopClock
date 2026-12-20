@@ -162,7 +162,7 @@ export const todoMethods = {
         this.todoTransferName = task.name;
         this.todoTransferProjectId = task.project_id || '__none__';
         this.todoMoveConnected = true;
-        this.$nextTick(() => this.$refs.todoTransferTarget?.todoDropdownTrigger?.focus());
+        this.$nextTick(() => this.$refs.todoTransferTarget?.dropdownTrigger?.focus());
     },
     closeTodoTransfer() {
         this.todoTransferId = null;
@@ -170,7 +170,7 @@ export const todoMethods = {
     },
     trapTodoDialogFocus(event) {
         const controls = [...event.currentTarget.querySelectorAll('button, input, select')]
-            .filter((element) => !element.disabled && !element.classList.contains('todo-dropdown-native') && element.getClientRects().length);
+            .filter((element) => !element.disabled && !element.classList.contains('dropdown-native') && element.getClientRects().length);
         if (!controls.length) return;
         const first = controls[0], last = controls[controls.length - 1];
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }

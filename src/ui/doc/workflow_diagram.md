@@ -1,6 +1,10 @@
 # Shared frontend UI workflow
 
-The files here are one function and reusable CSS, so a class diagram would imply runtime objects that do not exist. Surface measurement is the only workflow requiring a diagram.
+Settings or Todo editor select → `x-dropdown` observes native options and value → trigger opens a body-level choice panel → choice dispatches native `change` → existing Alpine handler saves or updates state. Escape and outside input close the panel; Tab returns focus to the next control in page or dialog order. No native command is issued by the directive.
+
+When option content exceeds the panel's available height, the panel scrolls with the shared thin, dark scrollbar style. This is presentation only and does not change selection flow.
+
+The helpers here are small functions and reusable CSS, so a class diagram would imply runtime objects that do not exist. The dropdown flow is described above; surface measurement is shown below.
 
 ```mermaid
 sequenceDiagram

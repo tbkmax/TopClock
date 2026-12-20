@@ -1,5 +1,7 @@
 # Bundled add-on views
 
+Counter format and chart average, Date format, Progress mode, and Todo filter, sort, and dialog selects use the [shared Settings dropdown](../../../ui/doc/architecture.md). Their native value bindings and change handlers remain in their own fragments. Region's searchable zone selector remains specialized.
+
 The selected Add-on's Text size, Counter Direction glow, and Progress length and thickness views, plus the Combined rail's Shared size control, use the [Settings range control](../../../settings/doc/architecture.md). Each fragment keeps its existing native range limits and save action. Numeric text is now in the temporary, screen-reader-hidden bubble inside the slider wrapper; the input's accessible label continues to identify the setting.
 
 ## Todo display horizon (2026-12-13)
@@ -14,7 +16,7 @@ The Todo project strip contains All, named projects, and the + action. A second 
 
 ## Compact Todo controls (2026-12-13)
 
-[Todo management](../todo-management.html) keeps All and named projects in a horizontal strip with the + creation control fixed at its right edge. Clicking an already selected project opens its Settings-root edit dialog; Tags opens a separate management dialog. No project remains available through All and task project fields. Filter and sort use the shared [Todo dropdown](../../todo-ui/doc/architecture.md), and Add Todo is an accessible + on the same row. The extra search hint is removed.
+[Todo management](../todo-management.html) keeps All and named projects in a horizontal strip with the + creation control fixed at its right edge. Clicking an already selected project opens its Settings-root edit dialog; Tags opens a separate management dialog. No project remains available through All and task project fields. Filter and sort use the [shared dropdown](../../../ui/doc/architecture.md), and Add Todo is an accessible + on the same row. The extra search hint is removed.
 
 ## Todo UI refinement (2026-12-13)
 

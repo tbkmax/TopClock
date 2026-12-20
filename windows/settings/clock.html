@@ -6,7 +6,7 @@
                             <h2 id="clock-time-title" data-i18n-text="clock.groupTime">Time</h2>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.timeLayout">Time layout</div></div>
-                                <select class="select-control" x-model="settings.time_layout" @change="save()" aria-label="Time layout" data-i18n-aria-label="clock.timeLayout"><template x-for="layout in layouts" :key="layout.value"><option :value="layout.value" x-text="layout.label"></option></template></select>
+                                <select x-dropdown="settings.time_layout" class="select-control" x-model="settings.time_layout" @change="save()" aria-label="Time layout" data-i18n-aria-label="clock.timeLayout"><template x-for="layout in layouts" :key="layout.value"><option :value="layout.value" x-text="layout.label"></option></template></select>
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.twentyFour">24-hour time</div></div>
@@ -18,18 +18,18 @@
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.colonAnimation">Colon animation</div></div>
-                                <select class="select-control" x-model="settings.colon_animation" @change="save()" aria-label="Colon animation" data-i18n-aria-label="clock.colonAnimation"><template x-for="animation in colonAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
+                                <select x-dropdown="settings.colon_animation" class="select-control" x-model="settings.colon_animation" @change="save()" aria-label="Colon animation" data-i18n-aria-label="clock.colonAnimation"><template x-for="animation in colonAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.numberAnimation">Number change animation</div></div>
-                                <select class="select-control" x-model="settings.number_animation" @change="save()" aria-label="Number change animation" data-i18n-aria-label="clock.numberAnimation"><template x-for="animation in numberAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
+                                <select x-dropdown="settings.number_animation" class="select-control" x-model="settings.number_animation" @change="save()" aria-label="Number change animation" data-i18n-aria-label="clock.numberAnimation"><template x-for="animation in numberAnimations" :key="animation.value"><option :value="animation.value" x-text="t(`animation.${animation.value}`)"></option></template></select>
                             </div>
                         </section>
                         <section class="settings-group accent-blue" aria-labelledby="clock-appearance-title">
                             <h2 id="clock-appearance-title" data-i18n-text="clock.groupAppearance">Appearance</h2>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.fontFamily">Font family</div><div class="control-description" x-show="fontListError || fontsLoading" x-text="fontListError ? t('clock.fontUnavailable') : t('clock.loadingFonts')"></div></div>
-                                <select class="select-control font-select" x-model="settings.font_family" @change="save()" :disabled="fontsLoading || fontListError" :title="settings.font_family" aria-label="Font family" data-i18n-aria-label="clock.fontFamily">
+                                <select x-dropdown="settings.font_family" class="select-control font-select" x-model="settings.font_family" @change="save()" :disabled="fontsLoading || fontListError" :title="settings.font_family" aria-label="Font family" data-i18n-aria-label="clock.fontFamily">
                                     <template x-for="family in fontFamilies" :key="family"><option :value="family" x-text="family"></option></template>
                                 </select>
                             </div>

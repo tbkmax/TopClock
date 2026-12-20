@@ -18,7 +18,7 @@
 
 ## Floating Todo dropdowns (2026-12-13)
 
-[dropdown.js](../dropdown.js) decorates each native Todo select in Settings and the focused editor with one floating choice panel. The native select remains the Alpine model and change-event source. The panel is appended to the document body so Settings inspector clipping cannot cut it off; [dropdown.css](../dropdown.css) uses a dark translucent surface, blur, and yellow selection accents from the app design. Keyboard arrows, Home/End, Escape, Tab, outside click, and disabled values are handled by the shared directive.
+The [shared dropdown directive](../../../ui/dropdown.js) decorates the focused editor's native selects and Todo controls inside Settings. The native select remains the Alpine model and change-event source. The panel is appended to the document body so Settings inspector clipping cannot cut it off; the [shared style](../../../ui/dropdown.css) uses a dark translucent surface, blur, and yellow selection accents. Keyboard arrows, Home/End, Escape, Tab, outside click, and disabled values are handled by the shared directive.
 
 The separate [panel entry](../../../../windows/addon-panel.html) loads [addon-panel.js](../addon-panel.js) and [addon-panel.css](../addon-panel.css); the focused [editor entry](../../../../windows/todo-editor.html) loads [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css). These are two Alpine WebViews for one built-in Todo add-on. The panel reads the event-backed [Todo store](../../todo-store.js), measures the [shared floating surface](../../../ui/doc/architecture.md), and reports its size. The editor reads a pending native edit request after event subscription, so a cold page can still populate its form.
 
