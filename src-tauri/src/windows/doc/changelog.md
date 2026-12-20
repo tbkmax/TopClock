@@ -1,5 +1,9 @@
 # Window and tray changelog
 
+### 2026-12-13 - Improve Todo List
+
+- The Todo editor command passes the requested project with an optional active task so creation starts in the chosen Settings project. The existing focused editor window is reused and hidden after saving.
+
 ### 2026-12-12 - Load Todo panel from the window directory
 
 - The following Todo panel uses its moved bundled page. Its visible behavior and saved clock geometry are unchanged; no user action is required.

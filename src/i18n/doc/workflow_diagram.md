@@ -1,5 +1,21 @@
 # Frontend localization workflow
 
+## Todo display copy (2026-12-13)
+
+Todo definition heading and view helper → four-language message keys → Settings inspector; `horizon_weeks` remains language-independent.
+
+## Tag dialog label flow (2026-12-13)
+
+Tag dialog state → search/no-match and named Delete keys → localized controls. The project label beside a tag resolves through the existing project name or No project key.
+
+## Compact Todo label flow (2026-12-13)
+
+Existing Todo option keys → native option text → shared floating trigger and panel. Existing Add project/Add Todo keys → icon accessible names.
+
+## Todo UI refinement (2026-12-13)
+
+Todo query and transfer controls → translated labels and accessible names → localized Settings and editor views.
+
 The Timer Controls view asks Settings `t()` for its icon names, wheel units, duration group label, center-value typing hint, and mode reset dialog and switch text. Changing the Settings language updates those labels without changing the saved seconds or native Timer session.
 
 The Add-ons inspector asks `translate` for the two bulk disclosure button names with the selected add-on's localized name. A language change updates their accessible labels and hover titles without changing the per-instance fold state or native settings.
@@ -79,3 +95,7 @@ The Settings Counter Reset modal resolves `addons.counterResetWarning` through t
 
 The Counter format select resolves its label and both choices through `translate` in [counter-appearance.html](../../addons/views/counter-appearance.html). A language change updates those labels through Alpine; choosing a format saves `hms` or `dhm` through the existing add-on option route, without translating the stored value.
 The Settings inbox and Timer popup pass a stored notification message key through `translate` using the current effective language. The popup listens for saved settings changes; the inbox follows Settings language changes. Status symbols have translated accessible names and titles while remaining icon-only on screen.
+
+## Todo List improvement flow (2026-12-13)
+
+UI keys and notice message keys → translation lookup with variables → localized Settings, editor, clock panel, popup, and inbox text.

@@ -1,5 +1,25 @@
 # Frontend localization changelog
 
+### 2026-12-13 - Localize Todo display range
+
+- Added On-top display heading and clarified the existing horizon helper in all four languages.
+
+### 2026-12-13 - Localize tag management popup
+
+- Added four-language tag search, empty result, and named Delete labels, and clarified the delete confirmation for tags from any project.
+
+### 2026-12-13 - Remove unused Todo hint
+
+- Removed the obsolete search-hint translation after the visible hint was removed; icon and dropdown labels reuse existing four-language keys.
+
+### 2026-12-13 - Refine Todo list UI
+
+- Added four-language strings for the global Todo search and named transfer dialog; tag controls render a `#` prefix.
+
+### 2026-12-13 - Improve Todo List
+
+- The explicit four-language catalog includes Todo project, dependency, recurrence, state, filter, sort, and notification labels. Dynamic task names render as text and overdue notice subjects use the same translated template.
+
 ### 2026-12-12 - Explain Timer direct entry
 
 - Added a four-language hint on each wheel center value to show that clicking opens numeric entry.

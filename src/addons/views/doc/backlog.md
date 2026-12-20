@@ -1,5 +1,16 @@
 # Bundled view backlog
 
+- [ ] Confirm the Todo horizon label, number control, and helper fit without clipping in all four languages.
+- [ ] Check project chips before due dates when switching between All and a named project, and after dismissing dialogs.
+
+- [ ] In native Settings, check two-click project editing, deletion warning, all-project tag search, and task search from a tag. Confirm No project tasks remain visible under All.
+
+- [ ] Check project selection and second-click editing, the project and task + controls, full filter/sort labels, and the Tags button at the narrowest Settings width in each language.
+
+## Todo UI live acceptance
+
+- [ ] Live-check long clock-panel and Settings task titles, archive search, popup controls, and icon names at narrow widths in all four languages.
+
 Live-check the Timer Controls card at the smallest Settings size in all four languages. Swipe between modes, edit each wheel by drag, mouse wheel, buttons, direct typing, and keyboard, then Start, Pause, Reset, switch modes with an active session, fold/reopen the card, and verify focus, click-to-type tooltip, invalid-entry rollback, icon names, smooth ring rendering, mutually exclusive setup/live states, countdown-only Details, switch controls, and reduced-motion behavior.
 
 - [ ] **Live-check Counter AFK controls:** In the separate card, toggle AFK and Continue on return, save idle values 1 and 240 and grace values 1 and 60, switch add-ons, and restart. Check Reset to defaults with AFK both on and off, and confirm the last visible row has no bottom divider. Confirm the compact labels, switch style, validation, format, glow, and paired row behavior. Priority: medium because wrong saves change AFK behavior.
@@ -60,3 +71,5 @@ Verify that the selected Progress inspector's Details action opens the preset di
 - **Dependencies and risks:** Requires an interactive Windows WebView2 session and disposable settings. Multiple monitors and mixed DPI broaden the acceptance pass.
 - **Verification:** Run `npm run tauri:dev`; compare with a production build where available. Record screenshots and input behavior.
 - **Priority:** High before release because build success does not prove Alpine runtime scope.
+
+- [ ] **Todo List live acceptance:** Live-check deletion and transfer controls with completed and recurring tasks in all four languages. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

@@ -12,10 +12,16 @@ export function fittingFontSize(availableWidth, minimum, maximum, measure) {
     return Math.floor(lower * 10) / 10;
 }
 
+export function fittingTextLayout(availableWidth, minimum, maximum, measure) {
+    const fontSize = fittingFontSize(availableWidth, minimum, maximum, measure);
+    return { fontSize, wrap: measure(fontSize) > availableWidth };
+}
+
 export function registerFitTextDirective(Alpine) {
-    Alpine.directive('fit-text', (element, { expression }, { cleanup }) => {
+    Alpine.directive('fit-text', (element, { expression, modifiers }, { cleanup }) => {
         const minimum = Number(expression) || 11;
         const maximum = Number.parseFloat(getComputedStyle(element).fontSize);
+        const wrapWhenNeeded = modifiers.includes('wrap');
         let lastWidth = -1;
         let frame = 0;
         let disposed = false;
@@ -26,10 +32,16 @@ export function registerFitTextDirective(Alpine) {
             frame = requestAnimationFrame(() => {
                 const width = element.clientWidth;
                 if (!width) return;
-                element.style.fontSize = `${fittingFontSize(width, minimum, maximum, (size) => {
+                if (wrapWhenNeeded) element.style.whiteSpace = 'nowrap';
+                const layout = fittingTextLayout(width, minimum, maximum, (size) => {
                     element.style.fontSize = `${size}px`;
                     return element.scrollWidth;
-                })}px`;
+                });
+                element.style.fontSize = `${layout.fontSize}px`;
+                if (wrapWhenNeeded && layout.wrap) {
+                    element.style.whiteSpace = 'normal';
+                    element.style.overflowWrap = 'anywhere';
+                }
             });
         };
 

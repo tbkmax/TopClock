@@ -3,14 +3,19 @@
         <template x-for="task in visibleTodoRows(addon)" :key="task.id">
             <div class="todo-item" :class="{ 'todo-item-complete': task.completed_at_ms != null }">
                 <button type="button" class="todo-check" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" @click.stop="toggleTodo(task)" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
-                <button type="button" class="todo-name" @click.stop="openTodoCard(task.id)" x-text="task.name" :style="{ fontSize: todoNameFontSize(task.name, addon) }" :title="task.name" :aria-label="task.completed_at_ms != null ? t('addons.todoCompleted', { name: task.name }) : task.name"></button>
+                <button type="button" class="todo-name" @click.stop="openTodoCard(task.id)" :style="{ fontSize: todoNameFontSize(task.name, addon) }" :title="task.name" :aria-label="task.completed_at_ms != null ? t('addons.todoCompleted', { name: task.name }) : task.name"><span x-text="task.name"></span><span class="todo-inline-marker" x-show="task.status === 'in_progress'" x-text="'▶'"></span><span class="todo-inline-marker" x-show="todoLinked(task)" x-text="'⇄'"></span></button>
                 <span class="todo-due-dot" role="img" :class="`todo-due-${task.dueColor}`" :title="task.due_date || t('addons.todoNoDue')" :aria-label="t(`addons.todoDue${task.dueColor}`)"></span>
                 <div class="todo-detail" x-show="selectedTodoId === task.id" x-cloak>
                     <strong x-text="task.name"></strong>
                     <p x-show="task.description" x-text="task.description"></p>
                     <small x-text="task.due_date || t('addons.todoNoDue')"></small>
+                    <small x-show="task.due_time" x-text="task.due_time"></small>
+                    <small x-show="todoProject(task)" x-text="todoProject(task)?.name" :style="`color:${todoProject(task)?.color}`"></small>
+                    <small x-text="`${t('addons.todoCreated')}: ${todoTimestamp(task.created_at_ms)}`"></small>
+                    <small x-show="task.completed_at_ms != null" x-text="`${t('addons.todoCompletedAt')}: ${todoTimestamp(task.completed_at_ms)}`"></small>
                     <small x-show="task.repeat_kind !== 'none'" x-text="t(`addons.todoRepeat${task.repeat_kind}`)"></small>
                     <small x-show="task.repeat_days?.length" x-text="(task.repeat_days || []).map((day) => t(`addons.todoDay${day}`)).join(', ')"></small>
+                    <small x-show="task.tags?.length" x-text="(task.tags || []).map(tag => `#${tag}`).join('  ')"></small>
                     <button type="button" x-show="task.completed_at_ms == null" @click.stop="editTodo(task.id)" x-text="t('addons.editSettings')"></button>
                 </div>
             </div>

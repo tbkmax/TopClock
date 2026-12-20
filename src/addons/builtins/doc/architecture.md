@@ -1,5 +1,21 @@
 # Built-in add-on definitions
 
+## Todo on-top display card (2026-12-13)
+
+[todo.js](../todo.js) gives the Todo options card its own translated “On-top display” heading. Its existing `horizon_weeks` option still limits visible panel tasks and is also read by native recurrence generation; the saved schema and panel filter are unchanged.
+
+## Project and tag dialog styling (2026-12-13)
+
+[todo.css](../todo.css) styles the new project edit/delete and tag management dialogs with the existing dark/yellow Todo surface. The project strip no longer reserves space for a No project tab. Tag rows wrap long names and show their project in All.
+
+## Compact Todo Settings controls (2026-12-13)
+
+[todo.css](../todo.css) gives the project strip a scrolling project-name area while + remains at the right. The filter/sort/+ row uses two flexible menu triggers and a fixed icon button. Project and tag dialogs use the existing dark Todo overlay.
+
+## Todo UI refinement (2026-12-13)
+
+[todo.css](../todo.css) styles the floating Todo title to wrap after its existing font-size calculation reaches a readable floor. Settings Todo rows place project and due metadata below the full title; the transfer dialog sits over the whole Settings page and follows the dark/yellow [design tokens](../../../../doc/DESIGN.md).
+
 [timer.js](../timer.js) provides Settings-only countdown face text and progress from the existing Timer session and Settings ticker. It formats the first visible time field without a leading zero, so a minute reads `1:00` on both the desktop add-on and Settings face. [timer-wheel.js](../timer-wheel.js) maps the saved 1–359,999-second duration into wrapping 0–99 hours and 0–59 minutes/seconds columns, rejecting zero; it also validates a typed replacement for one column. The editor collects wheel, direct-entry, and horizontal mode gestures, then uses the established `timerChange` path. The wheels appear only before Start or after Reset; an active, paused, or finished countdown shows the live face instead. [timer-control.css](../timer-control.css) uses an SVG stroke transition to smooth the 200 ms progress updates. No Timer option, native command, or menu action changes.
 
 [counter.js](../counter.js) declares the Counter Chart view without changing its saved options or actions. [counter-chart-data.js](../counter-chart-data.js) owns available ranges, calendar-aware time windows, reconstruction of signed run segments, interpolation, fixed trailing elapsed-time-weighted averages of 10, 50, and 200 continuous 24-hour days, and the restored range-adaptive Auto window. It also derives today's change from the selected balance at local midnight; percentage uses the absolute baseline and is undefined when that baseline is zero and change is nonzero. The full history feeds both the plotted average and an exact value evaluator for the cursor. [counter-chart.js](../counter-chart.js) owns the Settings-only Chart.js instance, native history read, live quote, cursor readout and vertical line, right-axis manual scaling, and cleanup; [counter-chart.css](../counter-chart.css) uses the [design palette](../../../../doc/DESIGN.md) green/red for the small daily change while the main balance stays white. The selected Off/Auto/10/50/200-day display choice uses WebView localStorage, outside `settings.json` and SQLite; the older boolean key remains synchronized for downgrade compatibility. Time range and manual axis positions stay in memory. Chart.js ships in the Settings bundle, with no runtime network request.
@@ -39,3 +55,7 @@ This folder owns type-specific behavior for the six compiled add-ons. See the [h
 Every definition has a stable kind, label, required `iconPath`, maximum instances, fresh `createOptions`, pure `display`, `describe`, an `editor`, view keys, and declared actions. The paths draw Date, Region clock, Timer, Progress, Counter, and Todo symbols in the Add catalog and configured rail; they are bundled SVG geometry, not saved instance data. Date and Region clock have no runtime actions. Timer and Progress countdown declare toggle/reset for the clock menu; Counter declares Count up/down/Stop. The host checks availability and Rust validates actions again.
 
 Display functions receive an explicit time and read-only context. Animation and completion history are separate in [main.js](../../../clock/main.js) and [settings.js](../../../settings/settings.js), so a preview cannot consume a clock animation. Progress calculations and styles live beside its definition. Type editors read the shared [add-on host](../../host.js) sessions; preset list edits use the Settings save controller, while Timer mode changes use the native menu choice transaction. Editors do not write the config directly.
+
+## Todo List improvements (2026-12-13)
+
+The Todo definition retains the configurable `horizon_weeks` display limit, defaulting to two weeks. Its list keeps overdue and undated tasks visible and marks due urgency; the panel CSS also styles compact project, progress, and dependency cues.

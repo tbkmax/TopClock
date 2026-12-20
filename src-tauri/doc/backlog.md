@@ -52,3 +52,5 @@ Include a Chinese or Japanese Windows UI language in the installed-package pass 
 - **Verification:** Install two increasing MSIX versions, exercise the app, and run Windows App Certification Kit.
 - **Priority:** High because build success alone cannot establish Store readiness.
 Verify the packaged notification page and capability in both portable and Store builds on one and multiple displays. Check popup focus, transparent corners, sound output, and that no new filesystem permission is granted to the WebView.
+
+- [ ] **Todo List live acceptance:** Run a packaged Windows check for editor fit, notification windows, tray, Ctrl input, settings persistence, and position restore. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

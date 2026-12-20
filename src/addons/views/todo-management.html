@@ -1,14 +1,52 @@
 <template x-if="addon.kind === 'todo'"><div class="todo-settings todo-management">
-    <button type="button" class="action-button primary-action todo-add-button" @click="openTodoEditor()" x-text="t('addons.todoAdd')"></button>
-    <div class="todo-settings-list" x-show="todoTasks.length" x-cloak>
-        <template x-for="task in todoTasks" :key="task.id">
-            <div class="todo-settings-task">
-                <button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
-                <button type="button" class="todo-settings-name" :disabled="task.completed_at_ms != null" @click="openTodoEditor(task.id)" x-text="task.name"></button><small x-text="task.due_date || t('addons.todoNoDue')"></small>
-                <button type="button" class="todo-delete" @click="deleteTodo(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" x-text="t('addons.todoDelete')"></button>
-            </div>
-        </template>
+  <nav class="todo-project-tabs" :aria-label="t('addons.todoProjects')">
+    <div class="todo-project-scroll">
+      <button x-ref="todoAllTab" type="button" :class="{ active: selectedTodoProject === 'all' }" @click="selectedTodoProject = 'all'" x-text="t('addons.todoAll')"></button>
+      <template x-for="project in todoProjects" :key="project.id"><button type="button" :class="{ active: selectedTodoProject === project.id }" @click="selectTodoProject(project,$event)" :title="selectedTodoProject === project.id ? t('addons.todoEditProject') : project.name"><span class="todo-project-dot" :style="`background:${project.color}`"></span><span x-text="project.name"></span></button></template>
     </div>
-    <button type="button" class="action-button todo-archive-button" @click="toggleTodoArchive()" :aria-expanded="todoArchiveOpen" x-text="t(todoArchiveOpen ? 'addons.todoHideArchive' : 'addons.todoArchive')"></button>
-    <div class="todo-settings-list" x-show="todoArchiveOpen" x-cloak><template x-for="task in todoArchive" :key="task.id"><div class="todo-settings-task"><button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t('addons.todoUndo', { name: task.name })">✓</button><span class="todo-settings-name" x-text="task.name"></span><small x-text="task.due_date || t('addons.todoNoDue')"></small><button type="button" class="todo-delete" @click="deleteTodo(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" x-text="t('addons.todoDelete')"></button></div></template><p class="todo-settings-hint" x-show="!todoArchive.length" x-text="t('addons.todoArchiveEmpty')"></p></div>
+    <button type="button" class="todo-project-add" @click="openTodoProjectCreate($event)" :aria-label="t('addons.todoAddProject')" :title="t('addons.todoAddProject')">+</button>
+  </nav>
+  <div class="todo-search-wrap">
+    <div class="todo-search-field">
+      <span aria-hidden="true">⌕</span>
+      <input x-ref="todoSearchInput" type="search" x-model="todoSearch" @input="onTodoSearchChange()" :placeholder="t('addons.todoSearch')" :aria-label="t('addons.todoSearch')" @keydown.arrow-down.prevent="$refs.todoTagSuggestions?.querySelector('button')?.focus()" @keydown.escape="todoSearch = ''">
+      <button type="button" x-show="todoSearch" @click="todoSearch = ''; $refs.todoSearchInput.focus()" :aria-label="t('addons.todoClearSearch')">×</button>
+    </div>
+    <div x-ref="todoTagSuggestions" class="todo-search-suggestions" x-show="todoTagSuggestions.length" x-cloak role="listbox" :aria-label="t('addons.todoTagSuggestions')">
+      <template x-for="tag in todoTagSuggestions" :key="tag.name.toLocaleLowerCase()"><button type="button" role="option" @click="addTodoTagToSearch(tag.name)" @keydown.escape.prevent="$refs.todoSearchInput.focus()" x-text="`#${tag.name}`"></button></template>
+    </div>
+  </div>
+  <div class="todo-query-controls">
+    <select x-model="todoFilter" x-todo-dropdown="todoFilter" :aria-label="t('addons.todoFilter')"><option value="all" x-text="t('addons.todoFilterAll')"></option><option value="today" x-text="t('addons.todoFilterToday')"></option><option value="overdue" x-text="t('addons.todoFilterOverdue')"></option><option value="week" x-text="t('addons.todoFilterWeek')"></option><option value="undated" x-text="t('addons.todoFilterUndated')"></option></select>
+    <select :value="todoSort" x-todo-dropdown="todoSort" @change="setTodoSort($event.target.value)" :aria-label="t('addons.todoSort')"><option value="manual" x-text="t('addons.todoSortManual')"></option><option value="due" x-text="t('addons.todoSortDue')"></option><option value="priority" x-text="t('addons.todoSortPriority')"></option><option value="created" x-text="t('addons.todoSortCreated')"></option></select>
+    <button type="button" class="todo-add-button" @click="openTodoEditor()" :aria-label="t('addons.todoAdd')" :title="t('addons.todoAdd')">+</button>
+  </div>
+  <div class="todo-settings-list" x-show="todoTasks.length" x-cloak><template x-for="task in todoTasks" :key="task.id"><div class="todo-settings-task">
+    <button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
+    <div class="todo-task-main"><button type="button" class="todo-settings-name" x-fit-text.wrap="11" :title="task.name" :disabled="task.completed_at_ms != null" @click="openTodoEditor(task.id)" x-text="task.name"></button>
+      <div class="todo-task-support">
+        <span class="todo-project-label" :style="`border-color:${todoProjectColor(task.project_id)}`" x-text="todoProjectName(task.project_id)"></span>
+        <span class="todo-due-label" x-text="todoDateTime(task)"></span>
+        <span class="todo-badge" x-show="task.status === 'in_progress'" x-text="t('addons.todoInProgress')"></span>
+        <span class="todo-badge" x-show="todoHasDependencies(task.id)" :title="t('addons.todoHasDependencies')" :aria-label="t('addons.todoHasDependencies')">⇄</span>
+      </div>
+    </div>
+    <div class="todo-row-actions">
+      <button type="button" x-show="todoCanReorder && task.completed_at_ms == null" @click="moveTodoOrder(task,-1)" :aria-label="t('addons.todoMoveUp')">↑</button>
+      <button type="button" x-show="todoCanReorder && task.completed_at_ms == null" @click="moveTodoOrder(task,1)" :aria-label="t('addons.todoMoveDown')">↓</button>
+      <button type="button" :data-todo-transfer-id="task.id" @click="beginTodoTransfer(task,$event)" :aria-label="t('addons.todoTransfer')" :title="t('addons.todoTransfer')">↗</button>
+      <button type="button" class="todo-delete" @click="beginTodoDelete(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" :title="t('addons.todoDelete')">×</button>
+    </div>
+    <details class="todo-task-meta"><summary x-text="t('addons.todoDetails')"></summary><span x-text="`${t('addons.todoCreated')}: ${todoTimestamp(task.created_at_ms)}`"></span><span x-show="task.completed_at_ms != null" x-text="`${t('addons.todoCompletedAt')}: ${todoTimestamp(task.completed_at_ms)}`"></span><span x-text="`${t('addons.todoPriority')}: ${t('addons.todoPriority' + task.priority)}`"></span><span x-show="task.tags?.length" x-text="(task.tags || []).map(tag => `#${tag}`).join('  ')"></span></details>
+  </div></template></div>
+  <p class="todo-settings-hint" x-show="!todoTasks.length" x-text="t('addons.todoEmpty')"></p>
+  <div class="todo-delete-project-warning" x-show="pendingTodoDelete" x-cloak role="dialog" aria-modal="true" :aria-label="t('addons.todoDelete')">
+    <p x-text="t('addons.todoDeleteConfirm', { name: pendingTodoDelete?.name || '' })"></p>
+    <label x-show="pendingTodoDelete?.repeat_kind !== 'none' && pendingTodoDelete?.completed_at_ms == null"><span x-text="t('addons.todoDeleteScope')"></span><select x-model="todoDeleteScope" x-todo-dropdown="todoDeleteScope"><option value="one" x-text="t('addons.todoThisOccurrence')"></option><option value="future" x-text="t('addons.todoThisAndFuture')"></option></select></label>
+    <div><button type="button" @click="deleteTodo()" x-text="t('addons.todoDelete')"></button><button type="button" @click="pendingTodoDelete = null" x-text="t('palette.cancel')"></button></div>
+  </div>
+  <div class="todo-secondary-actions"><button type="button" class="action-button todo-archive-button" @click="toggleTodoArchive()" :aria-expanded="todoArchiveOpen" x-text="t(todoArchiveOpen ? 'addons.todoHideArchive' : 'addons.todoArchive')"></button><button type="button" class="action-button todo-tags-button" @click="openTodoTagManage($event)" x-text="t('addons.todoTags')"></button></div>
+  <div class="todo-settings-list" x-show="todoArchiveOpen" x-cloak><template x-for="task in todoArchiveRows" :key="task.id"><div class="todo-settings-task">
+    <button type="button" class="todo-check" @click="toggleTodo(task)" :aria-label="t('addons.todoUndo', { name: task.name })">✓</button><div class="todo-task-main"><span class="todo-settings-name" x-fit-text.wrap="11" :title="task.name" x-text="task.name"></span><div class="todo-task-support"><span class="todo-project-label" :style="`border-color:${todoProjectColor(task.project_id)}`" x-text="todoProjectName(task.project_id)"></span><small x-text="todoTimestamp(task.completed_at_ms)"></small></div></div><button type="button" class="todo-delete" @click="beginTodoDelete(task)" :aria-label="t('addons.todoDeleteNamed', { name: task.name })" :title="t('addons.todoDelete')">×</button>
+  </div></template><p class="todo-settings-hint" x-show="!todoArchiveRows.length" x-text="t('addons.todoArchiveEmpty')"></p></div>
 </div></template>

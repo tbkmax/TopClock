@@ -1,11 +1,31 @@
-* { box-sizing: border-box; } body { margin: 0; background: #111215; color: #f5f5f5; font: 14px Inter, 'Segoe UI', sans-serif; }
-.todo-editor { padding: 20px 24px; height: 100vh; overflow-y: auto; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+* { box-sizing: border-box; } html, body { height:100%; overflow:hidden; } body { margin: 0; background: #111215; color: #f5f5f5; font: 14px Inter, 'Segoe UI', sans-serif; }
+.todo-editor { padding: 20px 24px; height:100%; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
 header, footer { display: flex; align-items: center; justify-content: space-between; } header { font-size: 21px; font-weight: 700; margin-bottom: 14px; }
 header button { background: transparent; color: #bbb; border: 0; font-size: 28px; cursor: pointer; }
 form { display: flex; flex-direction: column; gap: 11px; } form > label { display: flex; flex-direction: column; gap: 5px; } form > label > span, legend { font-size: 12px; color: #c7c7c7; }
-input[type=text], input[type=date], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #45464a; border-radius: 8px; background: #202125; color: white; font: inherit; }
+input[type=text], input[type=date], input[type=time], select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #45464a; border-radius: 8px; background: #202125; color: white; font: inherit; }
 input:focus, select:focus, textarea:focus { outline: 2px solid #faff69; outline-offset: 1px; }
+.todo-editor .todo-dropdown-trigger { width:100%; }
 textarea { resize: vertical; min-height: 66px; } fieldset { display: flex; gap: 4px; flex-wrap: wrap; border: 0; padding: 0; margin: 0; } legend { margin-bottom: 7px; }
-.day-chip input { position: absolute; opacity: 0; }.day-chip span { display: inline-block; border: 1px solid #48494b; border-radius: 6px; padding: 6px 8px; cursor: pointer; }.day-chip input:checked + span { color: #111; background: #faff69; border-color: #faff69; }
+.editor-choice { position:relative; display:inline-flex; align-items:flex-start; gap:8px; min-width:0; padding:5px 7px; line-height:1.4; cursor:pointer; }
+form > label.editor-choice { flex-direction:row; align-items:center; }
+.editor-choice input { position:absolute; top:5px; left:7px; width:20px; height:20px; margin:0; opacity:0; cursor:pointer; }
+.editor-choice input:focus { outline:none; }
+.editor-choice-box { flex:none; display:grid; place-items:center; width:20px; height:20px; border:1px solid #a4a6ad; border-radius:4px; background:#202125; transition:background 180ms ease,border-color 180ms ease,transform 180ms ease; }
+.editor-choice-box svg { width:12px; height:10px; fill:none; stroke:#111215; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:17; stroke-dashoffset:17; transition:stroke-dashoffset 180ms ease; }
+.editor-choice input:checked + .editor-choice-box { border-color:#e8e8e8; background:#e8e8e8; transform:scale(1.04); }
+.editor-choice input:checked + .editor-choice-box svg { stroke-dashoffset:0; }
+.editor-choice input:focus-visible + .editor-choice-box { outline:2px solid #faff69; outline-offset:2px; }
+.editor-choice input:disabled + .editor-choice-box { opacity:.5; }
+.editor-choice:has(input:disabled) { cursor:default; opacity:.65; }
+.editor-choice-text { min-width:0; color:#e8e8e8; font-size:13px; overflow-wrap:anywhere; }
+@media (prefers-reduced-motion:reduce) { .editor-choice-box,.editor-choice-box svg { transition:none; } }
 footer { margin-top: 4px; gap: 12px; } footer span { font-size: 11px; color: #999; } footer button { border: 0; border-radius: 8px; padding: 11px 18px; background: #faff69; color: #111; font-weight: 700; cursor: pointer; }
 footer button:disabled { opacity: .5; }.editor-error { color: #f87171; margin: 0; font-size: 12px; }
+.todo-editor label small { color:#999; font-size:11px; }
+.editor-options { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; width:100%; }
+.editor-options .editor-choice { width:100%; }
+.todo-editor-graph { border:1px solid #444; border-radius:8px; padding:8px; font-size:12px; overflow-wrap:anywhere; }
+.todo-editor-graph > div { padding-top:4px; padding-bottom:4px; border-left:1px solid #555; }
+.todo-editor-graph > div.selected { color:#faff69; font-weight:600; }
+.todo-editor-times { color:#aaa; }

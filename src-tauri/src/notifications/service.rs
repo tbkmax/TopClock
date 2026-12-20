@@ -56,6 +56,9 @@ impl NotificationService {
     pub(super) fn read(&mut self, id: &str) -> Result<(), String> {
         self.db.read(id)
     }
+    pub(super) fn redeliver(&mut self, id: &str) -> Result<(), String> {
+        self.db.redeliver(id)
+    }
 
     pub(super) fn prune(&mut self, retention: u64) -> Result<bool, String> {
         self.db.prune(retention)

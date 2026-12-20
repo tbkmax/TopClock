@@ -24,3 +24,7 @@ Notification commands run on Tauri's async runtime, including commands that only
 ## Operations and limits
 
 `tick` runs at most once each second from the main clock monitor to deliver due snoozes and prune history. If no clock display is visible when a message is due, the record is delivered unread in the inbox; its sound still plays when the mode includes sound. Timer completion saves a pending notification UUID with its finished session in `settings.json`, then inserts that ID in SQLite. A restarted monitor retries a pending ID, and SQLite ignores duplicate inserts. After publication succeeds, the pending ID is cleared in `settings.json`; a failure to clear it retries harmlessly. Live crash-boundary verification remains in [backlog.md](backlog.md). No network or external notification service is involved.
+
+## Todo List improvements (2026-12-13)
+
+The shared notification database stores an optional subject for Todo overdue messages. Todo publishes one task-ID keyed overdue notice and one actionable missed-batch notice. The existing service queue and popup gate remain authoritative; the inbox Review command redelivers only a pending batch.

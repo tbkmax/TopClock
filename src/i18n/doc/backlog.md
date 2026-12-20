@@ -1,5 +1,15 @@
 # Frontend localization backlog
 
+- [ ] Check the On-top display title and horizon helper in all four languages at narrow Settings widths.
+
+- [ ] Check tag dialog and project labels in all four languages, including duplicate tag names from different projects.
+
+- [ ] Check the localized names of the project/task + controls and every floating Todo option in all four bundled languages.
+
+## Todo UI live acceptance
+
+- [ ] Live-check tag suggestions, tag-management search and controls, project dialogs, and transfer-dialog text in all four languages, including long translated labels.
+
 Live-check Timer wheel labels and click-to-type hints, icon hover titles, accessible action names, mode reset copy, both Details warning switches, and the Controls heading in all four languages at the minimum Settings width.
 
 Live-check the Add-ons inspector's icon-only Expand all and Fold all buttons in all four languages. Confirm each hover title and screen-reader name identifies the selected add-on, including a long translated or custom name; the frontend translation test checks key coverage but not WebView announcement or clipping.
@@ -40,3 +50,5 @@ The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-l
 
 The [parent frontend backlog](../../doc/backlog.md) tracks the remaining interactive language checks in the Windows webviews, including template insertion and long labels. No further folder-specific implementation item is open.
 Live-check notification cards, status symbols, add-on badges, settings selectors, and Timer popup text in English, Simplified Chinese, Traditional Chinese, and Japanese. Confirm long labels fit the native popup and the narrow Settings window.
+
+- [ ] **Todo List live acceptance:** Review four-language overflow and accessible labels in the running Windows UI. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

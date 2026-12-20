@@ -1,5 +1,26 @@
 # Bundled view changelog
 
+### 2026-12-13 - Explain Todo horizon
+
+- Added concise helper text under the weeks control to describe recurring task preparation and zero-week visibility.
+- Kept the project chip visible before due metadata in active and archived task rows when switching project tabs or closing dialogs.
+
+### 2026-12-13 - Move project and tag editing into dialogs
+
+- Removed the No project tab and inline project/tag controls. A selected project opens editing on a second click, and Tags opens its own management dialog.
+
+### 2026-12-13 - Compact Todo controls
+
+- Moved Add project into a + beside No Project, moved Add Todo beside sort, removed the search hint, and replaced Todo select presentation with floating menus.
+
+### 2026-12-13 - Refine Todo list UI
+
+- Reworked Todo list markup for one search field, tag suggestions, compact metadata/actions, full titles, and a popup transfer flow.
+
+### 2026-12-13 - Improve Todo List
+
+- `todo-management.html` provides project tabs, warnings for project/task deletion, transfer, search, filters, sort, tags, timestamps, and archive. `clock-todo.html` keeps a compact list and puts project and timestamps in details. `todo.html` retains the week horizon control.
+
 ### 2026-12-12 - Type Timer wheel values
 
 - Clicking a wheel's center number now opens an inline numeric field, with Enter to save and Escape to cancel. The compact setup view and existing gesture controls remain.

@@ -1,5 +1,21 @@
 # Built-in definition workflow
 
+## Todo horizon flow (2026-12-13)
+
+Todo option → translated On-top display card → saved `horizon_weeks` → panel date filter and native recurrence preparation.
+
+## Project and tag styling flow (2026-12-13)
+
+Project + and selected-project click → full-window Todo overlay → edit/create/delete controls. Tags button → scrollable modal with search, scoped creation, and wrapped tag rows.
+
+## Compact Todo Settings flow (2026-12-13)
+
+Project strip scrolls for long project names → + stays visible. Filter/sort triggers can wrap full labels → task + stays on the same row.
+
+## Todo UI refinement (2026-12-13)
+
+Floating panel font sizing → full title fits on one line when possible → wraps inside the panel when necessary. Settings task action → fixed transfer overlay at the Settings root → focus stays in the dialog.
+
 In Timer Controls, wheel buttons, arrow keys, pointer drags, and mouse-wheel input select a duration in seconds before Start or after Reset. Clicking a center value or pressing Enter/Space opens a two-digit input; Enter or blur commits a valid single-column replacement, while Escape discards it. Invalid or zero-total values leave the prior duration unchanged. Start hides the wheels and shows the live face; Pause keeps that face and leaves duration locked. Reset clears the native `has_started` flag and restores the wheels. The Settings ticker advances the numeric face and SVG progress ring from the host's Timer session. Horizontal swipe or either icon mode button calls the same mode-change transaction as before.
 
 The Counter Chart reads `get_counter_chart` for the selected balance, then turns each run start/end into a sloped balance segment with a flat gap between runs. The current running run contributes one replaceable endpoint derived from the host's monotonic receipt anchor; its visible marker pulses while counting. Time ranges change the visible linear timestamp scale; only 1D is offered before two days of history. The selector chooses Off, Auto, 10 days, 50 days, or 200 days; only one average is drawn. Auto restores the old range-adaptive window: 1 hour for 1D, 12 hours for 7D, 3 days for 1M, 14 days for 6M/YTD, 30 days for 1Y, 90 days for 5Y, and one twentieth of the All span bounded to 1 hour–90 days, reduced to at most one quarter of available history and rounded to a minute. Fixed periods require their full recorded history. Average integration includes points before the visible x range. A local-midnight baseline makes today's signed change start at zero, and the percentage divides change by the baseline magnitude; nonzero change from a zero baseline shows an em dash instead of a percentage. The quote updates each running second. Pointer movement draws a vertical line and shows interpolated balance and the selected average at the same timestamp. The selection is remembered in WebView localStorage; an older saved on/off choice maps to Auto, and the legacy boolean stays synchronized. Chart.js handles horizontal panning, wheel zoom, and resizing. Dragging the right scale enters manual vertical scaling; double-clicking that scale restores vertical auto-fit, while Fit restores both axes. The plot's loading text appears only during a history read. Alpine destroys the chart and timer when the card is removed.
@@ -67,3 +83,7 @@ sequenceDiagram
 ```
 
 Definitions calculate display data without writes. Timer and Progress editors read the host's shared reactive sessions and write draft resets through its setters before using the existing Settings save path. [The host workflow](../../doc/workflow_diagram.md) covers actions and persistence.
+
+## Todo List improvement flow (2026-12-13)
+
+Todo display receives the native task snapshot and current local date → applies the configured week horizon → renders due colors and recent completions. The same horizon option drives native future generation.

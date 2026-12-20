@@ -150,3 +150,7 @@ sequenceDiagram
 
 [config commands](../../config/commands.rs) separately asks type modules to reconcile cloned sessions before replacing durable settings. Disabling Progress retains its countdown session; removing, changing mode, or changing duration can remove it. Timer uses its existing different reset rules. The [parent workflow](../../doc/workflow_diagram.md) covers load recovery and settings broadcasts.
 The main native monitor normalizes a finished Timer countdown and saves a pending notification UUID with the session. A successful settings-file save triggers publication of that ID; a failed save restores the prior in-memory running session so completion can retry. After SQLite accepts the ID, the monitor clears it in settings. A restart or failed clear retries the same ID, and SQLite ignores the duplicate. The notification service handles display popups and actions independently of the Timer state event. Progress countdown normalization remains unchanged.
+
+## Todo List improvement flow (2026-12-13)
+
+At launch and local date changes, the monitor generates independent occurrences through the configured horizon, cloning only same-generation series edges. More than 20 missed dates pauses generation for Keep/Skip. Task commands transact before broadcasting snapshots; overdue scans publish once per active task.

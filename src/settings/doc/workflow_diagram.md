@@ -1,5 +1,21 @@
 # Settings workflows
 
+## Todo display card (2026-12-13)
+
+Open Todo options disclosure → inset weeks input and helper → existing `editAddonOption` save path.
+
+## Todo management dialog flow (2026-12-13)
+
+Named project first click → select; second click → edit popup → save or confirm deletion. Tags button → global or project-scoped catalog → search, create, rename, delete, or apply `#tag` to task search. All manual reorder → reorder only the task's project group.
+
+## Todo project creation flow (2026-12-13)
+
+Project + → modal name/color fields → existing Todo store project create → select new project → restore focus. All Todo selects keep their existing Alpine state through the shared floating menu.
+
+## Todo UI refinement (2026-12-13)
+
+Enter a search term or `#tag` → open/refresh archive → query all projects → render active and archived matches. Open transfer → focus destination → choose project and connected-task option → move through Todo store → restore focus. Tab cycles within the dialog.
+
 Timer Controls uses the existing selected add-on, host snapshot, save queue, and mode reset confirmation. The generic inspector asks the definition for its heading and Details visibility; Timer's fragment sends icon actions through `runAddonAction`. Before Start and after Reset, clicking a wheel center opens a transient text draft; Enter or blur commits a valid value through `timerChange`, and Escape discards it. During a run, Pause, and completion, the live face replaces the wheel. The visible-window ticker updates its SVG progress ring, while hidden Settings does not run a separate Timer interval. The reset dialog's “Don't show again” switch and both Details warning switches save through the existing preferences.
 
 ## Add-on inspector folding
@@ -26,6 +42,8 @@ Vite inserts the five [Settings panel fragments](../../../windows/settings/READM
 Counter AFK edits in the separate Behavior card, including the 1–60-minute grace duration and Continue on return switch, use the queued Settings save and readback route. Reset to defaults sets the AFK switch on, idle threshold to 60 minutes, grace duration to five minutes, and Continue on return on, then queues the same save. It remains available while AFK is off. The card keeps only control labels. Native settings, notice, and Counter collection events refresh the page; it does not track input. The inbox interpolates the current saved duration and return choice for an active question.
 
 When Alpine constructs Settings, it spreads notification methods without reading inbox state. Its attention-count getter is created with the component itself, after `notifications` is defined. Native list reads still start in `initNotifications`, after the ordinary settings load; a failed list read reports an error without preventing the Clock tab from rendering.
+
+The Todo helper is composed after the base Settings object is created. `composeSettingsMethods` copies methods and getter descriptors without invoking them; Alpine later reads the getters against the initialized component. This prevents an early `todoSort` read from throwing before `x-cloak` is removed.
 
 The Notifications page lists records by delivery time without read-state groups. The bell badge is shown only outside that page for unread or required but unacknowledged records. Acknowledge marks a record acknowledged and read, and closes a matching active popup. Delete removes a non-Timer record alone; deleting a Timer record also cancels all unacknowledged Timer snoozes, then closes any popup whose row was removed. Clear all asks for confirmation, then invokes one native command that removes all records and pending snoozes, closes any active popup, and refreshes the inbox. The inbox has no separate Mark read action, pending symbol, or pulse animation.
 
@@ -125,3 +143,7 @@ In the Add-ons rail, a member switch saves its own enabled flag through this seq
 
 Counter Reset uses a separate modal: Cancel closes it without a command; Confirm sends `counter_action(reset, confirmedReset, expectedSelectedId)` through the add-on host. Its localized warning names the selected balance whose history will be deleted. Rust remains authoritative for the transaction. The [native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md) describes the database deletion.
 Clicking the sidebar bell selects the inbox without changing the four keyboard tabs. `settings-notifications.js` subscribes to `notifications-changed` before its first list read and reloads the native list after card actions. The gear opens the notification settings panel. Its selects and number input use the Clock row layout; its force and always-read switches toggle the same Boolean fields previously represented by checkboxes. All preference edits enter the normal serialized `update_settings` queue. Test first flushes that queue, then asks Rust to publish one Timer sample. Inbox read, acknowledge, and delete actions use native commands, so all display copies see the same result.
+
+## Todo List improvement flow (2026-12-13)
+
+Project tabs and task controls → `settings-todo.js` → shared Todo store → Rust transaction → snapshot event. The visible Settings ticker ages recent completions and refreshes the open archive.

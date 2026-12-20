@@ -14,7 +14,7 @@ Live-check chart query results in a disposable profile after long histories, sle
 
 ## Todo live acceptance
 
-- Live-check task transactions during restart, an archived undo after a successor has been edited, deletion of an active recurrence head and archived ancestor, calendar rollover, simultaneous clock/Settings views, and a controlled Todo database write failure. Unit tests cover v1 migration, recurrence, undo, deletion, and durable rows.
+- Live-check task transactions during restart, an archived undo after a later occurrence has been edited, this-and-future deletion, archived ancestor deletion, calendar rollover, simultaneous clock/Settings views, and a controlled Todo database write failure. Unit tests cover v1 migration, recurrence, undo, deletion, and durable rows.
 
 - [ ] **Live Counter database acceptance:** With a disposable config directory, verify Count up/down, Stop, direction switch, Reset, removal/re-add, explicit disable, and each Quit path. Compare the clock, Settings preview, and a second display; inspect the resulting runs and recovery reasons. Force a JSON save failure and a database commit failure to check rollback and startup reconciliation. The Rust unit tests cover schema import, duplicate IDs, signed intervals, one-open-run enforcement, Reset deletion, schema upgrade, and rollback, while actual Windows/WebView timing and crash windows remain unverified. This is release priority because it protects existing balances.
 
@@ -40,3 +40,5 @@ Verify a Progress preset restart with two running countdowns in live Windows Web
 - **Verification:** Run `npm run tauri:dev` with disposable data and observe command result, events, and restart state.
 - **Priority:** High for persistence confidence before release; unit tests cannot create a full AppHandle action failure path here.
 Live-check Timer notification publication after a real countdown, including pause/resume, restart, failed settings-file save, Snooze, and Stop. Confirm only Timer produces a notification and a completed Timer does not restart when its alarm is acknowledged.
+
+- [ ] **Todo List live acceptance:** Live-check old-schema migration, monthly rollover, large missed-batch decisions, and task/project deletion across recurrence. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

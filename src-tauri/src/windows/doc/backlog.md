@@ -33,3 +33,5 @@ Verify panel reveal, click-through, shadow paint, clear-slot alignment, side fal
 - **Dependencies and risks:** Requires an interactive Windows desktop and a disposable profile. The original intermittent topmost trigger may require the affected third-party application.
 - **Verification:** Run `npm run tauri:dev` and use the [parent native checklist](../../doc/backlog.md#native-refactor-smoke-verification).
 - **Priority:** High because focus and input regressions would interrupt ordinary desktop use.
+
+- [ ] **Todo List live acceptance:** Live-check editor focus and fit from Settings, menu, and palette on small and mixed-DPI screens. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

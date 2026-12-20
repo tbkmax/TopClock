@@ -1,5 +1,9 @@
 # Frontend add-on host architecture
 
+## Todo UI refinement (2026-12-13)
+
+The pure [Todo query selector](../todo-query.js) parses one global search string into plain words and explicit `#tag` terms (including quoted multiword tags). It matches task title, description, and project names for plain words; tag terms match assigned tags. Queries span all projects without changing saved manual order.
+
 The shared Add-ons inspector reads an optional `inspectorTitleKey` from a compiled definition for its existing options card. Timer uses “Controls,” Counter keeps “Counter controls,” and other add-ons keep “Settings.” A definition can also declare `detailsVisible(addon)`; Timer uses it to show Details only in countdown mode without a timer-specific condition in the shared inspector. The fragment composer and action registry stay shared; Timer's icon controls use the same host actions and native session as the menu and desktop clock. [Built-in Timer behavior](../builtins/doc/architecture.md) owns wheel and typed duration calculations and formats `1:00` without a leading zero; [view markup](../views/doc/architecture.md) owns the Settings-only face. The desktop add-on consumes the same formatter.
 
 The Todo panel and focused editor page modules now live in [todo-ui/](../todo-ui/doc/architecture.md). The shared Todo store, definition, fragments, and native action contract remain in their existing add-on owners. This page move does not add another Todo state store or action route.
@@ -64,3 +68,7 @@ All views are local files inserted by [the Vite helper](../build-fragments.js) b
 ## Counter integration
 
 The [Counter definition](../builtins/counter.js) is a singleton with an optional `options.format` choice; empty options from new or older instances resolve to `hms`, while selecting `dhm` saves that field. Its glow intensity belongs to shared `ClockSettings.counter_halo_intensity_percent` (0–100, default 50 for older files). Its signed runtime balance is projected from the selected profile in the native Counter collection, independently of Timer and Progress. Its shared display result uses `H:MM:SS` or `D:HH:MM` by choice at every duration; the [signed-balance helper](../builtins/signed-balance-appearance.js) maps balance sign and running state to the blue/red active palette or lighter stopped palette, while active direction supplies a separate `up`/`down` text glow scaled by the shared setting. [state.js](../state.js) subscribes to `counter-state-changed` in the same per-webview reactive store; [native-adapter.js](../native-adapter.js) maps its actions to `counter_action` and management to `counter_manage`. The menu derives Count up, Count down, and Stop from the definition. Settings exposes profile selection, naming, format, intensity Details, and confirmed Reset. The shared [clock row](../views/clock-row.html) applies Counter's semantic color, motion hint, and accessible signed state; [the shared glyph glow](../../ui/text-glow.css) stays on Counter's own member rather than its paired layout row. See the [native add-on architecture](../../../src-tauri/src/addons/doc/architecture.md) for persistence and quit handling.
+
+## Todo List improvements (2026-12-13)
+
+`todo-store.js` holds one revision-safe snapshot of tasks, projects, tags, and dependency edges per webview. `todo-query.js` derives search, filters, and sorting; `todo-graph.js` derives the connected dependency view. Rust owns every mutation.

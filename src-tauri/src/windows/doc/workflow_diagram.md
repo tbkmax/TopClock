@@ -55,3 +55,7 @@ sequenceDiagram
 ```
 
 [window_commands.rs](../window_commands.rs) is the common explicit Quit path. A separate Tauri exit-request hook in [lib.rs](../../lib.rs) also checkpoints Counter before another exit request completes.
+
+## Todo List improvement flow (2026-12-13)
+
+Settings or menu opens the editor → native command stores the request and emits `todo-editor-open` → editor reads the request and sends scoped task commands.

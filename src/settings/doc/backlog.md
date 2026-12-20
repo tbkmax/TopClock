@@ -1,5 +1,15 @@
 # Settings page backlog
 
+- [ ] Check the Todo weeks input focus outline and number spinner at the minimum Settings width in the native WebView.
+
+- [ ] Check modal focus and return, project deletion with completed tasks kept or removed, tag operations across projects, and No project manual reorder in the running WebView.
+
+- [ ] Live-check project creation and transfer modal focus, outside/Escape dismissal, and floating dropdown position near the Settings window edge.
+
+## Todo UI live acceptance
+
+- [ ] Live-check transfer dialog focus, Escape/backdrop dismissal, archive results, and long titles in the running Settings WebView.
+
 Live-check Timer Controls in the native Settings window, including countdown and stopwatch swipe, wheel editing by click-to-type and gesture only before Start or after Reset, Enter/Escape/blur behavior, a smooth live ring during Run/Pause/Finish, reset confirmation and its switch, countdown-only Details and its warning switches, cross-window timer state updates, save/reopen persistence, and fit at narrow widths. Check the clock, tray, Ctrl interactions, and position restore while the Timer runs; the frontend build does not cover native input or window geometry.
 
 Live-check inspector folding in the Windows Settings WebView: use pointer and keyboard on each section and on the two icon-only Expand all and Fold all buttons in the top-right heading. Switch between two instances of one kind, reopen Settings, and confirm each instance keeps its own fold state after individual and bulk changes. Check translated accessible names and hover titles, the slide animation and reduced-motion behavior, Counter chart sizing and live updates after reopening, Todo Tasks and Counter Balances controls, all four languages, and the smallest fitted window. The state helper test covers storage and instance isolation; the frontend build does not prove WebView animation or chart layout.
@@ -74,3 +84,6 @@ Verify the paired card's three switches in the live Settings WebView. With only 
 
 The [parent frontend backlog](../../doc/backlog.md) tracks live Windows verification of tab navigation, failed-save recovery, display changes, and Settings close behavior. Those checks still need an interactive Tauri run after this refactor. There is no additional folder-specific implementation item.
 Live-check the notification inbox and settings panel at the smallest fitted Settings size in all four languages. Verify the centered bell, missing divider, Clear all confirmation and disabled state during clearing, keyboard access and focus for the switches, readable wrapped labels and row spacing, chronological card order, Acknowledge and broad Timer Delete tooltip, badge counts outside the page, test notification, force overrides, snooze minutes, persistence, and native readback after a failed save. Confirm cards remain static and the icon-only bell does not interfere with the four-tab keyboard navigation.
+
+- [ ] **Todo List live acceptance:** Live-check project deletion, connected transfer, sort persistence, archive refresh, and narrow Settings layout. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+- [ ] Open Settings from the tray after a fresh build and after reopening it; verify the Clock and Add-ons panels render, Todo sort choices work, and the window remains responsive. The initialization regression test covers the early getter exception but cannot observe WebView2 painting.

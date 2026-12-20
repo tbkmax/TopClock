@@ -30,6 +30,7 @@ pub(crate) fn acknowledge_notification(
     let Some(notice) = service.get(&id)? else {
         return Ok(());
     };
+    if notice.kind == "todo_batch" { return Err("Review the missed Todo batch to keep or skip it".into()); }
     if notice.kind == "counter" && notice.message_key == "notifications.counterAfkPrompt" {
         drop(service);
         return finish_priority(&app, state.inner(), &id, None);
@@ -124,7 +125,7 @@ pub(crate) fn notification_action(
     if !window.label().starts_with("notification-") {
         return Err("Popup only".into());
     }
-    if !matches!(action.as_str(), "acknowledge" | "snooze" | "stop") {
+    if !matches!(action.as_str(), "acknowledge" | "snooze" | "stop" | "keep" | "skip") {
         return Err("Unknown notification action".into());
     }
     let mut service = state.notifications.lock().unwrap();
@@ -133,6 +134,15 @@ pub(crate) fn notification_action(
         return Ok(());
     }
     let notice = service.get(&id)?.ok_or("Notification missing")?;
+    if notice.kind == "todo_batch" {
+        if !matches!(action.as_str(),"keep" | "skip") { return Err("Choose Keep or Skip for missed tasks".into()); }
+        state.todo_db.lock().unwrap().resolve_generation(&id,action=="keep")?;
+        service.acknowledge(&id,None)?;
+        hide_popups(&app);
+        drop(service);
+        changed(&app);
+        return deliver_next(&app,state.inner());
+    }
     if notice.kind == "counter" && notice.message_key == "notifications.counterAfkPrompt" {
         if action != "acknowledge" {
             return Err("Unsupported notification action".into());
@@ -164,6 +174,20 @@ pub(crate) fn notification_action(
     drop(service);
     changed(&app);
     deliver_next(&app, state.inner())
+}
+
+#[tauri::command(async)]
+pub(crate) fn review_todo_batch(
+    window: WebviewWindow,
+    app: tauri::AppHandle,
+    state: tauri::State<'_, Arc<ClockState>>,
+    id: String,
+) -> Result<(),String> {
+    if window.label()!="settings" { return Err("Settings only".into()); }
+    if state.todo_db.lock().unwrap().pending_generation()?.as_ref().map(|pending| pending.0.as_str())!=Some(id.as_str()) {
+        return Err("Todo batch is no longer pending".into());
+    }
+    reopen_todo_batch(&app,state.inner(),&id)
 }
 
 // Delivery can create WebView2 windows. Tauri's synchronous commands run on the

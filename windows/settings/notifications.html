@@ -14,7 +14,8 @@
                                     <div class="notification-card-top"><span class="notification-kind"><span aria-hidden="true">◷</span><span x-text="notificationSource(item)"></span></span><time x-text="notificationTime(item)"></time></div>
                                     <div class="notification-message" x-text="notificationMessage(item)"></div>
                                     <div class="notification-card-actions">
-                                        <button type="button" class="notification-acknowledge" x-show="item.acknowledged_at_ms == null" @click="notificationCommand('acknowledge_notification', item.id)" :aria-label="t('notifications.acknowledge')" :title="t('notifications.acknowledge')">✓</button>
+                                        <button type="button" class="notification-acknowledge" x-show="item.kind === 'todo_batch' && item.acknowledged_at_ms == null" @click="reviewTodoBatch(item.id)" x-text="t('notifications.todoBatchReview')"></button>
+                                        <button type="button" class="notification-acknowledge" x-show="item.kind !== 'todo_batch' && item.acknowledged_at_ms == null" @click="notificationCommand('acknowledge_notification', item.id)" :aria-label="t('notifications.acknowledge')" :title="t('notifications.acknowledge')">✓</button>
                                         <button type="button" class="notification-delete" @click="notificationCommand('delete_notification', item.id)" :aria-label="t(item.kind === 'timer' ? 'notifications.deleteTimer' : 'notifications.delete')" :title="t(item.kind === 'timer' ? 'notifications.deleteTimer' : 'notifications.delete')">×</button>
                                     </div>
                                 </article>

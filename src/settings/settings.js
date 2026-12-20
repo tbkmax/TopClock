@@ -9,6 +9,8 @@ import { addonCatalog, addonName, availableTimeZones } from '../addons/model.js'
 import { getAddonDefinition } from '../addons/registry.js';
 import { createAddonHost } from '../addons/host.js';
 import { createTodoStore } from '../addons/todo-store.js';
+import { todoMethods, readSorts } from './settings-todo.js';
+import { composeSettingsMethods } from './settings-composition.js';
 import { counterDisplay } from '../addons/builtins/counter.js';
 import { counterChart } from '../addons/builtins/counter-chart.js';
 import { DEFAULT_HALO_INTENSITY_PERCENT, haloIntensityPercent } from '../addons/builtins/signed-balance-appearance.js';
@@ -23,6 +25,7 @@ import { createSettingsTicker, createTickerMethods } from './settings-ticker.js'
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
+import { registerTodoDropdown } from '../addons/todo-ui/dropdown.js';
 import { isInspectorSectionOpen, readInspectorFolds, retainInspectorFolds, setInspectorSectionsOpen, toggleInspectorSection, writeInspectorFolds } from './settings-inspector.js';
 import { notificationMethods } from './settings-notifications.js';
 import '../ui/window-titlebar.css';
@@ -30,6 +33,7 @@ import './settings.css';
 import '../ui/text-glow.css';
 import '../addons/builtins/progress.css';
 import '../addons/builtins/todo.css';
+import '../addons/todo-ui/dropdown.css';
 import '../addons/builtins/counter-chart.css';
 import '../addons/builtins/timer-control.css';
 import './settings-workspace.css';
@@ -50,7 +54,8 @@ window.Alpine = Alpine;
 Alpine.data('regionZonePicker', regionZonePicker);
 Alpine.data('counterChart', counterChart);
 registerFitTextDirective(Alpine);
-Alpine.data('settingsApp', () => ({
+registerTodoDropdown(Alpine);
+Alpine.data('settingsApp', () => composeSettingsMethods({
     tab: 'clock',
     notifications: [],
     notificationRequest: 0,
@@ -110,6 +115,30 @@ Alpine.data('settingsApp', () => ({
     todoArchiveMinute: -1,
     todoArchiveRequest: 0,
     todoNowMs: Date.now(),
+    selectedTodoProject: 'all',
+    todoSearch: '',
+    todoFilter: 'all',
+    todoSorts: readSorts(),
+    newTodoProjectName: '',
+    todoProjectCreateOpen: false,
+    newTodoProjectColor: '#faff69',
+    editingTodoProjectId: null,
+    todoProjectNameDraft: '',
+    todoProjectColorDraft: '#faff69',
+    pendingTodoProjectDelete: null,
+    deleteTodoCompleted: false,
+    todoTransferId: null,
+    todoTransferName: '',
+    todoTransferProjectId: null,
+    todoMoveConnected: true,
+    pendingTodoDelete: null,
+    todoDeleteScope: 'one',
+    newTodoTagName: '',
+    todoTagManageOpen: false,
+    todoTagManageQuery: '',
+    todoTagCreateProjectId: '__none__',
+    editingTodoTagId: null,
+    todoTagNameDraft: '',
     railClockText() {
         return timeParts(new Date(this.todoNowMs), this.settings).map(({ text }) => text).join('');
     },
@@ -271,38 +300,6 @@ Alpine.data('settingsApp', () => ({
 
     addonActions(addon, role = 'settings-button') {
         return this.addonHost?.actionsFor(addon, role) || [];
-    },
-    get todoTasks() { return (this.todoStore?.snapshot.tasks || []).filter((task) =>
-        task.completed_at_ms == null || this.todoNowMs - task.completed_at_ms < 180_000); },
-    async openTodoEditor(id = null) { try { await this.todoStore.openEditor(id); } catch (error) { this.error = String(error); } },
-    async toggleTodo(task) {
-        try {
-            if (task.completed_at_ms != null) await this.todoStore.uncomplete(task.id);
-            else await this.todoStore.complete(task.id);
-            this.todoNowMs = Date.now();
-            if (this.todoArchiveOpen) await this.refreshTodoArchive();
-        } catch (error) { this.error = String(error); }
-    },
-    async deleteTodo(task) {
-        if (!window.confirm(this.t('addons.todoDeleteConfirm', { name: task.name }))) return;
-        try {
-            await this.todoStore.delete(task.id);
-            if (this.todoArchiveOpen) await this.refreshTodoArchive();
-        } catch (error) { this.error = String(error); }
-    },
-    async refreshTodoArchive() {
-        const request = ++this.todoArchiveRequest;
-        try {
-            const tasks = await this.todoStore.archive();
-            if (request === this.todoArchiveRequest) this.todoArchive = tasks;
-        }
-        catch (error) { this.error = String(error); }
-    },
-    async toggleTodoArchive() {
-        this.todoArchiveOpen = !this.todoArchiveOpen;
-        if (!this.todoArchiveOpen) return;
-        this.todoArchiveMinute = Math.floor(Date.now() / 60_000);
-        await this.refreshTodoArchive();
     },
     async runAddonAction(addon, action) {
         try {
@@ -637,6 +634,6 @@ Alpine.data('settingsApp', () => ({
         await invoke('hide_settings').then(() => this.syncSettingsTicker()).catch(console.error);
     },
     minimize() { return invoke('minimize_settings').then(() => this.syncSettingsTicker()).catch(console.error); },
-}));
+}, todoMethods));
 
 Alpine.start();

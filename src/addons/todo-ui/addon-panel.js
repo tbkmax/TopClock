@@ -90,6 +90,9 @@ Alpine.data('addonPanel', () => ({
         if (selected >= this.todoVisibleLimit && rows.length) rows[rows.length - 1] = tasks[selected];
         return rows;
     },
+    todoProject(task) { return this.todoStore?.snapshot.projects.find((project) => project.id === task.project_id); },
+    todoLinked(task) { return this.todoStore?.snapshot.dependencies.some((edge) => edge.prerequisite_id === task.id || edge.dependent_id === task.id); },
+    todoTimestamp(value) { return value == null ? '' : new Intl.DateTimeFormat(this.language,{ dateStyle:'medium',timeStyle:'short' }).format(new Date(value)); },
     todoNameFontSize(name, addon) {
         const base = Math.max(12, this.settings.font_size * (addon.effective_size_percent ?? addon.size_percent) / 100);
         if (!textContext) return `${base}px`;

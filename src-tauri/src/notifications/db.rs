@@ -7,6 +7,7 @@ fn row_notice(row: &rusqlite::Row<'_>) -> rusqlite::Result<Notice> {
         id: row.get(0)?,
         kind: row.get(1)?,
         message_key: row.get(2)?,
+        subject: row.get(12)?,
         created_at_ms: row.get(3)?,
         due_at_ms: row.get(4)?,
         delivered_at_ms: row.get(5)?,
@@ -19,7 +20,7 @@ fn row_notice(row: &rusqlite::Row<'_>) -> rusqlite::Result<Notice> {
     })
 }
 
-const SELECT: &str = "SELECT id,kind,message_key,created_at_ms,due_at_ms,delivered_at_ms,read_at_ms,acknowledged_at_ms,requires_ack,mode,sound,test FROM notifications";
+const SELECT: &str = "SELECT id,kind,message_key,created_at_ms,due_at_ms,delivered_at_ms,read_at_ms,acknowledged_at_ms,requires_ack,mode,sound,test,subject FROM notifications";
 
 pub(crate) struct NotificationDb {
     pub(super) connection: Connection,
@@ -39,6 +40,10 @@ impl NotificationDb {
             test INTEGER NOT NULL DEFAULT 0
         ); CREATE INDEX IF NOT EXISTS notifications_due ON notifications(delivered_at_ms,due_at_ms);")
             .map_err(|e| e.to_string())?;
+        let has_subject = connection.prepare("PRAGMA table_info(notifications)").map_err(|e| e.to_string())?
+            .query_map([],|row| row.get::<_,String>(1)).map_err(|e| e.to_string())?
+            .collect::<rusqlite::Result<Vec<_>>>().map_err(|e| e.to_string())?.iter().any(|name| name=="subject");
+        if !has_subject { connection.execute("ALTER TABLE notifications ADD COLUMN subject TEXT",[]).map_err(|e| e.to_string())?; }
         // A prior process cannot still be waiting for an AFK response.
         connection.execute("UPDATE notifications SET message_key='notifications.counterAfkCanceled', acknowledged_at_ms=COALESCE(acknowledged_at_ms,created_at_ms), read_at_ms=COALESCE(read_at_ms,created_at_ms) WHERE kind='counter' AND message_key='notifications.counterAfkPrompt' AND acknowledged_at_ms IS NULL", [])
             .map_err(|e| e.to_string())?;
@@ -48,7 +53,7 @@ impl NotificationDb {
     pub(super) fn insert(&mut self, notice: &Notice) -> Result<(), String> {
         self.connection
             .execute(
-            "INSERT OR IGNORE INTO notifications VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)",
+            "INSERT OR IGNORE INTO notifications (id,kind,message_key,created_at_ms,due_at_ms,delivered_at_ms,read_at_ms,acknowledged_at_ms,requires_ack,mode,sound,test,subject) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",
                 params![
                     notice.id,
                     notice.kind,
@@ -61,7 +66,8 @@ impl NotificationDb {
                     notice.requires_ack,
                     notice.mode,
                     notice.sound,
-                    notice.test
+                    notice.test,
+                    notice.subject
                 ],
             )
             .map_err(|e| e.to_string())?;
@@ -107,6 +113,10 @@ impl NotificationDb {
             .map_err(|e| e.to_string())?;
         Ok(())
     }
+    pub(super) fn redeliver(&mut self, id: &str) -> Result<(), String> {
+        self.connection.execute("UPDATE notifications SET delivered_at_ms=NULL WHERE id=?1 AND kind='todo_batch' AND acknowledged_at_ms IS NULL",[id]).map_err(|e| e.to_string())?;
+        Ok(())
+    }
 
     pub(super) fn delete(&mut self, id: &str) -> Result<(), String> {
         let tx = self.connection.transaction().map_err(|e| e.to_string())?;
@@ -145,7 +155,7 @@ impl NotificationDb {
         if updated == 1 {
             if let Some(next) = snooze {
                 tx.execute(
-                    "INSERT INTO notifications VALUES (?1,?2,?3,?4,?5,NULL,NULL,NULL,?6,?7,?8,?9)",
+                    "INSERT INTO notifications (id,kind,message_key,created_at_ms,due_at_ms,delivered_at_ms,read_at_ms,acknowledged_at_ms,requires_ack,mode,sound,test,subject) VALUES (?1,?2,?3,?4,?5,NULL,NULL,NULL,?6,?7,?8,?9,?10)",
                     params![
                         next.id,
                         next.kind,
@@ -155,7 +165,8 @@ impl NotificationDb {
                         next.requires_ack,
                         next.mode,
                         next.sound,
-                        next.test
+                        next.test,
+                        next.subject
                     ],
                 )
                 .map_err(|e| e.to_string())?;

@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Todo UI refinement (2026-12-13)
+
+Settings search string → `parseTodoSearch` terms → `queryTodos` over active or archived tasks → sorted task rows. Search state stays in Settings; native Todo remains the writer.
+
 Timer's Controls fragment sends its icon Start/Pause and Reset actions through the existing `settings-button` host role. The inspector title and countdown-only Details visibility come from the definition; other add-ons still use the shared action row. Wheel and typed duration edits use the existing Settings save queue only before Start or after Reset. The same Timer formatter supplies the Settings face and the desktop add-on without a leading zero in the first displayed field. Mode changes use the existing native menu-choice transaction and reset confirmation. The menu and Mouse palette contributions do not change.
 
 The [Todo UI workflow](../todo-ui/doc/workflow_diagram.md) covers the panel and editor WebViews. They continue to consume this folder's event-backed store and native commands; the page files have only moved into their own folder.
@@ -169,3 +173,7 @@ sequenceDiagram
 ```
 
 An unavailable action fails before native dispatch; Rust checks it again. Session events can arrive before command responses, so [state.js](../state.js) keeps the newer event snapshot. The controller and Alpine templates read the same stable reactive object, so an action label tracks its instance without a separate page copy. Subscription cleanup occurs on Alpine destruction. Settings drafts and display animation histories stay with their respective pages.
+
+## Todo List improvement flow (2026-12-13)
+
+Native `get_todo_snapshot` and `todos-changed` → `todo-store.js` → pure Todo query and graph helpers → bundled views. The store sends project, tag, transfer, reordering, and task commands back to Rust.

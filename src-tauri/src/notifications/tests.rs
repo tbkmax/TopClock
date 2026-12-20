@@ -6,6 +6,27 @@ fn database() -> (NotificationDb, std::path::PathBuf) {
 }
 
 #[test]
+fn existing_notification_database_adds_subject_without_losing_history() {
+    let path=std::env::temp_dir().join(format!("topclock-notification-migration-{}.db",Uuid::new_v4()));
+    let old=rusqlite::Connection::open(&path).unwrap();
+    old.execute_batch("CREATE TABLE notifications (id TEXT PRIMARY KEY,kind TEXT NOT NULL,message_key TEXT NOT NULL,
+        created_at_ms INTEGER NOT NULL,due_at_ms INTEGER NOT NULL,delivered_at_ms INTEGER,read_at_ms INTEGER,
+        acknowledged_at_ms INTEGER,requires_ack INTEGER NOT NULL,mode TEXT NOT NULL,sound TEXT NOT NULL,
+        test INTEGER NOT NULL DEFAULT 0);
+        INSERT INTO notifications VALUES ('old','timer','notifications.timerFinished',1,1,NULL,NULL,NULL,1,'message','chime',0);").unwrap();
+    drop(old);
+    let mut db=NotificationDb::open(&path).unwrap();
+    assert_eq!(db.get("old").unwrap().unwrap().subject,None);
+    let mut notice=new_notice(&NotificationSettings::default(),"todo","notifications.todoOverdue",now_ms(),false,false);
+    notice.subject=Some("Weekly report".into());
+    db.insert(&notice).unwrap();
+    drop(db);
+    let reopened=NotificationDb::open(&path).unwrap();
+    assert_eq!(reopened.get(&notice.id).unwrap().unwrap().subject.as_deref(),Some("Weekly report"));
+    drop(reopened); std::fs::remove_file(path).unwrap();
+}
+
+#[test]
 fn expired_counter_question_is_history_only_after_restart() {
     let (mut db, path) = database();
     let notice = new_notice(

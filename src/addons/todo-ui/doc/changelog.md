@@ -1,5 +1,21 @@
 # Todo window UI changelog
 
+### 2026-12-13 - Unify editor checkboxes
+
+- Replaced mixed chip and browser checkboxes with one animated square style across alerts, weekdays, tags, and dependencies, while keeping native input and label behavior.
+
+### 2026-12-13 - Make dependency names readable
+
+- Replaced the clipped two-column dependency list and nested scroll areas with wrapped full-width rows and one editor-page scrollbar.
+
+### 2026-12-13 - Share Todo floating dropdowns
+
+- Added one Todo dropdown directive and style for Settings and editor selects. The original select remains the source of truth for existing form actions.
+
+### 2026-12-13 - Improve Todo List
+
+- The Todo editor now edits project membership on creation, priority, active state, tags, optional due time/alert, recurrence end date, and dependency edges. Its graph lists all connected tasks and offers insertion on an edge. The panel shows compact task markers and detail timestamps.
+
 ### Changed
 
 #### 2026-12-12 - Create Todo UI folder and documentation

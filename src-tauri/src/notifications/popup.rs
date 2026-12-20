@@ -22,6 +22,11 @@ const POPUP_SPECS: &[PopupSpec] = &[
         width: 460,
         height: 300,
     },
+    PopupSpec {
+        kind: "todo_batch",
+        width: 460,
+        height: 280,
+    },
 ];
 fn popup_size(kind: &str) -> (u32, u32) {
     POPUP_SPECS

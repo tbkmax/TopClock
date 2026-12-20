@@ -1,5 +1,9 @@
 # Frontend add-on host backlog
 
+## Todo UI live acceptance
+
+- [ ] Live-check search across project names, descriptions, archived tasks, and quoted multiword tags in Settings.
+
 Live-check Timer icon actions against the clock menu and Mouse palette after switching modes and reopening Settings. Confirm native session events keep the Settings countdown face and desktop digits synchronized, including unpadded `1:00` on the desktop add-on, and that Details appears only in countdown mode.
 
 The Todo page-folder move is complete. Keep the existing live Todo panel and editor acceptance items below open until checked in a running Windows build.
@@ -66,3 +70,5 @@ The Progress preset menu needs the same live cross-window synchronization check:
 - **Dependencies and risks:** Requires an interactive Windows desktop, a disposable settings profile, and a second display for cross-window coverage. Preserve current command and event names.
 - **Verification:** Run `npm run tauri:dev` and exercise the cases above, including immediate Start/Pause button updates, a failed settings write, and release/restart. The add-on host unit test covers independent reactive labels and native event updates; live WebView behavior remains open.
 - **Priority:** High before release because static tests cannot verify native input and event timing.
+
+- [ ] **Todo List live acceptance:** Live-check cross-window Todo snapshot updates and editor changes while the clock panel is open. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

@@ -26,3 +26,7 @@ This folder owns the separate clock menu, Settings window commands, tray actions
 Menu requests and panel layout are transient in `ClockState`; saved settings and positions live in [configuration](../../config/doc/architecture.md). [addon_panel.rs](../addon_panel.rs) creates one hidden Todo panel for each enabled clock, fits its measured surface in the configured slot when clear, and uses a side fallback when an adjacent row or display edge blocks that slot. It toggles native click-through with the configured modifier and never saves or changes clock geometry. `window_commands::quit_app` checkpoints Counter through [add-ons](../../addons/doc/architecture.md), then exits. Positions are saved by explicit drag/layout paths in [displays](../../displays/doc/architecture.md). The [input monitor](../../input/doc/architecture.md) calls topmost recovery and observes menu dismissal.
 
 Windows handles and Tauri Webviews are local OS boundaries. Opening the release page is restricted to direct builds; packaged builds use the Store update commands in [platform](../../platform/doc/architecture.md). No new window capability or command name was introduced by this grouping.
+
+## Todo List improvements (2026-12-13)
+
+The Todo editor command passes the requested project with an optional active task so creation starts in the chosen Settings project. The existing focused editor window is reused and hidden after saving.

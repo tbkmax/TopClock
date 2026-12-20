@@ -1,5 +1,21 @@
 # Frontend localization architecture
 
+## Todo display label (2026-12-13)
+
+[messages.js](../messages.js) translates the On-top display card heading and the horizon helper in four languages. The helper describes the shared display and recurrence range without changing the saved numeric option.
+
+## Tag dialog labels (2026-12-13)
+
+The all-project tag dialog uses four-language search, no-match, and named Delete labels. Existing project and tag control keys label the dialogs; tag names remain user content.
+
+## Compact Todo labels (2026-12-13)
+
+The icon-only project and task + buttons reuse the existing translated Add project and Add Todo accessible names. The removed search hint no longer has a message key. Floating dropdowns read the localized option text from the existing native selects.
+
+## Todo UI refinement (2026-12-13)
+
+Todo tag suggestions, clear-search action, and named transfer dialog use keys in [messages.js](../messages.js) for every bundled language. Task and tag names remain user text; visible tags use the `#` prefix.
+
 [messages.js](../messages.js) supplies four-language Timer Controls heading, hour/second labels, duration group name, click-to-type hint, and accessible increase/decrease names for the icon and wheel UI. The Timer view reuses existing translated mode and Start/Pause/Reset names. The mode reset title, body, and warning preference now describe mode switching alone because duration editing is locked after Start until Reset. The old pause-to-edit hint was removed. Numeric duration and saved mode codes remain language-independent.
 
 [messages.js](../messages.js) supplies four-language accessible names and hover titles for the Add-ons inspector's icon-only Expand all and Fold all controls. Each name includes the selected add-on's localized name; only the visual fold state is stored, never translated text. The [Settings architecture](../../settings/doc/architecture.md) owns the controls and persistence.
@@ -42,3 +58,7 @@ The `addons.counterResetWarning` row tells users in all four explicit languages 
 
 `addons.counterFormat`, `addons.counterFormatHours`, and `addons.counterFormatDays` label the Counter's two manual display formats in all four languages. [Counter Appearance](../../addons/views/counter-appearance.html) binds these keys; the persisted `hms` and `dhm` values are language-independent.
 `messages.js` also owns the four-language notification inbox, preference, Timer popup, action, and accessibility labels. Native history stores stable message keys so changing the app language re-renders messages without rewriting records. User-supplied messages are not part of this first Timer producer.
+
+## Todo List improvements (2026-12-13)
+
+The explicit four-language catalog includes Todo project, dependency, recurrence, state, filter, sort, and notification labels. Dynamic task names render as text and overdue notice subjects use the same translated template.

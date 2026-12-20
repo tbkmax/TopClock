@@ -1,5 +1,25 @@
 # Built-in definitions changelog
 
+### 2026-12-13 - Name Todo display settings
+
+- Gave the Todo options card an On-top display heading without changing its saved weeks option.
+
+### 2026-12-13 - Style project and tag dialogs
+
+- Added tag management and project edit/delete dialog layouts, including long-name wrapping and project labels for All.
+
+### 2026-12-13 - Fit Todo controls
+
+- Styled fixed right-edge project/task + controls, flexible filter/sort triggers, and the project creation dialog.
+
+### 2026-12-13 - Refine Todo list UI
+
+- Removed Todo title ellipsis, compacted Settings task actions, and styled the global search field and transfer dialog.
+
+### 2026-12-13 - Improve Todo List
+
+- The Todo definition retains the configurable `horizon_weeks` display limit, defaulting to two weeks. Its list keeps overdue and undated tasks visible and marks due urgency; the panel CSS also styles compact project, progress, and dependency cues.
+
 ### 2026-12-12 - Accept typed Timer wheel values
 
 - Added validated direct entry for each hour, minute, and second wheel column. Timer display now omits the first field's leading zero, including on the desktop clock; saved seconds and native actions are unchanged.

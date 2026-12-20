@@ -103,3 +103,7 @@ The configured modifier key is polled by `interaction::start_monitor` for each c
 
 The command and event boundary is used by [frontend code](../../../src/doc/architecture.md). [default.json](../../capabilities/default.json) lists frontend permissions. Unit tests cover settings validation, add-on kind/action contracts, cleanup rules, Timer resume/completion, hotkey parsing and font enumeration. The font list is read on request, while only the selected family name is persisted. These built-in add-ons do not load third-party code or network data.
 [notifications/mod.rs](../notifications/mod.rs) owns a separate `notifications.db`, the durable queue, read and acknowledgment state, retention, generated bundled sounds, and one popup per active clock display. Timer completion uses native `publish`, while Counter AFK uses priority publication and restores an interrupted notice afterward. `ClockState` holds its SQLite connection and one active notification ID. Popup actions compare that ID before changing it, so a click on a second display copy becomes a no-op. The popup windows have their own capability and leave clock positions and click-through unchanged. Preferences live in [configuration](../config/doc/architecture.md).
+
+## Todo List improvements (2026-12-13)
+
+The application state continues to own the Todo and notification mutexes. `lib.rs` registers the Todo management commands and starts the native recurrence/overdue monitor after opening storage.

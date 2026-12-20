@@ -89,9 +89,10 @@
 .addon-inspector-specific .progress-time-editor .action-button,.addon-inspector-specific .progress-add-range { min-height:40px; padding:9px 14px; font-size:13px; }
 .addon-inspector-specific .progress-add-range { margin-top:20px; }
 .addon-inspector-specific .progress-hide-option { margin-top:24px; gap:16px; font-size:14px; }
-.addon-inspector-specific .todo-settings { gap:24px; padding:0; }
+.addon-inspector-specific .todo-settings { gap:12px; padding:4px; }
 .addon-inspector-specific .todo-horizon { display:grid; grid-template-columns:max-content max-content; align-items:center; gap:14px 12px; font-size:14px; }
 .addon-inspector-specific .todo-horizon > span:first-child { grid-column:1/-1; }
+.addon-inspector-specific .todo-horizon-hint { margin:0; color:#999; font-size:12px; line-height:1.45; }
 .addon-inspector-specific .todo-add-button,.addon-inspector-specific .todo-archive-button { min-height:42px; padding:10px 16px; font-size:13px; }
 .addon-inspector-specific .todo-settings-task { min-height:52px; gap:12px; padding:12px 14px; }
 .addon-inspector .addon-instance-actions { gap:12px; margin-top:32px; }

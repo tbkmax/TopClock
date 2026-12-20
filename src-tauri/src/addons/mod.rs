@@ -11,6 +11,8 @@ pub(crate) mod runtime;
 mod session;
 mod timer;
 pub(crate) mod todo;
+pub(crate) mod todo_management;
+pub(crate) mod todo_recurrence;
 
 pub(crate) use actions::{
     apply_action, apply_progress_preset, apply_timer_menu_change, ActionTarget, TimerMenuChange,

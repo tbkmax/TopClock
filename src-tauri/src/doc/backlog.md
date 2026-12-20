@@ -178,3 +178,5 @@ The runtime module extraction is complete; [main.rs](../main.rs) remains a small
 - **Verification:** Run `npm run tauri:dev` and exercise the listed flows, then remove this item once checked.
 - **Priority:** Medium because the code movement compiled and passed tests, but native window and input behavior requires live confirmation.
 Live-check notifications on a disposable Windows profile: Timer finish, Test twice in quick succession, Snooze, Stop, Settings Acknowledge and Delete, sound-only unread, message-only read, restart before a due snooze, and two display copies clicked in sequence. Check Settings, tray, ordinary popup clicks, clock/Todo interaction key, and position restore. Unit tests cover SQLite persistence and duplicate acknowledgment; the WebView and multi-display path remains to verify.
+
+- [ ] **Todo List live acceptance:** Live-check startup after an older Todo database and during a pending missed-repeat decision. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

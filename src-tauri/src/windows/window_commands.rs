@@ -62,12 +62,13 @@ pub(crate) fn open_todo_editor(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ClockState>>,
     id: Option<String>,
+    project_id: Option<String>,
 ) -> Result<(), String> {
     let task = id
         .as_deref()
         .map(|id| state.todo_db.lock().unwrap().active(id))
         .transpose()?;
-    let request = TodoEditorRequest { task };
+    let request = TodoEditorRequest { task, project_id };
     let window = app
         .get_webview_window("todo-editor")
         .ok_or("Todo editor is unavailable")?;

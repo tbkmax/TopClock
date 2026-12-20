@@ -1,5 +1,23 @@
 # Bundled add-on views
 
+## Todo display horizon (2026-12-13)
+
+[todo.html](../todo.html) keeps the weeks control and now explains that the same range prepares recurring tasks. A zero-week choice keeps today's, overdue, and undated tasks visible in the floating panel.
+
+[todo-management.html](../todo-management.html) always shows each task's project chip before its due text in active and archived rows, including while a named project is selected or a search is active.
+
+## Project and tag dialogs (2026-12-13)
+
+The Todo project strip contains All, named projects, and the + action. A second click on the selected named project opens its edit dialog; project delete stays inside that dialog with a separate warning. The Tags button replaces inline tag management and opens a searchable dialog. No project remains a valid task group, shown under All and in project choices.
+
+## Compact Todo controls (2026-12-13)
+
+[Todo management](../todo-management.html) keeps All and named projects in a horizontal strip with the + creation control fixed at its right edge. Clicking an already selected project opens its Settings-root edit dialog; Tags opens a separate management dialog. No project remains available through All and task project fields. Filter and sort use the shared [Todo dropdown](../../todo-ui/doc/architecture.md), and Add Todo is an accessible + on the same row. The extra search hint is removed.
+
+## Todo UI refinement (2026-12-13)
+
+[Todo management](../todo-management.html) presents one search field with tag suggestions, compact task rows with full wrapped titles, and × delete icons with accessible names. The floating [clock Todo view](../clock-todo.html) uses the shared Todo title style, which shrinks then wraps long titles instead of truncating them.
+
 [timer.html](../timer.html) renders the selected Timer's Settings-only Controls surface: icon mode buttons, hour/minute/second wheels before Start or after Reset, a numeric countdown face with an SVG progress ring during an active/paused/finished run, and icon-only Reset and Start/Pause actions. A center wheel value opens a numeric input for direct entry; its draft is local to Settings and only a validated duration reaches the saved option. The two countdown displays are mutually exclusive to save vertical space. The shared inspector omits Timer from its text action row and shows Details only in countdown mode. [timer-details.html](../timer-details.html) uses the shared switch style for its two warning preferences; the mode reset dialog uses the same style for “Don't show again.” The desktop clock row, menu, and Mouse palette remain separate views.
 
 [counter-afk.html](../counter-afk.html) owns a separate Behavior card with the app-wide AFK switch, 1–240-minute idle timeout, 1–60-minute grace duration, default-on Continue on return switch, and Reset to defaults button. It uses the shared `setting-row`, switch, and action-button patterns from [DESIGN.md](../../../../doc/DESIGN.md) and the existing Settings save route. The final visible setting row has no bottom divider. The card keeps only control labels; [Counter away detection](../../../../doc/feature/COUNTER_AFK.md) holds the longer explanation about reading, video, and corrected time. [counter-appearance.html](../counter-appearance.html) retains Display format and Direction glow; Counter instance options still own format only.
@@ -48,3 +66,7 @@ These fragments contain static Alpine markup for the clock and Settings. See the
 [build-fragments.js](../../build-fragments.js) reads only registered files beneath this folder and inserts them through Vite's `transformIndexHtml` step in development and production. Missing or unknown slots fail. Alpine receives the composed markup before initialization; no runtime `x-html`, remote template, settings-provided markup, or arbitrary include path is used. Runtime values use text and attribute bindings. `x-for` keeps one row root and type fragments inherit the row's `addon` scope. Static IDs and per-instance IDs remain distinct.
 
 The host owns action availability. Views call the page's add-on host methods and do not invoke Tauri commands directly. [style.css](../../../clock/style.css), [settings.css](../../../settings/settings.css), and Progress's [progress.css](../../builtins/progress.css) style the assembled views.
+
+## Todo List improvements (2026-12-13)
+
+`todo-management.html` provides project tabs, warnings for project/task deletion, transfer, search, filters, sort, tags, timestamps, and archive. `clock-todo.html` keeps a compact list and puts project and timestamps in details. `todo.html` retains the week horizon control.

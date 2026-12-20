@@ -1,5 +1,29 @@
 # Settings page changelog
 
+### 2026-12-13 - Keep Todo weeks focus visible
+
+- Inset the Todo options control so its yellow focus outline is not clipped by the inspector reveal body.
+
+### 2026-12-13 - Centralize Todo management dialogs
+
+- Moved project edit/delete and tag management to Settings-root dialogs, preserved the No project group under All, and allowed per-project manual reorder from All.
+
+### 2026-12-13 - Move project creation into a dialog
+
+- Added a Settings-root project creation dialog and preserved focus on open and close. Todo selectors use the shared floating menu while retaining native select values.
+
+### 2026-12-13 - Refine Todo list UI
+
+- Added Settings-root Todo transfer dialog and focus handling; added opt-in readable wrapping and global Todo search/archive flow.
+
+### 2026-12-13 - Restore Settings startup after Todo integration
+
+- Composed Todo methods by property descriptor so computed getters wait for initialized Settings state. This fixes the blank Settings window caused by an early `todoSort` exception and adds a regression test for the entry point.
+
+### 2026-12-13 - Improve Todo List
+
+- `settings-todo.js` owns Todo Settings interactions and pure query selection. Each project has a persisted sort choice in webview local storage; manual order itself persists in SQLite. Project deletion defaults to retaining completed tasks under No project, and transfer defaults to moving connected tasks.
+
 ### 2026-12-12 - Enter Timer duration directly
 
 - Added a transient, focused input for each Timer wheel center value so larger durations can be entered without repeated clicks. The existing save queue persists only validated seconds.

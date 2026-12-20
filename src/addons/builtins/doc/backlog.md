@@ -1,5 +1,15 @@
 # Built-in definitions backlog
 
+- [ ] Check the On-top display heading and horizon helper at minimum Settings width in each language.
+
+- [ ] Check long tag/project names, modal height, focus styles, and button wrapping at the minimum Settings size.
+
+- [ ] Inspect project strip scrolling, filter/sort label wrapping, and project/tag dialogs at minimum Settings width and with long project names.
+
+## Todo UI live acceptance
+
+- [ ] Live-check panel resizing on a narrow display and long unbroken task names; confirm the transfer overlay remains visible above the Add-ons inspector.
+
 Live-check Timer wheel rollover at 00:00:01 and 99:59:59, mouse-wheel and drag sensitivity, click-to-type entry for all three columns, invalid/zero rejection, Enter/Escape/blur focus behavior, wheel locking after Pause and completion, Reset restoring the wheel, and save failure recovery in the Windows WebView. The pure helper test covers duration bounds and edit eligibility but cannot prove native gesture behavior.
 
 Check the Counter Chart's calendar range boundaries, Auto versus fixed average values, local-midnight rollover, zero-baseline percentage, cursor values, conditional loading text, and live update cost after a large number of runs in a Windows WebView. Verify averages remain continuous while panning and switching ranges, the selected period survives Settings and app restarts, the right scale drag stays responsive, and the pulse disappears on Stop or when the endpoint leaves the viewport. Unit tests cover transition slopes, idle gaps, time weighting, range availability, and matching average values across visible ranges; the [Settings backlog](../../../settings/doc/backlog.md) owns interaction and layout acceptance.
@@ -33,3 +43,5 @@ Verify Progress preset choices and warning behavior in a native multi-display se
 Live verification of the new Progress menu labels and two independent countdowns remains in the [frontend preset checklist](../../../doc/backlog.md#progress-preset-menu-live-acceptance).
 
 No folder-specific feature is pending from this refactor. The [host backlog](../../doc/backlog.md) tracks live Start/Pause and cross-window verification, and the [frontend backlog](../../../doc/backlog.md) tracks Progress styling, layout, localization, and display acceptance. Future installable or connected add-ons remain proposals in the [refactor plan](../../../../doc/feature/ADDON_REFACTOR_PLAN.md), not implemented behavior.
+
+- [ ] **Todo List live acceptance:** Live-check long task names, due colors, progress markers, and dependency cues at narrow panel widths. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

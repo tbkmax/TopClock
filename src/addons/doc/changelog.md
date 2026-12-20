@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-12-13 - Refine Todo list UI
+
+- Added one reusable Todo query parser for global text and `#tag` search. Search and sort continue to operate on the event-backed Todo snapshot.
+
+### 2026-12-13 - Improve Todo List
+
+- `todo-store.js` holds one revision-safe snapshot of tasks, projects, tags, and dependency edges per webview. `todo-query.js` derives search, filters, and sorting; `todo-graph.js` derives the connected dependency view. Rust owns every mutation.
+
 ### 2026-12-12 - Share concise Timer text
 
 - The compiled Timer formatter now shows `1:00` rather than `01:00` in Settings and on the desktop add-on. Typed wheel edits still save through the existing host and Settings path.

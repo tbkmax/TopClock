@@ -57,6 +57,54 @@
                 <div class="error-toast" x-show="error" x-transition.opacity x-text="error" x-cloak role="alert"></div>
             </main>
         </div>
+        <div class="todo-transfer-overlay" x-show="todoTransferId" x-cloak @click.self="closeTodoTransfer()" @keydown.escape.stop="closeTodoTransfer()">
+            <div class="todo-transfer" role="dialog" aria-modal="true" :aria-label="t('addons.todoTransfer')" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoTransferNamed', { name: todoTransferName })"></h3>
+                <label><span x-text="t('addons.todoTransferTarget')"></span><select x-ref="todoTransferTarget" x-model="todoTransferProjectId" x-todo-dropdown="todoTransferProjectId" :aria-label="t('addons.todoTransferTarget')"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
+                <label class="todo-transfer-connected"><input type="checkbox" x-model="todoMoveConnected"><span x-text="t('addons.todoMoveConnected')"></span></label>
+                <div class="todo-transfer-actions"><button type="button" @click="closeTodoTransfer()" x-text="t('palette.cancel')"></button><button type="button" class="todo-transfer-submit" @click="transferTodo()" x-text="t('addons.todoTransfer')"></button></div>
+            </div>
+        </div>
+        <div class="todo-transfer-overlay" x-show="todoProjectCreateOpen" x-cloak @click.self="closeTodoProjectCreate()" @keydown.escape.stop="closeTodoProjectCreate()">
+            <form class="todo-transfer todo-project-create" role="dialog" aria-modal="true" :aria-label="t('addons.todoAddProject')" @submit.prevent="createTodoProject()" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoAddProject')"></h3>
+                <label><span x-text="t('addons.todoProjectName')"></span><input x-ref="todoProjectCreateName" type="text" maxlength="40" x-model="newTodoProjectName" required></label>
+                <label><span x-text="t('addons.todoProjectColor')"></span><input type="color" x-model="newTodoProjectColor"></label>
+                <div class="todo-transfer-actions"><button type="button" @click="closeTodoProjectCreate()" x-text="t('palette.cancel')"></button><button type="submit" class="todo-transfer-submit" x-text="t('addons.todoAddProject')"></button></div>
+            </form>
+        </div>
+        <div class="todo-transfer-overlay" x-show="editingTodoProjectId" x-cloak @click.self="closeTodoProjectEdit()" @keydown.escape.stop="closeTodoProjectEdit()">
+            <form class="todo-transfer todo-project-create" role="dialog" aria-modal="true" :aria-label="t('addons.todoEditProject')" @submit.prevent="saveTodoProject()" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoEditProject')"></h3>
+                <label><span x-text="t('addons.todoProjectName')"></span><input x-ref="todoProjectEditName" type="text" maxlength="40" x-model="todoProjectNameDraft" required></label>
+                <label><span x-text="t('addons.todoProjectColor')"></span><input type="color" x-model="todoProjectColorDraft"></label>
+                <div class="todo-transfer-actions"><button type="button" class="todo-danger-action" @click="beginTodoProjectDelete()" x-text="t('addons.todoDeleteProject')"></button><button type="button" @click="closeTodoProjectEdit()" x-text="t('palette.cancel')"></button><button type="submit" class="todo-transfer-submit" x-text="t('addons.todoSave')"></button></div>
+            </form>
+        </div>
+        <div class="todo-transfer-overlay" x-show="pendingTodoProjectDelete" x-cloak @click.self="cancelTodoProjectDelete()" @keydown.escape.stop="cancelTodoProjectDelete()">
+            <div class="todo-transfer todo-project-delete" role="dialog" aria-modal="true" :aria-label="t('addons.todoDeleteProject')" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoDeleteProject')"></h3>
+                <p x-text="t('addons.todoDeleteProjectWarning')"></p>
+                <label class="todo-transfer-connected"><input type="checkbox" x-model="deleteTodoCompleted"><span x-text="t('addons.todoAlsoDeleteCompleted')"></span></label>
+                <div class="todo-transfer-actions"><button x-ref="todoProjectDeleteCancel" type="button" @click="cancelTodoProjectDelete()" x-text="t('palette.cancel')"></button><button type="button" class="todo-danger-action" @click="deleteTodoProject()" x-text="t('addons.todoDeleteProject')"></button></div>
+            </div>
+        </div>
+        <div class="todo-transfer-overlay" x-show="todoTagManageOpen" x-cloak @click.self="closeTodoTagManage()" @keydown.escape.stop="closeTodoTagManage()">
+            <div x-ref="todoTagDialog" class="todo-transfer todo-tag-dialog" role="dialog" aria-modal="true" :aria-label="t('addons.todoTags')" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoTags')"></h3>
+                <label><span x-text="t('addons.todoSearchTags')"></span><input x-ref="todoTagManageSearch" type="search" x-model="todoTagManageQuery" :placeholder="t('addons.todoSearchTags')"></label>
+                <form class="todo-tag-create-form" @submit.prevent="createTodoTag()">
+                    <label><span x-text="t('addons.todoTagName')"></span><input x-ref="todoTagCreateName" type="text" maxlength="40" x-model="newTodoTagName" required></label>
+                    <label x-show="selectedTodoProject === 'all'"><span x-text="t('addons.todoProjects')"></span><select x-model="todoTagCreateProjectId" x-todo-dropdown="todoTagCreateProjectId"><option value="__none__" x-text="t('addons.todoNoProject')"></option><template x-for="project in todoProjects" :key="project.id"><option :value="project.id" x-text="project.name"></option></template></select></label>
+                    <button type="submit" x-text="t('addons.todoAddTag')"></button>
+                </form>
+                <div class="todo-tag-manage-list"><template x-for="tag in managedTodoTags" :key="tag.id"><div class="todo-tag-manage-row">
+                    <div class="todo-tag-manage-view" x-show="editingTodoTagId !== tag.id"><button type="button" class="todo-tag-search" @click="searchManagedTodoTag(tag.name)" :title="t('addons.todoSearchTag')" x-text="`#${tag.name}`"></button><span class="todo-tag-project" x-show="selectedTodoProject === 'all'" x-text="todoProjectName(tag.project_id)"></span><button type="button" @click="beginTodoTagRename(tag)" :aria-label="t('addons.todoTagRename')">✎</button><button type="button" @click="deleteTodoTag(tag)" :aria-label="t('addons.todoDeleteTagNamed', { name: tag.name })">×</button></div>
+                    <form class="todo-tag-rename-form" x-show="editingTodoTagId === tag.id" x-cloak @submit.prevent="saveTodoTagRename()"><input type="text" maxlength="40" x-model="todoTagNameDraft" :data-todo-tag-edit="tag.id" required><button type="submit" x-text="t('addons.todoSave')"></button><button type="button" @click="editingTodoTagId = null" x-text="t('palette.cancel')"></button></form>
+                </div></template><p class="todo-settings-hint" x-show="!managedTodoTags.length" x-text="t('addons.todoNoMatchingTags')"></p></div>
+                <div class="todo-transfer-actions"><button type="button" @click="closeTodoTagManage()" x-text="t('palette.cancel')"></button></div>
+            </div>
+        </div>
     </div>
     <script type="module" src="/src/settings/settings.js"></script>
 </body>

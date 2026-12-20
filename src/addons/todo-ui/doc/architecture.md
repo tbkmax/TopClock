@@ -1,5 +1,21 @@
 # Todo window UI architecture
 
+## Shared editor checkboxes (2026-12-13)
+
+[todo-editor.css](../todo-editor.css) gives overdue alerts, repeat weekdays, tags, and dependency choices the same square check control inspired by the [Uiverse checkbox](https://uiverse.io/vishnupprajapat/wicked-catfish-29). Each choice keeps its native checkbox for keyboard input and its text label for a larger pointer target. Reduced motion disables the check animation.
+
+## Readable dependency editor (2026-12-13)
+
+[todo-editor.css](../todo-editor.css) keeps only the editor page scroll area. Dependency checkboxes use one full-width column and wrap task names; the connected graph grows with the page instead of creating another inner scrollbar. Task data and dependency validation remain in their existing owners.
+
+## Floating Todo dropdowns (2026-12-13)
+
+[dropdown.js](../dropdown.js) decorates each native Todo select in Settings and the focused editor with one floating choice panel. The native select remains the Alpine model and change-event source. The panel is appended to the document body so Settings inspector clipping cannot cut it off; [dropdown.css](../dropdown.css) uses a dark translucent surface, blur, and yellow selection accents from the app design. Keyboard arrows, Home/End, Escape, Tab, outside click, and disabled values are handled by the shared directive.
+
 The separate [panel entry](../../../../windows/addon-panel.html) loads [addon-panel.js](../addon-panel.js) and [addon-panel.css](../addon-panel.css); the focused [editor entry](../../../../windows/todo-editor.html) loads [todo-editor.js](../todo-editor.js) and [todo-editor.css](../todo-editor.css). These are two Alpine WebViews for one built-in Todo add-on. The panel reads the event-backed [Todo store](../../todo-store.js), measures the [shared floating surface](../../../ui/doc/architecture.md), and reports its size. The editor reads a pending native edit request after event subscription, so a cold page can still populate its form.
 
 The Todo definition, fragments, registry, and store remain under the [parent add-on folder](../../doc/architecture.md). Rust owns task persistence, native window placement, and effective modifier input. This folder owns only transient panel and form presentation. No second data store, command path, or saved field was introduced by moving these pages.
+
+## Todo List improvements (2026-12-13)
+
+The Todo editor now edits project membership on creation, priority, active state, tags, optional due time/alert, recurrence end date, and dependency edges. Its graph lists all connected tasks and offers insertion on an edge. The panel shows compact task markers and detail timestamps.

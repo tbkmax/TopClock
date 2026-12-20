@@ -42,6 +42,7 @@ pub(crate) struct Notice {
     id: String,
     kind: String,
     message_key: String,
+    subject: Option<String>,
     created_at_ms: i64,
     due_at_ms: i64,
     delivered_at_ms: Option<i64>,
@@ -84,6 +85,7 @@ fn new_notice(
         id: Uuid::new_v4().to_string(),
         kind: kind.into(),
         message_key: message_key.into(),
+        subject: None,
         created_at_ms: now,
         due_at_ms: due,
         delivered_at_ms: None,
@@ -227,11 +229,52 @@ fn publish_record(
     let settings = config.settings.notifications.clone();
     drop(config);
     let mut notice = new_notice(&settings, kind, message_key, now_ms(), requires_ack, test);
+    if kind == "todo_batch" && notice.mode == "sound" { notice.mode = "sound_message".into(); }
     notice.id = id;
     service.insert(&notice)?;
     drop(service);
     changed(app);
     deliver_next(app, state)
+}
+
+pub(crate) fn publish_todo_batch(app: &tauri::AppHandle, state: &Arc<ClockState>, id: &str) -> Result<(),String> {
+    Uuid::parse_str(id).map_err(|_| "Invalid Todo batch ID".to_string())?;
+    if state.notifications.lock().unwrap().get(id)?.is_some() { return Ok(()); }
+    publish_record(app,state,id.into(),"todo_batch","notifications.todoBatchPrompt",true,false,false)
+}
+
+pub(crate) fn publish_todo_overdue(app: &tauri::AppHandle, state: &Arc<ClockState>, id: &str, subject: &str) -> Result<(),String> {
+    Uuid::parse_str(id).map_err(|_| "Invalid Todo ID".to_string())?;
+    let mut service = state.notifications.lock().unwrap();
+    if service.get(id)?.is_some() { return Ok(()); }
+    let settings = state.config.lock().unwrap().settings.notifications.clone();
+    let mut notice = new_notice(&settings,"todo","notifications.todoOverdue",now_ms(),false,false);
+    notice.id = id.into();
+    notice.subject = Some(subject.into());
+    service.insert(&notice)?;
+    drop(service);
+    changed(app);
+    deliver_next(app,state)
+}
+
+pub(crate) fn cancel_todo_overdue(app: &tauri::AppHandle, state: &Arc<ClockState>, id: &str, pending_only: bool) -> Result<(),String> {
+    let mut service = state.notifications.lock().unwrap();
+    if service.get(id)?.is_none_or(|notice| notice.kind!="todo" || (pending_only && notice.delivered_at_ms.is_some())) { return Ok(()); }
+    let was_active = service.delete(id)?;
+    if was_active { hide_popups(app); }
+    drop(service);
+    changed(app);
+    deliver_next(app,state)
+}
+
+pub(crate) fn reopen_todo_batch(app: &tauri::AppHandle, state: &Arc<ClockState>, id: &str) -> Result<(),String> {
+    let mut service = state.notifications.lock().unwrap();
+    let notice = service.get(id)?.ok_or("Todo batch notification not found")?;
+    if notice.kind != "todo_batch" || notice.acknowledged_at_ms.is_some() { return Err("Todo batch is no longer pending".into()); }
+    service.redeliver(id)?;
+    drop(service);
+    changed(app);
+    deliver_next_preferred(app,state,Some(id))
 }
 
 pub(crate) fn tick(app: &tauri::AppHandle, state: &Arc<ClockState>) {

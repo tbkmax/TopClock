@@ -20,17 +20,21 @@ export const notificationMethods = {
     notificationTime(item) {
         return new Intl.DateTimeFormat(this.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.delivered_at_ms ?? item.created_at_ms));
     },
-    notificationSource(item) { return item.kind === 'timer' ? this.t('addons.timer') : item.kind === 'counter' ? this.t('addons.counter') : item.kind; },
+    notificationSource(item) { return item.kind === 'timer' ? this.t('addons.timer') : item.kind === 'counter' ? this.t('addons.counter') : ['todo_batch','todo'].includes(item.kind) ? this.t('addons.todo') : item.kind; },
     notificationMessage(item) {
         const key = item.message_key === 'notifications.counterAfkPrompt'
             ? this.settings.counter_afk_continue_on_return !== false
                 ? 'notifications.counterAfkPromptContinue'
                 : 'notifications.counterAfkPromptStop'
             : item.message_key;
-        return this.t(key, { minutes: this.settings.counter_afk_grace_minutes ?? 5 });
+        return this.t(key, { minutes: this.settings.counter_afk_grace_minutes ?? 5, subject: item.subject || '' });
     },
     async notificationCommand(command, id) {
         try { await invoke(command, { id }); await this.reloadNotifications(); }
+        catch (error) { this.error = String(error); }
+    },
+    async reviewTodoBatch(id) {
+        try { await invoke('review_todo_batch',{ id }); }
         catch (error) { this.error = String(error); }
     },
     async clearNotifications() {

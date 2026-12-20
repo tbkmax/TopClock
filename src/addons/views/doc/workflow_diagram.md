@@ -1,5 +1,23 @@
 # Bundled view composition
 
+## Todo display setting (2026-12-13)
+
+Weeks input → existing Settings option save → floating panel filtering and native recurrence horizon; helper text describes the shared range.
+
+Todo task row → project name and color from the current snapshot → visible chip before due metadata, independent of selected tab and dialog state.
+
+## Project and tag dialog flow (2026-12-13)
+
+Select project → browse its tasks; select it again → edit name/color or start confirmed deletion. Tags button → search, create, rename, delete, or search tasks by tag in the Settings-root dialog.
+
+## Compact Todo control flow (2026-12-13)
+
+Project + → Settings-root creation dialog. Filter/sort trigger → floating options → existing Todo filter/sort state. Task + → focused Todo editor.
+
+## Todo UI refinement (2026-12-13)
+
+Settings Todo view → global search and `#tag` suggestions → matching task rows. Transfer icon → the Settings-root dialog → destination and connected-task choice. Clock Todo view → sized title → wrap when it reaches the readable floor.
+
 Vite inserts `timer.html` in the existing Settings type slot. The view calls Timer editor methods for a horizontal mode swipe or icon selection and for wheel buttons, arrow keys, mouse-wheel input, vertical drag, and direct center-value entry. A click or Enter/Space focuses the input; Enter or blur validates and saves one duration part, and Escape restores the displayed value. It shows wheels only when the shared Timer session has never started or was reset; otherwise its live face reads the native snapshot through Settings. Icon actions use `runAddonAction`. The Timer Details fragment is reachable only in countdown mode and edits presets and warning preferences with accessible switches.
 
 The Counter Behavior fragment binds AFK fields from `settings`, saves through `save()`, and hides timing and response controls while AFK stop is off. Its switches bind the enabled flag and Continue on return choice. The final visible setting row omits its bottom divider. Reset to defaults remains available when AFK stop is off and calls the Settings reset method to restore all four AFK fields through the same save route. The fragment has no small explanatory copy; [the feature guide](../../../../doc/feature/COUNTER_AFK.md) covers the resulting behavior. Vite uses the optional Behavior inspector slot. Counter Appearance keeps format and glow only.
@@ -61,3 +79,7 @@ sequenceDiagram
 ```
 
 The [add-on build helper](../../build-fragments.js) performs the lookup. [clock-row.html](../clock-row.html) renders the common display shape from the type modules. [settings-row.html](../settings-row.html) renders selectable rail members, while registered Settings type fragments render in the selected inspector. Runtime data never becomes markup during this flow.
+
+## Todo List improvement flow (2026-12-13)
+
+Settings project and task controls → `settings-todo.js` → `todo-store.js` → native commands. Clock rows use the same snapshot but show only compact markers until a task is opened.

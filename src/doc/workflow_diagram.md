@@ -448,3 +448,7 @@ The [Add-ons tab](../../windows/settings.html) places configured rows around a c
 
 In the [General tab](../../windows/settings.html), the direct-build check compares the latest GitHub tag with the installed version. The packaged check uses Store availability instead. The General sidebar badge and its accessible label follow `updateAvailable`; the action is **View GitHub release ↗** for a browser release page or **Update** for a Store installation. The check button and current-version message name the active source. A successful current-version result hides the badge; a failed check leaves any earlier available state intact.
 Timer completion enters the native notification service after the session is saved. Settings reads `list_notifications`, then updates after `notifications-changed`. Popup pages receive `notification-show` and read the current ID on first load, so a late WebView does not miss its payload. The same ID reaches every active display; only the first valid action changes native state. See the [native notification workflow](../../src-tauri/src/doc/workflow_diagram.md).
+
+## Todo List improvement flow (2026-12-13)
+
+Todo commands commit in Rust → `todos-changed` updates each webview → Settings and clock derive their own visible rows. Overdue and missed-batch notices use the existing notification event path.

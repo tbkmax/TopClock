@@ -21,10 +21,12 @@
             </div>
             <div class="counter-afk-confirmation" role="status" aria-live="polite"><span class="counter-afk-check" aria-hidden="true">✓</span><strong x-text="resolutionKey ? t(resolutionKey) : ''"></strong></div>
           </div></template>
-          <template x-if="notice && notice.kind !== 'timer' && notice.kind !== 'counter'"><p class="generic-variant" x-text="t(notice.message_key)"></p></template>
+          <template x-if="notice?.kind === 'todo_batch'"><div class="popup-copy"><h1 x-text="t('notifications.todoBatchTitle')"></h1><p x-text="t('notifications.todoBatchPrompt')"></p></div></template>
+          <template x-if="notice && notice.kind !== 'timer' && notice.kind !== 'counter' && notice.kind !== 'todo_batch'"><p class="generic-variant" x-text="t(notice.message_key, { subject: notice.subject || '' })"></p></template>
           <div class="popup-actions">
             <template x-if="notice?.kind === 'timer'"><div class="popup-actions"><button type="button" class="popup-action secondary" @click="act('snooze')" :disabled="busy" x-text="t('notifications.snooze')"></button><button type="button" class="popup-action primary" @click="act('stop')" :disabled="busy" x-text="t('notifications.stop')"></button></div></template>
-            <button type="button" class="popup-action primary" x-show="notice?.kind !== 'timer' && notice?.kind !== 'counter'" @click="act('acknowledge')" :disabled="busy" :aria-label="t('notifications.acknowledge')">✓</button>
+            <template x-if="notice?.kind === 'todo_batch'"><div class="popup-actions"><button type="button" class="popup-action secondary" @click="act('skip')" :disabled="busy" x-text="t('notifications.todoBatchSkip')"></button><button type="button" class="popup-action primary" @click="act('keep')" :disabled="busy" x-text="t('notifications.todoBatchKeep')"></button></div></template>
+            <button type="button" class="popup-action primary" x-show="notice?.kind !== 'timer' && notice?.kind !== 'counter' && notice?.kind !== 'todo_batch'" @click="act('acknowledge')" :disabled="busy" :aria-label="t('notifications.acknowledge')">✓</button>
           </div>
           <p class="popup-error" x-show="error" x-text="error" role="alert"></p>
         </div>

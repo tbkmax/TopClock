@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-13 - Improve Todo List
+
+- `todo.rs` owns schema 5 task occurrence migrations and scoped task mutations; `todo_management.rs` owns projects, tags, graph invariants, transfer, and manual order; `todo_recurrence.rs` owns calendar generation and overdue scans. Completion never controls recurrence. No project is nullable membership and a valid dependency group. The two-week default generation horizon follows the existing add-on option.
+
 ### 2026-12-12 - Separate Counter database tests from runtime code
 
 - Moved the existing Counter database tests to a sibling test module. Runtime schema, transactions, saved data, and command behavior are unchanged; no operator action is required.

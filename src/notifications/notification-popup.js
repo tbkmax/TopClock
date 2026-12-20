@@ -24,7 +24,7 @@ Alpine.data('notificationPopup', () => ({
         return notice?.kind === 'counter' && ['notifications.counterAfkContinued', 'notifications.counterAfkReturnedStopped'].includes(notice.message_key)
             ? notice.message_key : '';
     },
-    sourceName() { return this.notice?.kind === 'timer' ? this.t('addons.timer') : this.notice?.kind === 'counter' ? this.t('addons.counter') : (this.notice?.kind || ''); },
+    sourceName() { return this.notice?.kind === 'timer' ? this.t('addons.timer') : this.notice?.kind === 'counter' ? this.t('addons.counter') : ['todo_batch','todo'].includes(this.notice?.kind) ? this.t('addons.todo') : (this.notice?.kind || ''); },
     updateCountdown() {
         this.counterRemaining = this.notice?.kind === 'counter' && !this.resolutionKey
             ? Math.max(0, Math.ceil((this.notice.created_at_ms + this.graceMinutes * 60000 - Date.now()) / 1000))

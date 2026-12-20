@@ -1,5 +1,9 @@
 # Native notification changelog
 
+### 2026-12-13 - Improve Todo List
+
+- The shared notification database stores an optional subject for Todo overdue messages. Todo publishes one task-ID keyed overdue notice and one actionable missed-batch notice. The existing service queue and popup gate remain authoritative; the inbox Review command redelivers only a pending batch.
+
 ### 2026-12-12 - Give notification state one service owner
 
 - Grouped the SQLite connection and transient popup IDs behind one service gate, with private storage, command, popup, and sound modules. Added transition tests for delivery and Counter preemption. Saved notification data, commands, events, and popup behavior are unchanged; no user action is required.

@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-13 - Improve Todo List
+
+- Tauri registers Todo project, tag, dependency, transfer, reorder, recurrence, and notification commands. The focused Todo editor window is taller for the expanded form. `todo.db` migrations are versioned through schema 5 and notification history adds an optional subject.
+
 ### 2026-12-12 - Load pages from the window directory
 
 - Configured WebViews now load bundled `windows/*.html` pages, including an explicit main clock URL. Runtime-created clocks, Todo panels, and notification popups use matching paths. No user data migration is required.

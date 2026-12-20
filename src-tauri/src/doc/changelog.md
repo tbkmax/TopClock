@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-13 - Improve Todo List
+
+- The application state continues to own the Todo and notification mutexes. `lib.rs` registers the Todo management commands and starts the native recurrence/overdue monitor after opening storage.
+
 ### 2026-12-12 - Centralize notification state
 
 - Startup now gives the notification database and active popup state to one service owner. Display reconciliation uses its clear-active entry point; native command names and user behavior are unchanged. No user action is required.

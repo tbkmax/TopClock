@@ -115,3 +115,7 @@ The configured interaction modifier remains active for drag and the clock menu w
 
 Settings uses an ARIA tablist and keeps all four panels mounted, showing only the selected panel. Arrow keys move between tabs, and Home and End select the first and last tabs. The Shortcuts tab renders core actions and actions for added add-ons from `shortcutGroupsForAddons`, with one shared row template and separate interaction and palette modifier controls. `npm run test:frontend` runs shared frontend, add-on, and palette-model tests without a browser or native Tauri process; `npm run build` checks the Vite page entries.
 The notification inbox is part of [Settings](../settings/doc/architecture.md). A bell in the sidebar opens it; a separate bundled [notification popup page](../../windows/notification.html) renders the Timer variant on each active clock display. [notification-popup.js](../notifications/notification-popup.js) only renders and dispatches typed actions. Rust owns the queue, SQLite history, sound, and synchronized window actions; see the [native architecture](../../src-tauri/src/doc/architecture.md). The popup does not change clock input or saved positions.
+
+## Todo List improvements (2026-12-13)
+
+The frontend keeps Todo task state in the shared add-on snapshot. Settings, the editor, and the clock panel consume the same native Todo events, while the notification popup and inbox consume shared notice events.

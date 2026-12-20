@@ -1,5 +1,17 @@
 # Todo window UI workflow
 
+## Editor checkbox flow (2026-12-13)
+
+Pointer or keyboard → native checkbox inside label → existing Alpine model or change handler → visual square and check; disabled recurrence choices remain inactive.
+
+## Readable dependency flow (2026-12-13)
+
+Dependency list → full-width wrapped labels → one editor-page scrollbar. Connected graph expands within the same page scroll; checkbox selection and native save are unchanged.
+
+## Floating dropdown flow (2026-12-13)
+
+Native select options and model → shared directive trigger and body-level panel → user chooses an option → native select `change` → existing Alpine action. Dynamic option, translation, and disabled changes refresh the trigger and panel.
+
 ```mermaid
 classDiagram
     class addonPanel {
@@ -23,3 +35,7 @@ classDiagram
 ```
 
 The first two names represent the Alpine page components in [addon-panel.js](../addon-panel.js) and [todo-editor.js](../todo-editor.js); the store is created by [todo-store.js](../../todo-store.js). The panel subscribes through the store to `todos-changed`, renders the current snapshot, measures itself, and reports bounds before Rust reveals it. The editor receives or reads its pending request and directly invokes create/update commands. Rust stores tasks and broadcasts a new snapshot; the page holds no durable task state. See the [parent add-on workflow](../../doc/workflow_diagram.md).
+
+## Todo List improvement flow (2026-12-13)
+
+Editor request → native task snapshot and archive → connected graph and form → scoped native update. A recurring edit defaults to this occurrence; the user can choose this and future.

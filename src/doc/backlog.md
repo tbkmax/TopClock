@@ -234,3 +234,5 @@ TODO 2's Ctrl + right-click dropdown menu item for opening the Settings window a
 Live-check Timer notifications on one and multiple displays with the clock near the screen bottom, Settings open, and Ctrl interaction. Verify that two simultaneous popup copies share one action, and that tray, click-through, and saved clock positions still work. The native and frontend builds do not prove WebView2 focus or transparent popup rendering.
 
 After the page-path migration, live-check the clock, Settings panels, menu, palette, Todo editor and panel, tutorial, and notification popup in a running Windows build. Exercise tray actions, modifier interactions, settings persistence, and position restore; the build and frontend tests cannot prove WebView loading or native focus behavior.
+
+- [ ] **Todo List live acceptance:** Verify the clock, Settings, tray, Ctrl interaction, saved settings, and position restore in a running Windows build. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.

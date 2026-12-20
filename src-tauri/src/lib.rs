@@ -53,6 +53,7 @@ pub fn run() {
             notifications::commands::delete_notification,
             notifications::commands::clear_all_notifications,
             notifications::commands::notification_action,
+            notifications::commands::review_todo_batch,
             notifications::commands::get_active_notification,
             notifications::commands::test_notification,
             addons::counter::counter_action,
@@ -67,6 +68,17 @@ pub fn run() {
             addons::todo::complete_todo,
             addons::todo::uncomplete_todo,
             addons::todo::delete_todo,
+            addons::todo::insert_todo_between,
+            addons::todo_management::get_todo_snapshot,
+            addons::todo_management::create_todo_project,
+            addons::todo_management::update_todo_project,
+            addons::todo_management::delete_todo_project,
+            addons::todo_management::create_todo_tag,
+            addons::todo_management::rename_todo_tag,
+            addons::todo_management::delete_todo_tag,
+            addons::todo_management::set_todo_dependencies,
+            addons::todo_management::move_todo_to_project,
+            addons::todo_management::reorder_todos,
             windows::window_commands::open_todo_editor,
             windows::window_commands::get_todo_editor_request,
             windows::window_commands::hide_todo_editor,
@@ -128,6 +140,7 @@ pub fn run() {
             let state = app.state::<Arc<ClockState>>().inner().clone();
             let window = app.get_webview_window("main").expect("clock window");
             input::interaction::start_monitor(window, state.clone());
+            addons::todo_recurrence::start_monitor(app.handle().clone(),state.clone());
             addons::counter_afk::start_monitor(app.handle().clone(), state.clone());
             displays::reconcile_displays(app.handle(), &state).map_err(std::io::Error::other)?;
             tutorial::show_on_first_run(app.handle(), &state);

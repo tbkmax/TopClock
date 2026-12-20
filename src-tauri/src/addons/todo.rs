@@ -1,5 +1,7 @@
 //! Todo tasks and completed occurrences live in their own SQLite database.
 use crate::state::ClockState;
+use super::todo_management::TodoSnapshot;
+use super::todo_management::{apply_dependencies_tx,apply_future_dependencies_tx};
 use chrono::{Datelike, Duration, Local, NaiveDate};
 use rusqlite::{params, Connection, OptionalExtension, Row};
 use serde::{Deserialize, Serialize};
@@ -26,11 +28,21 @@ pub(crate) struct TodoTask {
     created_at_ms: i64,
     recurrence_head: bool,
     anchor_day: Option<u32>,
+    project_id: Option<String>,
+    due_time: Option<String>,
+    priority: String,
+    status: String,
+    previous_status: String,
+    manual_order: i64,
+    tags: Vec<String>,
+    notify_overdue: bool,
+    repeat_end_date: Option<String>,
 }
 
 #[derive(Clone, Serialize)]
 pub(crate) struct TodoEditorRequest {
     pub(crate) task: Option<TodoTask>,
+    pub(crate) project_id: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -44,7 +56,26 @@ pub(crate) struct TodoInput {
     repeat_kind: String,
     #[serde(default)]
     repeat_days: Vec<u8>,
+    #[serde(default)]
+    project_id: Option<String>,
+    #[serde(default)]
+    due_time: Option<String>,
+    #[serde(default = "normal_priority")]
+    priority: String,
+    #[serde(default = "no_status")]
+    status: String,
+    #[serde(default)]
+    tags: Vec<String>,
+    #[serde(default)]
+    notify_overdue: bool,
+    #[serde(default)]
+    repeat_end_date: Option<String>,
+    #[serde(default)]
+    prerequisites: Option<Vec<String>>,
 }
+
+fn normal_priority() -> String { "medium".into() }
+fn no_status() -> String { "no".into() }
 
 fn no_repeat() -> String {
     "none".into()
@@ -73,6 +104,25 @@ fn validate(input: &mut TodoInput) -> Result<(), String> {
     if input.description.chars().count() > 4000 {
         return Err("Todo description is too long".into());
     }
+    if !matches!(input.priority.as_str(), "high" | "medium" | "low") {
+        return Err("Invalid Todo priority".into());
+    }
+    if !matches!(input.status.as_str(), "no" | "in_progress") {
+        return Err("Invalid active Todo status".into());
+    }
+    if let Some(time) = input.due_time.as_deref() {
+        if time.len() != 5 || chrono::NaiveTime::parse_from_str(time, "%H:%M").is_err() {
+            return Err("Due time must be HH:MM".into());
+        }
+        if input.due_date.is_none() {
+            return Err("Due time requires a due date".into());
+        }
+    }
+    if input.notify_overdue && input.due_date.is_none() { return Err("Overdue alert requires a due date".into()); }
+    if input.tags.len() > 20 || input.tags.iter().any(|tag| tag.trim().is_empty() || tag.chars().count() > 40) {
+        return Err("Invalid Todo tags".into());
+    }
+    if input.prerequisites.as_ref().is_some_and(|ids| ids.len()>100) { return Err("Too many Todo dependencies".into()); }
     if !matches!(
         input.repeat_kind.as_str(),
         "none" | "daily" | "weekly" | "monthly"
@@ -96,6 +146,13 @@ fn validate(input: &mut TodoInput) -> Result<(), String> {
     if let Some(date) = &input.due_date {
         parse_date(date)?;
     }
+    if let Some(end) = &input.repeat_end_date {
+        let end = parse_date(end)?;
+        if input.repeat_kind == "none" { return Err("Repeat end needs a repeating task".into()); }
+        if input.due_date.as_deref().map(parse_date).transpose()?.is_some_and(|start| end < start) {
+            return Err("Repeat end must not precede due date".into());
+        }
+    }
     if input.repeat_kind != "none" {
         let start = input
             .due_date
@@ -116,10 +173,13 @@ fn validate(input: &mut TodoInput) -> Result<(), String> {
                 .ok_or("No selected weekday")?
         };
         input.due_date = Some(first.format("%Y-%m-%d").to_string());
+        if input.repeat_end_date.as_deref().map(parse_date).transpose()?.is_some_and(|end| end < first) {
+            return Err("Repeat end must not precede first occurrence".into());
+        }
     }
     Ok(())
 }
-fn read_task(row: &Row<'_>) -> rusqlite::Result<TodoTask> {
+pub(crate) fn read_task(row: &Row<'_>) -> rusqlite::Result<TodoTask> {
     let days: String = row.get(6)?;
     Ok(TodoTask {
         id: row.get(0)?,
@@ -133,61 +193,36 @@ fn read_task(row: &Row<'_>) -> rusqlite::Result<TodoTask> {
         created_at_ms: row.get(8)?,
         recurrence_head: row.get(9)?,
         anchor_day: row.get(10)?,
+        project_id: row.get(11)?,
+        due_time: row.get(12)?,
+        priority: row.get(13)?,
+        status: row.get(14)?,
+        previous_status: row.get(15)?,
+        manual_order: row.get(16)?,
+        tags: serde_json::from_str(&row.get::<_, String>(17)?).unwrap_or_default(),
+        notify_overdue: row.get(18)?,
+        repeat_end_date: row.get(19)?,
     })
 }
-fn next_date_on(task: &TodoTask, anchor_day: u32, today: NaiveDate) -> Result<String, String> {
-    let due = parse_date(
-        task.due_date
-            .as_deref()
-            .ok_or("Repeating Todo has no due date")?,
-    )?;
-    let base = due.max(today);
-    let next = match task.repeat_kind.as_str() {
-        "daily" | "weekly" if !task.repeat_days.is_empty() => (1..=7)
-            .map(|offset| base + Duration::days(offset))
-            .find(|date| {
-                task.repeat_days
-                    .contains(&(date.weekday().num_days_from_monday() as u8))
-            })
-            .ok_or("No next weekday")?,
-        "daily" => base + Duration::days(1),
-        "weekly" => (1..=7)
-            .map(|days| base + Duration::days(days))
-            .find(|date| date.weekday() == due.weekday())
-            .ok_or("No next week")?,
-        "monthly" => {
-            let candidate = monthly_date(base.year(), base.month(), anchor_day)?;
-            if candidate > base {
-                candidate
-            } else {
-                let (year, month) = if base.month() == 12 {
-                    (base.year() + 1, 1)
-                } else {
-                    (base.year(), base.month() + 1)
-                };
-                monthly_date(year, month, anchor_day)?
-            }
-        }
-        _ => return Err("Todo does not repeat".into()),
-    };
-    Ok(next.format("%Y-%m-%d").to_string())
-}
-fn monthly_date(year: i32, month: u32, anchor_day: u32) -> Result<NaiveDate, String> {
-    let next_month = if month == 12 {
-        NaiveDate::from_ymd_opt(year + 1, 1, 1)
-    } else {
-        NaiveDate::from_ymd_opt(year, month + 1, 1)
-    }
-    .ok_or("Invalid next month")?;
-    let last_day = (next_month - Duration::days(1)).day();
-    NaiveDate::from_ymd_opt(year, month, anchor_day.min(last_day))
-        .ok_or("Invalid monthly date".into())
-}
-
 pub(crate) struct TodoDatabase {
-    connection: Connection,
+    pub(crate) connection: Connection,
 }
 impl TodoDatabase {
+    fn check_input_refs(&self, input: &TodoInput) -> Result<(), String> {
+        if let Some(id) = input.project_id.as_deref() {
+            let exists: bool = self.connection.query_row("SELECT EXISTS(SELECT 1 FROM todo_project WHERE id=?1)", [id], |row| row.get(0)).map_err(db_error)?;
+            if !exists { return Err("Todo project no longer exists".into()); }
+        }
+        let mut seen = std::collections::HashSet::new();
+        for tag in &input.tags {
+            if !seen.insert(tag.to_lowercase()) { return Err("Duplicate Todo tag".into()); }
+            let exists: bool = self.connection.query_row(
+                "SELECT EXISTS(SELECT 1 FROM todo_tag WHERE project_id IS ?1 AND name=?2 COLLATE NOCASE)",
+                params![input.project_id,tag], |row| row.get(0)).map_err(db_error)?;
+            if !exists { return Err("Todo tag no longer exists in this project".into()); }
+        }
+        Ok(())
+    }
     pub(crate) fn open(path: &Path) -> Result<Self, String> {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent).map_err(db_error)?;
@@ -199,7 +234,7 @@ impl TodoDatabase {
         let version: i64 = connection
             .query_row("PRAGMA user_version", [], |row| row.get(0))
             .map_err(db_error)?;
-        if version > 2 {
+        if version > 5 {
             return Err(format!(
                 "Todo database schema {version} is newer than this build"
             ));
@@ -237,16 +272,68 @@ impl TodoDatabase {
                 )
                 .map_err(db_error)?;
         }
+        if version < 3 {
+            connection.execute_batch("BEGIN IMMEDIATE;
+                ALTER TABLE todo_task ADD COLUMN project_id TEXT;
+                ALTER TABLE todo_task ADD COLUMN due_time TEXT;
+                ALTER TABLE todo_task ADD COLUMN priority TEXT NOT NULL DEFAULT 'medium';
+                ALTER TABLE todo_task ADD COLUMN status TEXT NOT NULL DEFAULT 'no';
+                ALTER TABLE todo_task ADD COLUMN previous_status TEXT NOT NULL DEFAULT 'no';
+                ALTER TABLE todo_task ADD COLUMN manual_order INTEGER NOT NULL DEFAULT 0;
+                ALTER TABLE todo_task ADD COLUMN tags TEXT NOT NULL DEFAULT '[]';
+                ALTER TABLE todo_task ADD COLUMN notify_overdue INTEGER NOT NULL DEFAULT 0;
+                UPDATE todo_task SET status='completed' WHERE completed_at_ms IS NOT NULL;
+                UPDATE todo_task SET manual_order=rowid;
+                CREATE TABLE todo_project (id TEXT PRIMARY KEY, name TEXT NOT NULL, color TEXT NOT NULL, manual_order INTEGER NOT NULL);
+                CREATE TABLE todo_tag (id TEXT PRIMARY KEY, project_id TEXT, name TEXT NOT NULL COLLATE NOCASE);
+                CREATE UNIQUE INDEX todo_tag_name ON todo_tag(COALESCE(project_id,''), name);
+                CREATE TABLE todo_dependency (prerequisite_id TEXT NOT NULL, dependent_id TEXT NOT NULL,
+                    PRIMARY KEY(prerequisite_id,dependent_id), CHECK(prerequisite_id<>dependent_id));
+                CREATE INDEX todo_dependency_dependent ON todo_dependency(dependent_id);
+                PRAGMA user_version=3; COMMIT;").map_err(db_error)?;
+        }
+        if version < 4 {
+            connection.execute_batch("BEGIN IMMEDIATE;
+                ALTER TABLE todo_task ADD COLUMN repeat_end_date TEXT;
+                CREATE TABLE todo_series (
+                    id TEXT PRIMARY KEY, last_generated TEXT NOT NULL, start_date TEXT NOT NULL,
+                    end_date TEXT, name TEXT NOT NULL, description TEXT NOT NULL, project_id TEXT,
+                    due_time TEXT, priority TEXT NOT NULL, tags TEXT NOT NULL,
+                    notify_overdue INTEGER NOT NULL, repeat_kind TEXT NOT NULL,
+                    repeat_days TEXT NOT NULL, anchor_day INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1
+                );
+                INSERT INTO todo_series
+                    (id,last_generated,start_date,end_date,name,description,project_id,due_time,priority,tags,notify_overdue,repeat_kind,repeat_days,anchor_day)
+                SELECT t.series_id,
+                    (SELECT MAX(due_date) FROM todo_task x WHERE x.series_id=t.series_id),
+                    (SELECT MIN(due_date) FROM todo_task x WHERE x.series_id=t.series_id),
+                    NULL,t.name,t.description,t.project_id,t.due_time,t.priority,t.tags,t.notify_overdue,
+                    t.repeat_kind,t.repeat_days,COALESCE(t.anchor_day,CAST(substr(t.due_date,9,2) AS INTEGER))
+                FROM todo_task t WHERE t.recurrence_head=1 AND t.repeat_kind<>'none';
+                CREATE TABLE todo_series_dependency (
+                    prerequisite_series_id TEXT NOT NULL, dependent_series_id TEXT NOT NULL,
+                    PRIMARY KEY(prerequisite_series_id,dependent_series_id));
+                CREATE TABLE todo_generation_state (
+                    id INTEGER PRIMARY KEY CHECK(id=1), last_check_day TEXT, pending_id TEXT,
+                    pending_count INTEGER NOT NULL DEFAULT 0, pending_through TEXT, approved_through TEXT);
+                INSERT INTO todo_generation_state(id) VALUES(1);
+                PRAGMA user_version=4; COMMIT;").map_err(db_error)?;
+        }
+        if version < 5 {
+            connection.execute_batch("BEGIN IMMEDIATE;
+                ALTER TABLE todo_task ADD COLUMN overdue_notice_sent INTEGER NOT NULL DEFAULT 0;
+                PRAGMA user_version=5; COMMIT;").map_err(db_error)?;
+        }
         Ok(Self { connection })
     }
-    fn list(&self, archive: bool) -> Result<Vec<TodoTask>, String> {
+    pub(crate) fn list(&self, archive: bool) -> Result<Vec<TodoTask>, String> {
         let cutoff = now_ms() - RECENT_MS;
         let sql = if archive {
-            "SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day
+            "SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day,project_id,due_time,priority,status,previous_status,manual_order,tags,notify_overdue,repeat_end_date
              FROM todo_task WHERE completed_at_ms IS NOT NULL AND completed_at_ms <= ?1
              ORDER BY completed_at_ms DESC"
         } else {
-            "SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day
+            "SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day,project_id,due_time,priority,status,previous_status,manual_order,tags,notify_overdue,repeat_end_date
              FROM todo_task WHERE completed_at_ms IS NULL OR completed_at_ms > ?1
              ORDER BY completed_at_ms IS NOT NULL, due_date IS NOT NULL, due_date, created_at_ms"
         };
@@ -255,109 +342,151 @@ impl TodoDatabase {
         rows.collect::<Result<Vec<_>, _>>().map_err(db_error)
     }
     pub(crate) fn active(&self, id: &str) -> Result<TodoTask, String> {
-        self.connection.query_row("SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day
+        self.connection.query_row("SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day,project_id,due_time,priority,status,previous_status,manual_order,tags,notify_overdue,repeat_end_date
             FROM todo_task WHERE id=?1 AND completed_at_ms IS NULL", [id], read_task)
             .optional().map_err(db_error)?.ok_or("Todo is no longer active".into())
     }
     fn create(&mut self, mut input: TodoInput) -> Result<Vec<TodoTask>, String> {
         validate(&mut input)?;
+        self.check_input_refs(&input)?;
         let id = Uuid::new_v4().to_string();
-        self.connection
-            .execute(
-                "INSERT INTO todo_task (id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day)
-                 VALUES (?1,?1,?2,?3,?4,?5,?6,NULL,?7,1,?8)",
-                params![
-                    id,
-                    input.name,
-                    input.description,
-                    input.due_date,
-                    input.repeat_kind,
-                    serde_json::to_string(&input.repeat_days).map_err(db_error)?,
-                    now_ms(), input.due_date.as_deref().map(parse_date).transpose()?.map(|date| date.day())
-                ],
-            )
-            .map_err(db_error)?;
+        let repeat_days = serde_json::to_string(&input.repeat_days).map_err(db_error)?;
+        let tags = serde_json::to_string(&input.tags).map_err(db_error)?;
+        let anchor_day = input.due_date.as_deref().map(parse_date).transpose()?.map(|date| date.day());
+        let manual_order: i64 = self.connection.query_row(
+            "SELECT COALESCE(MAX(manual_order),0)+1 FROM todo_task WHERE project_id IS ?1",
+            params![input.project_id], |row| row.get(0)).map_err(db_error)?;
+        let tx = self.connection.transaction().map_err(db_error)?;
+        tx.execute(
+            "INSERT INTO todo_task (id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day,project_id,due_time,priority,status,previous_status,manual_order,tags,notify_overdue,repeat_end_date)
+             VALUES (?1,?1,?2,?3,?4,?5,?6,NULL,?7,1,?8,?9,?10,?11,?12,?12,?13,?14,?15,?16)",
+            params![id, input.name, input.description, input.due_date, input.repeat_kind,
+                repeat_days, now_ms(), anchor_day, input.project_id, input.due_time,
+                input.priority, input.status, manual_order, tags, input.notify_overdue, input.repeat_end_date]
+        ).map_err(db_error)?;
+        if input.repeat_kind != "none" {
+            tx.execute("INSERT INTO todo_series
+                (id,last_generated,start_date,end_date,name,description,project_id,due_time,priority,tags,notify_overdue,repeat_kind,repeat_days,anchor_day)
+                VALUES (?1,?2,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13)",
+                params![id, input.due_date, input.repeat_end_date, input.name, input.description,
+                    input.project_id, input.due_time, input.priority, tags, input.notify_overdue,
+                    input.repeat_kind, repeat_days, anchor_day]).map_err(db_error)?;
+        }
+        if let Some(prerequisites) = &input.prerequisites {
+            apply_dependencies_tx(&tx,&id,prerequisites)?;
+            if input.repeat_kind!="none" { apply_future_dependencies_tx(&tx,&id,prerequisites,false)?; }
+        }
+        tx.commit().map_err(db_error)?;
         self.list(false)
     }
     fn update(&mut self, id: &str, mut input: TodoInput) -> Result<Vec<TodoTask>, String> {
         validate(&mut input)?;
+        self.check_input_refs(&input)?;
         let previous = self.active(id)?;
-        let new_series = previous.due_date != input.due_date
-            || previous.repeat_kind != input.repeat_kind
-            || previous.repeat_days != input.repeat_days;
-        let series_id = if new_series {
-            Uuid::new_v4().to_string()
-        } else {
-            previous.series_id.clone()
-        };
-        let anchor_day = if new_series {
-            input
-                .due_date
-                .as_deref()
-                .map(parse_date)
-                .transpose()?
-                .map(|date| date.day())
-        } else {
-            previous.anchor_day
-        };
-        let changed = self.connection.execute("UPDATE todo_task SET series_id=?7,name=?2,description=?3,due_date=?4,repeat_kind=?5,repeat_days=?6,
-            recurrence_head=?8,anchor_day=?9 WHERE id=?1 AND completed_at_ms IS NULL", params![id, input.name, input.description,
-                input.due_date, input.repeat_kind, serde_json::to_string(&input.repeat_days).map_err(db_error)?, series_id,
-                new_series || previous.recurrence_head, anchor_day])
-            .map_err(db_error)?;
+        if input.project_id != previous.project_id { return Err("Use Move to project to preserve dependencies".into()); }
+        if previous.repeat_kind != input.repeat_kind || previous.repeat_days != input.repeat_days || previous.repeat_end_date != input.repeat_end_date {
+            return Err("Change a repeat rule with This and future".into());
+        }
+        let tx = self.connection.transaction().map_err(db_error)?;
+        let changed = tx.execute("UPDATE todo_task SET name=?2,description=?3,due_date=?4,due_time=?5,
+            priority=?6,status=?7,tags=?8,notify_overdue=?9,
+            overdue_notice_sent=CASE WHEN due_date IS NOT ?4 OR due_time IS NOT ?5 THEN 0 ELSE overdue_notice_sent END
+            WHERE id=?1 AND completed_at_ms IS NULL",
+            params![id,input.name,input.description,input.due_date,input.due_time,input.priority,input.status,
+                serde_json::to_string(&input.tags).map_err(db_error)?,input.notify_overdue]).map_err(db_error)?;
         if changed == 0 {
             return Err("Todo is no longer active".into());
         }
+        if let Some(prerequisites) = &input.prerequisites {
+            apply_dependencies_tx(&tx,id,prerequisites)?;
+        }
+        tx.commit().map_err(db_error)?;
+        self.list(false)
+    }
+    fn update_future(&mut self, id: &str, mut input: TodoInput) -> Result<Vec<TodoTask>, String> {
+        validate(&mut input)?;
+        self.check_input_refs(&input)?;
+        let previous = self.active(id)?;
+        if input.project_id != previous.project_id { return Err("Use Move to project to preserve dependencies".into()); }
+        let due = input.due_date.as_deref().ok_or("Repeating Todo needs a due date")?;
+        let anchor = if input.due_date == previous.due_date { previous.anchor_day.unwrap_or(parse_date(due)?.day()) }
+            else { parse_date(due)?.day() };
+        let days = serde_json::to_string(&input.repeat_days).map_err(db_error)?;
+        let tags = serde_json::to_string(&input.tags).map_err(db_error)?;
+        let tx = self.connection.transaction().map_err(db_error)?;
+        let old_due = previous.due_date.as_deref().ok_or("Repeating Todo has no due date")?;
+        if previous.repeat_kind != "none" {
+            tx.execute("DELETE FROM todo_dependency WHERE prerequisite_id IN
+                (SELECT id FROM todo_task WHERE series_id=?1 AND due_date>?2 AND completed_at_ms IS NULL)
+                OR dependent_id IN (SELECT id FROM todo_task WHERE series_id=?1 AND due_date>?2 AND completed_at_ms IS NULL)",
+                params![previous.series_id,old_due]).map_err(db_error)?;
+            tx.execute("DELETE FROM todo_task WHERE series_id=?1 AND due_date>?2 AND completed_at_ms IS NULL",
+                params![previous.series_id,old_due]).map_err(db_error)?;
+            if previous.repeat_kind != input.repeat_kind || previous.repeat_days != input.repeat_days || previous.anchor_day != Some(anchor) {
+                tx.execute("DELETE FROM todo_series_dependency WHERE prerequisite_series_id=?1 OR dependent_series_id=?1",[&previous.series_id]).map_err(db_error)?;
+            }
+        }
+        if input.repeat_kind == "none" {
+            tx.execute("UPDATE todo_series SET active=0 WHERE id=?1",[&previous.series_id]).map_err(db_error)?;
+        } else {
+            tx.execute("INSERT INTO todo_series
+                (id,last_generated,start_date,end_date,name,description,project_id,due_time,priority,tags,notify_overdue,repeat_kind,repeat_days,anchor_day,active)
+                VALUES (?1,?2,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,1)
+                ON CONFLICT(id) DO UPDATE SET last_generated=excluded.last_generated,start_date=excluded.start_date,
+                end_date=excluded.end_date,name=excluded.name,description=excluded.description,project_id=excluded.project_id,
+                due_time=excluded.due_time,priority=excluded.priority,tags=excluded.tags,notify_overdue=excluded.notify_overdue,
+                repeat_kind=excluded.repeat_kind,repeat_days=excluded.repeat_days,anchor_day=excluded.anchor_day,active=1",
+                params![previous.series_id,due,input.repeat_end_date,input.name,input.description,input.project_id,
+                    input.due_time,input.priority,tags,input.notify_overdue,input.repeat_kind,days,anchor]).map_err(db_error)?;
+        }
+        tx.execute("UPDATE todo_task SET name=?2,description=?3,due_date=?4,repeat_kind=?5,repeat_days=?6,
+            anchor_day=?7,due_time=?8,priority=?9,status=?10,tags=?11,notify_overdue=?12,repeat_end_date=?13,
+            overdue_notice_sent=CASE WHEN due_date IS NOT ?4 OR due_time IS NOT ?8 THEN 0 ELSE overdue_notice_sent END
+            WHERE id=?1 AND completed_at_ms IS NULL",
+            params![id,input.name,input.description,input.due_date,input.repeat_kind,days,anchor,input.due_time,
+                input.priority,input.status,tags,input.notify_overdue,input.repeat_end_date]).map_err(db_error)?;
+        if let Some(prerequisites) = &input.prerequisites {
+            apply_dependencies_tx(&tx,id,prerequisites)?;
+            if input.repeat_kind!="none" { apply_future_dependencies_tx(&tx,id,prerequisites,true)?; }
+        }
+        tx.commit().map_err(db_error)?;
+        self.list(false)
+    }
+    fn delete_future(&mut self, id: &str) -> Result<Vec<TodoTask>, String> {
+        let previous = self.active(id)?;
+        if previous.repeat_kind == "none" { return Err("This Todo does not repeat".into()); }
+        let due = previous.due_date.as_deref().ok_or("Repeating Todo has no due date")?;
+        let tx = self.connection.transaction().map_err(db_error)?;
+        tx.execute("UPDATE todo_series SET active=0 WHERE id=?1",[&previous.series_id]).map_err(db_error)?;
+        tx.execute("DELETE FROM todo_series_dependency WHERE prerequisite_series_id=?1 OR dependent_series_id=?1",[&previous.series_id]).map_err(db_error)?;
+        tx.execute("DELETE FROM todo_dependency WHERE prerequisite_id IN
+            (SELECT id FROM todo_task WHERE series_id=?1 AND due_date>=?2 AND completed_at_ms IS NULL)
+            OR dependent_id IN (SELECT id FROM todo_task WHERE series_id=?1 AND due_date>=?2 AND completed_at_ms IS NULL)",
+            params![previous.series_id,due]).map_err(db_error)?;
+        tx.execute("DELETE FROM todo_task WHERE series_id=?1 AND due_date>=?2 AND completed_at_ms IS NULL",
+            params![previous.series_id,due]).map_err(db_error)?;
+        tx.commit().map_err(db_error)?;
         self.list(false)
     }
     fn complete(&mut self, id: &str) -> Result<Vec<TodoTask>, String> {
         let tx = self.connection.transaction().map_err(db_error)?;
-        let task = tx.query_row("SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day
+        let task = tx.query_row("SELECT id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day,project_id,due_time,priority,status,previous_status,manual_order,tags,notify_overdue,repeat_end_date
             FROM todo_task WHERE id=?1 AND completed_at_ms IS NULL", [id], read_task)
             .optional().map_err(db_error)?.ok_or("Todo is no longer active")?;
         tx.execute(
-            "UPDATE todo_task SET completed_at_ms=?2, recurrence_head=0 WHERE id=?1",
-            params![id, now_ms()],
+            "UPDATE todo_task SET completed_at_ms=?2, status='completed', previous_status=?3, recurrence_head=0 WHERE id=?1",
+            params![id, now_ms(), task.status],
         )
         .map_err(db_error)?;
-        if task.recurrence_head && task.repeat_kind != "none" {
-            let anchor_day = task.anchor_day.ok_or("Repeating Todo has no anchor day")?;
-            let next = next_date_on(&task, anchor_day, Local::now().date_naive())?;
-            tx.execute(
-                "INSERT INTO todo_task (id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,anchor_day)
-                 VALUES (?1,?2,?3,?4,?5,?6,?7,NULL,?8,1,?9)",
-                params![
-                    Uuid::new_v4().to_string(),
-                    task.series_id,
-                    task.name,
-                    task.description,
-                    next,
-                    task.repeat_kind,
-                    serde_json::to_string(&task.repeat_days).map_err(db_error)?,
-                    now_ms(), anchor_day
-                ],
-            )
-            .map_err(db_error)?;
-        }
         tx.commit().map_err(db_error)?;
         self.list(false)
     }
     fn uncomplete(&mut self, id: &str) -> Result<Vec<TodoTask>, String> {
         let changed = self.connection.execute(
-            "UPDATE todo_task SET completed_at_ms=NULL WHERE id=?1 AND completed_at_ms IS NOT NULL", [id]
+            "UPDATE todo_task SET completed_at_ms=NULL,status=previous_status WHERE id=?1 AND completed_at_ms IS NOT NULL", [id]
         ).map_err(db_error)?;
         if changed == 0 {
             return Err("Todo is not completed".into());
-        }
-        self.list(false)
-    }
-    fn delete(&mut self, id: &str) -> Result<Vec<TodoTask>, String> {
-        let changed = self
-            .connection
-            .execute("DELETE FROM todo_task WHERE id=?1", [id])
-            .map_err(db_error)?;
-        if changed == 0 {
-            return Err("Todo was not found".into());
         }
         self.list(false)
     }
@@ -366,6 +495,11 @@ impl TodoDatabase {
 #[tauri::command]
 pub(crate) fn get_todos(state: tauri::State<'_, Arc<ClockState>>) -> Result<Vec<TodoTask>, String> {
     state.todo_db.lock().unwrap().list(false)
+}
+fn emit_snapshot(app: &tauri::AppHandle, db: &TodoDatabase) -> Result<TodoSnapshot, String> {
+    let snapshot = db.snapshot()?;
+    let _ = app.emit("todos-changed", &snapshot);
+    Ok(snapshot)
 }
 #[tauri::command]
 pub(crate) fn get_todo_archive(
@@ -378,10 +512,13 @@ pub(crate) fn create_todo(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ClockState>>,
     input: TodoInput,
-) -> Result<Vec<TodoTask>, String> {
-    let tasks = state.todo_db.lock().unwrap().create(input)?;
-    let _ = app.emit("todos-changed", &tasks);
-    Ok(tasks)
+) -> Result<TodoSnapshot, String> {
+    let mut db = state.todo_db.lock().unwrap();
+    db.create(input)?;
+    drop(db);
+    if let Err(error)=super::todo_recurrence::generate_now(&app,state.inner()) { eprintln!("Todo generation after create failed: {error}"); }
+    let db=state.todo_db.lock().unwrap();
+    emit_snapshot(&app, &db)
 }
 #[tauri::command]
 pub(crate) fn update_todo(
@@ -389,102 +526,111 @@ pub(crate) fn update_todo(
     state: tauri::State<'_, Arc<ClockState>>,
     id: String,
     input: TodoInput,
-) -> Result<Vec<TodoTask>, String> {
-    let tasks = state.todo_db.lock().unwrap().update(&id, input)?;
-    let _ = app.emit("todos-changed", &tasks);
-    Ok(tasks)
+    scope: Option<String>,
+) -> Result<TodoSnapshot, String> {
+    let mut db = state.todo_db.lock().unwrap();
+    let previous = db.active(&id)?;
+    match scope.as_deref().unwrap_or("one") {
+        "one" => { db.update(&id, input)?; }
+        "future" => { db.update_future(&id, input)?; }
+        _ => return Err("Invalid Todo edit scope".into()),
+    }
+    let current = db.active(&id)?;
+    let changed_due = previous.due_date != current.due_date || previous.due_time != current.due_time || !current.notify_overdue;
+    let snapshot = emit_snapshot(&app, &db)?;
+    drop(db);
+    if changed_due { crate::notifications::cancel_todo_overdue(&app,state.inner(),&id,false)?; }
+    if scope.as_deref()==Some("future") {
+        if let Err(error)=super::todo_recurrence::generate_now(&app,state.inner()) { eprintln!("Todo generation after edit failed: {error}"); }
+        return emit_snapshot(&app,&state.todo_db.lock().unwrap());
+    }
+    Ok(snapshot)
 }
 #[tauri::command]
 pub(crate) fn complete_todo(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ClockState>>,
     id: String,
-) -> Result<Vec<TodoTask>, String> {
-    let tasks = state.todo_db.lock().unwrap().complete(&id)?;
-    let _ = app.emit("todos-changed", &tasks);
-    Ok(tasks)
+) -> Result<TodoSnapshot, String> {
+    let mut db = state.todo_db.lock().unwrap();
+    db.complete(&id)?;
+    let snapshot = emit_snapshot(&app, &db)?;
+    drop(db);
+    crate::notifications::cancel_todo_overdue(&app,state.inner(),&id,true)?;
+    Ok(snapshot)
 }
 #[tauri::command]
 pub(crate) fn uncomplete_todo(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ClockState>>,
     id: String,
-) -> Result<Vec<TodoTask>, String> {
-    let tasks = state.todo_db.lock().unwrap().uncomplete(&id)?;
-    let _ = app.emit("todos-changed", &tasks);
-    Ok(tasks)
+) -> Result<TodoSnapshot, String> {
+    let mut db = state.todo_db.lock().unwrap();
+    db.uncomplete(&id)?;
+    emit_snapshot(&app, &db)
 }
 #[tauri::command]
 pub(crate) fn delete_todo(
     app: tauri::AppHandle,
     state: tauri::State<'_, Arc<ClockState>>,
     id: String,
-) -> Result<Vec<TodoTask>, String> {
-    let tasks = state.todo_db.lock().unwrap().delete(&id)?;
-    let _ = app.emit("todos-changed", &tasks);
-    Ok(tasks)
+    scope: Option<String>,
+) -> Result<TodoSnapshot, String> {
+    let mut db = state.todo_db.lock().unwrap();
+    let snapshot = match scope.as_deref().unwrap_or("one") {
+        "one" => db.delete_task_with_rewire(&id)?,
+        "future" => { db.delete_future(&id)?; db.snapshot()? }
+        _ => return Err("Invalid Todo delete scope".into()),
+    };
+    let _ = app.emit("todos-changed", &snapshot);
+    drop(db);
+    crate::notifications::cancel_todo_overdue(&app,state.inner(),&id,false)?;
+    Ok(snapshot)
+}
+
+#[tauri::command]
+pub(crate) fn insert_todo_between(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, Arc<ClockState>>,
+    prerequisite_id: String,
+    dependent_id: String,
+    name: String,
+) -> Result<TodoSnapshot,String> {
+    let name = name.trim();
+    if name.is_empty() || name.chars().count()>160 { return Err("Todo name must be 1–160 characters".into()); }
+    let mut db = state.todo_db.lock().unwrap();
+    let tx = db.connection.transaction().map_err(db_error)?;
+    let project: Option<String> = tx.query_row("SELECT project_id FROM todo_task WHERE id=?1",[&dependent_id],|row| row.get(0))
+        .optional().map_err(db_error)?.ok_or("Dependent Todo not found")?;
+    let parent_project: Option<String> = tx.query_row("SELECT project_id FROM todo_task WHERE id=?1",[&prerequisite_id],|row| row.get(0))
+        .optional().map_err(db_error)?.ok_or("Prerequisite Todo not found")?;
+    if project!=parent_project { return Err("Dependencies must stay in one project".into()); }
+    let edge: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM todo_dependency WHERE prerequisite_id=?1 AND dependent_id=?2)",
+        params![prerequisite_id,dependent_id],|row| row.get(0)).map_err(db_error)?;
+    if !edge { return Err("Dependency link no longer exists".into()); }
+    let id = Uuid::new_v4().to_string();
+    let order: i64 = tx.query_row("SELECT COALESCE(MAX(manual_order),0)+1 FROM todo_task WHERE project_id IS ?1",params![project],|row| row.get(0)).map_err(db_error)?;
+    tx.execute("INSERT INTO todo_task
+        (id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,project_id,manual_order)
+        VALUES (?1,?1,?2,'',NULL,'none','[]',NULL,?3,?4,?5)",
+        params![id,name,now_ms(),project,order]).map_err(db_error)?;
+    tx.execute("DELETE FROM todo_dependency WHERE prerequisite_id=?1 AND dependent_id=?2",params![prerequisite_id,dependent_id]).map_err(db_error)?;
+    tx.execute("INSERT INTO todo_dependency VALUES (?1,?2)",params![prerequisite_id,id]).map_err(db_error)?;
+    tx.execute("INSERT INTO todo_dependency VALUES (?1,?2)",params![id,dependent_id]).map_err(db_error)?;
+    tx.commit().map_err(db_error)?;
+    emit_snapshot(&app,&db)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn task(due: &str, repeat: &str, days: Vec<u8>) -> TodoTask {
-        TodoTask {
-            id: "one".into(),
-            series_id: "one".into(),
-            name: "Read".into(),
-            description: String::new(),
-            due_date: Some(due.into()),
-            repeat_kind: repeat.into(),
-            repeat_days: days,
-            completed_at_ms: None,
-            created_at_ms: 0,
-            recurrence_head: true,
-            anchor_day: Some(2),
-        }
-    }
     fn date(text: &str) -> NaiveDate {
         parse_date(text).unwrap()
     }
 
     #[test]
-    fn missed_repeats_advance_to_the_next_scheduled_day() {
-        assert_eq!(
-            next_date_on(&task("2026-11-02", "weekly", vec![]), 2, date("2026-11-25")).unwrap(),
-            "2026-11-30"
-        );
-        assert_eq!(
-            next_date_on(
-                &task("2026-11-02", "daily", vec![0, 2]),
-                2,
-                date("2026-11-25")
-            )
-            .unwrap(),
-            "2026-11-30"
-        );
-        assert_eq!(
-            next_date_on(&task("2026-11-02", "daily", vec![]), 2, date("2026-11-25")).unwrap(),
-            "2026-11-26"
-        );
-    }
-
-    #[test]
-    fn monthly_repeats_keep_the_original_day_after_short_months() {
-        let first = task("2026-01-31", "monthly", vec![]);
-        assert_eq!(
-            next_date_on(&first, 31, date("2026-02-05")).unwrap(),
-            "2026-02-28"
-        );
-        let second = task("2026-02-28", "monthly", vec![]);
-        assert_eq!(
-            next_date_on(&second, 31, date("2026-03-15")).unwrap(),
-            "2026-03-31"
-        );
-    }
-
-    #[test]
-    fn task_storage_keeps_completion_and_next_occurrence_separate() {
+    fn task_storage_keeps_completion_and_scheduled_occurrence_separate() {
         let path = std::env::temp_dir().join(format!("topclock-todo-{}.db", Uuid::new_v4()));
         let mut db = TodoDatabase::open(&path).unwrap();
         let tasks = db
@@ -494,10 +640,15 @@ mod tests {
                 due_date: Some("2026-01-31".into()),
                 repeat_kind: "monthly".into(),
                 repeat_days: vec![],
+                project_id: None, due_time: None, priority: "medium".into(), status: "no".into(),
+                tags: vec![], notify_overdue: false,
+                repeat_end_date: None,
+                prerequisites: None,
             })
             .unwrap();
         assert_eq!(tasks.len(), 1);
         assert_eq!(tasks[0].name, "Read");
+        db.generate_daily(date("2026-02-01"), 4).unwrap();
         let tasks = db.complete(&tasks[0].id).unwrap();
         assert_eq!(tasks.len(), 2);
         assert_eq!(
@@ -538,7 +689,7 @@ mod tests {
     }
 
     #[test]
-    fn undoing_older_occurrence_preserves_newest_repeat_and_deletion_stops_it() {
+    fn completion_and_undo_do_not_control_recurrence() {
         let path = std::env::temp_dir().join(format!("topclock-todo-{}.db", Uuid::new_v4()));
         let mut db = TodoDatabase::open(&path).unwrap();
         let first = db
@@ -548,35 +699,19 @@ mod tests {
                 due_date: Some("2026-01-31".into()),
                 repeat_kind: "monthly".into(),
                 repeat_days: vec![],
+                project_id: None, due_time: None, priority: "medium".into(), status: "no".into(),
+                tags: vec![], notify_overdue: false,
+                repeat_end_date: None,
+                prerequisites: None,
             })
             .unwrap()[0]
             .id
             .clone();
-        let after_first = db.complete(&first).unwrap();
-        let newest = after_first
-            .iter()
-            .find(|task| task.completed_at_ms.is_none())
-            .unwrap()
-            .id
-            .clone();
-        assert!(db
-            .uncomplete(&first)
-            .unwrap()
-            .iter()
-            .any(|task| task.id == newest));
-        assert_eq!(db.complete(&first).unwrap().len(), 2);
-        db.delete(&first).unwrap();
-        assert_eq!(db.complete(&newest).unwrap().len(), 2);
-        let latest = db
-            .list(false)
-            .unwrap()
-            .into_iter()
-            .find(|task| task.completed_at_ms.is_none())
-            .unwrap();
-        assert_eq!(latest.anchor_day, Some(31));
-        db.delete(&latest.id).unwrap();
-        db.uncomplete(&newest).unwrap();
-        assert_eq!(db.complete(&newest).unwrap().len(), 1);
+        assert_eq!(db.complete(&first).unwrap().len(), 1);
+        assert_eq!(db.uncomplete(&first).unwrap().len(), 1);
+        assert_eq!(db.active(&first).unwrap().status, "no");
+        db.generate_daily(date("2026-02-01"), 4).unwrap();
+        assert_eq!(db.list(false).unwrap().len(), 2);
         drop(db);
         std::fs::remove_file(path).unwrap();
     }
@@ -611,7 +746,7 @@ mod tests {
     }
 
     #[test]
-    fn editing_an_undone_older_occurrence_starts_an_independent_series() {
+    fn scheduled_occurrences_have_distinct_ids() {
         let path = std::env::temp_dir().join(format!("topclock-todo-{}.db", Uuid::new_v4()));
         let mut db = TodoDatabase::open(&path).unwrap();
         let original = db
@@ -621,32 +756,19 @@ mod tests {
                 due_date: Some("2026-01-31".into()),
                 repeat_kind: "monthly".into(),
                 repeat_days: vec![],
+                project_id: None, due_time: None, priority: "medium".into(), status: "no".into(),
+                tags: vec![], notify_overdue: false,
+                repeat_end_date: None,
+                prerequisites: None,
             })
             .unwrap()[0]
             .id
             .clone();
-        let next = db
-            .complete(&original)
-            .unwrap()
-            .into_iter()
-            .find(|task| task.completed_at_ms.is_none())
-            .unwrap();
-        db.uncomplete(&original).unwrap();
-        db.update(
-            &original,
-            TodoInput {
-                name: "Review again".into(),
-                description: String::new(),
-                due_date: Some("2026-12-01".into()),
-                repeat_kind: "weekly".into(),
-                repeat_days: vec![],
-            },
-        )
-        .unwrap();
-        assert_ne!(db.active(&original).unwrap().series_id, next.series_id);
-        assert!(db.active(&original).unwrap().recurrence_head);
-        assert!(db.active(&next.id).unwrap().recurrence_head);
-        assert_eq!(db.complete(&original).unwrap().len(), 3);
+        db.generate_daily(date("2026-02-01"), 4).unwrap();
+        let tasks = db.list(false).unwrap();
+        assert_eq!(tasks.len(), 2);
+        assert_ne!(tasks[0].id,tasks[1].id);
+        assert!(tasks.iter().all(|task| task.series_id == original));
         drop(db);
         std::fs::remove_file(path).unwrap();
     }

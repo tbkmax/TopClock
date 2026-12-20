@@ -65,3 +65,7 @@ Clear all from Settings acquires the notification service gate, saves an empty p
 Each clock's monitor keeps its popup inset from the bottom-right of the containing monitor's work area, independent of the clock's position, and keeps ordinary click input enabled. Display removal destroys that clock's popup; if no active clocks remain, display reconciliation clears the transient active ID while the stored notice remains in the inbox.
 
 All notification IPC commands are dispatched off Tauri's UI thread. This includes Test, which may create the first popup, and Stop, Snooze, acknowledge, or delete, which may open the next queued popup. The monitor's periodic `tick` already runs on its own thread. Window creation can therefore wait for WebView2's UI thread work without blocking that same thread.
+
+## Todo List improvement flow (2026-12-13)
+
+Todo monitor → notification service → durable row → popup/inbox. Keep/Skip resolves the generation gate before acknowledging the notice. A task completion cancels an undelivered alert; due edits or deletion remove the old task alert.
