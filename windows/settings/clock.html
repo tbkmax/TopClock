@@ -35,7 +35,7 @@
                             </div>
                             <div class="setting-row size-row">
                                 <div><div class="control-title" data-i18n-text="clock.size">Clock size</div></div>
-                                <div class="slider-area"><input class="size-range" type="range" min="24" max="200" :value="settings.font_size" :style="rangeStyle(settings.font_size, 24, 200)" @input="settings.font_size = Number($event.target.value); save()" aria-label="Clock size" data-i18n-aria-label="clock.size"><span class="size-value" x-text="`${settings.font_size} px`"></span></div>
+                                <div class="slider-area"><div class="range-control" :style="rangeStyle(settings.font_size, 24, 200)"><input class="size-range" type="range" min="24" max="200" :value="settings.font_size" @input="settings.font_size = Number($event.target.value); save()" aria-label="Clock size" data-i18n-aria-label="clock.size"><span class="range-bubble" aria-hidden="true" x-text="settings.font_size"></span></div></div>
                             </div>
                             <div class="control-grid">
                                 <label class="control-card color-card">
@@ -49,14 +49,14 @@
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.outlineThickness">Outline thickness</div></div>
-                                <div class="slider-area"><input class="size-range" type="range" min="0" max="4" step="0.5" :value="settings.outline_width" :style="rangeStyle(settings.outline_width, 0, 4)" @input="settings.outline_width = Number($event.target.value); save()" aria-label="Outline thickness" data-i18n-aria-label="clock.outlineThickness"><span class="size-value" x-text="`${settings.outline_width} px`"></span></div>
+                                <div class="slider-area"><div class="range-control" :style="rangeStyle(settings.outline_width, 0, 4)"><input class="size-range" type="range" min="0" max="4" step="0.5" :value="settings.outline_width" @input="settings.outline_width = Number($event.target.value); save()" aria-label="Outline thickness" data-i18n-aria-label="clock.outlineThickness"><span class="range-bubble" aria-hidden="true" x-text="settings.outline_width"></span></div></div>
                             </div>
                         </section>
                         <section class="settings-group accent-emerald clock-visibility" aria-labelledby="clock-visibility-title">
                             <h2 id="clock-visibility-title" data-i18n-text="clock.groupVisibility">Visibility</h2>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.defaultTransparency">Default transparency</div></div>
-                                <div class="slider-area"><input class="size-range" type="range" min="0" max="100" step="1" :value="settings.default_transparency_percent" :style="rangeStyle(settings.default_transparency_percent, 0, 100)" @input="settings.default_transparency_percent = Number($event.target.value); save()" aria-label="Default transparency" data-i18n-aria-label="clock.defaultTransparency"><span class="size-value" x-text="`${settings.default_transparency_percent}%`"></span></div>
+                                <div class="slider-area"><div class="range-control" :style="rangeStyle(settings.default_transparency_percent, 0, 100)"><input class="size-range" type="range" min="0" max="100" step="1" :value="settings.default_transparency_percent" @input="settings.default_transparency_percent = Number($event.target.value); save()" aria-label="Default transparency" data-i18n-aria-label="clock.defaultTransparency"><span class="range-bubble" aria-hidden="true" x-text="settings.default_transparency_percent"></span></div></div>
                             </div>
                             <div class="setting-row">
                                 <div><div class="control-title" data-i18n-text="clock.showOnlyOnHour">Show only on the hour</div></div>

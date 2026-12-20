@@ -25,6 +25,7 @@ import { createSettingsTicker, createTickerMethods } from './settings-ticker.js'
 import { subscribeSettingsEvents } from './settings-events.js';
 import { readAddonSessions } from './settings-recovery.js';
 import { registerFitTextDirective } from './fit-text.js';
+import { registerRangeControlMotion } from './range-control.js';
 import { registerTodoDropdown } from '../addons/todo-ui/dropdown.js';
 import { isInspectorSectionOpen, readInspectorFolds, retainInspectorFolds, setInspectorSectionsOpen, toggleInspectorSection, writeInspectorFolds } from './settings-inspector.js';
 import { notificationMethods } from './settings-notifications.js';
@@ -39,6 +40,7 @@ import '../addons/builtins/timer-control.css';
 import './settings-workspace.css';
 import './settings-pages.css';
 import './settings-notifications.css';
+import './range-control.css';
 
 const settingsWindow = getCurrentWindow();
 const timeZones = availableTimeZones();
@@ -54,6 +56,7 @@ window.Alpine = Alpine;
 Alpine.data('regionZonePicker', regionZonePicker);
 Alpine.data('counterChart', counterChart);
 registerFitTextDirective(Alpine);
+registerRangeControlMotion();
 registerTodoDropdown(Alpine);
 Alpine.data('settingsApp', () => composeSettingsMethods({
     tab: 'clock',
@@ -414,7 +417,11 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     },
 
     rangeStyle(value, min, max) {
-        return { '--range-progress': `${((value - min) / (max - min)) * 100}%` };
+        const fraction = Math.max(0, Math.min(1, (Number(value) - min) / (max - min)));
+        return {
+            '--range-progress': `${fraction * 100}%`,
+            '--range-bubble-position': `calc(${11 - 22 * fraction}px + ${fraction * 100}%)`,
+        };
     },
 
     async loadFontFamilies() {

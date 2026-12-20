@@ -1,5 +1,7 @@
 # Settings page architecture
 
+The eight numeric Settings sliders use one [range control stylesheet](../range-control.css) and [motion helper](../range-control.js). Their Clock and Add-ons markup wraps each native range input with an `aria-hidden` value bubble; the bubble sits over the track only while dragging or using keyboard focus. [settings.js](../settings.js) derives fill and bubble position from each saved value and range, while the helper tilts the bubble during pointer movement. Native inputs keep their existing labels, steps, save handlers, and Settings persistence path. The rounded native track and 48px control area keep the temporary bubble inside the row, including near card edges. Reduced-motion preference removes transitions. The colors follow [DESIGN.md](../../../doc/design/DESIGN.md); slider label gaps use 8px, related Progress controls use 16px, and the Combined slider-to-Split gap uses 24px from [SPACING.md](../../../doc/design/SPACING.md).
+
 ## Todo sort and project deletion controls (2026-12-20)
 
 [settings-todo.js](../settings-todo.js) uses the shared newest-created fallback for All and every named project without a saved sort. A previously saved sort stays selected. The delete-project dialog in [Settings](../../../windows/settings.html) uses the shared Todo checkbox structure while retaining the same `deleteTodoCompleted` draft and delete handler.

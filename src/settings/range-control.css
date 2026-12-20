@@ -1,0 +1,96 @@
+.range-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 148px;
+    max-width: 100%;
+    height: 48px;
+    min-width: 0;
+    border-radius: 999px;
+    transition: background .15s;
+}
+.range-control:has(.size-range:active),
+.range-control:has(.size-range:focus-visible) { background: #050505; }
+.range-control .size-range {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.range-control .size-range::-webkit-slider-runnable-track {
+    height: 8px;
+    border: 1px solid #666;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #faff69 0 var(--range-progress), #3a3a3a var(--range-progress) 100%);
+}
+.range-control .size-range::-moz-range-track {
+    height: 8px;
+    border: 1px solid #666;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #faff69 0 var(--range-progress), #3a3a3a var(--range-progress) 100%);
+}
+.range-control .size-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    background: #faff69;
+    box-shadow: 0 0 0 1px #faff69;
+}
+.range-control .size-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    background: #faff69;
+    box-shadow: 0 0 0 1px #faff69;
+}
+.range-control .size-range:focus-visible { outline: 2px solid #faff69; outline-offset: 5px; border-radius: 6px; }
+.range-control .size-range:active { cursor: grabbing; }
+.range-bubble {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: clamp(26px, var(--range-bubble-position, 50%), calc(100% - 26px));
+    min-width: 52px;
+    padding: 12px 8px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: #050505;
+    box-shadow: inset 0 1px #ffffff55, 0 7px 14px #0009;
+    color: #faff69;
+    font: 700 14px Consolas, monospace;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) rotate(var(--range-tilt, 0deg)) scale(.8);
+    transform-origin: 50% 70%;
+    transition: opacity .15s, visibility .15s, transform .3s cubic-bezier(.2, 1.5, .4, 1);
+}
+.range-control .size-range:active + .range-bubble,
+.range-control .size-range:focus-visible + .range-bubble {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) rotate(var(--range-tilt, 0deg)) scale(1);
+}
+.settings-page .range-control { width: clamp(120px, 17vw, 240px); }
+.addon-inspector-common .range-control,
+.addon-inspector-specific .range-control,
+.addon-layout-rail .addon-pair-scale .range-control { width: 100%; }
+.addon-inspector-common > label:not(.addon-modifier-toggle) .range-control,
+.addon-layout-rail .addon-pair-scale .range-control { grid-column: 1 / -1; }
+.addon-inspector-specific .addon-instance-controls label:has(> .range-control) { gap: 8px; }
+@media (prefers-reduced-motion: reduce) {
+    .range-control, .range-bubble { transition: none; }
+}

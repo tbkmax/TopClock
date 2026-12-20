@@ -1,5 +1,7 @@
 # Bundled add-on views
 
+The selected Add-on's Text size, Counter Direction glow, and Progress length and thickness views, plus the Combined rail's Shared size control, use the [Settings range control](../../../settings/doc/architecture.md). Each fragment keeps its existing native range limits and save action. Numeric text is now in the temporary, screen-reader-hidden bubble inside the slider wrapper; the input's accessible label continues to identify the setting.
+
 ## Todo display horizon (2026-12-13)
 
 [todo.html](../todo.html) keeps the weeks control and now explains that the same range prepares recurring tasks. A zero-week choice keeps today's, overdue, and undated tasks visible in the floating panel.

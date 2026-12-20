@@ -1,5 +1,13 @@
 # Settings page changelog
 
+### 2026-12-20 - Round slider tracks and align control spacing
+
+- Rounded the filled and unfilled track ends on every Settings slider. Set the control target to 48px and aligned label, related control, and Combined rail action gaps to the spacing guide while retaining clear card insets.
+
+### 2026-12-20 - Show slider values during interaction
+
+- Clock and Add-ons sliders now show their values over the track while dragging or using the keyboard, then hide them at rest. A shared dark-and-yellow control gives the value room inside its card and respects reduced motion. Existing settings values and save behavior are unchanged.
+
 ### 2026-12-20 - Update Todo defaults and deletion choice
 
 - Made newest-created the sort fallback in All and project views, preserving explicit saved choices, and matched the delete-project checkbox to the editor.

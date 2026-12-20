@@ -1,5 +1,7 @@
 # Bundled view composition
 
+The Add-on range fragments send the same input values to Settings methods as before. Their shared [visual interaction](../../../settings/doc/workflow_diagram.md#numeric-slider-interaction) reveals a value over the track while dragging or using keyboard focus, then hides it; the bubble does not write settings.
+
 ## Todo display setting (2026-12-13)
 
 Weeks input → existing Settings option save → floating panel filtering and native recurrence horizon; helper text describes the shared range.

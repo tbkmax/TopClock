@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-20 - Reduce persistent slider numbers
+
+- Counter and Progress options now show the numeric value only while their slider is being edited. Labels stay visible, and the saved ranges and add-on behavior remain unchanged.
+
 ### 2026-12-13 - Explain Todo horizon
 
 - Added concise helper text under the weeks control to describe recurring task preparation and zero-week visibility.

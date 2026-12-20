@@ -57,7 +57,6 @@
 .settings-page .shortcut-name { font-size: 14px; line-height: 1.4; }
 :is(.settings-page, .notification-options) .select-control { width: min(200px, 48%); min-height: 39px; }
 .settings-page .font-select { width: min(225px, 55%); }
-.settings-page .size-range { width: clamp(120px, 17vw, 240px); }
 .clock-page-grid .setting-row { min-height: 72px; margin-bottom: 0; padding: 16px 0; }
 .clock-page-grid .control-grid { grid-template-columns: 1fr; margin: 0; gap: 0; }
 .clock-page-grid .control-card {

@@ -1,5 +1,7 @@
 # Settings page backlog
 
+- [ ] Live-check all eight sliders in the native Settings WebView at minimum width and in all four languages: both track ends stay rounded, labels and focus rings remain clear of card edges, the value bubble stays inside each track at both endpoints, pointer release and keyboard blur hide it, and saved values survive reopening. Check Clock, selected Add-on Appearance, Progress, Counter, and the Combined rail; verify desktop clock, tray, Ctrl interactions, settings persistence, and position restore remain intact.
+
 - [ ] In native Settings, verify new projects default to Newest created, saved sorts persist, and the delete-project checkbox shows checked and keyboard-focus states.
 
 - [ ] Live-check the Tasks group spacing and row action reachability in the native Settings window, including narrow and translated layouts.

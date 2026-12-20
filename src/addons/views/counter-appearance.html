@@ -11,9 +11,9 @@
 </template>
 <template x-if="addon.kind === 'counter'">
     <label class="addon-counter-glow">
-        <span x-text="`${t('addons.haloIntensity')} · ${counterHaloIntensity()}%`"></span>
-        <input class="size-range" type="range" min="0" max="100" step="5"
-            :value="counterHaloIntensity()" :style="rangeStyle(counterHaloIntensity(), 0, 100)"
-            @input="setCounterHaloIntensity(Number($event.target.value))" :aria-label="t('addons.haloIntensity')">
+        <span x-text="t('addons.haloIntensity')"></span>
+        <span class="range-control" :style="rangeStyle(counterHaloIntensity(), 0, 100)"><input class="size-range" type="range" min="0" max="100" step="5"
+            :value="counterHaloIntensity()"
+            @input="setCounterHaloIntensity(Number($event.target.value))" :aria-label="t('addons.haloIntensity')"><span class="range-bubble" aria-hidden="true" x-text="counterHaloIntensity()"></span></span>
     </label>
 </template>

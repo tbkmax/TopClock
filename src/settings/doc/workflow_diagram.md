@@ -1,5 +1,21 @@
 # Settings workflows
 
+## Numeric slider interaction
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Range as Native range input
+    participant Settings as settingsApp
+    participant Store as Existing save queue
+    User->>Range: Drag or keyboard step
+    Range->>Settings: input event
+    Settings->>Settings: Update numeric setting and bubble position
+    Settings->>Store: Existing save call
+```
+
+The [shared range control](../range-control.css) paints the fill on a rounded native track and reveals its value over the track only during an active drag or keyboard focus. [Motion handling](../range-control.js) changes only the bubble tilt, not the numeric value. Pointer release or focus change hides it; saving and rollback use the existing Settings flow below.
+
 ## Todo default and delete choice (2026-12-20)
 
 Select All or a project → saved sort if present, otherwise newest-created → active and archived queries. Open project deletion → shared styled native checkbox → existing completed-task deletion choice.
