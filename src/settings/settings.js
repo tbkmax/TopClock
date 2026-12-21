@@ -120,7 +120,6 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     todoNowMs: Date.now(),
     selectedTodoProject: 'all',
     todoSearch: '',
-    todoFilter: 'all',
     todoSorts: readSorts(),
     newTodoProjectName: '',
     todoProjectCreateOpen: false,
@@ -162,6 +161,9 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     suppressResetPrompt: false,
     activeAddonDetailsKind: null,
     selectedAddonId: null,
+    addonPageId: null,
+    catalogOpen: false,
+    todoSection: 'tasks',
     inspectorFolds: readInspectorFolds(),
     isInspectorSectionOpen(id, section) {
         return isInspectorSectionOpen(this.inspectorFolds, id, section);
@@ -537,7 +539,21 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     selectTab(nextTab, focus = false) {
         this.stopRecording();
         this.tab = nextTab;
+        if (nextTab === 'addons') {
+            this.addonPageId = null;
+            this.catalogOpen = false;
+        }
         if (focus) this.$nextTick(() => document.getElementById(`tab-${nextTab}`)?.focus());
+    },
+
+    openAddonPage(id) {
+        if (!this.settings.addons.some((addon) => addon.id === id)) return;
+        this.stopRecording();
+        this.selectedAddonId = id;
+        this.addonPageId = id;
+        this.catalogOpen = false;
+        this.todoSection = 'tasks';
+        this.tab = 'addons';
     },
 
     onTabKeydown(event) {

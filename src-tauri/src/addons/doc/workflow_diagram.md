@@ -154,3 +154,7 @@ The main native monitor normalizes a finished Timer countdown and saves a pendin
 ## Todo List improvement flow (2026-12-13)
 
 At launch and local date changes, the monitor generates independent occurrences through the configured horizon, cloning only same-generation series edges. More than 20 missed dates pauses generation for Keep/Skip. Task commands transact before broadcasting snapshots; overdue scans publish once per active task.
+
+## Todo display correction flow (2026-12-21)
+
+Settings update -> Todo option validator -> saved project and sort; recurrence reads horizon independently of the panel display.

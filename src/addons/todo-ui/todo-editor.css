@@ -1,22 +1,44 @@
 @import './spacing.css';
 @import './choice.css';
 
-* { box-sizing: border-box; } html, body { height:100%; overflow:hidden; } body { margin: 0; background: #111215; color: #f5f5f5; font: 14px/20px Inter, 'Segoe UI', sans-serif; }
-.todo-editor { padding: var(--todo-space-5); height:100%; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
-header, footer { display: flex; align-items: center; justify-content: space-between; } header { font-size: 20px; line-height:28px; font-weight: 700; margin-bottom: var(--todo-space-4); }
-header button { background: transparent; color: #bbb; border: 0; font-size: 28px; cursor: pointer; }
-form { display: flex; flex-direction: column; gap: var(--todo-space-4); } form > label { display: flex; flex-direction: column; gap: var(--todo-space-2); } form > label > span, legend { font-size: 12px; line-height:16px; color: #c7c7c7; }
-input[type=text], input[type=date], input[type=time], select, textarea { width: 100%; min-height:40px; padding: var(--todo-space-2) var(--todo-space-3); border: 1px solid #45464a; border-radius: 8px; background: #202125; color: white; font: inherit; }
-input:focus, select:focus, textarea:focus { outline: 2px solid #faff69; outline-offset: 1px; }
-.todo-editor .dropdown-trigger { width:100%; }
-textarea { resize: vertical; min-height: 72px; } fieldset { display: flex; gap: var(--todo-space-2); flex-wrap: wrap; border: 0; padding: 0; margin: 0; } legend { margin-bottom: var(--todo-space-2); }
-form > label.todo-choice { flex-direction:row; align-items:center; }
-footer { margin-top: var(--todo-space-2); gap: var(--todo-space-4); } footer span { font-size: 11px; line-height:16px; color: #999; } footer button { border: 0; border-radius: 8px; padding: var(--todo-space-3) var(--todo-space-4); background: #faff69; color: #111; font-weight: 700; cursor: pointer; }
-footer button:disabled { opacity: .5; }.editor-error { color: #f87171; margin: 0; font-size: 12px; }
-.todo-editor label small { color:#999; font-size:11px; line-height:16px; }
+* { box-sizing:border-box; } [x-cloak] { display:none!important; }
+html,body { height:100%; overflow:hidden; }
+body { margin:0; background:#111215; color:#f5f5f5; font:14px/20px Inter,'Segoe UI',sans-serif; }
+.todo-editor { display:flex; flex-direction:column; height:100%; overflow:hidden; }
+header,footer { display:flex; align-items:center; justify-content:space-between; }
+header { flex:none; min-height:54px; padding:0 var(--todo-space-5); border-bottom:1px solid #303133; font-size:16px; font-weight:700; }
+header button { border:0; background:transparent; color:#aaa; font-size:26px; cursor:pointer; }
+form { display:flex; flex:1; flex-direction:column; min-height:0; }
+.todo-editor-fields { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding:var(--todo-space-5) var(--todo-space-6) var(--todo-space-4); scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+.todo-editor-fields label { display:flex; flex-direction:column; gap:var(--todo-space-2); min-width:0; }
+.todo-editor-fields label > span:first-child,legend { color:#c7c7c7; font-size:12px; line-height:16px; }
+input[type=text],input[type=date],input[type=time],select,textarea { width:100%; min-width:0; min-height:44px; padding:var(--todo-space-2) var(--todo-space-3); border:1px solid #45464a; border-radius:8px; background:#202125; color:#fff; font:inherit; }
+input:focus,select:focus,textarea:focus { outline:2px solid #faff69; outline-offset:1px; }
+.todo-editor-name { margin-bottom:var(--todo-space-5); }
+.todo-editor-name input { min-height:54px; border:0; border-bottom:1px solid #45464a; border-radius:0; background:transparent; padding:var(--todo-space-2) 0; font-size:20px; line-height:28px; font-weight:600; }
+.todo-editor-name input:focus { outline:0; border-color:#faff69; }
+.todo-editor-name input::placeholder { color:#858585; }
+.todo-editor-essentials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--todo-space-3); margin-bottom:var(--todo-space-5); }
+.todo-editor .dropdown-trigger { width:100%; min-height:44px; }
+.todo-editor-section { border-top:1px solid #343537; }
+.todo-editor-section-toggle { display:flex; align-items:center; justify-content:space-between; gap:var(--todo-space-3); width:100%; min-height:64px; padding:var(--todo-space-3) 0; border:0; background:transparent; color:#fff; text-align:left; cursor:pointer; }
+.todo-editor-section-toggle > span:first-child { min-width:0; }
+.todo-editor-section-toggle strong { display:block; font-size:14px; line-height:20px; }
+.todo-editor-section-toggle small { display:block; margin-top:var(--todo-space-1); color:#999; font-size:11px; line-height:16px; overflow-wrap:anywhere; }
+.todo-editor-section-mark { flex:none; color:#aaa; font-size:20px; line-height:1; }
+.todo-editor-section-toggle:hover .todo-editor-section-mark { color:#faff69; }
+.todo-editor-section-content { display:flex; flex-direction:column; gap:var(--todo-space-4); padding:0 0 var(--todo-space-5); }
+textarea { min-height:80px; resize:vertical; }
+fieldset { display:flex; gap:var(--todo-space-2); flex-wrap:wrap; border:0; padding:0; margin:0; }
+legend { margin-bottom:var(--todo-space-2); }
+.todo-editor-fields label.todo-choice { flex-direction:row; align-items:center; }
+.todo-editor-fields label.todo-choice > span:first-child { color:inherit; font-size:inherit; }
+footer { flex:none; min-height:72px; justify-content:flex-end; padding:var(--todo-space-3) var(--todo-space-6); border-top:1px solid #303133; background:#141515; }
+footer button { min-height:44px; border:0; border-radius:8px; padding:var(--todo-space-3) var(--todo-space-4); background:#faff69; color:#111; font-weight:700; white-space:nowrap; cursor:pointer; }
+footer button:disabled { opacity:.5; }
+.editor-error { flex:none; margin:0; padding:var(--todo-space-2) var(--todo-space-6); color:#f87171; font-size:12px; }
 .editor-options { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--todo-space-1); width:100%; }
 .editor-options .todo-choice { width:100%; }
 .todo-editor-graph { border:1px solid #444; border-radius:8px; padding:var(--todo-space-2); font-size:12px; line-height:16px; overflow-wrap:anywhere; }
 .todo-editor-graph > div { padding-top:var(--todo-space-1); padding-bottom:var(--todo-space-1); border-left:1px solid #555; }
 .todo-editor-graph > div.selected { color:#faff69; font-weight:600; }
-.todo-editor-times { color:#aaa; }

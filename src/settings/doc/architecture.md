@@ -1,5 +1,13 @@
 # Settings page architecture
 
+## Todo search row and sidebar scrolling (2026-12-20)
+
+[Todo Tasks](../../addons/views/todo-management.html) places search, Sort, and Add on one row beneath the project tabs. The dated-task controls are no longer in this page. [settings-workspace.css](../settings-workspace.css) uses the [spacing guide](../../../doc/design/SPACING.md) for 48px controls, a labeled + Project action, larger task-row insets, and completion glyph alignment with the title. The Settings sidebar keeps vertical scrolling for installed add-ons and clips horizontal overflow so its tree does not show a horizontal scrollbar.
+
+## Installed add-on navigation (2026-12-20)
+
+[Settings](../../../windows/settings.html) lists each configured add-on instance beneath Add-ons, using the icon path from its registered definition. The child appears when an instance is added, including when its clock display is off, and disappears when removed. The Add-ons overview keeps the existing ordered rail, Combined controls, switches, drag handles, clock boundary, and Add catalog; [settings-workspace.css](../settings-workspace.css) lets that rail use the page width. Selecting a rail name or sidebar child opens the same registered inspector at full width. [settings.js](../settings.js) stores `addonPageId`, catalog visibility, and Todo's selected section only in WebView state; add-on order, enabled flags, options, pairs, and Todo records retain their existing native owners. Todo alone divides its inspector into Tasks and On-top display. The task list scrolls with the inspector page and gives wrapped titles visual priority; other add-on inspector cards retain their prior content and order.
+
 Settings' native selects now use the [shared floating dropdown](../../ui/doc/architecture.md), including Clock, Shortcuts, General, Notifications, Counter, Date, Progress, and Todo controls. Existing `x-model`, `:value`, change handlers, and persistence remain authoritative. The searchable Region picker keeps its own UI. The trigger inherits each select's sizing classes so wide page and inspector layouts still set widths locally.
 
 The eight numeric Settings sliders use one [range control stylesheet](../range-control.css) and [motion helper](../range-control.js). Their Clock and Add-ons markup wraps each native range input with an `aria-hidden` value bubble; the bubble sits over the track only while dragging or using keyboard focus. [settings.js](../settings.js) derives fill and bubble position from each saved value and range, while the helper tilts the bubble during pointer movement. Native inputs keep their existing labels, steps, save handlers, and Settings persistence path. The rounded native track and 48px control area keep the temporary bubble inside the row, including near card edges. Reduced-motion preference removes transitions. The colors follow [DESIGN.md](../../../doc/design/DESIGN.md); slider label gaps use 8px, related Progress controls use 16px, and the Combined slider-to-Split gap uses 24px from [SPACING.md](../../../doc/design/SPACING.md).
@@ -10,7 +18,7 @@ The eight numeric Settings sliders use one [range control stylesheet](../range-c
 
 ## Todo Tasks section hierarchy (2026-12-20)
 
-[settings-workspace.css](../settings-workspace.css) assigns separate margins to project navigation, search, filters, results, and archive actions instead of one uniform gap. The Tasks list keeps its own scroll area inside the inspector reveal; the shared inspector's card spacing is unchanged. See the [spacing guide](../../../doc/design/SPACING.md).
+[settings-workspace.css](../settings-workspace.css) assigns separate margins to Todo project navigation, the Search/Sort/Add toolbar, results, and archive actions. On the Tasks child page, the result list grows with the page and the inspector owns scrolling. See the [spacing guide](../../../doc/design/SPACING.md).
 
 ## Todo inspector spacing (2026-12-20)
 
@@ -65,11 +73,11 @@ The Add-ons inspector has an optional content card above Settings; Appearance is
 
 The Settings sidebar in [settings.html](../../../windows/settings.html) keeps each translated tab name in a dedicated label span. [settings-workspace.css](../settings-workspace.css) reserves space for the glyph, optional update badge, and arrow while giving the name the remaining width. The same [fit-text directive](../fit-text.js) used by the Add-ons rail measures each label and shrinks only when needed; the tab title preserves the full translation at the readable font-size floor. Tab roles, keys, and selection handlers are unchanged.
 
-The Add-ons rail gives names a 390px column and keeps the group and member switch columns aligned. [settings.html](../../../windows/settings.html) places Split beside Shared size on a second line of the Combined card. The registered [fit-text directive](../fit-text.js) measures member and group labels after rendering, translation changes, font loading, and rail resizing; it shrinks only labels that exceed their available width, down to a readable floor. The existing title attributes expose the full name when a future translation exceeds that floor. The helper has no saved state or native command.
+The Add-ons overview rail grows to a 720px maximum width and keeps group and member switch columns aligned. [settings.html](../../../windows/settings.html) places Split beside Shared size on the Combined card. The [fit-text directive](../fit-text.js) measures member and group labels after rendering, translation changes, font loading, and rail resizing; names shrink only when needed, and title attributes expose the full translation. The helper has no saved state or native command.
 
 Clock, Shortcuts, and General share category surfaces from [settings-pages.css](../settings-pages.css). Each surface uses the dark card and restrained accent values in [DESIGN.md](../../../doc/design/DESIGN.md). The Clock and General grids keep related controls together in separate cards. Clock rows use 16px vertical padding so selects, switches, sliders, and color controls clear their dividers. Shortcuts has distinct Interaction and System shortcuts category cards, with each control or action in its own filled inner block and space between blocks in place of row dividers. Every shortcut card uses one horizontal row: name at left, binding or Interaction selector in the middle, and System switch and buttons at right. Its internal columns use the design's 24px spacing step; one shared card-gap value keeps neighboring cards equally spaced across both System action groups. [settings.html](../../../windows/settings.html) renders the modifier and palette controls once, then uses `shortcutGroupsForAddons` from [settings-shortcuts.js](../settings-shortcuts.js) to include actions whose `addonKind` has a saved instance. An off instance keeps its row but disables its controls. Empty add-on groups are omitted. No shortcut settings or command contract changed.
 
-The Add-ons tab in [settings.html](../../../windows/settings.html) is a two-pane workspace. A selection ID in [settings.js](../settings.js) chooses one existing add-on for the wide inspector. Every selected kind uses the same Appearance and Settings category blocks around its registered controls; available actions remain inside the Settings block. Inspector fields stack in one column with consistent label-to-control and field-to-field spacing; Progress uses larger gaps between its mode, bar, and date groups. The shared Appearance switch uses the same control width and right-edge alignment as type-specific switches and sliders. The right rail derives ordered single and paired rows from [instance-editor.js](../../addons/instance-editor.js). Clicking a row label changes only local selection. The rail owns each instance's drag grip, enabled switch, Remove action, pair controls, and Add entry. Its paired header and member rows use the same grip, switch, and trailing-action column widths so their switches align. Add opens a two-column catalog in the middle pane; its icons come from required paths on the compiled add-on definitions, and a successful Add selects the new instance. Removal and native readback fall back to the first available instance. [settings-workspace.css](../settings-workspace.css) gives the rail and inspector separate scroll areas, a 390px rail with full-width rows, a shorter Shared size track, and a stacked fallback when a small monitor forces a narrower window. The rail's clock boundary shows current time through the shared formatter and the Settings ticker. It has no visible above/below labels or empty placement cards; its accessible name combines the translated clock label and current time. The rail does not render add-ons inside the clock preview; the desktop clock still reflects Settings drafts.
+The Add-ons overview in [settings.html](../../../windows/settings.html) gives the existing ordered rail the page width. Its Add control opens the existing catalog in the same main area. A rail name or installed sidebar child calls `openAddonPage(id)`, which shows the selected instance’s registered inspector across the main area. The rail keeps drag, pair, switch, Remove, clock boundary, and size controls. Todo alone has Tasks and On-top display sections; other inspectors retain their existing cards. Instance selection and catalog visibility are local UI state, while saved add-on fields remain native-owned.
 
 [settings.js](../settings.js) owns a Todo store alongside the existing add-on host. The Todo instance editor provides a configurable future display range (default two weeks), add/edit/complete/undo/delete controls, and an archive disclosure; task records are never included in Settings drafts. The open archive refreshes after task changes and on minute changes from the visible-window [Settings ticker](../settings-ticker.js), which also ages completed rows out of the active list. The shared row's modifier-only flag saves through the existing settings queue and uses the shared switch appearance.
 
@@ -104,4 +112,24 @@ The bottom sidebar status has been replaced by a centered icon-only notification
 
 ## Todo List improvements (2026-12-13)
 
-`settings-todo.js` owns Todo Settings interactions and pure query selection. Each project has a persisted sort choice in webview local storage; manual order itself persists in SQLite. Project deletion defaults to retaining completed tasks under No project, and transfer defaults to moving connected tasks.
+`settings-todo.js` owns Todo Settings interactions and pure query selection. Each project has a persisted sort choice in webview local storage; older manual choices now resolve to newest-created. Project deletion defaults to retaining completed tasks under No project, and transfer defaults to moving connected tasks.
+
+## Todo display update (2026-12-21)
+
+Todo Settings accepts newest-created, due-date, priority, and project sorting. Saved manual sorts fall back to newest-created; task order controls are removed.
+
+## Todo Tasks readability (2026-12-21)
+
+[settings-workspace.css](../settings-workspace.css) scopes the approved softer neutral text, supporting text, list surface, and dividers to the Todo Tasks page. It also keeps completed task names readable without reducing the opacity of the entire row. The on-top panel has separate CSS and is unchanged by this palette update. The palette values and source guidance live in the [readability guide](../../../doc/design/READABILITY.md).
+
+## Todo display correction (2026-12-21)
+
+The Todo Tasks title column owns its Details disclosure. Settings CSS removes the extra summary top padding so project-tab rows without metadata keep an 8px title-to-Details gap.
+
+## Todo description visibility (2026-12-21)
+
+The Todo Tasks Details description keeps user-entered line breaks and wraps long text within the task column.
+
+## Compact Todo Details style (2026-12-21)
+
+[settings-workspace.css](../settings-workspace.css) scopes the selected description-first style to Todo Tasks: plain description text, then a wrapping Created/priority line in softer gray. It adds no divider, inset card, or new task action.

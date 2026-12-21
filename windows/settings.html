@@ -30,6 +30,13 @@
                     <button type="button" id="tab-addons" class="tab-button" role="tab" aria-controls="panel-addons" :tabindex="tab === 'addons' ? 0 : -1" :class="{ active: tab === 'addons' }" :aria-selected="tab === 'addons'" @click="selectTab('addons')" data-i18n-title="tab.addons">
                         <span class="tab-glyph">＋</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.addons">Add-ons</span><span class="tab-arrow">›</span>
                     </button>
+                    <div class="addon-sidebar-tree" role="group" :aria-label="t('addons.yours')" x-show="settings.addons.length" x-cloak @keydown.stop>
+                        <template x-for="addon in settings.addons" :key="addon.id">
+                            <button type="button" class="addon-sidebar-item" :class="{ active: tab === 'addons' && addonPageId === addon.id }" :aria-current="tab === 'addons' && addonPageId === addon.id ? 'page' : null" :title="localizedAddonName(addon)" @click="openAddonPage(addon.id)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="addonIconPath(addon.kind)"></path></svg><span x-fit-text="10" x-text="localizedAddonName(addon)"></span>
+                            </button>
+                        </template>
+                    </div>
                     <button type="button" id="tab-shortcuts" class="tab-button" role="tab" aria-controls="panel-shortcuts" :tabindex="tab === 'shortcuts' ? 0 : -1" :class="{ active: tab === 'shortcuts' }" :aria-selected="tab === 'shortcuts'" @click="selectTab('shortcuts')" data-i18n-title="tab.shortcuts">
                         <span class="tab-glyph">⌨</span><span class="tab-label" x-fit-text="10" data-i18n-text="tab.shortcuts">Shortcuts</span><span class="tab-arrow">›</span>
                     </button>

@@ -1,5 +1,10 @@
 # Todo window UI changelog
 
+### 2026-12-20 - Group Add/Edit Todo fields
+
+- Kept task name, project, and due date at the top; moved other choices into Schedule, Organize, and Workflow with summaries.
+- Kept Save visible at the bottom while fields scroll, reset open sections for each new editor request, and removed helper copy and the created timestamp from the form.
+
 ### 2026-12-20 - Use shared dropdown control
 
 - The focused editor now imports the shared dropdown directive and style; its native select values and form actions remain the same.
@@ -34,3 +39,11 @@
 #### 2026-12-12 - Create Todo UI folder and documentation
 
 - Placed the separate Todo panel and editor page files together under the add-on owner. Task storage, action commands, and window behavior are unchanged. No migration or user action is required.
+
+### 2026-12-21 - Todo display choices
+
+- Connected panel project data to its filter, sort, and color markers.
+
+### 2026-12-21 - Show Todo descriptions
+
+- Made the Organize summary mention Description or No description.

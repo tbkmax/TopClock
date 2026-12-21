@@ -1,8 +1,16 @@
 # Frontend localization architecture
 
+## Grouped Todo editor labels (2026-12-20)
+
+[messages.js](../messages.js) supplies Schedule, Organize, Workflow, and section summary labels in the four bundled languages. [The editor](../../addons/todo-ui/todo-editor.js) builds summaries from localized priority and repeat labels, the due date, and counts of tags or dependencies. Removed helper copy and the old Enter hint no longer render.
+
+## Todo search toolbar labels (2026-12-20)
+
+[messages.js](../messages.js) provides concise Search tasks and Project labels in all four bundled languages. The Todo Tasks page uses Project in its + Project action and no longer shows Due only. Sort values and Todo storage remain language-independent.
+
 ## Todo display label (2026-12-13)
 
-[messages.js](../messages.js) translates the On-top display card heading and the horizon helper in four languages. The helper describes the shared display and recurrence range without changing the saved numeric option.
+[messages.js](../messages.js) translates the On-top Display heading and its project and sort controls in four languages. The old week-range helper no longer renders.
 
 ## Tag dialog labels (2026-12-13)
 
@@ -62,3 +70,15 @@ The `addons.counterResetWarning` row tells users in all four explicit languages 
 ## Todo List improvements (2026-12-13)
 
 The explicit four-language catalog includes Todo project, dependency, recurrence, state, filter, sort, and notification labels. Dynamic task names render as text and overdue notice subjects use the same translated template.
+
+## Todo display update (2026-12-21)
+
+The Todo project sort and on-top project selector have labels in all four bundled languages.
+
+## Todo display correction (2026-12-21)
+
+The English Todo tab heading is On-top Display. The removed due-week field and helper text no longer have translation keys.
+
+## Todo description visibility (2026-12-21)
+
+The Organize summary uses the existing Description label and a new No description label in all four languages.

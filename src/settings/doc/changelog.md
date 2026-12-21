@@ -1,5 +1,21 @@
 # Settings page changelog
 
+### 2026-12-20 - Simplify Todo toolbar and align completion circles
+
+- Replaced the dated-task controls with Sort and Add beside Search, labeled the project action + Project, and aligned completion circles with task titles.
+
+### 2026-12-20 - Align Todo search and widen task spacing
+
+- Placed search, due filter, and Due only on one row while keeping project tabs and the Sort/Add controls.
+- Increased task-row spacing to the documented grid and removed the sidebar's horizontal scrollbar.
+
+
+### 2026-12-20 - Give installed add-ons their own pages
+
+- Kept the existing Add-ons rail and catalog on a full-width overview and added icon-led sidebar children for configured instances.
+- Opened each existing inspector from its rail row or sidebar child; separated Todo Tasks from On-top display and widened its task list.
+
+
 ### 2026-12-20 - Use shared dropdowns in Settings
 
 - Replaced the visible native select menus with the shared floating dropdown presentation across Settings. Existing selection and save handlers remain in place; Region search is unchanged.
@@ -272,3 +288,23 @@
 ### 2026-12-12 - Split Settings panel source
 
 - Notifications, Clock, Add-ons, Shortcuts, and General now have separate source fragments compiled into one Settings page. Runtime tab behavior and saved preferences are unchanged; no user action is required.
+
+### 2026-12-21 - Todo display choices
+
+- Removed manual ordering controls and added project sort to Todo Tasks.
+
+### 2026-12-21 - Soften Todo Tasks text
+
+- Applied the approved dark Todo list surface and neutral text hierarchy inside Settings, including active, archived, and completed rows.
+
+### 2026-12-21 - Correct Todo display
+
+- Closed the remaining title-to-Details gap in project tabs by moving the disclosure into the title column.
+
+### 2026-12-21 - Show Todo descriptions
+
+- Preserved description line breaks in Todo Tasks Details.
+
+### 2026-12-21 - Use compact Todo Details
+
+- Applied the selected no-divider Details layout inside Settings Todo Tasks.

@@ -1,5 +1,28 @@
 # Settings page backlog
 
+## Todo toolbar and sidebar live acceptance
+
+- **Title:** Check Todo toolbar fit and sidebar scrolling in the native Settings window.
+- **Problem or opportunity:** Frontend checks cannot prove WebView layout at the minimum window width or with long translated names.
+- **Desired outcome:** Search, Sort, Add, and + Project stay reachable, task rows breathe with completion circles beside their titles, and the sidebar shows only vertical scrolling.
+- **Scope:** [Todo view](../../addons/views/todo-management.html), [workspace style](../settings-workspace.css), and [sidebar](../../../windows/settings.html).
+- **Acceptance criteria:** Keep project tabs, verify the combined Search/Sort/Add row, + Project, task actions, focus rings, wrapped titles, circle alignment, and no horizontal sidebar scrollbar across four languages and minimum width.
+- **Dependencies and risks:** Use disposable tasks for completion and deletion checks; preserve existing saved settings.
+- **Verification:** Inspect with `npm run tauri:dev` and repeat after reopening Settings.
+- **Priority:** High because the prior layout obscured task titles and caused unwanted navigation scrolling.
+
+## Add-on navigation live acceptance
+
+- **Title:** Verify the Add-ons overview and child pages in Windows.
+- **Problem or opportunity:** The frontend build and tests cannot prove WebView layout, focus, or native persistence after moving inspectors.
+- **Desired outcome:** The overview keeps its existing rail behavior, and installed child pages open reliably with readable content.
+- **Scope:** [Settings markup](../../../windows/settings.html), [Add-ons panel](../../../windows/settings/addons.html), and [workspace style](../settings-workspace.css).
+- **Acceptance criteria:** Check ordering, Combined controls, catalog, add/remove, off instances in the tree, Todo Tasks/On-top display, all other inspector controls, narrow width, four languages, keyboard focus, tray, Ctrl behavior, persistence, and position restore.
+- **Dependencies and risks:** Run with a disposable Settings profile; native settings and pointer behavior must remain compatible.
+- **Verification:** Use `npm run tauri:dev`, reopen Settings, then repeat the flows above.
+- **Priority:** High because this changes the main path for editing every add-on.
+
+
 - [ ] Live-check all Settings dropdowns in English, Chinese, and Japanese at narrow width, including font family, shortcut save rejection, notification force-disabled states, and persistence after reopening.
 
 - [ ] Live-check all eight sliders in the native Settings WebView at minimum width and in all four languages: both track ends stay rounded, labels and focus rings remain clear of card edges, the value bubble stays inside each track at both endpoints, pointer release and keyboard blur hide it, and saved values survive reopening. Check Clock, selected Add-on Appearance, Progress, Counter, and the Combined rail; verify desktop clock, tray, Ctrl interactions, settings persistence, and position restore remain intact.
@@ -8,7 +31,7 @@
 
 - [ ] Live-check the Tasks group spacing and row action reachability in the native Settings window, including narrow and translated layouts.
 
-- [ ] Live-check Todo task rows, Add button, project strip, and horizon card at minimum Settings width after the spacing update.
+- [ ] Live-check Todo task rows, Add button, project strip, and On-top Display card at minimum Settings width after the spacing update.
 
 - [ ] Check the Todo weeks input focus outline and number spinner at the minimum Settings width in the native WebView.
 
@@ -77,14 +100,14 @@ Live-check all four sidebar names in English, Simplified Chinese, Traditional Ch
 - **Problem or opportunity:** Build and frontend tests cannot show focus, clipping, pointer capture, or scroll behavior in the fixed native window.
 - **Desired outcome:** Clicking a rail member opens its single editor in the middle; dragging a grip preserves reorder, combine, swap, split, and above/below behavior.
 - **Scope:** [settings.html](../../../windows/settings.html), [workspace CSS](../settings-workspace.css), [selection and drag methods](../../addons/instance-editor.js), and [native window size](../../../src-tauri/tauri.conf.json).
-- **Acceptance criteria:** Check empty, one, paired, and 16-instance layouts; the selected inspector's Appearance and Settings cards scroll without clipping fields or action buttons. Confirm the rail clock follows current time and the saved time layout with zero, one-sided, and two-sided add-on lists. Check clock-edge highlighting and that a drop or keyboard move lands on the intended side. Confirm the current time is announced with the translated clock label and no above/below cards or headings appear. Confirm the Appearance switch and type-specific switches share a right edge with their slider controls, while Combined and member switches align in the rail. Confirm Date, Region, Timer, Progress (all three modes), Counter, and Todo use readable option spacing; Progress dates and percentage stay visually distinct from the bar sliders, and the shortened paired Shared size slider remains usable by pointer and keyboard. Add opens the middle catalog and selects the new member; each rail Remove target removes only its member; removal and failed-save readback choose a valid member; switches and shared size save. Check icon rendering, widened rail target spacing, Clock, Shortcuts, and General readability at the default size and when the monitor forces a narrower window, in all supported languages and with keyboard focus.
+- **Acceptance criteria:** Check empty, one, paired, and 16-instance layouts; the overview rail and Add catalog use the page width without clipping. Confirm the rail clock follows current time and the saved time layout, and check clock-edge highlighting for pointer and keyboard placement. Confirm Date, Region, Timer, Progress, Counter, and Todo controls remain readable on child pages, with paired Shared size and switches usable in the overview. Add opens the catalog and selects the new child; Remove deletes only its member and updates the sidebar; failed-save readback returns to a valid page. Check all four languages and keyboard focus at default and narrow window sizes.
 - **Dependencies and risks:** Requires a live Windows WebView2 session and a disposable settings profile. Preserve tray, Ctrl input, persistence, and position restore.
 - **Verification:** Run `npm run tauri:dev`, exercise pointer and keyboard paths, close/reopen Settings, and inspect the desktop clock on two displays when available.
 - **Priority:** High before release because the changed rail is the pointer drop target.
 
 ## Todo live acceptance
 
-- Live-check Settings Todo add/edit/complete/undo/delete, archive open/close and automatic refresh after three minutes, configurable week horizon including values beyond one year, failed-save recovery, and paired add-ons with independent modifier-only flags.
+- Live-check Settings Todo add/edit/complete/undo/delete, archive open/close and automatic refresh after three minutes, project/sort persistence, failed-save recovery, and paired add-ons with independent modifier-only flags.
 
 The [parent Clock visibility acceptance](../../doc/backlog.md#clock-visibility-live-acceptance) covers the new Settings controls, including slider accessibility, half-hour switch appearance, desktop draft updates, save failure recovery, and restart persistence in a running WebView.
 
@@ -97,3 +120,13 @@ Live-check the notification inbox and settings panel at the smallest fitted Sett
 
 - [ ] **Todo List live acceptance:** Live-check project deletion, connected transfer, sort persistence, archive refresh, and narrow Settings layout. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
 - [ ] Open Settings from the tray after a fresh build and after reopening it; verify the Clock and Add-ons panels render, Todo sort choices work, and the window remains responsive. The initialization regression test covers the early getter exception but cannot observe WebView2 painting.
+
+- [ ] Check selected sort persistence and fallback from older manual-sort preferences in the native Settings WebView.
+
+- [ ] Check the softened Todo Tasks list in the native Settings WebView at narrow width, with long names, active and archived tasks, and keyboard focus.
+
+- [ ] Verify title and Details alignment in the native Settings WebView for project and All tabs.
+
+- [ ] Check long and multiline Details descriptions at minimum native Settings width.
+
+- [ ] Inspect the compact Details line, wrapping, and disclosure focus in the native Settings WebView.

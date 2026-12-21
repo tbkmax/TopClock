@@ -85,6 +85,12 @@ mod tests {
         assert!(valid_addons(&[todo.clone()]));
         todo.options = serde_json::json!({"horizon_weeks": 65535});
         assert!(valid_addons(&[todo.clone()]));
+        todo.options = serde_json::json!({"horizon_weeks": 2, "project_id": "all", "sort": "created"});
+        assert!(valid_addons(&[todo.clone()]));
+        todo.options = serde_json::json!({"horizon_weeks": 2, "project_id": "project-1", "sort": "project"});
+        assert!(valid_addons(&[todo.clone()]));
+        todo.options = serde_json::json!({"horizon_weeks": 2, "project_id": "project-1", "sort": "manual"});
+        assert!(!valid_addons(&[todo.clone()]));
         todo.options = serde_json::json!({"horizon_weeks": 65536});
         assert!(!valid_addons(&[todo]));
     }

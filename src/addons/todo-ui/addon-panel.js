@@ -59,7 +59,7 @@ Alpine.data('addonPanel', () => ({
     refresh() {
         const configured = this.settings?.addons?.find((item) => item.kind === 'todo' && item.enabled);
         this.addon = configured ? displayAddon(configured, new Date(), this.settings, {
-            todos: this.todoStore?.snapshot.tasks || [], language: this.language,
+            todos: this.todoStore?.snapshot.tasks || [], projects: this.todoStore?.snapshot.projects || [], language: this.language,
         }) : null;
         if (this.addon) {
             const fontSize = this.settings.font_size * (this.addon.effective_size_percent ?? this.addon.size_percent) / 100;

@@ -1,5 +1,19 @@
 # Bundled view changelog
 
+### 2026-12-20 - Put Todo sorting beside search
+
+- Removed the due controls from Todo Tasks, placed Sort and Add beside Search, and labeled the project action + Project.
+
+### 2026-12-20 - Group Todo search controls
+
+- Combined search, due-period filter, and Due only in a single responsive toolbar while retaining the project tabs, Sort, and Add.
+
+
+### 2026-12-20 - Make Todo titles easier to scan
+
+- Removed task-title shrinking in Settings, hid repeated project chips within a selected project, and omitted undated labels. The Todo task page now uses the full inspector width.
+
+
 ### 2026-12-20 - Share add-on dropdown presentation
 
 - Counter, Date, Progress, and Todo Settings selects now use the shared floating menu while retaining their existing values and handlers.
@@ -231,3 +245,19 @@
 ### 2026-11-07 - Compose add-on rows from local fragments
 
 - Shared clock and preview rows plus four type-specific Settings controls now come from local fragments inserted before Alpine starts. The visible add-on order and existing controls remain; no saved data or user action changes. Runtime HTML injection is not used.
+
+### 2026-12-21 - Todo display choices
+
+- Removed Todo manual-order controls, added project sort and on-top project/sort selects, and removed empty metadata space.
+
+### 2026-12-21 - Correct Todo display
+
+- Removed the on-top week field and helper copy; moved Details directly below the task title in Todo Tasks.
+
+### 2026-12-21 - Show Todo descriptions
+
+- Added the saved description to Todo Tasks Details.
+
+### 2026-12-21 - Simplify expanded Todo rows
+
+- Replaced the labelled Details stack with plain description text and a compact Created/priority line, preserving optional completed time and tags.

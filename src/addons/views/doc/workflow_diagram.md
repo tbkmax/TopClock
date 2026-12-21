@@ -1,5 +1,13 @@
 # Bundled view composition
 
+## Todo toolbar interaction (2026-12-20)
+
+Project tab → existing project selection; + Project → project editor. Search input → global query and tag suggestions. Sort dropdown → existing per-project sort. Add → focused Todo editor. The view composes these controls without changing their native task mutation handlers.
+
+## Todo task page presentation (2026-12-20)
+
+Todo Tasks reads the existing store and filters, then renders a wrapped title first. All and global search show each task's project, while a named project omits that repeated chip when browsing; undated tasks omit the empty due label. Add, edit, complete, transfer, delete, archive, project, and tag actions keep their prior handlers. The Settings page chooses Tasks or On-top display before showing the registered Todo fragments.
+
 Settings add-on select → shared floating options → native `change` → the fragment's existing Settings method or local chart state. The dropdown owns presentation and focus only.
 
 The Add-on range fragments send the same input values to Settings methods as before. Their shared [visual interaction](../../../settings/doc/workflow_diagram.md#numeric-slider-interaction) reveals a value over the track while dragging or using keyboard focus, then hides it; the bubble does not write settings.
@@ -59,7 +67,7 @@ The Timer Settings fragment calls `timerChange('mode', value)` even while the se
 
 The [Region editor fragment](../region-clock.html) mounts only when its parent `addon` is a Region clock. It creates one local `regionZonePicker`, receives shared country/city/ID records from Settings, and displays city/country labels plus exact IDs. Focus opens the list, typing filters it, and a pointer or Enter commits a selected ID through the parent Settings method. Escape, Tab, or blur closes the list and restores the selected label. A Settings language change updates the records; search state is never serialized.
 
-The [rail member fragment](../settings-row.html) has one root for each `x-for` item, including each member of a pair. Clicking its icon-and-name button selects one ID for the middle inspector and closes the Add catalog; clicking Remove calls the existing instance deletion path and clears any pair metadata for that member. Using a grip still reorders, swaps, combines, or splits through [instance-editor.js](../../instance-editor.js). Paired rows expose group and member switches, shared scale, and Split in the rail. The group switch is on when either member is enabled and turns both off when clicked; clicking it while off turns both on. Selection and catalog visibility are local and are not saved. See the [layout workflow](../../doc/workflow_diagram.md#pair-layout-and-editing).
+The [rail member fragment](../settings-row.html) has one root for each configured instance, including pair members. Clicking its icon-and-name button opens that instance’s full-width Settings child page; Remove calls the existing deletion path and clears its pair metadata. A grip still reorders, swaps, combines, or splits through [instance-editor.js](../../instance-editor.js). Pair and member switches, shared scale, and Split remain in the Add-ons overview rail. Navigation state is local and is not saved.
 
 A selected Progress instance calls `openAddonDetails(kind)` on the Settings Alpine component. The compiled definition selects the allowlisted `progress-details.html` fragment. The dialog edits shared presets through the ordinary Settings save controller; the view fragment does not invoke native commands. Its content stays in a vertical block above a separately styled modal action footer.
 
@@ -87,3 +95,19 @@ The [add-on build helper](../../build-fragments.js) performs the lookup. [clock-
 ## Todo List improvement flow (2026-12-13)
 
 Settings project and task controls → `settings-todo.js` → `todo-store.js` → native commands. Clock rows use the same snapshot but show only compact markers until a task is opened.
+
+## Todo display flow (2026-12-21)
+
+Tasks Sort selects newest, due, priority, or project; project tabs hide their redundant label and empty metadata line. On-top selects save add-on options.
+
+## Todo display correction flow (2026-12-21)
+
+Project tab -> task title -> optional metadata -> Details, all within the same column; the on-top controls save project and sort.
+
+## Todo description flow (2026-12-21)
+
+Open Details on a task -> show its description with line breaks, then timestamps, priority, and tags.
+
+## Compact Details flow (2026-12-21)
+
+Open Details -> optional description -> Created and priority on one wrapping line -> optional completed time and tags.

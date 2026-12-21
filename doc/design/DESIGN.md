@@ -542,3 +542,7 @@ The system uses no drop shadows. Depth comes from the contrast between black can
 - Form validation states beyond `{component.text-input-focused}` are not extracted.
 - The actual ClickHouse Cloud product surface (query console, monitoring dashboards, table browser) shares some tokens with the marketing site but adds many product-specific components that are out of scope.
 - The customer logo strip's exact opacity / treatment varies — the muted gray is approximate.
+
+## TopClock dark UI readability review (2026-12-21)
+
+The white tokens above describe the sampled ClickHouse reference. For TopClock Todo surfaces, use the proposed neutral text hierarchy and contrast checks in [READABILITY.md](READABILITY.md) before adopting a wider palette change. The [side-by-side Todo prototype](../../design-prototypes/todo-readability/index.html) is the review target; its colors are not yet production tokens.

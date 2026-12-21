@@ -1,4 +1,4 @@
-/* Shared Settings shell; the Add-ons tab uses a wide editor and a spacious layout rail. */
+/* Shared Settings shell; Add-ons uses an overview rail and full-width child editors. */
 .settings-layout { grid-template-columns:168px minmax(0,1fr); }
 .sidebar { padding-right:8px; padding-left:8px; }
 .sidebar .tab-button { gap:6px; padding-right:8px; padding-left:8px; }
@@ -88,9 +88,6 @@
 .addon-inspector-specific .progress-add-range { margin-top:20px; }
 .addon-inspector-specific .progress-hide-option { margin-top:24px; gap:16px; font-size:14px; }
 .addon-inspector-specific .todo-settings { gap:12px; padding:4px; }
-.addon-inspector-specific .todo-horizon { display:grid; grid-template-columns:max-content max-content; align-items:center; gap:16px 8px; font-size:14px; line-height:20px; }
-.addon-inspector-specific .todo-horizon > span:first-child { grid-column:1/-1; }
-.addon-inspector-specific .todo-horizon-hint { margin:0; color:#999; font-size:12px; line-height:16px; }
 .addon-inspector-specific .todo-add-button,.addon-inspector-specific .todo-archive-button { min-height:40px; padding:8px 16px; font-size:13px; }
 .addon-inspector-specific .todo-settings-task { min-height:56px; gap:12px; padding:12px 16px; }
 .addon-inspector .addon-instance-actions { gap:12px; margin-top:32px; }
@@ -134,12 +131,10 @@
 .counter-delete:disabled { opacity:.35; cursor:not-allowed; }
 .todo-management { padding:0; gap:0; }
 .todo-management > .todo-project-tabs { margin-bottom:24px; }
-.todo-management > .todo-search-wrap { margin-bottom:16px; }
-.todo-management > .todo-query-controls { margin-bottom:24px; }
+.todo-management > .todo-search-toolbar { margin-bottom:24px; }
 .todo-management > .todo-secondary-actions { margin-top:32px; margin-bottom:16px; }
 .todo-management > .todo-settings-hint { padding:24px; border:1px solid #343434; border-radius:8px; background:#191919; }
 .addon-management-specific .todo-archive-button { min-height:40px; padding:8px 16px; font-size:13px; }
-.addon-management-specific .todo-query-controls .todo-add-button { min-height:48px; padding:0; }
 
 .addon-inspector .addon-catalog-section { margin:0; border:0; border-radius:0; background:transparent; overflow:visible; }
 .addon-catalog-heading { padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #303030; }
@@ -198,4 +193,76 @@
     .settings-layout { grid-template-columns:150px minmax(0,1fr); }
     .addon-inspector-block { padding:24px; }
     .addon-inspector .addon-catalog { grid-template-columns:1fr; }
+}
+
+/* Installed add-ons live under the Add-ons tab; the rail and editor take turns using the full page. */
+.sidebar { min-width:0; }
+.sidebar .tab-list { min-width:0; min-height:0; overflow-x:hidden; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+.addon-sidebar-tree { display:grid; gap:3px; min-width:0; margin:0 0 7px 19px; padding:3px 0 3px 9px; border-left:1px solid #424242; }
+.addon-sidebar-item { display:flex; align-items:center; gap:8px; min-width:0; width:100%; min-height:36px; padding:7px 8px; border:1px solid transparent; border-radius:7px; background:transparent; color:#aaa; text-align:left; font-size:12px; cursor:pointer; }
+.addon-sidebar-item svg { flex:none; width:15px; height:15px; color:#bfc581; }
+.addon-sidebar-item span { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.addon-sidebar-item:hover,.addon-sidebar-item:focus-visible { background:#242424; color:#fff; }
+.addon-sidebar-item.active { background:#2d301c; color:#faff69; }
+.addon-sidebar-item:focus-visible { outline:2px solid #faff69; outline-offset:1px; }
+.addon-workspace { display:block; }
+.addon-inspector { width:min(100%,1100px); height:100%; margin-inline:auto; }
+.addon-layout-rail { width:min(100%,720px); height:100%; margin-inline:auto; padding:36px 40px 48px; border-left:0; background:transparent; }
+.addon-layout-rail .addon-instance { margin-bottom:12px; }
+.addon-layout-rail .addon-dashboard-heading { margin-bottom:22px; }
+.addon-layout-rail .addon-add-shortcut { max-width:390px; }
+.addon-back-button { min-height:32px; padding:4px 0; border:0; background:transparent; color:#faff69; text-align:left; font-size:12px; font-weight:700; cursor:pointer; }
+.addon-back-button:hover { text-decoration:underline; }
+.addon-back-button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+.addon-detail-tabs { display:flex; gap:26px; margin:-5px 0 28px; border-bottom:1px solid #343434; }
+.addon-detail-tabs button { padding:12px 2px; border:0; border-bottom:2px solid transparent; background:transparent; color:#aaa; font-size:14px; font-weight:700; cursor:pointer; }
+.addon-detail-tabs button:hover,.addon-detail-tabs button:focus-visible { color:#fff; }
+.addon-detail-tabs button.active { border-color:#faff69; color:#faff69; }
+.addon-detail-tabs button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+.todo-task-page .addon-inspector-management { margin:0; padding:0; border:0; background:transparent; }
+.todo-task-page .addon-inspector-management > h2 { display:none; }
+.todo-task-page .addon-inspector-management .addon-inspector-reveal-inner { overflow:visible; }
+.todo-task-page .todo-settings-list { max-height:none; overflow:visible; border:1px solid #30343a; border-radius:12px; background:#171a1f; color:#d9dcdf; }
+.todo-task-page .todo-management .todo-settings-list { padding:0; }
+.todo-task-page .todo-management .todo-settings-task { grid-template-columns:48px minmax(0,1fr) auto; column-gap:16px; row-gap:12px; padding:20px 24px; }
+.todo-task-page .todo-management .todo-check { width:48px; height:48px; align-items:start; padding-top:2px; color:#c5c9ce; }
+.todo-task-page .todo-task-main .todo-settings-name { font-size:16px; line-height:24px; font-weight:650; }
+.todo-task-page .todo-task-support { gap:8px; color:#adb3bb; font-size:13px; line-height:20px; }
+.todo-task-page .todo-due-label { color:inherit; }
+.todo-task-page .todo-project-label { padding:0; border:0; color:inherit; }
+.todo-task-page .todo-settings-task + .todo-settings-task { border-color:#30343a; }
+.todo-task-page .todo-settings-task small { opacity:1; }
+.todo-task-page .todo-settings-name:disabled { color:#adb3bb; opacity:1; }
+.todo-task-page .todo-row-actions { display:flex; gap:8px; }
+.todo-task-page .todo-row-actions button,.todo-task-page .todo-settings-task > .todo-delete { width:48px; height:48px; }
+.todo-task-page .todo-task-meta { margin-top:0; color:#adb3bb; font-size:13px; }
+.todo-task-page .todo-task-meta summary { min-height:32px; padding:0; }
+.todo-task-page .todo-detail-body { display:flex; flex-direction:column; gap:10px; padding-top:4px; }
+.todo-task-page .todo-task-description { margin:0; color:#d9dcdf; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+.todo-task-page .todo-detail-facts { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:8px; row-gap:4px; color:#adb3bb; font-size:12px; line-height:18px; }
+.todo-task-page .todo-task-meta .todo-detail-facts span { display:inline; margin:0; }
+.todo-task-page .todo-task-meta .todo-detail-facts .todo-detail-created { display:inline-flex; align-items:center; gap:6px; }
+.todo-task-page .todo-detail-created svg { width:14px; height:14px; flex:none; }
+.todo-task-page .todo-detail-completed { flex-basis:100%; }
+.todo-task-page .todo-task-meta .todo-detail-tags { margin:0; color:#adb3bb; overflow-wrap:anywhere; }
+.todo-task-page .todo-project-tabs .todo-project-add { display:flex; align-items:center; justify-content:center; gap:8px; width:auto; min-width:104px; height:48px; padding:0 16px; font-size:14px; font-weight:600; }
+.todo-task-page .todo-project-add span:first-child { font-size:20px; font-weight:400; line-height:1; }
+.todo-task-page .todo-search-toolbar { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,210px) 48px; align-items:stretch; gap:12px; min-width:0; }
+.todo-task-page .todo-search-wrap { min-width:0; }
+.todo-task-page .todo-search-field { min-height:48px; }
+.todo-task-page .todo-search-toolbar > .dropdown-trigger { width:100%; min-height:48px; padding:10px 14px; font-size:14px; }
+.todo-task-page .todo-search-toolbar .todo-add-button { display:grid; place-items:center; align-self:stretch; width:48px; min-height:48px; border:1px solid #faff69; border-radius:8px; background:#faff69; color:#0a0a0a; padding:0; font-size:23px; line-height:1; font-weight:500; cursor:pointer; }
+.todo-task-page .todo-search-toolbar .todo-add-button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+@media (max-width:990px) {
+    .addon-workspace { display:block; }
+    .addon-layout-rail { max-height:none; border-bottom:0; }
+    .addon-inspector { padding:30px; }
+}
+@media (max-width:800px) {
+    .addon-layout-rail { padding:24px; }
+    .addon-inspector { padding:24px; }
+    .todo-task-page .todo-search-toolbar { grid-template-columns:minmax(0,1fr) 48px; }
+    .todo-task-page .todo-search-wrap { grid-column:1/-1; }
+    .todo-task-page .todo-management .todo-settings-task { padding-inline:20px; }
+    .todo-task-page .todo-row-actions { flex-wrap:wrap; justify-content:flex-end; max-width:104px; }
 }

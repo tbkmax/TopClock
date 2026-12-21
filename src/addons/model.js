@@ -19,7 +19,7 @@ export function addonName(addon) {
 }
 
 export function displayAddon(addon, now, settings, {
-    timerSession = null, progressTimerSessions = {}, counterSession = null, todos = [], language = 'en',
+    timerSession = null, progressTimerSessions = {}, counterSession = null, todos = [], projects = [], language = 'en',
 } = {}) {
     const definition = getAddonDefinition(addon.kind);
     const base = {
@@ -30,7 +30,7 @@ export function displayAddon(addon, now, settings, {
     return definition ? {
         ...base, ...definition.display(addon, {
             now, settings, session: timerSession, language,
-            progressSessions: progressTimerSessions, counterSession, todos,
+            progressSessions: progressTimerSessions, counterSession, todos, projects,
         }),
     } : base;
 }

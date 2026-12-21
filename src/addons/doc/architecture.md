@@ -1,8 +1,16 @@
 # Frontend add-on host architecture
 
+## Todo Tasks query controls (2026-12-20)
+
+[todo-query.js](../todo-query.js) keeps its project, text, due-period, and sort selectors. [Settings](../../settings/settings-todo.js) passes project, search, and sort to active and archive queries; the Todo Tasks page does not expose due-period, Due only, or manual-order controls.
+
+## Settings child pages (2026-12-20)
+
+[instance-editor.js](../instance-editor.js) still creates and removes native add-on instances and pairs. Add now selects the new instance's child page, while Remove closes that page if it was selected. [Settings](../../settings/doc/architecture.md) owns the temporary child-page and catalog state. The registry's existing icon path supplies each installed sidebar item's icon; definitions and saved add-on fields are unchanged.
+
 ## Todo default sort (2026-12-20)
 
-[todo-query.js](../todo-query.js) exports `DEFAULT_TODO_SORT` as `created` and applies it when callers do not specify a sort. Manual ordering remains an explicit sort choice and continues to read each project's saved `manual_order` values.
+[todo-query.js](../todo-query.js) exports `DEFAULT_TODO_SORT` as `created` and applies it when callers do not specify a sort. Project ordering groups by project name and then newest-created task.
 
 ## Todo UI refinement (2026-12-13)
 
@@ -44,7 +52,7 @@ Grouped menu definitions can now supply named sections. [controller.js](../contr
 
 The Settings-only [Region picker](../builtins/region-picker.js) builds searchable records for its [view](../views/region-clock.html) from browser-supported IANA zones, the bundled [country map](../builtins/zone-country-codes.js), and localized/English names. The Settings page rebuilds those records on a language change. Each editor owns its transient query and active result. Only a chosen zone ID reaches `editAddonOption`; the [Region display definition](../builtins/region-clock.js), host, and saved `options.time_zone` contract are unchanged. See the [frontend architecture](../../doc/architecture.md) for persistence.
 
-The shared [layout helper](../layout.js) turns flat instances and optional `addon_pairs` into single or two-member rows. It owns combine, swap, split-by-move, whole-pair move, and effective size calculations. Combining preserves each member's enabled flag. Display rows are built from visible members, while a lone member retains its pair's shared scale and is centered by the existing row layout. [instance-editor.js](../instance-editor.js) applies those pure operations to the Settings draft and saves through the existing controller. Its pointer targeting uses the right rail's scroll bounds and both axes for member hit testing; a short movement does not split a pair. It also keeps a transient selected ID with a first-instance fallback for the middle inspector. Date, Region clock, Timer, and Counter can pair with one another. Type definitions, action routing, and Timer/Progress/Counter sessions still address stable instance IDs. Progress cannot enter a pair.
+The shared [layout helper](../layout.js) turns flat instances and optional `addon_pairs` into single or two-member rows. [instance-editor.js](../instance-editor.js) applies reorder, combine, swap, split, add, and remove operations to the Settings draft and saves through the existing controller. Its pointer targeting uses the Add-ons overview rail bounds. The editor tracks a transient selected ID; Settings opens that ID in a full-width child page. Date, Region clock, Timer, and Counter can pair with one another. Progress cannot enter a pair.
 
 The add-on controller composes menu entries for the separate menu webview. Definitions may declare a grouped menu with sections and choices; Progress supplies per-instance Start/Pause and Reset plus shared duration choices, while Timer supplies Mode and its own Set choices. `dispatchMenuChoice` rechecks the current instance before the native adapter invokes the atomic transaction. Definitions may also declare a `detailsViewKey`; the selected inspector's Details button uses the same Settings method and allowlisted view fragment. Timer and Progress provide preset editors; Counter provides the app-wide Direction glow control when selected. This keeps future compiled add-on menu and details contributions in the registry/controller path.
 
@@ -64,7 +72,7 @@ This folder owns the fixed built-in registry and shared add-on host. The separat
 | [contracts.json](../contracts.json) | Checked kind and action IDs shared by frontend and Rust tests |
 | [tests/](../tests/) | Add-on routing, state, view composition, editing, and per-add-on display regression tests |
 
-The registry contains compiled definitions only. A definition must supply an SVG path for its Settings icon, fresh options, a pure display result, Settings descriptions and rules, bundled view keys, and action descriptors. Registry validation rejects a definition without an icon. The catalog copies that path; Settings binds it as a path attribute in the middle catalog and uses the same definition for rail icons. These vector icons need no asset folder, font dependency, saved field, or runtime markup injection. The clock, menu, and Settings pages each create one host, which gives the controller and page the same Alpine-reactive session object. The page's Timer, Progress, and Counter getters derive from this object; neither page keeps another session copy. Rust remains authoritative for saved settings and sessions. The host does not own Settings persistence or clock pointer geometry. [model.js](../model.js) passes named session context to definitions so adding another session kind does not extend a positional argument list.
+The registry contains compiled definitions only. Each definition supplies an SVG path used in the Add catalog, overview rail, and installed sidebar child. Registry validation rejects a definition without an icon. Definitions also supply fresh options, a pure display result, Settings descriptions and rules, bundled view keys, and action descriptors. Icons are bound as path attributes without runtime HTML insertion. The clock, menu, and Settings pages each create one host with the same Alpine-reactive session object. Rust remains authoritative for saved settings and sessions. [model.js](../model.js) passes named session context to definitions.
 
 The controller checks actions before and after the Settings save flush. The adapter maps action descriptors to `timer_action` and `progress_timer_action`, and menu choices to Timer or Progress commands, with the existing event names. Rust revalidates targets and persists before broadcasting. A command result cannot overwrite a session event received while that command was pending. The stable reactive snapshot makes Start/Pause labels update when either a command response or event changes a session. `dispose()` removes the add-on event subscriptions when Alpine destroys the page.
 
@@ -76,3 +84,7 @@ The [Counter definition](../builtins/counter.js) is a singleton with an optional
 ## Todo List improvements (2026-12-13)
 
 `todo-store.js` holds one revision-safe snapshot of tasks, projects, tags, and dependency edges per webview. `todo-query.js` derives search, filters, and sorting; `todo-graph.js` derives the connected dependency view. Rust owns every mutation.
+
+## Todo display update (2026-12-21)
+
+Shared Todo query supports newest-created, due-date, priority, and project-name order. On-top filtering and sorting use the same query; old manual-order data remains stored but has no visible control.

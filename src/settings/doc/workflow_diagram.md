@@ -1,5 +1,30 @@
 # Settings workflows
 
+## Todo search and task spacing (2026-12-20)
+
+Project tabs and the labeled + Project action remain above the combined Search/Sort/Add row. Search keeps its query and tag-suggestion path; Sort keeps its per-project choice and Add opens the focused editor. The dated-task controls are absent. Tasks use the same complete, edit, transfer, delete, archive, and tag actions with larger spacing, while the sidebar scrolls vertically without horizontal overflow.
+
+## Add-ons overview and child pages (2026-12-20)
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Settings as settingsApp
+    participant Editor as instance-editor
+    User->>Settings: Open Add-ons overview
+    User->>Settings: Open Add catalog
+    User->>Editor: Add instance
+    Editor-->>Settings: New instance ID
+    Settings-->>User: Show icon child and inspector
+    User->>Settings: Select Todo Tasks or On-top display
+    User->>Settings: Return to Add-ons overview
+    User->>Editor: Remove instance
+    Editor-->>Settings: Updated instance list
+    Settings-->>User: Remove sidebar child
+```
+
+The overview retains rail ordering, pairing, switches, removal, and the Add catalog. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; On-top display keeps the existing options and Appearance save path. Other add-ons keep their registered inspector cards without new sections.
+
 Native select → shared dropdown trigger and floating choice panel → native `change` → existing Settings handler or model → serialized save when that setting requires one. Region search follows its existing specialized picker flow.
 
 ## Numeric slider interaction
@@ -24,11 +49,11 @@ Select All or a project → saved sort if present, otherwise newest-created → 
 
 ## Todo Tasks spacing (2026-12-20)
 
-Tasks inspector disclosure → project/search/filter groups with graduated margins → scrollable result rows → archive and tag actions. Existing search, sort, and Todo store calls are unchanged.
+Todo Tasks child page → project navigation → Search/Sort/Add group → page-scrolling result rows → archive and tag actions. Search, sort, and Todo store calls retain their existing paths.
 
 ## Todo inspector spacing (2026-12-20)
 
-Todo management and options fragments → 4px-based section and control spacing → shared Add-ons inspector disclosure and Settings save flow.
+Todo management and options fragments → 4px-based section and control spacing → separate Tasks and On-top display sections using the existing Settings save flow.
 
 ## Todo display card (2026-12-13)
 
@@ -104,7 +129,7 @@ The rail label fitter observes each label's text and parent width. A language ch
 
 The category and nested action blocks keep the existing shortcut dispatch. Interaction selects still call `setInteractionModifier` and `setPaletteKey`; each visible System shortcut action still calls the same enable, record, clear, and conflict methods. [settings-shortcuts.js](../settings-shortcuts.js) filters action metadata by saved add-on kind before the shared row template renders. Adding Timer reveals both Timer rows; switching it off keeps the rows visible with disabled controls, and removing it removes the rows. The two action groups remain inside one category card, with the same gap between neighboring action blocks when both are present. One grid row aligns the name, middle binding or selector, and right-side System controls. Clock rows retain their save and native-command paths.
 
-In Add-ons, clicking a rail row calls `selectAddon(id)` and the middle inspector renders that instance's existing registered editor inside a Settings category block. The shared modifier-only and text-size controls render in a separate Appearance block. [settings-workspace.css](../settings-workspace.css) places the Appearance switch at the same right edge as the type-specific switches and sliders, and uses common rail column widths for the Combined and member switches; these are layout rules only, so the existing click and save paths remain unchanged. The editor now lays out each option in a vertical reading order, including Progress mode, bar controls, percentage, and dates; this does not change the order of save calls or the add-on view registration. The rail's Add button opens the catalog in the middle; clicking Add creates an instance, closes the catalog, and selects the new row. Each rail member has an accessible Remove button that calls the existing `removeAddon(id)` path; removal clears pair metadata and selection falls back to the first remaining instance. Selection and catalog visibility are local UI state; native settings remain the source for add-on order, enabled flags, pairs, and options. A grip starts pointer capture in the right rail, and [instance-editor.js](../../addons/instance-editor.js) uses that rail's scroll and bounds for reorder, combine, swap, split, and above/below placement. Its clock block remains one pointer target: dropping on the upper or lower half chooses placement, with an inset edge highlight on the chosen side. The Settings ticker updates the displayed time through the shared time formatter while the window is visible. The required icon path is bundled in the registered definition and bound to SVG paths in both catalog and rail, without runtime HTML insertion.
+In Add-ons, clicking a rail name or its sidebar child opens that instance’s existing registered inspector. The rail’s Add button opens the existing catalog in the same main area; adding selects the new child page. Removing an instance clears its pair metadata and sidebar child. The rail still supports reorder, combine, swap, split, switches, and the live clock boundary through the existing handlers. Todo Tasks reads the Todo store while On-top display keeps its Settings and Appearance controls. These navigation choices are local UI state; native settings own order, enabled flags, pairs, and options.
 
 Changing the horizon or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
 
@@ -177,3 +202,23 @@ Clicking the sidebar bell selects the inbox without changing the four keyboard t
 ## Todo List improvement flow (2026-12-13)
 
 Project tabs and task controls → `settings-todo.js` → shared Todo store → Rust transaction → snapshot event. The visible Settings ticker ages recent completions and refreshes the open archive.
+
+## Todo display flow (2026-12-21)
+
+Selected Todo tab and sort -> query of active and archived tasks; old manual-sort preference resolves to newest-created.
+
+## Todo Tasks visual flow (2026-12-21)
+
+Todo Tasks tab -> Settings-scoped list surface -> main and supporting text hierarchy -> active and archive rows. Task actions and native storage paths are unchanged.
+
+## Todo display correction flow (2026-12-21)
+
+Todo Tasks row -> title column -> optional metadata -> Details; checkbox and actions occupy separate grid columns.
+
+## Todo description flow (2026-12-21)
+
+Todo Tasks Details -> description text wraps inside Settings before other task metadata.
+
+## Compact Details presentation (2026-12-21)
+
+Expanded Todo task -> description paragraph -> compact Created/priority line -> optional completed time and tags.

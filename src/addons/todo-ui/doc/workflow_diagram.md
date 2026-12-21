@@ -1,5 +1,24 @@
 # Todo window UI workflow
 
+## Grouped editor flow (2026-12-20)
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Editor as todoEditor
+    participant Native as Todo commands
+    User->>Editor: Open Add or Edit request
+    Editor->>Editor: Load task draft and close three sections
+    User->>Editor: Edit essentials or expand a section
+    Editor-->>User: Show current schedule, organize, and workflow summaries
+    User->>Editor: Save
+    Editor->>Native: create_todo or update_todo with existing input
+    Native-->>Editor: Success or validation error
+    Editor-->>User: Close on success or show error above Save
+```
+
+The section state is transient UI state in [todo-editor.js](../todo-editor.js); only the existing task draft is submitted. [todo-editor.html](../../../../windows/todo-editor.html) places edit scope beside repeat controls in Schedule, so changing future repeats remains discoverable. The form body scrolls while the footer stays reachable. Cancel still hides the native editor.
+
 Editor native select → shared `x-dropdown` trigger and floating options → native `change` → existing Todo form state. The directive is owned by [shared UI](../../../ui/doc/workflow_diagram.md); Todo still owns the selected value and save action.
 
 ## Shared checkbox flow (2026-12-20)
@@ -49,3 +68,11 @@ The first two names represent the Alpine page components in [addon-panel.js](../
 ## Todo List improvement flow (2026-12-13)
 
 Editor request → native task snapshot and archive → connected graph and form → scoped native update. A recurring edit defaults to this occurrence; the user can choose this and future.
+
+## Todo display flow (2026-12-21)
+
+Todo store project snapshot -> add-on display query -> panel rows and project color dots.
+
+## Todo description flow (2026-12-21)
+
+Edit Description -> Organize summary changes between Description and No description before save.

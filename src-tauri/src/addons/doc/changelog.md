@@ -129,3 +129,7 @@
 ### 2026-12-11 - Publish Timer completion
 
 - A successfully saved Timer countdown completion now enters the shared notification service using a pending UUID that survives restart and prevents a duplicate insert. A failed save restores the running in-memory session for retry; Progress and Todo completion paths remain unchanged.
+
+### 2026-12-21 - Correct Todo display
+
+- Accepted new Todo project and sort options while keeping legacy horizon-only configurations valid.

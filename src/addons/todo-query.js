@@ -14,18 +14,16 @@ export function parseTodoSearch(search = '') {
     }).filter((term) => term.value);
 }
 
-// Pure Settings selector. Native SQLite remains the writer; sort changes never
-// rewrite the persisted manual order.
+// Pure selector. Native SQLite remains the writer.
 export function queryTodos(tasks, projects, { projectId = 'all', search = '', filter = 'all', sort = DEFAULT_TODO_SORT, now = new Date() } = {}) {
     const today = localDate(now);
     const mondayOffset = (now.getDay() + 6) % 7;
     const sunday = localDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() - mondayOffset + 6));
-    const projectOrder = new Map(projects.map((project, index) => [project.id, index + 1]));
     const projectName = new Map(projects.map((project) => [project.id, project.name]));
     const terms = parseTodoSearch(search);
     const compare = (a, b) => {
-        if (sort === 'manual') return (projectOrder.get(a.project_id) || 0) - (projectOrder.get(b.project_id) || 0)
-            || a.manual_order - b.manual_order || a.created_at_ms - b.created_at_ms || a.id.localeCompare(b.id);
+        if (sort === 'project') return (projectName.get(a.project_id) || '').localeCompare(projectName.get(b.project_id) || '')
+            || b.created_at_ms - a.created_at_ms || a.id.localeCompare(b.id);
         if (sort === 'priority') return (priorityRank[a.priority] ?? 1) - (priorityRank[b.priority] ?? 1)
             || (a.due_date || '9999').localeCompare(b.due_date || '9999') || a.id.localeCompare(b.id);
         if (sort === 'created') return b.created_at_ms - a.created_at_ms || a.id.localeCompare(b.id);

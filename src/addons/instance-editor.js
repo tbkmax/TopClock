@@ -43,10 +43,12 @@ export const addonMethods = {
         const addon = createAddon(kind);
         this.settings.addons.push(addon);
         this.selectedAddonId = addon.id;
+        this.addonPageId = addon.id;
         this.save();
     },
 
     removeAddon(id) {
+        if (this.addonPageId === id) this.addonPageId = null;
         this.settings.addons = this.settings.addons.filter((addon) => addon.id !== id);
         this.settings.addon_pairs = (this.settings.addon_pairs || []).filter((pair) =>
             pair.left_id !== id && pair.right_id !== id);

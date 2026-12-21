@@ -1,5 +1,28 @@
 # Frontend add-on host backlog
 
+## Todo query live check
+
+- **Title:** Confirm project, search, sort, and archive results after removing dated-task controls.
+- **Problem or opportunity:** Pure query tests do not cover Settings state changes and the floating Sort dropdown.
+- **Desired outcome:** Active and archived rows reflect project, search, and sort choices, including the project-name sort.
+- **Scope:** [query](../todo-query.js) and [Settings Todo state](../../settings/settings-todo.js).
+- **Acceptance criteria:** Check All and named projects, search, each Sort choice, and archive.
+- **Dependencies and risks:** Use disposable tasks with and without due dates.
+- **Verification:** Test in the Windows Settings WebView after the frontend query tests pass.
+- **Priority:** Medium because an inconsistent query could make tasks appear missing.
+
+## Installed child-page state
+
+- **Title:** Check add-on child pages against native add/remove events.
+- **Problem or opportunity:** Static tests cannot show a sidebar update or inspector fallback after a native Settings readback.
+- **Desired outcome:** Each configured instance has one child item; removal closes only the matching page.
+- **Scope:** [instance editor](../instance-editor.js) and [Settings navigation](../../settings/settings.js).
+- **Acceptance criteria:** Add and remove single and paired members, including disabled instances; reopen Settings and confirm ordering, child entries, and pair data match saved state.
+- **Dependencies and risks:** Use disposable data so removing an instance does not erase a user's setup.
+- **Verification:** Run in `npm run tauri:dev` and reopen Settings after each change.
+- **Priority:** High because navigation must match the persisted instance list.
+
+
 - [ ] Confirm new Todos appear first in All and named projects while explicit Manual order still follows saved positions.
 
 ## Todo UI live acceptance
@@ -74,3 +97,5 @@ The Progress preset menu needs the same live cross-window synchronization check:
 - **Priority:** High before release because static tests cannot verify native input and event timing.
 
 - [ ] **Todo List live acceptance:** Live-check cross-window Todo snapshot updates and editor changes while the clock panel is open. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+
+- [ ] Live-check project and sort choices in Settings and the on-top panel, including deleted projects and saved older manual sort values.

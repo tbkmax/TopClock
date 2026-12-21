@@ -40,7 +40,7 @@ export const todoMethods = {
         this.todoArchiveOpen = true;
         this.refreshTodoArchive();
     },
-    get todoSort() { return this.todoSorts[sortKey(this.selectedTodoProject)] || DEFAULT_TODO_SORT; },
+    get todoSort() { const sort = this.todoSorts[sortKey(this.selectedTodoProject)]; return ['created', 'due', 'priority', 'project'].includes(sort) ? sort : DEFAULT_TODO_SORT; },
     setTodoSort(sort) {
         this.todoSorts = { ...this.todoSorts, [sortKey(this.selectedTodoProject)]: sort };
         try { localStorage.setItem('topclock-todo-sorts', JSON.stringify(this.todoSorts)); } catch { /* Current session still works. */ }
@@ -49,14 +49,13 @@ export const todoMethods = {
         const tasks = (this.todoStore?.snapshot.tasks || []).filter((task) =>
             task.completed_at_ms == null || this.todoNowMs - task.completed_at_ms < 180_000);
         return queryTodos(tasks, this.todoProjects, { projectId: this.todoSearchActive ? 'all' : this.selectedTodoProject, search: this.todoSearch,
-            filter: this.todoFilter, sort: this.todoSort, now: new Date(this.todoNowMs) });
+            sort: this.todoSort, now: new Date(this.todoNowMs) });
     },
     get todoArchiveRows() {
         const olderCompletions = this.todoArchive.filter((task) => task.completed_at_ms != null && this.todoNowMs - task.completed_at_ms >= 180_000);
         return queryTodos(olderCompletions, this.todoProjects, { projectId: this.todoSearchActive ? 'all' : this.selectedTodoProject,
-            search: this.todoSearch, filter: this.todoFilter, sort: this.todoSort, now: new Date(this.todoNowMs) });
+            search: this.todoSearch, sort: this.todoSort, now: new Date(this.todoNowMs) });
     },
-    get todoCanReorder() { return this.todoSort === 'manual' && !this.todoSearch && this.todoFilter === 'all'; },
     todoProjectName(id) { return this.todoProjects.find((project) => project.id === id)?.name || this.t('addons.todoNoProject'); },
     todoProjectColor(id) { return this.todoProjects.find((project) => project.id === id)?.color || '#96999e'; },
     todoHasDependencies(id) { return this.todoDependencies.some((edge) => edge.prerequisite_id === id || edge.dependent_id === id); },
@@ -182,16 +181,6 @@ export const todoMethods = {
             this.closeTodoTransfer();
             await this.refreshTodoArchive();
         } catch (error) { this.error = String(error); }
-    },
-    async moveTodoOrder(task, direction) {
-        if (!this.todoCanReorder) return;
-        const projectId = task.project_id || null;
-        const ids = this.todoTasks.filter((item) => item.completed_at_ms == null && (item.project_id || null) === projectId).map((item) => item.id);
-        const index = ids.indexOf(task.id), next = index + direction;
-        if (index < 0 || next < 0 || next >= ids.length) return;
-        [ids[index], ids[next]] = [ids[next], ids[index]];
-        try { await this.todoStore.reorder(projectId, ids); }
-        catch (error) { this.error = String(error); }
     },
     get managedTodoTags() {
         const needle = this.todoTagManageQuery.trim().toLocaleLowerCase();

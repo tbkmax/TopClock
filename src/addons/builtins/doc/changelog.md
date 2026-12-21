@@ -177,3 +177,11 @@
 
 - Defaults, descriptions, display formatting, Settings rules, and available actions now live with their add-on type. The existing options, display values, and saved settings format remain compatible; no user action is required.
 - Moved Progress date, range, countdown, and pulse calculations into `progress-display.js`; the prior top-level import path remains a re-export.
+
+### 2026-12-21 - Todo display choices
+
+- Added on-top project and sort options, project-colored markers, and a gray no-project fallback.
+
+### 2026-12-21 - Correct Todo display
+
+- Removed the on-top due-week display limit and its controls; all active tasks can now appear.

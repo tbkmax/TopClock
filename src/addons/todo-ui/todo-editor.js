@@ -15,6 +15,7 @@ window.Alpine = Alpine;
 registerDropdown(Alpine);
 Alpine.data('todoEditor', () => ({
     input: emptyInput(), editingId: null, editScope: 'one', language: 'en', systemLocale: 'en', days: [],
+    editorSections: { schedule: false, organize: false, workflow: false },
     busy: false, error: '', requestRevision: 0, unlisten: null, unlistenSettings: null,
     todoStore: null, archive: [],
     get projects() { return this.todoStore?.snapshot.projects || []; },
@@ -22,8 +23,24 @@ Alpine.data('todoEditor', () => ({
     get allTasks() { return [...(this.todoStore?.snapshot.tasks || []), ...this.archive]; },
     get availableDependencies() { return this.allTasks.filter((task) => task.id !== this.editingId && task.project_id === (this.input.project_id || null)); },
     get graphRows() { return connectedTodoRows(this.allTasks, this.todoStore?.snapshot.dependencies || [], this.editingId); },
-    todoTimestamp(value) { return value == null ? '' : new Intl.DateTimeFormat(this.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value)); },
-    t(key) { return translate(this.language, key); },
+    get scheduleSummary() {
+        const due = this.input.due_date || this.t('addons.todoScheduleEmpty');
+        return this.input.repeat_kind === 'none' ? due : `${due} · ${this.t(`addons.todoRepeat${this.input.repeat_kind}`)}`;
+    },
+    get organizeSummary() {
+        const priority = this.t('addons.todoPrioritySummary', { priority: this.t(`addons.todoPriority${this.input.priority}`) });
+        const parts = [priority];
+        if (this.input.tags.length) parts.push(this.t('addons.todoTagCount', { count: this.input.tags.length }));
+        parts.push(this.t(this.input.description.trim() ? 'addons.todoDescriptionField' : 'addons.todoDescriptionEmpty'));
+        return parts.join(' · ');
+    },
+    get workflowSummary() {
+        return this.input.prerequisites.length
+            ? this.t('addons.todoDependencyCount', { count: this.input.prerequisites.length })
+            : this.t('addons.todoWorkflowEmpty');
+    },
+    toggleSection(section) { this.editorSections[section] = !this.editorSections[section]; },
+    t(key, vars) { return translate(this.language, key, vars); },
     async init() {
         this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => this.refreshArchive() });
         await this.todoStore.start();
@@ -58,6 +75,7 @@ Alpine.data('todoEditor', () => ({
                 .filter((edge) => edge.dependent_id === task.id).map((edge) => edge.prerequisite_id),
             notify_overdue: task.notify_overdue || false } : emptyInput(request.project_id || null);
         this.editScope = 'one';
+        this.editorSections = { schedule: false, organize: false, workflow: false };
         this.error = '';
         this.$nextTick(() => this.$refs.name?.focus());
     },
@@ -82,6 +100,7 @@ Alpine.data('todoEditor', () => ({
         try {
             const input = { ...this.input, due_date: this.input.due_date || null,
                 due_time: this.input.due_date ? this.input.due_time || null : null,
+                notify_overdue: Boolean(this.input.due_date && this.input.notify_overdue),
                 repeat_end_date: this.input.repeat_kind === 'none' ? null : this.input.repeat_end_date || null,
                 project_id: this.input.project_id || null };
             if (this.editingId) await invoke('update_todo', { id: this.editingId, input, scope: this.editScope });

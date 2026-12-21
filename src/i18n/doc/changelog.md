@@ -1,5 +1,18 @@
 # Frontend localization changelog
 
+### 2026-12-20 - Localize grouped Todo editor
+
+- Added four-language section headings and short state summaries for the Add/Edit window; removed the unused Enter hint.
+
+### 2026-12-20 - Label the Todo project action
+
+- Added a four-language Project label for the + Project button and removed the unused Due only label.
+
+### 2026-12-20 - Shorten Todo search labels
+
+- Added four-language Due only text and shortened the Todo search and All filter labels for the new toolbar.
+
+
 ### 2026-12-13 - Localize Todo display range
 
 - Added On-top display heading and clarified the existing horizon helper in all four languages.
@@ -173,3 +186,15 @@
 ### 2026-12-11 - Translate notification surfaces
 
 - Added four-language inbox, settings, Timer popup, action, and accessible status labels. Native messages are stored as keys so existing cards follow the selected language.
+
+### 2026-12-21 - Todo display choices
+
+- Added translations for project sorting and the on-top project selector.
+
+### 2026-12-21 - Correct Todo display
+
+- Capitalized Display in the English heading and removed unused week-range translations.
+
+### 2026-12-21 - Show Todo descriptions
+
+- Added translations for the empty Description summary.

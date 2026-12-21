@@ -1,5 +1,13 @@
 # Frontend localization workflow
 
+## Grouped Todo editor summaries (2026-12-20)
+
+Editor input or language change → localized Schedule, Organize, and Workflow summaries → collapsed section buttons. Native task values remain unchanged; the visible labels update through the existing `t()` path.
+
+## Todo toolbar labels (2026-12-20)
+
+Settings language → `t()` → Search tasks, Project, and Sort labels in Todo Tasks. The project action shows a plus glyph followed by the translated Project label. Query values remain language-independent.
+
 ## Todo display copy (2026-12-13)
 
 Todo definition heading and view helper → four-language message keys → Settings inspector; `horizon_weeks` remains language-independent.
@@ -99,3 +107,15 @@ The Settings inbox and Timer popup pass a stored notification message key throug
 ## Todo List improvement flow (2026-12-13)
 
 UI keys and notice message keys → translation lookup with variables → localized Settings, editor, clock panel, popup, and inbox text.
+
+## Todo display flow (2026-12-21)
+
+Todo controls request localized project-sort and display-scope labels; stored values remain language-neutral.
+
+## Todo display correction flow (2026-12-21)
+
+On-top Display heading -> localized key; project and sort labels remain localized; no week-range copy renders.
+
+## Todo description flow (2026-12-21)
+
+Description draft -> localized Description or No description in the editor summary; Settings Details uses the localized Description label.

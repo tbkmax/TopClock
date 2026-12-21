@@ -49,3 +49,7 @@ Timer is the first producer of the shared [native notification service](../../do
 ## Todo List improvements (2026-12-13)
 
 `todo.rs` owns schema 5 task occurrence migrations and scoped task mutations; `todo_management.rs` owns projects, tags, graph invariants, transfer, and manual order; `todo_recurrence.rs` owns calendar generation and overdue scans. Completion never controls recurrence. No project is nullable membership and a valid dependency group. The two-week default generation horizon follows the existing add-on option.
+
+## Todo display correction (2026-12-21)
+
+The Todo option validator accepts the legacy horizon value plus optional project_id and sort values. It rejects unknown keys and invalid sort choices. Recurrence still reads the legacy horizon value, defaulting to two weeks.

@@ -1,5 +1,19 @@
 # Frontend add-on host changelog
 
+### 2026-12-20 - Remove Todo due-only query state
+
+- Removed the temporary Due only option and Settings state after simplifying the Todo Tasks toolbar. The pure query still supports its existing due-period option for callers that pass one.
+
+### 2026-12-20 - Filter Todo tasks with a due date
+
+- Added a Due only view filter that works with project tabs and search without changing stored tasks or sort order.
+
+
+### 2026-12-20 - Route instances to Settings child pages
+
+- Opening or adding an add-on now selects its own Settings page. Removing the open instance returns to the Add-ons overview.
+
+
 ### 2026-12-20 - Default Todo queries to newest
 
 - Made newest-created order the shared Todo query default; manual order remains available and preserves saved positions.
@@ -214,3 +228,7 @@
 ### 2026-11-07 - Route built-in add-ons through a shared host
 
 - Date, Region clock, Timer, and Progress now use registered definitions for display and action availability. Clock clicks, Settings buttons, and the existing Timer Reset menu item use one controller and the original native commands. Native session events remain authoritative across windows. Saved settings need no migration or user action.
+
+### 2026-12-21 - Todo display choices
+
+- Added project sorting and removed manual ordering from the Todo UI; on-top tasks now use saved filter and sort options.

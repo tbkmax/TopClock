@@ -101,3 +101,11 @@ Definitions calculate display data without writes. Timer and Progress editors re
 ## Todo List improvement flow (2026-12-13)
 
 Todo display receives the native task snapshot and current local date → applies the configured week horizon → renders due colors and recent completions. The same horizon option drives native future generation.
+
+## Todo display flow (2026-12-21)
+
+Todo options -> saved add-on configuration -> filtered and sorted panel tasks; CSS draws the project color dot.
+
+## Todo display correction flow (2026-12-21)
+
+Todo snapshot -> all active tasks plus recent completions -> project filter -> sort -> first ten panel rows and a remainder link.

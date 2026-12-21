@@ -4,11 +4,11 @@
 
 - [ ] Check delete-project checkbox alignment, focus, and long translated label text in the native Settings dialog.
 
-- [ ] Compare the roomier Tasks layout with the native Settings window at the smallest supported width, including long translated task names, manual reorder actions, archive, and list scrolling.
+- [ ] Compare the roomier Tasks layout with the native Settings window at the smallest supported width, including long translated task names, archive, and list scrolling.
 
 - [ ] Inspect Todo panel rows, task actions, search, and project/tag/transfer dialogs at minimum Settings width and with long translated text after the spacing update.
 
-- [ ] Check the On-top display heading and horizon helper at minimum Settings width in each language.
+- [ ] Check the On-top Display heading and project/sort controls at minimum Settings width in each language.
 
 - [ ] Check long tag/project names, modal height, focus styles, and button wrapping at the minimum Settings size.
 
@@ -52,4 +52,8 @@ Live verification of the new Progress menu labels and two independent countdowns
 
 No folder-specific feature is pending from this refactor. The [host backlog](../../doc/backlog.md) tracks live Start/Pause and cross-window verification, and the [frontend backlog](../../../doc/backlog.md) tracks Progress styling, layout, localization, and display acceptance. Future installable or connected add-ons remain proposals in the [refactor plan](../../../../doc/feature/ADDON_REFACTOR_PLAN.md), not implemented behavior.
 
-- [ ] **Todo List live acceptance:** Live-check long task names, due colors, progress markers, and dependency cues at narrow panel widths. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+- [ ] **Todo List live acceptance:** Live-check long task names, project marker colors, and dependency cues at narrow panel widths. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+
+- [ ] Live-check the on-top marker colors, project filter, sort, and +x remainder link together in the native panel.
+
+- [ ] Live-check a task due far in the future appears in the panel and the +x remainder link remains reachable.

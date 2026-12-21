@@ -1,8 +1,30 @@
 # Frontend add-on host workflows
 
+## Todo Tasks query controls (2026-12-20)
+
+Project tab and Search → Settings `queryTodos` for active and archived rows. Sort → per-project Settings choice → the same query. The Todo Tasks page does not pass a due-period filter. Task data and manual order are not changed by these controls.
+
+## Add-on page selection (2026-12-20)
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Settings as settingsApp
+    participant Editor as instance-editor
+    User->>Editor: Add instance from catalog
+    Editor->>Settings: Set selectedAddonId and addonPageId
+    Settings-->>User: Show instance child page
+    User->>Editor: Remove instance from overview
+    Editor->>Settings: Clear addonPageId if removed
+    Editor->>Settings: Save new instance and pair lists
+    Settings-->>User: Update sidebar tree
+```
+
+The editor still saves add, remove, order, enabled state, and pair changes through the existing Settings controller. The page selection itself is local UI state.
+
 ## Todo sort default (2026-12-20)
 
-Unspecified sort → shared `created` default → newest task first; explicit manual sort → saved per-project position. Search and due filters use the selected sort without changing stored task order.
+Unspecified sort → shared `created` default → newest task first; explicit manual sort → saved per-project position. Search uses the selected sort without changing stored task order. The pure query still accepts a due-period option for callers that supply one.
 
 ## Todo UI refinement (2026-12-13)
 
@@ -108,7 +130,7 @@ classDiagram
     LayoutRow --> AddonPair : optional scale
 ```
 
-[layout.js](../layout.js) derives rows without moving type options or sessions into the pair. [instance-editor.js](../instance-editor.js) updates the flat list and pair metadata together; pointer hit testing uses the right rail's scroll bounds and two axes for its member rows. Date, Region clock, Timer, and Counter are eligible, while Progress is not. The Rust validator enforces two adjacent eligible members with shared placement, while their enabled flags remain independent. Settings has two member switches and a group control: the group shows on when either member is enabled, and clicking it disables both; when both are off, clicking it enables both. Clicking a member selects its single inspector editor without saving. No prior mix is saved. A lone visible member keeps the pair scale and centers; removing a member removes its pair record. These are JavaScript records and a native serialized record, not inheritance.
+[layout.js](../layout.js) derives rows without moving type options or sessions into the pair. [instance-editor.js](../instance-editor.js) updates the flat list and pair metadata together; pointer hit testing uses the Add-ons overview rail’s scroll bounds and member coordinates. Date, Region clock, Timer, and Counter are eligible, while Progress is not. The Rust validator enforces two adjacent eligible members with shared placement, while enabled flags remain independent. The overview keeps member switches and a group control: the group shows on when either member is enabled, and clicking it disables both; when both are off, clicking it enables both. Clicking a member name opens its full-width child page without saving. A lone visible member keeps the pair scale and centers; removing a member removes its pair record.
 
 For the separate menu webview, `menuEntries()` combines enabled action descriptors and optional grouped sections from each compiled definition. Timer supplies Mode and countdown Set choices, while Progress supplies its own preset choices and confirmation metadata. `dispatchMenuChoice()` revalidates the chosen ID, then the native adapter invokes the corresponding Timer or Progress command; Rust atomically saves settings and the affected session. Settings and each clock observe its broadcasts. The registry declares optional Details fragments for the selected inspector and requires one icon path per definition for catalog and rail rendering.
 
@@ -181,3 +203,7 @@ An unavailable action fails before native dispatch; Rust checks it again. Sessio
 ## Todo List improvement flow (2026-12-13)
 
 Native `get_todo_snapshot` and `todos-changed` → `todo-store.js` → pure Todo query and graph helpers → bundled views. The store sends project, tag, transfer, reordering, and task commands back to Rust.
+
+## Todo display flow (2026-12-21)
+
+On-top Todo options -> horizon and project filter -> shared query sort -> panel rows. Settings sort -> shared query -> active and archive rows.

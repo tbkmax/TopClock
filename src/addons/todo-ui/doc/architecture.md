@@ -1,5 +1,9 @@
 # Todo window UI architecture
 
+## Grouped Add/Edit editor (2026-12-20)
+
+[todo-editor.html](../../../../windows/todo-editor.html) keeps Task name, Project, and Due date visible. Schedule contains repeat controls and edit scope; due time and overdue alert appear when a date is set. Organize contains priority, status, tags, and description. Workflow contains dependencies and the related-task graph and appears when related tasks are available. [todo-editor.js](../todo-editor.js) holds the three open/closed states only for the current editor request, derives short summaries from the input, and resets the sections when a different task opens. It sends the same task fields to the native Todo commands, with overdue notification false when no due date is set. [todo-editor.css](../todo-editor.css) gives the fields one scroll area and keeps Save in a fixed footer at the 500×600 native window size. Explanatory helper sentences, the footer hint, and the created timestamp are omitted from this editor.
+
 ## Shared Todo checkbox (2026-12-20)
 
 [choice.css](../choice.css) owns the square checkbox appearance for both the focused editor and the Settings delete-project dialog. Each label retains a native checkbox for focus, activation, and Alpine binding; the visible box is decorative. The shared style includes disabled and reduced-motion behavior.
@@ -27,3 +31,11 @@ The Todo definition, fragments, registry, and store remain under the [parent add
 ## Todo List improvements (2026-12-13)
 
 The Todo editor now edits project membership on creation, priority, active state, tags, optional due time/alert, recurrence end date, and dependency edges. Its graph lists all connected tasks and offers insertion on an edge. The panel shows compact task markers and detail timestamps.
+
+## Todo display update (2026-12-21)
+
+The floating Todo panel reads project records from its event-backed store to color each task dot and filter/sort displayed rows.
+
+## Todo description visibility (2026-12-21)
+
+The editor Organize summary reports whether Description has content alongside priority and optional tag count.

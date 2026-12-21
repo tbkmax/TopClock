@@ -14,6 +14,9 @@
 .todo-inline-marker { margin-left: var(--todo-space-1); font-size: .7em; opacity: .65; }
 .todo-item-complete .todo-name { text-decoration: line-through; }
 .todo-due-dot { width: 8px; height: 8px; border-radius: 50%; }
+.todo-project-color-dot { width: 8px; height: 8px; border-radius: 50%; }
+.todo-display-choice { display:flex; flex-direction:column; gap:var(--todo-space-2); color:#ccc; font-size:12px; }
+.todo-display-choice select { min-height:40px; border:1px solid #45464a; border-radius:6px; background:#202125; color:#e0e0e0; padding:var(--todo-space-2) var(--todo-space-3); font:inherit; }
 .todo-due-gray { background: #96999e; }.todo-due-red { background: #f87171; }.todo-due-yellow { background: #faff69; }.todo-due-blue { background: #60a5fa; }
 .todo-detail { grid-column: 1 / -1; margin: var(--todo-space-1) 0 var(--todo-space-2); padding: var(--todo-space-2) var(--todo-space-3); border-radius: 8px; background: #34363c; font-size: .72em; overflow-wrap: anywhere; }
 .todo-detail p { margin: var(--todo-space-1) 0; white-space: pre-wrap; }.todo-detail small { display: block; opacity: .72; }
@@ -24,7 +27,6 @@
 .todo-settings { display: flex; flex-direction: column; gap: var(--todo-space-2); padding: var(--todo-space-2) 0; }
 .todo-add-button, .todo-archive-button { align-self:flex-start; }
 .todo-archive-button { color:#ddd; }
-.todo-horizon { display: flex; align-items: center; gap: 8px; flex-wrap:wrap; }.todo-horizon input { width: 70px; color-scheme:dark; }
 .todo-settings-hint { margin: 0; font-size: 12px; opacity: .7; }
 .todo-settings-list { max-height: 260px; overflow-y: auto; scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; border:1px solid #343434; border-radius:8px; background:#191919; }
 .todo-management .todo-settings-list { box-sizing:border-box; padding-block:var(--todo-space-2); scroll-padding-block:var(--todo-space-2); }

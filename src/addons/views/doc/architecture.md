@@ -1,14 +1,22 @@
 # Bundled add-on views
 
-Counter format and chart average, Date format, Progress mode, and Todo filter, sort, and dialog selects use the [shared Settings dropdown](../../../ui/doc/architecture.md). Their native value bindings and change handlers remain in their own fragments. Region's searchable zone selector remains specialized.
+## Combined Todo search row (2026-12-20)
+
+[todo-management.html](../todo-management.html) keeps the project strip with a labeled + Project button, then groups Search, Sort, and Add in one toolbar. Search retains tag suggestions and global search; Sort retains the shared floating dropdown and per-project choice. [Settings](../../../settings/doc/architecture.md) owns responsive widths, 20px task-row padding, and completion-circle alignment.
+
+## Todo task rows on the child page (2026-12-20)
+
+[todo-management.html](../todo-management.html) lets task titles wrap at the page's readable type size. The project chip appears in All or during a global search, where it distinguishes tasks, and a due label appears only when a date exists. The Todo Tasks section uses the existing snapshot, query, archive, and editor actions. [Settings](../../../settings/doc/architecture.md) owns the new full-width page and scroll treatment; the floating clock panel keeps its separate presentation.
+
+Counter format and chart average, Date format, Progress mode, and Todo sort and dialog selects use the [shared Settings dropdown](../../../ui/doc/architecture.md). Their native value bindings and change handlers remain in their own fragments. Region's searchable zone selector remains specialized.
 
 The selected Add-on's Text size, Counter Direction glow, and Progress length and thickness views, plus the Combined rail's Shared size control, use the [Settings range control](../../../settings/doc/architecture.md). Each fragment keeps its existing native range limits and save action. Numeric text is now in the temporary, screen-reader-hidden bubble inside the slider wrapper; the input's accessible label continues to identify the setting.
 
-## Todo display horizon (2026-12-13)
+## Todo display scope (2026-12-21)
 
-[todo.html](../todo.html) keeps the weeks control and now explains that the same range prepares recurring tasks. A zero-week choice keeps today's, overdue, and undated tasks visible in the floating panel.
+[todo.html](../todo.html) offers project scope and sort only. The panel can show all active tasks and keeps a +x link when more than ten match. The saved legacy horizon is used only by native recurrence generation.
 
-[todo-management.html](../todo-management.html) always shows each task's project chip before its due text in active and archived rows, including while a named project is selected or a search is active.
+[todo-management.html](../todo-management.html) shows each task’s project chip in All and global search, and hides it inside a named project when browsing without search. It shows due text only for dated tasks, in both active and archived views where applicable.
 
 ## Project and tag dialogs (2026-12-13)
 
@@ -16,7 +24,7 @@ The Todo project strip contains All, named projects, and the + action. A second 
 
 ## Compact Todo controls (2026-12-13)
 
-[Todo management](../todo-management.html) keeps All and named projects in a horizontal strip with the + creation control fixed at its right edge. Clicking an already selected project opens its Settings-root edit dialog; Tags opens a separate management dialog. No project remains available through All and task project fields. Filter and sort use the [shared dropdown](../../../ui/doc/architecture.md), and Add Todo is an accessible + on the same row. The extra search hint is removed.
+[Todo management](../todo-management.html) keeps All and named projects in a horizontal strip with the + creation control fixed at its right edge. Clicking an already selected project opens its Settings-root edit dialog; Tags opens a separate management dialog. No project remains available through All and task project fields. Filter and sort use the [shared dropdown](../../../ui/doc/architecture.md); Add Todo is an accessible + beside Sort on the row below search. The extra search hint is removed.
 
 ## Todo UI refinement (2026-12-13)
 
@@ -36,13 +44,13 @@ The Counter's [Appearance fragment](../counter-appearance.html) contains its sha
 
 [counter-management.html](../counter-management.html) renders the Counter Balances card as a semantic table with keyed Alpine rows. Each row shows a name button that opens an inline Save/Cancel editor, signed balance, running state, Select, and Delete; Add sits above the table. Fixed columns stay inside the card without horizontal scrolling. Read-only text uses the shared bounded fitter and keeps full values in titles or accessible labels when visually clipped. Select and Add use the existing `counter_manage` route, and Delete still confirms. Default has ordinal zero and cannot be deleted. The clock renders only the selected numeric session; [counter-appearance.html](../counter-appearance.html) holds the shared format option. Settings owns the Reset control and supplies translated fallback names from each stored ordinal.
 
-The optional management view contract is declared by `managementViewKey` and `managementTitleKey` on a compiled add-on definition. [settings.html](../../../../windows/settings.html) owns the shared card above Settings and Appearance, while [build-fragments.js](../../build-fragments.js) bundles only registered views. [todo-management.html](../todo-management.html) owns Todo's active list, Add action, archive disclosure, and archived list; [todo.html](../todo.html) retains the display horizon option. Task and Counter data still flow through their existing stores.
+The optional management view contract is declared by `managementViewKey` and `managementTitleKey` on a compiled add-on definition. [settings.html](../../../../windows/settings.html) owns the shared card above Settings and Appearance, while [build-fragments.js](../../build-fragments.js) bundles only registered views. [todo-management.html](../todo-management.html) owns Todo's active list, Add action, archive disclosure, and archived list; [todo.html](../todo.html) offers on-top project scope and sort. Task and Counter data still flow through their existing stores.
 
 The [Settings rail member](../settings-row.html) marks its localized name for the [Settings fit-text directive](../../../settings/fit-text.js). The button keeps its full-name title and accessible text; visual fitting affects only font size and leaves add-on state and commands unchanged.
 
 The Todo clock fragment is now composed into [addon-panel.html](../../../../windows/addon-panel.html), where its list can scroll within a screen-bounded surface. The clock page still builds the registered fragment bundle, but [main.js](../../../clock/main.js) excludes Todo from its rows. The Todo panel retains task controls and has no clock drag handler.
 
-[clock-todo.html](../clock-todo.html) is the allowlisted Todo panel fragment with a complete/undo checkbox, adaptive-width name, due indicator, detail card, and remainder link to Settings. It has no visible heading; a long list can scroll within the bounded panel. [todo.html](../todo.html) supplies the selected Settings inspector with the week horizon. [todo-management.html](../todo-management.html) supplies add/edit/complete/undo/delete actions and an archive disclosure in the Tasks card. The shared modifier-only control remains in [settings.html](../../../../windows/settings.html).
+[clock-todo.html](../clock-todo.html) is the allowlisted Todo panel fragment with a complete/undo checkbox, adaptive-width name, project-color marker, detail card, and remainder link to Settings. It has no visible heading; a long list can scroll within the bounded panel. [todo.html](../todo.html) supplies the selected Settings inspector with project scope and sort. [todo-management.html](../todo-management.html) supplies add/edit/complete/undo/delete actions and an archive disclosure in the Tasks card. The shared modifier-only control remains in [settings.html](../../../../windows/settings.html).
 
 Static labels in [date.html](../date.html), [region-clock.html](../region-clock.html), and [settings-row.html](../settings-row.html) now carry explicit `data-i18n-*` keys. The [shared localization runtime](../../../i18n/doc/architecture.md) translates these build-time fragments when Alpine inserts them; reactive `x-text` labels still use `t()`. No add-on option or layout contract changed.
 
@@ -57,7 +65,7 @@ The Counter selectors set 4px and 8px blur distances to keep the glow close to i
 
 [region-clock.html](../region-clock.html) renders an Alpine combobox only for a selected Region instance. Its bounded listbox shows city/country labels and the exact IANA ID; the text field matches country, city, or ID and supports arrow keys, Enter, Escape, and pointer selection. The [Settings-only picker](../../builtins/region-picker.js) owns transient search state and the localized search records. The view calls `editAddonOption` only for a selected ID. [settings.css](../../../settings/settings.css) keeps results within the inspector's scrollable document flow.
 
-The [Settings row](../settings-row.html) is a rail member with a grip, SVG icon and selection button, enabled switch, and per-member Remove button. [settings.html](../../../../windows/settings.html) owns the pair's group control, shared scale, Split control, the single selected inspector containing the existing type editor, and the middle-pane Add catalog. Icon path data comes from each required [registry](../../registry.js) definition. [settings-workspace.css](../../../settings/settings-workspace.css) stacks paired members in the rail with larger control targets. The group switch is visually on when either member is enabled. [clock-row.html](../clock-row.html) uses the centered layout row derived by [layout.js](../../layout.js); a hidden partner leaves one visible member. Runtime values remain text-bound.
+The [Settings row](../settings-row.html) is an Add-ons overview rail member with a grip, SVG icon and name button, enabled switch, and Remove button. The name button opens the instance’s child page. [settings.html](../../../../windows/settings.html) owns the paired group control, shared scale, Split control, full-width selected inspector, and Add catalog. Icon path data comes from each required [registry](../../registry.js) definition and also labels the installed sidebar child. [clock-row.html](../clock-row.html) keeps the centered desktop layout derived by [layout.js](../../layout.js); a hidden partner leaves one visible member.
 
 [progress.html](../progress.html) supplies the selected Progress controls. The inspector's shared Details action opens [progress-details.html](../progress-details.html), which contains the preset editor and warning preference; values remain text-bound.
 
@@ -73,4 +81,20 @@ The host owns action availability. Views call the page's add-on host methods and
 
 ## Todo List improvements (2026-12-13)
 
-`todo-management.html` provides project tabs, warnings for project/task deletion, transfer, search, filters, sort, tags, timestamps, and archive. `clock-todo.html` keeps a compact list and puts project and timestamps in details. `todo.html` retains the week horizon control.
+`todo-management.html` provides project tabs, warnings for project/task deletion, transfer, search, sort, tags, timestamps, and archive. `clock-todo.html` keeps a compact list and puts project and timestamps in details. `todo.html` provides on-top project and sort controls.
+
+## Todo display update (2026-12-21)
+
+Todo Tasks removes manual order controls and hides an empty support row in a selected project. The on-top options fragment contains project and sort selects.
+
+## Todo display correction (2026-12-21)
+
+On-top Display shows only project scope and sort controls. In Todo Tasks, Details is nested in the title column so a project row without metadata has no reserved gap.
+
+## Todo description visibility (2026-12-21)
+
+The Todo Tasks Details disclosure renders the saved task description when it has text, before timestamps and priority.
+
+## Compact Todo Details (2026-12-21)
+
+[todo-management.html](../todo-management.html) now shows a nonempty description as plain text, followed by one compact date and priority line. The date reuses the Date add-on's calendar path and retains a localized Created accessible name. Completed time and tags remain available below it when present. The disclosure still uses the native `details` element and leaves task actions in their existing column.

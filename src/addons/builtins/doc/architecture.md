@@ -16,7 +16,7 @@
 
 ## Todo on-top display card (2026-12-13)
 
-[todo.js](../todo.js) gives the Todo options card its own translated “On-top display” heading. Its existing `horizon_weeks` option still limits visible panel tasks and is also read by native recurrence generation; the saved schema and panel filter are unchanged.
+[todo.js](../todo.js) gives the Todo options card its own translated “On-top Display” heading. Project scope and sort are editable; the saved `horizon_weeks` value remains only for native recurrence generation and does not filter the panel.
 
 ## Project and tag dialog styling (2026-12-13)
 
@@ -36,9 +36,9 @@
 
 [counter.js](../counter.js) declares an Appearance fragment for Display format and Direction glow and an optional Behavior card fragment for AFK preferences, with no Settings or Details fragment. Glow remains app-wide and defaults to 50% in older files; format remains a shared instance option for all balances. Its action descriptors are unchanged, so the Controls card and menu still offer the same actions.
 
-[counter.js](../counter.js) and [todo.js](../todo.js) declare optional management view keys and localized card title keys. The shared Settings inspector uses these to place Counter's balance table and Todo's task lists above Settings and Appearance. The definitions still own format and horizon options, respectively; the view keys change no database schema, command, or clock display contract. See the [bundled views](../../views/doc/architecture.md).
+[counter.js](../counter.js) and [todo.js](../todo.js) declare optional management view keys and localized card title keys. The shared Settings inspector uses these to place Counter's balance table and Todo's task lists above Settings and Appearance. The definitions own Counter format and Todo project/sort options; see the [bundled views](../../views/doc/architecture.md).
 
-[todo.js](../todo.js) defines the singleton Todo List, its configurable `horizon_weeks` option (two weeks by default, bounded to a 16-bit nonnegative count), menu Add action, and pure due-date display ordering. Overdue, undated, today, and later tasks sort in that order; recently completed rows follow them for three minutes. [todo.css](../todo.css) styles the separate following panel with a translucent black outer surface and a solid charcoal detail card. Its shadow uses the shared floating-surface token so it fits the reserved native paint inset. [addon-panel.css](../../todo-ui/addon-panel.css) bounds and scrolls long lists; Todo no longer expands the clock window.
+[todo.js](../todo.js) defines the singleton Todo List, its project scope and sort options, menu Add action, and panel selection. All active tasks can appear; recently completed rows remain for three minutes. Newest-created is the default sort. [todo.css](../todo.css) styles the separate following panel with a translucent black outer surface and a solid charcoal detail card. Its shadow uses the shared floating-surface token so it fits the reserved native paint inset. [addon-panel.css](../../todo-ui/addon-panel.css) bounds and scrolls long lists; Todo no longer expands the clock window.
 
 [counter.js](../counter.js) accepts a transient `received_at_perf_ms` anchor from the parent [add-on state](../../state.js). For native snapshots it calculates running elapsed time from `performance.now()`; direct pure formatter calls without that anchor retain the explicit wall-time argument. The field is view-local and never saved. The native [Counter database](../../../../src-tauri/src/addons/counter_db.rs) determines accepted Stop values and history.
 
@@ -72,4 +72,12 @@ Display functions receive an explicit time and read-only context. Animation and 
 
 ## Todo List improvements (2026-12-13)
 
-The Todo definition retains the configurable `horizon_weeks` display limit, defaulting to two weeks. Its list keeps overdue and undated tasks visible and marks due urgency; the panel CSS also styles compact project, progress, and dependency cues.
+The Todo definition keeps the saved `horizon_weeks` value for native recurrence generation but does not expose or use it as a panel display limit. Its list uses the selected project and sort, and the panel CSS styles compact project and dependency cues.
+
+## Todo display update (2026-12-21)
+
+Todo definition saves project_id and sort alongside horizon_weeks. The panel color dot is supplied by its task project, with gray for no project.
+
+## Todo display correction (2026-12-21)
+
+The on-top Todo list shows all active due dates and retains the recent-completion window. The hidden legacy horizon option remains in settings for recurrence generation, but no longer filters the panel.

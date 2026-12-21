@@ -1,15 +1,38 @@
 # Bundled view backlog
 
+## Combined Todo toolbar live check
+
+- **Title:** Check the combined search toolbar at native window widths.
+- **Problem or opportunity:** Search, Sort, and Add share one row and must wrap cleanly on narrow monitors.
+- **Desired outcome:** All three controls and + Project remain readable and keyboard reachable without obscuring tag suggestions.
+- **Scope:** [Todo management view](../todo-management.html) and [Settings style](../../../settings/settings-workspace.css).
+- **Acceptance criteria:** Check each project tab, translated + Project and sort values, tag suggestions, Add, hover, focus, and minimum width.
+- **Dependencies and risks:** The floating dropdown must still position inside the Settings window.
+- **Verification:** Inspect in `npm run tauri:dev` in all four languages.
+- **Priority:** Medium because the layout changes task discovery.
+
+## Todo task-page readability
+
+- **Title:** Verify Todo rows on the full-width child page.
+- **Problem or opportunity:** Browser layout tests cannot establish WebView readability, focus, or popup placement at the minimum native width.
+- **Desired outcome:** Titles remain legible while task controls and metadata stay available.
+- **Scope:** [Todo management fragment](../todo-management.html) and [Settings workspace style](../../../settings/settings-workspace.css).
+- **Acceptance criteria:** Check long titles, All and named-project chips, dated and undated rows, row actions, archive, search, transfer and delete dialogs, and four languages at minimum width.
+- **Dependencies and risks:** Use disposable Todo records for complete and delete checks.
+- **Verification:** Run in `npm run tauri:dev` with keyboard and pointer input.
+- **Priority:** High because title readability is the reason for this layout change.
+
+
 - [ ] Check Counter average disabled choices and compact chart toolbar, plus Date, Progress, and Todo dropdown placement in the native Settings inspector.
 
 - [ ] In native Settings, check the Counter and Progress slider bubbles at their minimum and maximum values, with pointer and keyboard input, reduced motion, narrow layouts, and all supported languages. Verify add-on values persist after reopening.
 
-- [ ] Confirm the Todo horizon label, number control, and helper fit without clipping in all four languages.
-- [ ] Check project chips before due dates when switching between All and a named project, and after dismissing dialogs.
+- [ ] Confirm the Todo on-top project and sort controls fit without clipping in all four languages.
+- [ ] Check project chips in All and global search, their absence while browsing one named project, and due dates after dismissing dialogs.
 
 - [ ] In native Settings, check two-click project editing, deletion warning, all-project tag search, and task search from a tag. Confirm No project tasks remain visible under All.
 
-- [ ] Check project selection and second-click editing, the project and task + controls, full filter/sort labels, and the Tags button at the narrowest Settings width in each language.
+- [ ] Check project selection and second-click editing, + Project, the task Add control, full sort labels, and the Tags button at the narrowest Settings width in each language.
 
 ## Todo UI live acceptance
 
@@ -77,3 +100,11 @@ Verify that the selected Progress inspector's Details action opens the preset di
 - **Priority:** High before release because build success does not prove Alpine runtime scope.
 
 - [ ] **Todo List live acceptance:** Live-check deletion and transfer controls with completed and recurring tasks in all four languages. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+
+- [ ] Live-check the task-row gap in a project tab and dropdown rendering with long project names.
+
+- [ ] Live-check Details placement for rows with and without metadata, and with long titles at narrow widths.
+
+- [ ] Live-check multiline descriptions and empty descriptions in active and archived task views.
+
+- [ ] Check the compact Details line with long dates and translated priority labels at minimum Settings width.

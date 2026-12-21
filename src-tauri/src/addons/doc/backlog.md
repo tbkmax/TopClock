@@ -42,3 +42,5 @@ Verify a Progress preset restart with two running countdowns in live Windows Web
 Live-check Timer notification publication after a real countdown, including pause/resume, restart, failed settings-file save, Snooze, and Stop. Confirm only Timer produces a notification and a completed Timer does not restart when its alarm is acknowledged.
 
 - [ ] **Todo List live acceptance:** Live-check old-schema migration, monthly rollover, large missed-batch decisions, and task/project deletion across recurrence. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+
+- [ ] Live-check saving project and sort choices, reopening Settings, and restarting the app with an older Todo configuration.

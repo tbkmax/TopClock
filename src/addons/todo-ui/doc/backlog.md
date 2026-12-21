@@ -1,5 +1,7 @@
 # Todo window UI backlog
 
+- [ ] In the native 500×600 editor, check Add and Edit in all four languages: section summaries, saved values after collapse/reopen, recurrence scope and disabled controls, long dependency names, dropdown placement, scrolling, keyboard focus, and fixed Save visibility.
+
 - [ ] Check focused editor dropdown focus, translated choices, and disabled recurrence controls in a live Windows WebView after the shared UI move.
 
 - [ ] Live-check the shared checkbox's focus, checked, disabled, and reduced-motion states in editor and project-deletion views.
@@ -19,3 +21,7 @@
 See the [parent add-on backlog](../../doc/backlog.md) for shared Todo checks.
 
 - [ ] **Todo List live acceptance:** Live-check editor height, scrolling, graph insertion, and cross-window refresh after scoped edits. The frontend build and automated tests cover static contracts, but cannot prove native WebView behavior.
+
+- [ ] Live-check panel colors and row order after project edits and deletions.
+
+- [ ] Live-check the Organize summary with long descriptions and translations in the focused editor.

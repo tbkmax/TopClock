@@ -4,7 +4,7 @@
             <div class="todo-item" :class="{ 'todo-item-complete': task.completed_at_ms != null }">
                 <button type="button" class="todo-check" :aria-label="t(task.completed_at_ms != null ? 'addons.todoUndo' : 'addons.todoComplete', { name: task.name })" @click.stop="toggleTodo(task)" x-text="task.completed_at_ms != null ? '✓' : '○'"></button>
                 <button type="button" class="todo-name" @click.stop="openTodoCard(task.id)" :style="{ fontSize: todoNameFontSize(task.name, addon) }" :title="task.name" :aria-label="task.completed_at_ms != null ? t('addons.todoCompleted', { name: task.name }) : task.name"><span x-text="task.name"></span><span class="todo-inline-marker" x-show="task.status === 'in_progress'" x-text="'▶'"></span><span class="todo-inline-marker" x-show="todoLinked(task)" x-text="'⇄'"></span></button>
-                <span class="todo-due-dot" role="img" :class="`todo-due-${task.dueColor}`" :title="task.due_date || t('addons.todoNoDue')" :aria-label="t(`addons.todoDue${task.dueColor}`)"></span>
+                <span class="todo-project-color-dot" role="img" :style="`background:${todoProject(task)?.color || '#96999e'}`" :title="todoProject(task)?.name || t('addons.todoNoProject')" :aria-label="todoProject(task)?.name || t('addons.todoNoProject')"></span>
                 <div class="todo-detail" x-show="selectedTodoId === task.id" x-cloak>
                     <strong x-text="task.name"></strong>
                     <p x-show="task.description" x-text="task.description"></p>
