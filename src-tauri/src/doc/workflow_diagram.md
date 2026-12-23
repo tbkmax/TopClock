@@ -16,7 +16,7 @@ Counter management enters through `counter_manage`, writes `topclock.db`, and em
 
 A Counter format edit follows the ordinary `update_settings` validation and save route. [Counter validation](../addons/counter.rs) accepts `hms`, `dhm`, and older empty options; it does not change the Counter action, event, or database workflow.
 
-Opening Settings runs the [window work-area fit](../windows/doc/workflow_diagram.md) after show and unminimize but before focus. The pure fit calculation has a small/negative-origin monitor test; no configuration or clock position is written by this route.
+Opening Settings runs the [window work-area fit](../windows/doc/workflow_diagram.md) after show and unminimize but before focus. The same 64:35 geometry rule applies to native edge and corner dragging. The pure fit calculation has small and negative-origin monitor tests; no configuration or clock position is written by this route.
 
 ## Following Todo panel
 

@@ -16,7 +16,7 @@ The Counter registration in [lib.rs](../lib.rs) includes `counter_manage` alongs
 
 The Counter's optional `options.format` field is validated in [counter.rs](../addons/counter.rs) as `hms` or `dhm`; legacy empty options remain valid. It changes only the frontend display, while the signed balance stays in the existing database and session.
 
-The larger fixed-size Settings window is configured in [tauri.conf.json](../../tauri.conf.json). [window_commands.rs](../windows/window_commands.rs) fits its outer bounds into the active monitor work area when opening it, while leaving already fitting bounds intact. Users cannot drag its edges to resize it. This geometry path is separate from clock positioning, native input monitoring, and saved `ClockSettings`.
+The Settings window starts at 1280 × 700 and is resizable in [tauri.conf.json](../../tauri.conf.json). [aspect_sizing.rs](../windows/aspect_sizing.rs) keeps native edge and corner drags at the same 64:35 ratio and supplies a monitor-aware minimum. [window_commands.rs](../windows/window_commands.rs) fits its outer bounds proportionally into the active monitor work area when opening it. This geometry path is separate from clock positioning, native input monitoring, and saved `ClockSettings`.
 
 [addon_panel.rs](../windows/addon_panel.rs) owns optional hidden Todo panels for each clock. It waits for measured content size, a clock slot center, and neighboring row edges, then follows the clock in that slot when clear or uses a fitted side position when blocked. [displays/manager.rs](../displays/manager.rs) reconciles panel lifecycle, and [interaction.rs](../input/interaction.rs) controls visibility and click-through without changing clock geometry.
 

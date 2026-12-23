@@ -1,22 +1,8 @@
+use super::aspect_sizing::fit_to_work_area;
 use crate::addons::todo::TodoEditorRequest;
 use crate::{platform::startup, state::ClockState};
 use std::{fs, sync::Arc};
-use tauri::{Emitter, Manager, PhysicalPosition, PhysicalRect, PhysicalSize};
-
-fn fit_to_work_area(
-    position: PhysicalPosition<i32>,
-    size: PhysicalSize<u32>,
-    work: &PhysicalRect<i32, u32>,
-) -> (PhysicalPosition<i32>, PhysicalSize<u32>) {
-    let size = PhysicalSize::new(size.width.min(work.size.width), size.height.min(work.size.height));
-    let max_x = work.position.x + (work.size.width - size.width) as i32;
-    let max_y = work.position.y + (work.size.height - size.height) as i32;
-    let position = PhysicalPosition::new(
-        position.x.clamp(work.position.x, max_x),
-        position.y.clamp(work.position.y, max_y),
-    );
-    (position, size)
-}
+use tauri::{Emitter, Manager};
 
 pub(crate) fn show_settings(app: &tauri::AppHandle) {
     if let Some(window) = app.get_webview_window("settings") {
@@ -27,7 +13,17 @@ pub(crate) fn show_settings(app: &tauri::AppHandle) {
         {
             if let (Ok(position), Ok(size)) = (window.outer_position(), window.outer_size()) {
                 let (fitted_position, fitted_size) = fit_to_work_area(position, size, monitor.work_area());
-                if fitted_size != size { let _ = window.set_size(fitted_size); }
+                if fitted_size != size {
+                    // set_size accepts client size; the fit calculation uses outer bounds.
+                    if let Ok(inner) = window.inner_size() {
+                        let frame_width = size.width.saturating_sub(inner.width);
+                        let frame_height = size.height.saturating_sub(inner.height);
+                        let _ = window.set_size(tauri::PhysicalSize::new(
+                            fitted_size.width.saturating_sub(frame_width),
+                            fitted_size.height.saturating_sub(frame_height),
+                        ));
+                    }
+                }
                 if fitted_position != position { let _ = window.set_position(fitted_position); }
             }
         }
@@ -35,20 +31,6 @@ pub(crate) fn show_settings(app: &tauri::AppHandle) {
         if shown && focused {
             crate::tutorial::report_native_action(app, "open-settings");
         }
-    }
-}
-
-#[cfg(test)]
-mod settings_window_tests {
-    use super::*;
-
-    #[test]
-    fn settings_fits_small_and_negative_origin_work_areas() {
-        let work = PhysicalRect { position: PhysicalPosition::new(-1024, 0), size: PhysicalSize::new(1024, 720) };
-        assert_eq!(fit_to_work_area(PhysicalPosition::new(-900, 60), PhysicalSize::new(1280, 700), &work),
-            (PhysicalPosition::new(-1024, 20), PhysicalSize::new(1024, 700)));
-        assert_eq!(fit_to_work_area(PhysicalPosition::new(-800, 50), PhysicalSize::new(760, 600), &work),
-            (PhysicalPosition::new(-800, 50), PhysicalSize::new(760, 600)));
     }
 }
 

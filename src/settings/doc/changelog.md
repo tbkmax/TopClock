@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-23 - Adapt Settings to proportional native resizing
+
+- Settings now uses the existing scrolling panels and responsive widths as its native window resizes at a fixed ratio. No page command or saved setting changed. Live layout checks at the narrowest size and in translated pages remain open.
+
 ### 2026-12-23 - Configure clock and Todo backgrounds
 
 - Added an off-by-default clock background switch and transparency slider, plus an independent Todo On-top Display background slider. Existing settings save and rollback behavior remains in use; no user action is required.

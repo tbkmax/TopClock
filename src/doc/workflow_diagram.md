@@ -19,6 +19,8 @@ These names denote the page modules in [clock](../clock/doc/workflow_diagram.md)
 
 The [Vite build](../../vite.config.js) reads each `windows/*.html` entry. For Settings it first inserts the five [panel fragments](../../windows/settings/README.md), then resolves add-on view slots, and emits one `dist/windows/settings.html` page. Tauri loads that assembled page; tab changes remain within the single `settingsApp` Alpine scope.
 
+Native edge resizing keeps the Settings window at 64:35 through the [Windows sizing path](../../src-tauri/src/windows/doc/workflow_diagram.md). Existing page width breakpoints, panel scrolling, and label fitting respond to the changed WebView bounds; no frontend resize command or saved window size is added.
+
 A native Counter notice arrives through `notification-show`. The popup derives remaining time from notice creation time and saved grace minutes; a Settings change updates the open countdown and return-choice copy. On timely return, `notification-resolved` swaps the question for an animated result before the popup hides. The default choice keeps the run without a new Counter event; a committed Stop arrives through the existing add-on event.
 
 Each notification WebView loads the active notice from Rust if it missed its first show event, then reveals a translucent card with the Todo-style slide transition. The entire floating card emits a subtle expanding border pulse adapted from [this CodePen animation](https://codepen.io/llecouey/pen/YwLZBK); reduced-motion preference stops it. Snooze and Stop accept ordinary clicks, and the popup has no close button. Settings shows the same records in one chronological list with Acknowledge and Delete, without an animation.

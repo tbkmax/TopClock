@@ -135,6 +135,10 @@ pub fn run() {
                 tauri::WebviewWindowBuilder::from_config(app.handle(), window_config)?.build()?;
             }
 
+            if let Some(settings) = app.get_webview_window("settings") {
+                windows::aspect_sizing::install(&settings)?;
+            }
+
             windows::tray::setup_tray(app)?;
 
             let state = app.state::<Arc<ClockState>>().inner().clone();

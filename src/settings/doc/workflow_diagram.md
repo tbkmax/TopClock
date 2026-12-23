@@ -125,7 +125,7 @@ The inspector checks the selected definition for an optional management view and
 
 The Counter table uses fixed percentage columns without horizontal scrolling. Header, name, balance, status, and action labels use the existing measured text fitter when their cell narrows; full values remain in tooltips or accessible labels. The inline name input keeps its normal size and accepts the full saved name. No table width or font size is persisted.
 
-The sidebar tab labels use the same fitting directive as Add-ons names. Static translation updates each label span and tab title through [i18n](../../i18n/doc/workflow_diagram.md); the label mutation triggers width measurement. Resizing the Settings window also refits the labels. Keyboard tab navigation still uses the same button and panel IDs.
+The sidebar tab labels use the same fitting directive as Add-ons names. Static translation updates each label span and tab title through [i18n](../../i18n/doc/workflow_diagram.md); the label mutation triggers width measurement. Native Settings resizing at 64:35 also refits the labels and lets the existing page panels scroll. [Windows geometry](../../../src-tauri/src/windows/doc/workflow_diagram.md) owns the ratio. Keyboard tab navigation still uses the same button and panel IDs.
 
 The rail label fitter observes each label's text and parent width. A language change updates Alpine's text binding, which triggers remeasurement; a resized rail or font load does the same. It restores the preferred font size when the full name fits and otherwise decreases size to its floor, leaving the full name in the button or heading tooltip. Moving Split into the Shared size row changes neither the pair toggle nor split commands.
 

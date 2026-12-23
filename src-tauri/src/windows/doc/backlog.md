@@ -6,12 +6,12 @@ The [tutorial native acceptance](../../tutorial/doc/backlog.md#first-run-and-rep
 
 ## Settings monitor-fit acceptance
 
-- **Title:** Check the wider Settings window on small and mixed-DPI displays.
-- **Problem or opportunity:** The physical work-area calculation has a unit test, but native sizing and focus need live observation.
-- **Desired outcome:** Settings opens fully within each current monitor at its configured fixed size when it fits, and keeps all controls reachable when the monitor requires a smaller size.
+- **Title:** Check proportional Settings resizing on small and mixed-DPI displays.
+- **Problem or opportunity:** Geometry and Win32 message tests pass, but the full Tauri window, WebView layout, and focus need live observation.
+- **Desired outcome:** Settings opens fully within each current monitor at its configured size when it fits, and keeps all controls reachable at a smaller 64:35 size when the monitor requires it.
 - **Scope:** [window_commands.rs](../window_commands.rs), [Tauri window config](../../../tauri.conf.json), and the [frontend workspace](../../../../src/settings/settings-workspace.css).
-- **Acceptance criteria:** Open from tray and clock menu on 1024px and mixed-DPI displays; verify edge dragging cannot resize it, then close, reopen, disconnect a display, and reopen. Check titlebar focus, Ctrl click-through, tray access, and clock position restore.
-- **Dependencies and risks:** Needs a live Windows desktop and a disposable profile; the native window's configured minimum may exceed an unusually small work area.
+- **Acceptance criteria:** Open from tray and clock menu on 1024px and mixed-DPI displays; drag all four edges and corners and confirm smooth continuous corner motion, the 64:35 ratio, anchored opposite edge, readable scrolling controls, and on-screen reopen. Then close, reopen, disconnect a display, and reopen. Check titlebar focus, Ctrl click-through, tray access, settings persistence, and clock position restore.
+- **Dependencies and risks:** Needs a live Windows desktop and a disposable profile; mixed-DPI movement and the narrowest monitor-fit height need visual confirmation.
 - **Verification:** Run `npm run tauri:dev` and repeat in a packaged build before release.
 - **Priority:** High because clipped Settings controls would block configuration on smaller monitors.
 

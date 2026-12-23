@@ -1,5 +1,13 @@
 # Window and tray changelog
 
+### 2026-12-23 - Smooth Settings corner resizing
+
+- Corner dragging now changes size continuously with pointer motion instead of switching between width and height control on successive messages. Edge resizing, the 64:35 ratio, and monitor fitting remain the same. No user action is required; live corner and mixed-DPI checks remain open.
+
+### 2026-12-23 - Resize Settings at a fixed ratio
+
+- Settings can be resized from its native edges and corners while retaining the 1280:700 aspect ratio. Opening it on a smaller monitor fits both dimensions together and keeps the window on screen. Its preferred minimum follows the monitor when space or DPI requires it. No saved setting or clock position changes; no user action is required. Live Windows drag and mixed-DPI acceptance remains open.
+
 ### 2026-12-13 - Improve Todo List
 
 - The Todo editor command passes the requested project with an optional active task so creation starts in the chosen Settings project. The existing focused editor window is reused and hidden after saving.

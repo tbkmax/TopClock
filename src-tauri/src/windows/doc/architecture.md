@@ -4,7 +4,7 @@ The [Todo panel registry](../addon_panel.rs) now points to the bundled [windows/
 
 `show_settings` now reports a successful Settings open to the [tutorial](../../tutorial/doc/architecture.md), including tray and menu routes. The tutorial module owns its separate window; Settings fitting, tray action routing, and clock positions remain in this folder.
 
-[window_commands.rs](../window_commands.rs) fits the fixed Settings window's current physical bounds into its current monitor's work area when opening it, including monitors with negative desktop coordinates. This keeps the larger configured default reachable on smaller displays and after monitor changes. It preserves already fitting bounds; the calculation does not change saved clock positions or click-through.
+[aspect_sizing.rs](../aspect_sizing.rs) owns the Settings window's 64:35 outer-bounds ratio. Its Win32 subclass handles `WM_SIZING` for all eight native edge and corner directions and sets a DPI-aware minimum through `WM_GETMINMAXINFO`. Horizontal and vertical edges drive their respective dimensions; corner drags project both proposed dimensions continuously onto the ratio, avoiding a per-message choice between axes. The preferred minimum is 768 × 420 logical pixels; it reduces to the monitor work area when needed. The subclass is installed on the window's UI thread and removed when the native window is destroyed. [window_commands.rs](../window_commands.rs) uses the same ratio calculation when opening Settings, fits its physical outer bounds into the current monitor work area, and keeps its position inside that area, including negative desktop coordinates. Neither path changes saved clock positions or click-through.
 
 `addon_panel.rs` holds a registered kind/page list, so a future add-on can use the same native lifecycle, measured sizing, modifier behavior, and display fitting without adding another window manager. Layout readiness is keyed by panel label, keeping panels independent.
 
@@ -17,6 +17,7 @@ This folder owns the separate clock menu, Settings window commands, tray actions
 | File | Responsibility |
 | --- | --- |
 | [addon_panel.rs](../addon_panel.rs) | Hidden per-clock Todo panel lifecycle, content sizing, display-edge fitting, and click-through |
+| [aspect_sizing.rs](../aspect_sizing.rs) | Settings aspect ratio, native drag constraints, DPI-aware minimum, and monitor fit |
 | [menu_window.rs](../menu_window.rs) | Menu request state, anchor/display fitting, show and close commands |
 | [window_commands.rs](../window_commands.rs) | Settings visibility, folder/release actions, and common quit path |
 | [tray.rs](../tray.rs) | Tray construction, Settings/Quit actions, and language refresh |

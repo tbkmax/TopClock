@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-23 - Allow proportional Settings window resizing
+
+- Settings can now resize from its native edges and corners. Existing page breakpoints, scrolling, and text fitting handle the resulting widths; no frontend command or saved field changed. A live WebView layout check remains open.
+
 ### 2026-12-13 - Improve Todo List
 
 - The frontend keeps Todo task state in the shared add-on snapshot. Settings, the editor, and the clock panel consume the same native Todo events, while the notification popup and inbox consume shared notice events.

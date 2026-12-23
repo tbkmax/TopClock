@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-23 - Preserve the Settings resize ratio
+
+- Installed a Settings-only native sizing handler and reused its ratio geometry when the window opens on a smaller monitor. Clock window geometry, input behavior, and saved settings are unchanged. No user action is required; live drag and mixed-DPI checks remain open.
+
 ### 2026-12-13 - Improve Todo List
 
 - The application state continues to own the Todo and notification mutexes. `lib.rs` registers the Todo management commands and starts the native recurrence/overdue monitor after opening storage.

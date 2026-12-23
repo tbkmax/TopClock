@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-23 - Allow proportional Settings resizing
+
+- Enabled native edge resizing for Settings while keeping its 1280 × 700 initial size and custom titlebar. Rust maintains the same ratio during drags and small-monitor fitting. No settings migration or user action is required; a live packaged and mixed-DPI check remains open.
+
 ### 2026-12-13 - Improve Todo List
 
 - Tauri registers Todo project, tag, dependency, transfer, reorder, recurrence, and notification commands. The focused Todo editor window is taller for the expanded form. `todo.db` migrations are versioned through schema 5 and notification history adds an optional subject.
