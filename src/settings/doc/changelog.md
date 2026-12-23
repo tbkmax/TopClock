@@ -1,5 +1,17 @@
 # Settings page changelog
 
+### 2026-12-23 - Give Counter a split Controls workbench
+
+- Moved Counter Chart and Counting balances into one Controls page beside each other at full width, stacking them when narrow. Added icon-only count actions and a smaller separated red Reset that retains the existing confirmation. Behavior and Appearance now appear on Counter Settings; native commands and saved fields are unchanged.
+
+### 2026-12-23 - Put Timer presets in Settings
+
+- Moved countdown presets and both Timer reset-warning switches from the Details dialog into a separate foldable Countdown presets card on Timer Settings. The card remains countdown-only, uses a concise empty state without a helper sentence, and Timer Controls no longer shows a Details button. Preset and warning saves, Progress Details, and native Timer actions retain their routes.
+
+### 2026-12-23 - Give Timer and Todo shared child-page tabs
+
+- Timer Controls now occupies the flat first page while preserving its mode selector, duration wheel, live face, actions, and Details. Timer Appearance is on its Settings tab. Todo's second tab is labeled Settings and retains its On-top Display and Appearance cards. Both pages use one transient tab state; native settings and Timer commands are unchanged.
+
 ### 2026-12-23 - Keep Todo deletion visible while scrolling
 
 - Task deletion now opens in the same window-level dialog layer as other Todo actions. It stays visible for long lists, retains the recurring-task scope choice, and supports Cancel, Escape, and focus return. No saved setting or Todo command changed.

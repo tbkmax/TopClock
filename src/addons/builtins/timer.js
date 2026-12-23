@@ -25,10 +25,10 @@ export const timerAddon = {
     kind: 'timer', label: 'Timer', labelKey: 'addons.timer',
     iconPath: 'M9 2h6M12 5v3M19 7l2-2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 10v4l3 2',
     description: 'Count down or use a stopwatch.', maxInstances: 1,
-    viewKey: 'shared', settingsViewKey: 'timer', detailsViewKey: 'timer-details',
-    detailsVisible: (addon) => addon.options.mode === 'countdown',
+    viewKey: 'shared', settingsViewKey: 'timer',
+    preferencesViewKey: 'timer-preferences', preferencesTitleKey: 'addons.countdownPresets',
+    preferencesVisible: (addon) => addon.options.mode === 'countdown',
     inspectorTitleKey: 'addons.controls',
-    detailsInit(settingsPage) { settingsPage.presetInput = ''; },
     createOptions: () => ({ mode: 'countdown', duration_seconds: 300 }),
     describe: (_addon, { t }) => ({ name: t('addons.timer'), subtitle: t('addons.timerSubtitle') }),
     display(addon, { now, session }) {

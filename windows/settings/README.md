@@ -1,6 +1,6 @@
 # Settings panel source
 
-The Add-ons panel owns the inspector section headings, slide disclosures, and top-right Expand all and Fold all icon buttons. [Settings logic](../../src/settings/settings-inspector.js) remembers each instance's fold state outside native add-on settings.
+The Add-ons panel owns the inspector section headings, slide disclosures, and top-right Expand all and Fold all icon buttons. Timer, Counter, and Todo List share a two-tab child-page shell: Controls or Tasks first, Settings second. Timer's first page keeps its existing controls outside a visual card; Settings has a countdown-only Countdown presets card and Appearance. Counter Controls combines Chart and Counting balances in a split workbench with icon actions and confirmed Reset; Counter Settings keeps Behavior and Appearance. Todo's Settings tab keeps On-top Display and Appearance cards. [Settings logic](../../src/settings/settings-inspector.js) remembers each instance's fold state outside native add-on settings.
 
 The five HTML fragments correspond to the Notifications, Clock, Add-ons, Shortcuts, and General panels of [Settings](../settings.html). [assemble.js](assemble.js) requires exactly one slot for each panel and replaces it at build time. The add-on fragment plugin then fills the Add-ons panel's registered view slots.
 

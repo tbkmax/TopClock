@@ -1,5 +1,17 @@
 # Settings workflows
 
+## Counter Controls and Settings tabs (2026-12-23)
+
+Open Counter → Controls shows the live quote, icon actions, Chart, and Counting balances → select Settings for Behavior and Appearance cards → return to Controls and resize the existing chart. Count up/down/Stop use the current add-on host action route. The separated red Reset icon opens the existing named-balance warning; Confirm sends `counter_action(reset, confirmedReset, expectedSelectedId)` and Cancel sends nothing. Balance Add, Select, Rename, and Delete use the existing `counter_manage` route. The tab choice remains local to Settings.
+
+## Timer Countdown presets card (2026-12-23)
+
+Select Timer Settings in countdown mode → registered Countdown presets card → edit preset list or warning switches → existing Settings save queue. Switching to Stopwatch removes that card while Appearance remains; switching back restores the saved presets and warnings. Preset choices still feed the clock menu and Mouse palette. Progress still opens its separate Details dialog. Fold/Expand uses the existing per-instance inspector state without changing native settings.
+
+## Timer and Todo child-page tabs (2026-12-23)
+
+Open Timer or Todo List child page → `addonPageSection` resets to `main` → Timer Controls or Todo Tasks appears. Select Settings → Countdown presets and Appearance appear for Timer in countdown mode, or Appearance alone in stopwatch mode; Todo shows its On-top Display and Appearance cards. Switching back keeps the mounted Timer session and Todo task state. Timer actions still dispatch through the add-on host; Todo controls still use their existing store and settings save paths. The tab choice is local to Settings and does not persist.
+
 ## Todo task deletion (2026-12-23)
 
 Task row Delete in the active list or archive → `beginTodoDelete` records the task and trigger → Settings-root overlay opens with Cancel focused → Cancel, Escape, or backdrop closes and restores the trigger → Confirm sends the selected scope through the existing Todo store → the dialog closes and a neighboring row receives focus when available, otherwise Todo search. A failed store call keeps the dialog open and shows the existing Settings error. The overlay stays inside the Settings viewport while the task list and inspector scroll.
@@ -22,14 +34,14 @@ sequenceDiagram
     User->>Editor: Add instance
     Editor-->>Settings: New instance ID
     Settings-->>User: Show icon child and inspector
-    User->>Settings: Select Todo Tasks or On-top display
+    User->>Settings: Select Todo Tasks or Settings, or Timer Controls or Settings
     User->>Settings: Return to Add-ons overview
     User->>Editor: Remove instance
     Editor-->>Settings: Updated instance list
     Settings-->>User: Remove sidebar child
 ```
 
-The overview retains rail ordering, pairing, switches, removal, and the Add catalog. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; On-top display keeps the existing options and Appearance save path. Other add-ons keep their registered inspector cards without new sections.
+The overview retains rail ordering, pairing, switches, removal, and the Add catalog. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; Todo Settings keeps the existing On-top Display options and Appearance save path. Timer Controls keeps its existing actions and session display; Timer Settings keeps the countdown-only preset card and Appearance. Other add-ons keep their registered inspector cards without new sections.
 
 Native select → shared dropdown trigger and floating choice panel → native `change` → existing Settings handler or model → serialized save when that setting requires one. Region search follows its existing specialized picker flow.
 
@@ -59,7 +71,7 @@ Todo Tasks child page → project navigation → Search/Sort/Add group → page-
 
 ## Todo inspector spacing (2026-12-20)
 
-Todo management and options fragments → 4px-based section and control spacing → separate Tasks and On-top display sections using the existing Settings save flow.
+Todo management and options fragments → 4px-based section and control spacing → Tasks and Settings tabs using the existing Settings save flow. The On-top Display card stays inside Settings.
 
 ## Todo display card (2026-12-13)
 
@@ -77,7 +89,7 @@ Project + → modal name/color fields → existing Todo store project create →
 
 Enter a search term or `#tag` → open/refresh archive → query all projects → render active and archived matches. Open transfer → focus destination → choose project and connected-task option → move through Todo store → restore focus. Tab cycles within the dialog.
 
-Timer Controls uses the existing selected add-on, host snapshot, save queue, and mode reset confirmation. The generic inspector asks the definition for its heading and Details visibility; Timer's fragment sends icon actions through `runAddonAction`. Before Start and after Reset, clicking a wheel center opens a transient text draft; Enter or blur commits a valid value through `timerChange`, and Escape discards it. During a run, Pause, and completion, the live face replaces the wheel. The visible-window ticker updates its SVG progress ring, while hidden Settings does not run a separate Timer interval. The reset dialog's “Don't show again” switch and both Details warning switches save through the existing preferences.
+Timer Controls uses the existing selected add-on, host snapshot, save queue, and mode reset confirmation. Its flat main page keeps the registered fragment, which sends icon actions through `runAddonAction`. Before Start and after Reset, clicking a wheel center opens a transient text draft; Enter or blur commits a valid value through `timerChange`, and Escape discards it. During a run, Pause, and completion, the live face replaces the wheel. The visible-window ticker updates its SVG progress ring, while hidden Settings does not run a separate Timer interval. The reset dialog's “Don't show again” switch and both Settings preset card switches save through the existing preferences.
 
 ## Add-on inspector folding
 
@@ -109,7 +121,7 @@ The Todo helper is composed after the base Settings object is created. `composeS
 The Notifications page lists records by delivery time without read-state groups. The bell badge is shown only outside that page for unread or required but unacknowledged records. Acknowledge marks a record acknowledged and read, and closes a matching active popup. Delete removes a non-Timer record alone; deleting a Timer record also cancels all unacknowledged Timer snoozes, then closes any popup whose row was removed. Clear all asks for confirmation, then invokes one native command that removes all records and pending snoozes, closes any active popup, and refreshes the inbox. The inbox has no separate Mark read action, pending symbol, or pulse animation.
 
 
-Selecting Counter creates its Chart card above Balances. The chart requests selected-balance history, offers only 1D for fewer than two days of recorded runs, progressively exposes longer ranges, and fits the selected x window and y values. Chart drag and wheel gestures navigate the timestamp scale; dragging the right scale changes vertical zoom until double-click or Fit restores auto-fit. Fit also restores the selected time range. The one-choice average selector is restored from WebView localStorage; Auto uses the former adaptive window and fixed 10/50/200-day periods become available as history grows. Their values use history before the displayed range. The quote shows current signed balance in white, and today's change and percentage in green or red based on the balance at local midnight; a zero baseline with nonzero change has no percentage. Cursor movement draws a vertical line and shows time, balance, and selected average. Counter state events refresh history, while a running session updates its last plotted point and quote once per second. A confirmed Reset or balance selection uses the existing native paths and causes a fresh read. Leaving Counter destroys the canvas and timer.
+Selecting Counter creates its Controls workbench with Chart beside Counting balances. The chart requests selected-balance history, offers only 1D for fewer than two days of recorded runs, progressively exposes longer ranges, and fits the selected x window and y values. Chart drag and wheel gestures navigate the timestamp scale; dragging the right scale changes vertical zoom until double-click or Fit restores auto-fit. Fit also restores the selected time range. The one-choice average selector is restored from WebView localStorage; Auto uses the former adaptive window and fixed 10/50/200-day periods become available as history grows. Their values use history before the displayed range. The quote shows current signed balance in white, and today's change and percentage in green or red based on the balance at local midnight; a zero baseline with nonzero change has no percentage. Cursor movement draws a vertical line and shows time, balance, and selected average. Counter state events refresh history, while a running session updates its last plotted point and quote once per second. A confirmed Reset or balance selection uses the existing native paths and causes a fresh read. Leaving Counter destroys the canvas and timer.
 
 Changing Mouse palette key saves Ctrl, Alt, or Shift. The former None choice is absent; an older empty value displays a disabled “Choose a key” placeholder and must be replaced before enabling. If `palette_enabled` is false, the Shortcuts row shows a translated off-state hint; the user enables the feature through General's existing switch. The titlebar's presentation comes from [the shared stylesheet](../../ui/window-titlebar.css), while Settings still handles its window actions.
 
@@ -119,13 +131,13 @@ Changing Immediate, Brief hold, or Near clock updates `settings.shortcuts.intera
 
 Counter's icon-only + button and row × use the existing add and confirmed delete paths. The + retains the translated action name for accessibility and hover. The × shares hover and focus styling with the Add-ons rail, while a disabled Default × stays subdued. Clicking the name or nearby pencil still starts inline editing.
 
-The Counter Balances card presents Add above the table without a helper paragraph. Add, Select, and inline name editing follow their existing native and focus paths.
+The Counting balances side of Controls presents its heading and Add above the table without a helper paragraph. Add, Select, and inline name editing follow their existing native and focus paths.
 
-The Counter Controls card contains Count up, Count down, and Stop through the shared action loop, while Reset opens the selected-balance confirmation. Display format now appears in the bottom Appearance card with Direction glow. Format still saves through the instance option route, and glow still uses the app-wide Settings save method. The explanatory hint and Counter Details modal are absent.
+The Counter Controls workbench presents Count up, Count down, and Stop as accessible icon buttons using the shared host dispatcher. Its smaller separated red Reset icon opens the selected-balance confirmation. Display format stays in Appearance with Direction glow on the Settings tab. Format still saves through the instance option route, and glow still uses the app-wide Settings save method.
 
-In the Counter Balances card, selecting or adding a row stops the running one through native `counter_manage`, then updates the clock through `counter-state-changed`. Clicking a name opens an inline draft; Save or Enter sends a rename, while Cancel or Escape discards it. Other balance actions wait until that editor closes. Delete asks for confirmation and cannot target Default. Reset remains in Settings: its confirmation names the selected balance and supplies its captured ID to `counter_action`; a changed selection rejects the request. Failed settings-save recovery reads the full Counter collection before restoring the visible settings draft. The selected running row ticks from the host's monotonic session anchor; the table shows an explicit sign while the clock keeps its numeric display treatment.
+In the Counting balances table, selecting or adding a row stops the running one through native `counter_manage`, then updates the clock through `counter-state-changed`. Clicking a name opens an inline draft; Save or Enter sends a rename, while Cancel or Escape discards it. Other balance actions wait until that editor closes. Delete asks for confirmation and cannot target Default. Reset remains on Controls: its confirmation names the selected balance and supplies its captured ID to `counter_action`; a changed selection rejects the request. Failed settings-save recovery reads the full Counter collection before restoring the visible settings draft. The selected running row ticks from the host's monotonic session anchor; the table shows an explicit sign while the clock keeps its numeric display treatment.
 
-The inspector checks the selected definition for an optional management view and places its bundled fragment above Settings. Appearance follows Settings for every selected add-on. Counter's balance actions use the existing host; Todo's Tasks card uses the existing Todo store and editor. Definitions without a management view keep their two shared cards. Only the card selection and DOM position changed.
+The inspector checks the selected definition for an optional management view. Counter includes its balance fragment inside the Controls workbench; Todo puts its management fragment on Tasks. Appearance remains a Settings card for both. Counter's balance actions use the existing host; Todo uses its existing store and editor. Other add-ons retain their registered card layout.
 
 The Counter table uses fixed percentage columns without horizontal scrolling. Header, name, balance, status, and action labels use the existing measured text fitter when their cell narrows; full values remain in tooltips or accessible labels. The inline name input keeps its normal size and accepts the full saved name. No table width or font size is persisted.
 
@@ -135,7 +147,7 @@ The rail label fitter observes each label's text and parent width. A language ch
 
 The category and nested action blocks keep the existing shortcut dispatch. Interaction selects still call `setInteractionModifier` and `setPaletteKey`; each visible System shortcut action still calls the same enable, record, clear, and conflict methods. [settings-shortcuts.js](../settings-shortcuts.js) filters action metadata by saved add-on kind before the shared row template renders. Adding Timer reveals both Timer rows; switching it off keeps the rows visible with disabled controls, and removing it removes the rows. The two action groups remain inside one category card, with the same gap between neighboring action blocks when both are present. One grid row aligns the name, middle binding or selector, and right-side System controls. Clock rows retain their save and native-command paths.
 
-In Add-ons, clicking a rail name or its sidebar child opens that instance’s existing registered inspector. The rail’s Add button opens the existing catalog in the same main area; adding selects the new child page. Removing an instance clears its pair metadata and sidebar child. The rail still supports reorder, combine, swap, split, switches, and the live clock boundary through the existing handlers. Todo Tasks reads the Todo store while On-top display keeps its Settings and Appearance controls. These navigation choices are local UI state; native settings own order, enabled flags, pairs, and options.
+In Add-ons, clicking a rail name or its sidebar child opens that instance’s existing registered inspector. The rail’s Add button opens the existing catalog in the same main area; adding selects the new child page. Removing an instance clears its pair metadata and sidebar child. The rail still supports reorder, combine, swap, split, switches, and the live clock boundary through the existing handlers. Todo Tasks reads the Todo store while Todo Settings keeps its On-top Display and Appearance cards. Timer Controls keeps the native session actions while Timer Settings shows Countdown presets for countdown and Appearance in both modes. These navigation choices are local UI state; native settings own order, enabled flags, pairs, and options.
 
 Changing the horizon or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
 

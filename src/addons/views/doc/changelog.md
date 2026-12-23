@@ -1,5 +1,13 @@
 # Bundled view changelog
 
+### 2026-12-23 - Combine Counter controls in a workbench
+
+- Replaced the separate Chart view with a registered Counter Controls workbench. It places the live quote and icon actions over Chart and Counting balances, reusing the existing balance table fragment and Reset confirmation. The red Reset target is smaller and separated from count actions.
+
+### 2026-12-23 - Show Timer presets and warnings in Settings
+
+- Replaced Timer's Details dialog fragment with an inline countdown-only Countdown presets card. It has no helper sentence and a concise empty state; the Controls wheel, live face, and actions remain in place. Progress retains its Details dialog.
+
 ### 2026-12-23 - Open Todo deletion from either list in Settings
 
 - Active and archived task buttons now open the window-level warning and preserve their row as the Cancel focus target. The task delete action and recurrence choices are unchanged.

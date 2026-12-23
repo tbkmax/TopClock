@@ -1,4 +1,5 @@
-<template x-if="addon.kind === 'counter'"><div class="counter-chart" x-data="counterChart($data)" x-effect="syncCounter(counterState, language)">
+<template x-if="addon.kind === 'counter'"><div class="counter-workbench" x-data="counterChart($data)" x-effect="syncCounter(counterState, language); setVisible(addonPageSection === 'main')">
+    <div class="counter-workbench-top">
     <div class="counter-chart-quote">
         <div class="counter-chart-quote-main">
             <span x-text="t('addons.counterCurrentBalance')"></span>
@@ -9,6 +10,18 @@
             <div><strong x-text="quoteChange"></strong><span x-text="`(${quotePercent})`"></span></div>
         </div>
     </div>
+    <div class="counter-workbench-actions" role="group" :aria-label="t('addons.counterControls')">
+        <button type="button" class="counter-workbench-action" :class="{ 'is-active': counterSession?.running && counterSession.direction > 0 }" :aria-pressed="Boolean(counterSession?.running && counterSession.direction > 0)" :aria-label="t('addons.countUp')" :title="t('addons.countUp')" :disabled="!addon.enabled" @click="runAddonAction(addon, { id: 'start_positive' })"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg></button>
+        <button type="button" class="counter-workbench-action" :class="{ 'is-active': counterSession?.running && counterSession.direction < 0 }" :aria-pressed="Boolean(counterSession?.running && counterSession.direction < 0)" :aria-label="t('addons.countDown')" :title="t('addons.countDown')" :disabled="!addon.enabled" @click="runAddonAction(addon, { id: 'start_negative' })"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg></button>
+        <button type="button" class="counter-workbench-action" :class="{ 'is-stopped': !counterSession?.running }" :aria-pressed="Boolean(counterSession && !counterSession.running)" :aria-label="t('addons.stop')" :title="t('addons.stop')" :disabled="!addon.enabled" @click="runAddonAction(addon, { id: 'stop' })"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+        <span class="counter-workbench-action-separator" aria-hidden="true"></span>
+        <button type="button" class="counter-workbench-action counter-workbench-reset" :aria-label="t('addons.reset')" :title="t('addons.reset')" :disabled="!addon.enabled" @click="requestCounterReset()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.5 5M4 5v6h6"/></svg></button>
+    </div>
+    </div>
+    <div class="counter-workbench-body">
+    <section class="counter-workbench-chart" :aria-label="t('addons.counterChart')">
+    <h2 class="counter-workbench-title" x-text="t('addons.counterChart')"></h2>
+    <div class="counter-chart">
     <div class="counter-chart-toolbar">
         <div class="counter-chart-ranges" role="group" :aria-label="t('addons.counterChartRanges')">
             <template x-for="item in ranges()" :key="item.id"><button type="button" class="counter-chart-range"
@@ -50,4 +63,8 @@
     <p class="visually-hidden" :id="`counter-chart-summary-${addon.id}`" x-text="summary()"></p>
     <p class="counter-chart-loading" x-show="loading" x-text="t('addons.counterChartLoading')"></p>
     <p class="counter-chart-error" x-show="error" role="alert" x-text="error"></p>
+    </div>
+    </section>
+    <section class="counter-workbench-balances" :aria-label="t('addons.counterBalances')"><!-- addon-view:management-counter-management --></section>
+    </div>
 </div></template>

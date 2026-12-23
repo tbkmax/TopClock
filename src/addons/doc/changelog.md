@@ -1,5 +1,13 @@
 # Frontend add-on host changelog
 
+### 2026-12-23 - Reuse Settings view for Counter Controls
+
+- Registered Counter's combined chart and balance workbench through the existing Settings view slot. The balance table remains a registered management fragment inside that view; host action roles and native contracts are unchanged.
+
+### 2026-12-23 - Register an inline Timer preferences card
+
+- Added an allowlisted optional preferences card slot and moved Timer preset and warning controls from its Details dialog into that card. Timer's card remains countdown-only; Progress keeps its dialog. Native action and saved settings contracts are unchanged.
+
 ### 2026-12-20 - Remove Todo due-only query state
 
 - Removed the temporary Due only option and Settings state after simplifying the Todo Tasks toolbar. The pure query still supports its existing due-period option for callers that pass one.

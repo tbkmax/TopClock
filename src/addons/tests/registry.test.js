@@ -23,8 +23,13 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
             assert.ok(cardOrder.every((position) => position >= 0));
             assert.ok(cardOrder[0] < cardOrder[1] && cardOrder[1] < cardOrder[2]);
             assert.match(html, /class="addon-management-specific"/);
+            assert.match(html, /class="addon-preferences-specific"/);
+            assert.match(html, /class="timer-preferences-content"/);
             assert.match(html, /class="counter-balances-table"/);
             assert.match(html, /class="counter-chart-plot"/);
+            assert.match(html, /class="counter-workbench"/);
+            assert.match(html, /class="counter-workbench-action counter-workbench-reset"[^>]*@click="requestCounterReset\(\)"/);
+            assert.match(html, /@click="confirmCounterReset\(\)"/);
             assert.ok(html.indexOf('addon-inspector-chart"') < html.indexOf('addon-inspector-management"'));
             assert.match(html, /saveCounterRename\(profile, \$event\.currentTarget\)/);
             assert.match(html, /cancelCounterRename\(\$event\.currentTarget\)/);
@@ -41,13 +46,16 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.deepEqual(addonDefinitions.map(({ kind }) => kind), ['date', 'region_clock', 'timer', 'progress', 'counter', 'todo']);
     assert.ok(addonDefinitions.every(({ iconPath }) => typeof iconPath === 'string' && iconPath.startsWith('M')));
     assert.deepEqual(addonDefinitions.filter(({ managementViewKey }) => managementViewKey).map(({ kind }) => kind), ['counter', 'todo']);
-    assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), ['counter']);
+    assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), []);
     assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['counter']);
     assert.deepEqual(addonDefinitions.filter(({ behaviorViewKey }) => behaviorViewKey).map(({ kind }) => kind), ['counter']);
-    assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, undefined);
+    assert.deepEqual(addonDefinitions.filter(({ preferencesViewKey }) => preferencesViewKey).map(({ kind }) => kind), ['timer']);
+    assert.equal(addonCatalog.find(({ kind }) => kind === 'timer').hasDetails, false);
+    assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, 'counter-workbench');
     assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
     assert.ok(addonDefinitions.every(({ managementTitleKey }) => !managementTitleKey || messages[managementTitleKey]?.length === 4));
     assert.ok(addonDefinitions.every(({ behaviorTitleKey }) => !behaviorTitleKey || messages[behaviorTitleKey]?.length === 4));
+    assert.ok(addonDefinitions.every(({ preferencesTitleKey }) => !preferencesTitleKey || messages[preferencesTitleKey]?.length === 4));
     assert.deepEqual(addonCatalog.map(({ iconPath }) => iconPath), addonDefinitions.map(({ iconPath }) => iconPath));
 });
 

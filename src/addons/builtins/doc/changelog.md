@@ -1,5 +1,13 @@
 # Built-in definitions changelog
 
+### 2026-12-23 - Register Counter's split Controls view
+
+- Changed Counter from a separate Chart view to a Controls workbench using the existing Settings view slot. The chart controller resizes after tab return; actions, native history, and saved options are unchanged.
+
+### 2026-12-23 - Move Timer preferences into Settings
+
+- Timer now contributes its countdown-only preset and warning controls to an inline Countdown presets card. The card uses a concise No presets state and no helper sentence. Its timer actions, presets, warnings, and menu transactions keep their existing data paths.
+
 ### 2026-12-23 - Fit Todo task warning in Settings
 
 - Removed the warning's card-relative fixed positioning and reused the window-level Todo dialog treatment. Long task names wrap, and a short window can scroll the warning content.

@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+## Timer preset card copy (2026-12-23)
+
+[messages.js](../messages.js) reuses the existing four-language Countdown presets title for Timer's Settings card and adds a short No presets empty state. The former Timer-only helper sentence and redundant Timer-specific title are removed. Preset values, warning flags, and menu labels keep their existing keys.
+
 ## Background setting labels (2026-12-23)
 
 [messages.js](../messages.js) labels the Clock background switch, its transparency slider, and Todo's On-top Display background slider in English, Simplified Chinese, Traditional Chinese, and Japanese. Saved booleans and percentages stay language-independent.

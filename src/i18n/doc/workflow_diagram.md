@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+## Timer preset card labels (2026-12-23)
+
+Settings language → shared Countdown presets card title, concise Timer No presets state, and existing warning labels → inline Timer Settings card. Saved presets and warning values stay language-independent.
+
 Settings language → `data-i18n-*` on the Clock controls or `t()` in the Todo fragment → translated control labels. Slider values and native setting fields do not change with language.
 
 ## Grouped Todo editor summaries (2026-12-20)

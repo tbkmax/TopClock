@@ -53,6 +53,7 @@ export function counterChart(parent) {
     let scaleDrag = null;
     let averageAt = () => null;
     let hoverPixel = null;
+    let wasVisible = false;
 
     const crosshairPlugin = {
         id: 'counterChartCrosshair',
@@ -175,6 +176,16 @@ export function counterChart(parent) {
             chart?.destroy();
             chart = null;
             scaleDrag = null;
+        },
+        setVisible(visible) {
+            if (!visible) { wasVisible = false; return; }
+            if (wasVisible) return;
+            wasVisible = true;
+            this.$nextTick(() => {
+                if (!chart || !this.$refs.plot?.getClientRects().length) return;
+                chart.resize();
+                this.positionOverlays();
+            });
         },
         syncCounter(state, language) {
             if (state === lastState && language === lastLanguage) return;

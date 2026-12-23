@@ -72,8 +72,8 @@ test('Countdown duration remains locked after Pause until Reset', () => {
     assert.equal(timerDurationEditable({ running: false, elapsed_ms: 1000 }), false);
     assert.equal(timerDurationEditable({ running: false, elapsed_ms: 0, finished: true }), false);
     assert.equal(timerDurationEditable({ running: false, elapsed_ms: 0, has_started: false }), true);
-    assert.equal(timerAddon.detailsVisible({ options: { mode: 'countdown' } }), true);
-    assert.equal(timerAddon.detailsVisible({ options: { mode: 'stopwatch' } }), false);
+    assert.equal(timerAddon.preferencesVisible({ options: { mode: 'countdown' } }), true);
+    assert.equal(timerAddon.preferencesVisible({ options: { mode: 'stopwatch' } }), false);
 });
 
 test('A paused zero-elapsed Timer still asks before menu reset', () => {

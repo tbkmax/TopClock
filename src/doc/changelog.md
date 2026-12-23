@@ -1,5 +1,9 @@
 # Frontend changelog
 
+### 2026-12-23 - Combine Counter Controls
+
+- Counter now opens a split Controls workbench with Chart and Counting balances together, icon count actions, and a smaller red Reset that still requires confirmation. Behavior and Appearance remain on Settings; saved fields and native commands are unchanged.
+
 ### 2026-12-23 - Allow proportional Settings window resizing
 
 - Settings can now resize from its native edges and corners. Existing page breakpoints, scrolling, and text fitting handle the resulting widths; no frontend command or saved field changed. A live WebView layout check remains open.

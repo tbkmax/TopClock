@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'topclock.addonInspectorFolded.v1';
-const SECTION_KEYS = new Set(['chart', 'management', 'options', 'behavior', 'appearance']);
+const SECTION_KEYS = new Set(['chart', 'management', 'options', 'behavior', 'preferences', 'appearance']);
 
 export function readInspectorFolds(storage) {
     try {

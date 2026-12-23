@@ -165,7 +165,7 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     selectedAddonId: null,
     addonPageId: null,
     catalogOpen: false,
-    todoSection: 'tasks',
+    addonPageSection: 'main',
     inspectorFolds: readInspectorFolds(),
     isInspectorSectionOpen(id, section) {
         return isInspectorSectionOpen(this.inspectorFolds, id, section);
@@ -175,11 +175,17 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         writeInspectorFolds(this.inspectorFolds);
     },
     inspectorSections(addon) {
+        if (addon.kind === 'counter') return ['behavior', 'appearance'];
+        if (addon.kind === 'timer') return [
+            ...(this.addonHasPreferences(addon) ? ['preferences'] : []), 'appearance',
+        ];
+        if (addon.kind === 'todo') return ['options', 'appearance'];
         return [
             ...(this.addonHasChart(addon.kind) ? ['chart'] : []),
             ...(this.addonHasManagement(addon.kind) ? ['management'] : []),
             'options',
             ...(this.addonHasBehavior(addon.kind) ? ['behavior'] : []),
+            ...(this.addonHasPreferences(addon) ? ['preferences'] : []),
             'appearance',
         ];
     },
@@ -391,6 +397,11 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         const definition = getAddonDefinition(addon.kind);
         return Boolean(definition?.detailsViewKey) && (definition.detailsVisible?.(addon) ?? true);
     },
+    addonHasPreferences(addon) {
+        const definition = getAddonDefinition(addon.kind);
+        return Boolean(definition?.preferencesViewKey) && (definition.preferencesVisible?.(addon) ?? true);
+    },
+    addonPreferencesTitleKey(kind) { return getAddonDefinition(kind)?.preferencesTitleKey ?? 'app.settings'; },
     addonInspectorTitleKey(kind) { return getAddonDefinition(kind)?.inspectorTitleKey ?? 'app.settings'; },
     addonHasManagement(kind) { return Boolean(getAddonDefinition(kind)?.managementViewKey); },
     addonHasChart(kind) { return Boolean(getAddonDefinition(kind)?.chartViewKey); },
@@ -554,7 +565,7 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         this.selectedAddonId = id;
         this.addonPageId = id;
         this.catalogOpen = false;
-        this.todoSection = 'tasks';
+        this.addonPageSection = 'main';
         this.tab = 'addons';
     },
 

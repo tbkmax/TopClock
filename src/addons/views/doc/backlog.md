@@ -1,5 +1,9 @@
 # Bundled view backlog
 
+- [ ] Live-check the Counter workbench at default and minimum Settings widths in all four languages. Confirm chart resize after tab switching, table column fit and inline editing, icon tooltips and keyboard names, and the smaller red Reset confirmation.
+
+- [ ] Live-check the Timer preset and warning card on the Settings tab in all four languages at minimum and default window widths. Confirm focus, add/remove limits, both warning switches, fold/reopen behavior, and its disappearance in stopwatch mode; Progress Details must still open as a dialog.
+
 - [ ] Check that active and archived Todo row Delete buttons open the [Settings-root dialog](../../../settings/doc/backlog.md), including after list scrolling and with long translated task names. Confirm Cancel returns focus to the correct row when it still exists.
 
 - [ ] **Title:** Check the Todo transparency slider in Settings. **Problem or opportunity:** Bundled templates and unit tests do not verify its live layout or accessible value. **Desired outcome:** The slider updates only the following Todo panel's background. **Scope:** [Todo inspector](../todo.html) and [panel view](../clock-todo.html). **Acceptance criteria:** Check keyboard and pointer changes from 0% to 100%, a legacy instance without the field, restart, narrow Settings width, four languages, and task text readability. **Dependencies and risks:** Needs a native Settings window and a Todo instance. **Verification:** `npm run tauri:dev`. **Priority:** Medium before release.
@@ -42,7 +46,7 @@
 
 - [ ] Live-check long clock-panel and Settings task titles, archive search, popup controls, and icon names at narrow widths in all four languages.
 
-Live-check the Timer Controls card at the smallest Settings size in all four languages. Swipe between modes, edit each wheel by drag, mouse wheel, buttons, direct typing, and keyboard, then Start, Pause, Reset, switch modes with an active session, fold/reopen the card, and verify focus, click-to-type tooltip, invalid-entry rollback, icon names, smooth ring rendering, mutually exclusive setup/live states, countdown-only Details, switch controls, and reduced-motion behavior.
+Live-check the flat Timer Controls page at the smallest Settings size in all four languages. Swipe between modes, edit each wheel by drag, mouse wheel, buttons, direct typing, and keyboard, then Start, Pause, Reset, and switch modes with an active session. Verify focus, click-to-type tooltip, invalid-entry rollback, icon names, smooth ring rendering, mutually exclusive setup/live states, and reduced-motion behavior. Check the countdown-only preset and warning card on Settings separately.
 
 - [ ] **Live-check Counter AFK controls:** In the separate card, toggle AFK and Continue on return, save idle values 1 and 240 and grace values 1 and 60, switch add-ons, and restart. Check Reset to defaults with AFK both on and off, and confirm the last visible row has no bottom divider. Confirm the compact labels, switch style, validation, format, glow, and paired row behavior. Priority: medium because wrong saves change AFK behavior.
 
@@ -81,7 +85,7 @@ Recheck the built clock at 50% and 100% to confirm the higher-specificity motion
 Compare the tightened 4px/8px Counter glow against the supplied screenshot in the live desktop clock at small text sizes. Confirm it remains close to the glyphs without merging into the signed text color.
 
 
-Check Timer Details and mode confirmation with mouse, keyboard, all supported languages, and combined add-on cards in the [live Timer checklist](../../../doc/backlog.md#timer-menu-live-windows-acceptance). The bundled fragment build check passes; a running WebView is still needed for focus and layout acceptance.
+Check the Timer preset card and mode confirmation with mouse, keyboard, all supported languages, and combined add-on cards in the [live Timer checklist](../../../doc/backlog.md#timer-menu-live-windows-acceptance). The bundled fragment composition check passes; a running WebView is still needed for focus and layout acceptance.
 
 Check the Region search list with country, city, and ID queries; keyboard selection and dismissal; localized country labels; no-match text; and single/paired rail layout in the running fixed Settings window. Confirm a selected zone persists after reopening; see the [frontend dashboard checklist](../../../doc/backlog.md#add-on-dashboard-live-verification).
 

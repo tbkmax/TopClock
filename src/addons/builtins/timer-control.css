@@ -41,16 +41,14 @@
 .timer-modal-switch-row { padding:13px 0; border-top:1px solid #3d4032; border-bottom:1px solid #3d4032; }
 .timer-modal-switch-row > span,.timer-detail-switch-row > span { min-width:0; }
 .timer-reset-modal .addon-modal-actions { margin-top:24px; }
-.addon-modal.timer-details-modal { width:min(440px,calc(100% - 32px)); padding:28px; }
-.timer-details-content h2 { margin:0; color:#fff; font-size:20px; }
-.timer-details-content > p { margin:8px 0 22px; color:#aaa; font-size:13px; }
-.timer-details-content .progress-preset-list { gap:8px; min-height:42px; }
-.timer-details-content .progress-preset-chip { padding:6px 8px 6px 11px; border-radius:8px; background:#252525; font-size:12px; }
-.timer-details-content .progress-preset-chip button { min-width:22px; min-height:22px; }
-.timer-details-content .progress-preset-form { align-items:end; gap:10px; margin-top:19px; }
-.timer-details-content .progress-preset-form label { gap:8px; color:#ddd; font-size:12px; }
-.timer-details-content .progress-preset-form .addon-number { min-height:40px; font-size:14px; }
-.timer-details-content .progress-preset-form .action-button { min-height:40px; }
+.timer-preferences-content { width:min(480px,100%); }
+.timer-preferences-content .progress-preset-list { gap:8px; min-height:42px; color:#d9dcdf; font-size:14px; }
+.timer-preferences-content .progress-preset-chip { padding:6px 8px 6px 11px; border-radius:8px; background:#252525; font-size:12px; }
+.timer-preferences-content .progress-preset-chip button { min-width:22px; min-height:22px; }
+.timer-preferences-content .progress-preset-form { align-items:end; gap:10px; margin-top:19px; }
+.timer-preferences-content .progress-preset-form label { gap:8px; color:#ddd; font-size:12px; }
+.timer-preferences-content .progress-preset-form .addon-number { min-height:40px; font-size:14px; }
+.timer-preferences-content .progress-preset-form .action-button { min-height:40px; }
 .timer-detail-preferences { margin-top:26px; border-top:1px solid #363636; }
 .timer-detail-switch-row { padding:12px 0; }
 .timer-detail-switch-row + .timer-detail-switch-row { border-top:1px solid #363636; }

@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+- [ ] Check Countdown presets, No presets, and both warning labels in all four languages at the minimum Timer Settings width; confirm the compact copy and action buttons remain readable.
+
 - [ ] Check the Clock and Todo background labels and accessible slider names in all four languages at the minimum Settings width, including keyboard focus and value announcements.
 
 - [ ] Check grouped Todo editor headings and schedule, priority, tag, and dependency summaries in all four languages, including long translated labels at 500×600.

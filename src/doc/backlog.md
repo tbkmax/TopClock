@@ -1,12 +1,14 @@
 # Frontend backlog
 
+- [ ] Live-check the Counter split Controls workbench and Settings tab in Windows at default and minimum widths, including chart resize after tab switches, table action fit, icon keyboard names, and the red Reset warning. Use all four languages and confirm existing native behavior.
+
 The page-folder move is complete. Live Windows checks below still cover click-through, tray/menu actions, modifier interactions, settings persistence, and position restore; automated tests and a Vite build cannot establish those behaviors.
 
 The [Counter view backlog](../addons/views/doc/backlog.md) tracks the Behavior card and changed grace durations; the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) tracks popup ordering, fit, and the return-result transition.
 
 Live-check the translucent notification surface at the inset bottom-right of each monitor, in each language. Verify the whole-card pulse and slide reveal, reduced-motion behavior, readable text, ordinary clicks on larger actions, and no close button. Confirm Settings cards remain static. See the [native notification backlog](../../src-tauri/src/notifications/doc/backlog.md) for multi-display and queue checks.
 
-Live-check the Counter Chart card in the Windows Settings WebView: Auto and fixed average availability, matching values across ranges and panned views, cursor balance/average readout, local-midnight daily change and percentage, positive/negative colors, Fit at the minimum window width, right-axis drag and double-click auto-fit, remembered term after restart, running pulse and Stop removal, Reset, balance selection, translated labels, and sleep or wall-clock changes. Frontend and Rust tests cover data math and history compatibility; they cannot prove native WebView pointer interaction.
+Live-check the Counter Controls workbench in the Windows Settings WebView: split and stacked layouts, Auto and fixed average availability, matching values across ranges and panned views, cursor balance/average readout, local-midnight daily change and percentage, positive/negative colors, Fit at the minimum window width, right-axis drag and double-click auto-fit, remembered term after restart, running pulse and Stop removal, confirmed red Reset, balance selection, translated labels, and sleep or wall-clock changes. Frontend and Rust tests cover data math and history compatibility; they cannot prove native WebView pointer interaction.
 
 Check the shared titlebar in both Settings and the guide in a live WebView, including drag, minimize, close, and focus on a small monitor.
 
@@ -14,7 +16,7 @@ The [tutorial live acceptance](../tutorial/doc/backlog.md#live-guide-acceptance)
 
 Live-check Ctrl, Alt, and Shift interaction on the desktop clock and Todo panel in all three activation modes. Confirm active styling, modifier-only add-ons, drag, format click, context menu, and task actions follow the native state without a keydown bypass, especially after switching modes while a window is open. See the [native input acceptance](../../src-tauri/src/input/doc/backlog.md#interaction-activation-live-acceptance).
 
-Live-check that every add-on inspector ends with Appearance and that Counter Display format and Direction glow appear there, while the Controls card retains its actions. Confirm format persists and the clock updates across windows.
+Live-check that Counter Settings includes Appearance with Display format and Direction glow, while Controls keeps its icon actions. Confirm format persists and the clock updates across windows.
 
 Live-check the Counter Balances table and Todo Tasks card in Settings, including selection while running, selected-only Reset, task archive actions, and 100/1,000-hour display growth in both formats. See the [Settings backlog](../settings/doc/backlog.md#add-on-content-cards-live-acceptance) for inspector layout and keyboard checks.
 

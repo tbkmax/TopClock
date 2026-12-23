@@ -1,5 +1,13 @@
 # Built-in definition workflow
 
+## Counter workbench view (2026-12-23)
+
+Counter definition → existing Settings view slot → Counter workbench with chart and balance table → current host actions and native history read. Returning from Settings to Controls calls the chart controller's visibility resize once. The chart average remains in WebView localStorage; Count up/down/Stop and confirmed Reset retain their existing commands.
+
+## Timer preferences in Settings (2026-12-23)
+
+Timer countdown mode → definition exposes preferences card → Settings composes preset list and reset-warning switches → `addTimerPreset`, `removeTimerPreset`, or warning setter → existing Settings save queue. Stopwatch mode hides the card; the menu's mode and preset commands remain separate.
+
 ## Todo task warning style (2026-12-23)
 
 Settings-root Todo deletion overlay → shared Todo dialog styles → bounded, scrollable task warning when the Settings window is short. The old task-card fixed positioning is gone; deletion and recurrence selection remain in [Settings](../../../settings/doc/workflow_diagram.md#todo-task-deletion-2026-12-23).
@@ -40,9 +48,9 @@ In Timer Controls, wheel buttons, arrow keys, pointer drags, and mouse-wheel inp
 
 The Counter Chart reads `get_counter_chart` for the selected balance, then turns each run start/end into a sloped balance segment with a flat gap between runs. The current running run contributes one replaceable endpoint derived from the host's monotonic receipt anchor; its visible marker pulses while counting. Time ranges change the visible linear timestamp scale; only 1D is offered before two days of history. The selector chooses Off, Auto, 10 days, 50 days, or 200 days; only one average is drawn. Auto restores the old range-adaptive window: 1 hour for 1D, 12 hours for 7D, 3 days for 1M, 14 days for 6M/YTD, 30 days for 1Y, 90 days for 5Y, and one twentieth of the All span bounded to 1 hour–90 days, reduced to at most one quarter of available history and rounded to a minute. Fixed periods require their full recorded history. Average integration includes points before the visible x range. A local-midnight baseline makes today's signed change start at zero, and the percentage divides change by the baseline magnitude; nonzero change from a zero baseline shows an em dash instead of a percentage. The quote updates each running second. Pointer movement draws a vertical line and shows interpolated balance and the selected average at the same timestamp. The selection is remembered in WebView localStorage; an older saved on/off choice maps to Auto, and the legacy boolean stays synchronized. Chart.js handles horizontal panning, wheel zoom, and resizing. Dragging the right scale enters manual vertical scaling; double-clicking that scale restores vertical auto-fit, while Fit restores both axes. The plot's loading text appears only during a history read. Alpine destroys the chart and timer when the card is removed.
 
-Counter's appearance view key includes Display format and Direction glow in the bottom shared Appearance card at build time. Its Behavior view key composes a separate AFK card through the same fragment system. Its omitted Settings view leaves the Controls card to render only actions. Format still saves through `editAddonOption`, and glow still saves `counter_halo_intensity_percent`; no Counter Details modal is registered. Timer and Progress retain their Details fragments.
+Counter's appearance view key includes Display format and Direction glow in the shared Appearance card on Settings. Its Behavior view key composes a separate AFK card, while its Settings view key composes the Controls workbench. Format still saves through `editAddonOption`, and glow still saves `counter_halo_intensity_percent`; no Counter Details modal is registered. Timer uses a preferences card, while Progress retains its Details fragment.
 
-Counter and Todo definitions register a management view and heading key. Vite's [fragment composer](../../build-fragments.js) includes those local fragments in the optional Settings content card; the page invokes existing Counter host and Todo store methods from the rendered controls. No additional native action or saved option is introduced.
+Counter and Todo definitions register a management view and heading key. Vite's [fragment composer](../../build-fragments.js) includes Counter's table inside its workbench and Todo's task list on Tasks; the page invokes existing Counter host and Todo store methods from the rendered controls. No additional native action or saved option is introduced.
 
 The Todo panel uses content width until the screen-width cap, then [addon-panel.js](../../todo-ui/addon-panel.js) reduces a long task name's font size before ellipsis. The separate panel bounds and scrolls a long list and offers a Settings link for rows beyond its visible limit. The outer glass remains translucent, while the expanded detail card is opaque to keep text readable over a bright desktop. Its shared shadow fits within the floating-surface paint inset. Settings task lists retain a thin themed scrollbar.
 

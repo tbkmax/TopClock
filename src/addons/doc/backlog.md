@@ -1,5 +1,7 @@
 # Frontend add-on host backlog
 
+- [ ] Confirm the registered Counter workbench composes once at runtime and that its nested balance table remains interactive after changing add-ons and returning. Check the existing Counter command and chart history paths in a native Settings session.
+
 ## Todo query live check
 
 - **Title:** Confirm project, search, sort, and archive results after removing dated-task controls.
@@ -29,7 +31,7 @@
 
 - [ ] Live-check search across project names, descriptions, archived tasks, and quoted multiword tags in Settings.
 
-Live-check Timer icon actions against the clock menu and Mouse palette after switching modes and reopening Settings. Confirm native session events keep the Settings countdown face and desktop digits synchronized, including unpadded `1:00` on the desktop add-on, and that Details appears only in countdown mode.
+Live-check Timer icon actions against the clock menu and Mouse palette after switching modes and reopening Settings. Confirm native session events keep the Settings countdown face and desktop digits synchronized, including unpadded `1:00` on the desktop add-on, and that the inline preset and warning card appears only in countdown mode.
 
 The Todo page-folder move is complete. Keep the existing live Todo panel and editor acceptance items below open until checked in a running Windows build.
 
@@ -41,7 +43,7 @@ Live-check chart teardown and re-creation when switching Counter to another add-
 
 Confirm the built Counter inspector has no empty Settings fragment, keeps its Controls actions, and shows Display format in Appearance. Recheck other add-ons' registered Settings fields after the optional-view change.
 
-Live-check the optional Counter Appearance fragment after selecting different add-ons, including a paired Counter. Confirm the catalog has no Counter Details button while Timer and Progress Details remain available.
+Live-check the optional Counter Appearance fragment after selecting different add-ons, including a paired Counter. Confirm the catalog has no Counter Details button, Timer has its inline preset card, and Progress retains its Details dialog.
 
 Live-check the optional Balances and Tasks cards in the Windows Settings WebView, including add-on switching, Counter event updates, and Todo archive refresh. The [Settings acceptance item](../../settings/doc/backlog.md#add-on-content-cards-live-acceptance) owns the full checklist.
 

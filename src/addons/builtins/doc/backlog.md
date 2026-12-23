@@ -1,5 +1,9 @@
 # Built-in definitions backlog
 
+- [ ] Verify the Counter chart resumes at the correct width after Controls → Settings → Controls, and that the plot, cursor, right-axis drag, and running pulse remain aligned in a narrow Windows WebView.
+
+- [ ] Check the Timer preset and warning card in a live Settings WebView in countdown and stopwatch modes, including add/remove, both switches, fold state, translations, and narrow-width layout. The existing save and native menu paths must remain synchronized after reopening Settings.
+
 - [ ] Live-check the task deletion warning at the smallest Settings size in all four languages, including a long task name, recurring scope dropdown, action visibility, and scrolling within the dialog when needed. See the [Settings acceptance check](../../../settings/doc/backlog.md).
 
 - [ ] **Title:** Confirm Todo glass rendering after interactions. **Problem or opportunity:** The reported first-open transparency difference has no confirmed app-state cause; transparent WebView2 backdrop rendering needs a live check. **Desired outcome:** The chosen background percentage looks consistent from first show through task interaction and reopening. **Scope:** [Todo style](../todo.css), [panel view](../../views/clock-todo.html), and [following window](../../../../src-tauri/src/windows/addon_panel.rs). **Acceptance criteria:** Compare computed CSS background and reduced-transparency media result with visible pixels at first show and after use; check whether opacity changes inside the rounded card or across its full native rectangle. **Dependencies and risks:** Requires a reproducible Windows session; preserve the existing blur and accessibility fallback. **Verification:** `npm run tauri:dev` with a disposable Todo instance. **Priority:** High because the cause remains unconfirmed by static inspection.

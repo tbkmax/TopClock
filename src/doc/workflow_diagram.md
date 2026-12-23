@@ -1,5 +1,9 @@
 # Frontend workflows
 
+## Counter Controls and Settings (2026-12-23)
+
+Counter selection → Controls mounts the combined workbench → chart history reads through the existing command and balance actions dispatch through the add-on host. Settings shows Behavior and Appearance. Switching back to Controls resizes the mounted chart; Reset still requires the selected-balance confirmation before the native reset action.
+
 ## Page and helper ownership
 
 ```mermaid
@@ -25,7 +29,7 @@ A native Counter notice arrives through `notification-show`. The popup derives r
 
 Each notification WebView loads the active notice from Rust if it missed its first show event, then reveals a translucent card with the Todo-style slide transition. The entire floating card emits a subtle expanding border pulse adapted from [this CodePen animation](https://codepen.io/llecouey/pen/YwLZBK); reduced-motion preference stops it. Snooze and Stop accept ordinary clicks, and the popup has no close button. Settings shows the same records in one chronological list with Acknowledge and Delete, without an animation.
 
-The selected Counter's Chart card reads existing runs through `get_counter_chart` when opened or after a Counter state event. Range controls set the timestamp window; chart dragging pans, the wheel zooms, right-scale dragging adjusts the vertical range, and Fit restores the selected time window and vertical auto-scale. Double-clicking the right scale restores only vertical auto-fit. The running endpoint is replaced in memory once per second from the host's monotonic Counter session and has a visible pulse. A white quote shows current signed balance; smaller green/red figures show change and percentage since local midnight and update each running second. A vertical line follows the cursor, with balance and selected average at its timestamp. The selector chooses Off, the former range-adaptive Auto, or fixed 10/50/200-day periods. Fixed lines start only after a complete period; calculations include history before the visible range. The choice is remembered in WebView localStorage, defaulting Off when unset. See [the add-on workflow](../addons/doc/workflow_diagram.md).
+The selected Counter's Controls workbench reads existing runs through `get_counter_chart` when opened or after a Counter state event. Range controls set the timestamp window; chart dragging pans, the wheel zooms, right-scale dragging adjusts the vertical range, and Fit restores the selected time window and vertical auto-scale. Double-clicking the right scale restores only vertical auto-fit. The running endpoint is replaced in memory once per second from the host's monotonic Counter session and has a visible pulse. A white quote shows current signed balance; smaller green/red figures show change and percentage since local midnight and update each running second. A vertical line follows the cursor, with balance and selected average at its timestamp. The selector chooses Off, the former range-adaptive Auto, or fixed 10/50/200-day periods. Fixed lines start only after a complete period; calculations include history before the visible range. The choice is remembered in WebView localStorage, defaulting Off when unset. See [the add-on workflow](../addons/doc/workflow_diagram.md).
 
 Settings and tutorial import [window-titlebar.css](../ui/window-titlebar.css). Their page components handle drag, minimize, and close requests through their own Tauri window lifecycle; the shared stylesheet only renders those controls.
 
@@ -35,7 +39,7 @@ The native monitor publishes effective interaction state to the clock and Todo p
 
 Selecting Counter composes Display format and Direction glow into the bottom Appearance card. Format uses the existing instance option save path; glow uses the Settings save queue and broadcasts the same draft to clock views. Selecting another add-on removes those Counter-specific controls from view. Counter no longer opens a Details modal.
 
-Settings manages Counter balances through the add-on host in a separate Balances table card. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. Todo's separate Tasks card uses its existing store and editor. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
+Settings manages Counter balances through the add-on host in the Controls workbench's table. Native collection broadcasts update both Settings and clock WebViews, and the clock displays only the selected numeric session. Todo's Tasks page uses its existing store and editor. The [Settings workflow](../settings/doc/workflow_diagram.md) covers selection, naming, and confirmation.
 
 When the Settings language or sidebar width changes, the existing text fitter remeasures the four tab labels. It affects only font size; selecting a tab still follows the [Settings tab workflow](../settings/doc/workflow_diagram.md).
 

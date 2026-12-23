@@ -54,3 +54,10 @@ test('bulk controls change available sections in one instance without affecting 
     assert.equal(isInspectorSectionOpen(readInspectorFolds(storage), 'counter', 'chart'), true);
     assert.equal(isInspectorSectionOpen(readInspectorFolds(storage), 'other', 'appearance'), false);
 });
+
+test('Timer preferences card fold state survives a Settings reopen', () => {
+    const storage = memoryStorage();
+    const folded = toggleInspectorSection({}, 'timer-1', 'preferences');
+    writeInspectorFolds(folded, storage);
+    assert.equal(isInspectorSectionOpen(readInspectorFolds(storage), 'timer-1', 'preferences'), false);
+});
