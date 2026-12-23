@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+- [ ] Check optional Todo background option persistence with an older instance, a new instance, invalid values, and failed-save readback in a disposable Windows profile. Confirm task data, panel placement, and click-through remain unchanged; Rust validation does not establish WebView rendering.
+
 Live-check Timer Start/Pause/Reset and preset starts after restart with a disposable profile. Confirm a paused countdown keeps its live face and locked duration until Reset, including a very short run, and that mode reset confirmation and warning dismissal stay aligned with the menu and Settings.
 
 - [ ] **Live Counter AFK acceptance:** In a disposable profile, test default 60/5 minutes and shorter saved idle/grace values; timely return under both choices with visible feedback; input at or after expiry; a grace or return-choice edit during the question; sleep/resume, lock, screen saver, display off, manual Stop and selection races, failed database writes, and restart. Check signed balances, chart timestamps, Settings, tray, Ctrl interaction, and position restore. Priority: high because a wrong cutoff changes saved time.

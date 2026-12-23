@@ -1,5 +1,9 @@
 # Settings page architecture
 
+## Desktop background controls (2026-12-23)
+
+[Clock tab](../../../windows/settings/clock.html) saves an off-by-default background switch and its transparency percentage in `ClockSettings`. The registered [Todo On-top Display fragment](../../addons/views/todo.html) saves an independent background percentage in the Todo instance options. Both use the existing preview, debounced settings save, and native validation paths; no new command is involved. Todo's default is 16%, matching the former 84%-opaque surface.
+
 ## Todo search row and sidebar scrolling (2026-12-20)
 
 [Todo Tasks](../../addons/views/todo-management.html) places search, Sort, and Add on one row beneath the project tabs. The dated-task controls are no longer in this page. [settings-workspace.css](../settings-workspace.css) uses the [spacing guide](../../../doc/design/SPACING.md) for 48px controls, a labeled + Project action, larger task-row insets, and completion glyph alignment with the title. The Settings sidebar keeps vertical scrolling for installed add-ons and clips horizontal overflow so its tree does not show a horizontal scrollbar.

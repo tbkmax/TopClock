@@ -81,6 +81,8 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         show_ampm: true,
         time_layout: 'hms',
         default_transparency_percent: 0,
+        clock_background_enabled: false,
+        clock_background_transparency_percent: 16,
         show_only_on_hour: false,
         show_on_half_hour: false,
         auto_check_updates: true,

@@ -1,5 +1,11 @@
 # Clock page changelog
 
+### Added
+
+#### 2026-12-23 - Offer a background for the clock stack
+
+- Added an off-by-default translucent background behind the clock and in-window add-ons. Its transparency is adjustable in the Clock tab; Todo's following panel stays separate. Older settings retain a background-free clock without user action.
+
 ### Changed
 
 #### 2026-12-12 - Create clock folder and documentation

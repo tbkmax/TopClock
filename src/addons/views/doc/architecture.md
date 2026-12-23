@@ -1,5 +1,9 @@
 # Bundled add-on views
 
+## Background controls and panel binding (2026-12-23)
+
+[todo.html](../todo.html) places a background transparency slider in Todo's On-top Display card and calls the existing `editAddonOption` path. [clock-todo.html](../clock-todo.html) reads that instance option, falling back to 16% for older instances, and sets only the shared glass background alpha. The task rows and notification view are unaffected. The [clock entry](../../../../windows/index.html) applies its separate switch and percentage to the whole in-window stack.
+
 ## Combined Todo search row (2026-12-20)
 
 [todo-management.html](../todo-management.html) keeps the project strip with a labeled + Project button, then groups Search, Sort, and Add in one toolbar. Search retains tag suggestions and global search; Sort retains the shared floating dropdown and per-project choice. [Settings](../../../settings/doc/architecture.md) owns responsive widths, 20px task-row padding, and completion-circle alignment.

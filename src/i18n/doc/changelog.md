@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+### 2026-12-23 - Label background controls
+
+- Added four-language labels for the Clock background switch and the Clock and Todo background transparency sliders.
+
 ### 2026-12-20 - Localize grouped Todo editor
 
 - Added four-language section headings and short state summaries for the Add/Edit window; removed the unused Enter hint.

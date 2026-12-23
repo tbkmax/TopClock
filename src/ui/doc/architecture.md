@@ -1,5 +1,9 @@
 # Shared frontend UI architecture
 
+## Translucent desktop surfaces (2026-12-23)
+
+[glass-surface.css](../glass-surface.css) owns the common dark fill, border, radius, blur, shadow, and Windows reduced-transparency fallback for the clock background and Todo panel. The Todo panel and notification retain the former `todo-panel-glass` selector with the same default appearance. Each configurable caller supplies only `--glass-surface-alpha`; this changes the background paint without fading text or controls. The clock omits the external shadow because its native window fits tightly around content. See the [clock](../../clock/doc/architecture.md) and [Todo built-in](../../addons/builtins/doc/architecture.md) owners for their saved values.
+
 This folder contains presentation helpers used by more than one WebView. [floating-surface.js](../floating-surface.js) measures content plus the host's computed padding, while [floating-surface.css](../floating-surface.css) reserves paint space for the transparent menu, Todo panel, and notification surfaces. [switch.css](../switch.css) styles menu and Settings switches; [text-glow.css](../text-glow.css) styles clock and Counter glyph glow; [window-titlebar.css](../window-titlebar.css) styles Settings and tutorial titlebars. See the [parent frontend architecture](../../doc/architecture.md).
 
 The [dropdown directive](../dropdown.js) and [style](../dropdown.css) decorate native selects in Settings and the Todo editor. Each select remains the source of its Alpine value and change event. A floating panel escapes clipped Settings cards, while the trigger copies the select's sizing classes, accessible label, disabled state, and title. Long option lists use the same thin, dark scrollbar color as Settings panels, with a WebView scrollbar rule for Windows. The directive owns focus, option updates, placement, and cleanup; it owns no setting or persistence. Region's searchable picker remains separate.

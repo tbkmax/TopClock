@@ -96,6 +96,9 @@ html, body {
     pointer-events: none; /* Passthrough by default */
 }
 
+/* The clock WebView sizes tightly to content, leaving no external shadow inset. */
+.clock-container.glass-surface { box-shadow: none; }
+
 .addon-stack {
     display: flex;
     flex-direction: column;

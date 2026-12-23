@@ -1,5 +1,11 @@
 # Built-in definitions changelog
 
+### Added
+
+#### 2026-12-23 - Set Todo panel background transparency
+
+- Added a bounded background percentage for the on-top Todo panel. New and older instances begin at the same 16% transparency as the prior surface; task text, blur, and notifications retain their appearance. No user action is required.
+
 ### 2026-12-20 - Size shared dropdowns in add-on cards
 
 - Updated Todo and Counter chart styles to fit the shared trigger in their existing Settings layouts.

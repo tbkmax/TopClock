@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+- [ ] **Title:** Check the Todo transparency slider in Settings. **Problem or opportunity:** Bundled templates and unit tests do not verify its live layout or accessible value. **Desired outcome:** The slider updates only the following Todo panel's background. **Scope:** [Todo inspector](../todo.html) and [panel view](../clock-todo.html). **Acceptance criteria:** Check keyboard and pointer changes from 0% to 100%, a legacy instance without the field, restart, narrow Settings width, four languages, and task text readability. **Dependencies and risks:** Needs a native Settings window and a Todo instance. **Verification:** `npm run tauri:dev`. **Priority:** Medium before release.
+
 ## Combined Todo toolbar live check
 
 - **Title:** Check the combined search toolbar at native window widths.

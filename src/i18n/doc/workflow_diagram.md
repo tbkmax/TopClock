@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+Settings language → `data-i18n-*` on the Clock controls or `t()` in the Todo fragment → translated control labels. Slider values and native setting fields do not change with language.
+
 ## Grouped Todo editor summaries (2026-12-20)
 
 Editor input or language change → localized Schedule, Organize, and Workflow summaries → collapsed section buttons. Native task values remain unchanged; the visible labels update through the existing `t()` path.

@@ -1,5 +1,7 @@
 # Built-in definitions backlog
 
+- [ ] **Title:** Confirm Todo glass rendering after interactions. **Problem or opportunity:** The reported first-open transparency difference has no confirmed app-state cause; transparent WebView2 backdrop rendering needs a live check. **Desired outcome:** The chosen background percentage looks consistent from first show through task interaction and reopening. **Scope:** [Todo style](../todo.css), [panel view](../../views/clock-todo.html), and [following window](../../../../src-tauri/src/windows/addon_panel.rs). **Acceptance criteria:** Compare computed CSS background and reduced-transparency media result with visible pixels at first show and after use; check whether opacity changes inside the rounded card or across its full native rectangle. **Dependencies and risks:** Requires a reproducible Windows session; preserve the existing blur and accessibility fallback. **Verification:** `npm run tauri:dev` with a disposable Todo instance. **Priority:** High because the cause remains unconfirmed by static inspection.
+
 - [ ] Check Todo query and transfer controls and Counter chart average trigger at minimum Settings width in a live Windows WebView.
 
 - [ ] Check delete-project checkbox alignment, focus, and long translated label text in the native Settings dialog.

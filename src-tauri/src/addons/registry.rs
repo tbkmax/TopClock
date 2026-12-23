@@ -40,11 +40,12 @@ impl AddonKind {
             Self::Progress => progress::valid_options(options),
             Self::Counter => counter::valid_options(options),
             Self::Todo => {
-                (1..=3).contains(&options.len())
+                (1..=4).contains(&options.len())
                     && options.iter().all(|(key, value)| match key.as_str() {
                         "horizon_weeks" => value.as_u64().is_some_and(|weeks| weeks <= 65_535),
                         "project_id" => value.as_str().is_some_and(|id| !id.is_empty() && id.len() <= 128),
                         "sort" => value.as_str().is_some_and(|sort| matches!(sort, "created" | "due" | "priority" | "project")),
+                        "background_transparency_percent" => value.as_u64().is_some_and(|percent| percent <= 100),
                         _ => false,
                     })
                     && options.contains_key("horizon_weeks")

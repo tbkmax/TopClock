@@ -20,7 +20,7 @@ export const todoAddon = {
     description: 'Keep local tasks near your clock.', maxInstances: 1,
     viewKey: 'todo', settingsViewKey: 'todo', inspectorTitleKey: 'addons.todoOnTopDisplay', managementViewKey: 'todo-management',
     managementTitleKey: 'addons.todoTasks',
-    createOptions: () => ({ horizon_weeks: 2, project_id: 'all', sort: DEFAULT_TODO_SORT }),
+    createOptions: () => ({ horizon_weeks: 2, project_id: 'all', sort: DEFAULT_TODO_SORT, background_transparency_percent: 16 }),
     describe: (_addon, { t }) => ({ name: t('addons.todo'), subtitle: t('addons.todoDescription') }),
     display(addon, { now, todos, projects = [] }) {
         const projectId = projects.some((project) => project.id === addon.options.project_id) ? addon.options.project_id : 'all';
@@ -38,6 +38,8 @@ export const todoAddon = {
                 if (typeof value !== 'string' || value.length > 128) return false;
             } else if (field === 'sort') {
                 if (!['created', 'due', 'priority', 'project'].includes(value)) return false;
+            } else if (field === 'background_transparency_percent') {
+                if (!Number.isInteger(value) || value < 0 || value > 100) return false;
             } else return false;
             addon.options[field] = value;
             return true;

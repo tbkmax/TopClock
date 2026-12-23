@@ -1,5 +1,9 @@
 # Native add-on architecture
 
+## Todo panel background option (2026-12-23)
+
+[registry.rs](../registry.rs) permits an optional Todo `background_transparency_percent` integer from 0 to 100 alongside the existing horizon, project, and sort options. Older instances without it remain valid; the frontend uses 16% as the visual fallback. The option is saved with the instance in the ordinary settings JSON and never enters `todo.db` or task actions.
+
 [timer.rs](../timer.rs) now sets the existing serialized `TimerSession.has_started` flag when Timer starts or pauses. [actions.rs](../actions.rs) sets it for preset starts and includes it in mode/preset reset confirmation, including a pause recorded at zero milliseconds. Reset and a confirmed mode change clear it through the existing default session. Older saved Timer sessions still deserialize without the flag; the frontend treats elapsed or finished state as started. No new field, command, or migration is introduced.
 
 [counter_afk.rs](../counter_afk.rs) owns Counter's saved idle threshold, grace duration, and return choice. The worker reads these on each observation. Timely input keeps counting by default; the alternate choice calls the existing cutoff transaction. After either timely return result, it pauses for at most 1.3 seconds while a visible popup confirms detection; Windows events remain queued with their original timestamps. Expiry always stops at the last input. A grace edit adjusts an open prompt's deadline. [counter_db.rs](../counter_db.rs) closes a run at a monotonic cutoff, saving signed balance, measured duration, run end, and event together. The Windows observer and notification service remain shared infrastructure.

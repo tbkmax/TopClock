@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+## Background setting labels (2026-12-23)
+
+[messages.js](../messages.js) labels the Clock background switch, its transparency slider, and Todo's On-top Display background slider in English, Simplified Chinese, Traditional Chinese, and Japanese. Saved booleans and percentages stay language-independent.
+
 ## Grouped Todo editor labels (2026-12-20)
 
 [messages.js](../messages.js) supplies Schedule, Organize, Workflow, and section summary labels in the four bundled languages. [The editor](../../addons/todo-ui/todo-editor.js) builds summaries from localized priority and repeat labels, the due date, and counts of tags or dependencies. Removed helper copy and the old Enter hint no longer render.

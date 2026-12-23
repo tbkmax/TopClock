@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-23 - Configure clock and Todo backgrounds
+
+- Added an off-by-default clock background switch and transparency slider, plus an independent Todo On-top Display background slider. Existing settings save and rollback behavior remains in use; no user action is required.
+
 ### 2026-12-20 - Simplify Todo toolbar and align completion circles
 
 - Replaced the dated-task controls with Sort and Add beside Search, labeled the project action + Project, and aligned completion circles with task titles.

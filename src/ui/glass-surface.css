@@ -1,0 +1,13 @@
+/* Shared painted surface for transparent desktop windows. Keep opacity on the
+   background so labels and controls remain fully readable. */
+.glass-surface, .todo-panel-glass {
+    background: rgba(15, 17, 22, var(--glass-surface-alpha, .84));
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--floating-surface-shadow, 0 4px 12px #0009);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-surface, .todo-panel-glass { background: #17191d; backdrop-filter: none; }
+}

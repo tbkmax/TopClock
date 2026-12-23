@@ -1,5 +1,9 @@
 # Clock page architecture
 
+## Optional stack background (2026-12-23)
+
+The [clock page](../../../windows/index.html) adds the shared [glass surface](../../ui/doc/architecture.md) to `.clock-container` only when `clock_background_enabled` is true. It covers the digits and rendered in-window add-ons; the Todo panel remains a separate native window. `clock_background_transparency_percent` changes only the background alpha, defaulting to 16% transparency for older files while the background switch defaults off. The existing [visibility helper](../clock-visibility.js) still fades the entire clock for schedule and pointer proximity, and the tight clock window omits the external glass shadow.
+
 The desktop clock entry in [windows/index.html](../../../windows/index.html) loads [main.js](../main.js) and [style.css](../style.css). `main.js` owns the Alpine `clockApp`, settings/event subscriptions, digit drag, native position save, measured resize, and the anchor sent to the Todo panel. Rust remains authoritative for click-through and effective modifier state; the page consumes `ctrl-state` rather than deriving it from local key events. See the [parent frontend architecture](../../doc/architecture.md) and [native input architecture](../../../src-tauri/src/input/doc/architecture.md).
 
 [time-format.js](../time-format.js) formats local or IANA-zone time for the clock, Settings, and Region add-on. [clock-animations.js](../clock-animations.js) supplies the number-change marks used by clock and Settings preview. [clock-layout.js](../clock-layout.js) computes only clock bounds; [clock-visibility.js](../clock-visibility.js) computes content opacity from saved settings, proximity, and modifier state. These helpers do not persist settings or change native windows. The page renders add-ons through the existing [add-on host](../../addons/doc/architecture.md). No network service, credential, or new deployment component belongs to this folder.

@@ -15,6 +15,7 @@ import { markCountdownCompletion, progressBarStyle } from '../addons/builtins/pr
 import { localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
 import { reportTutorialAction } from '../tutorial/report.js';
 import './style.css';
+import '../ui/glass-surface.css';
 import '../ui/text-glow.css';
 import '../addons/builtins/progress.css';
 

@@ -1,5 +1,7 @@
 # Clock page workflow
 
+Clock Settings switch and percentage → saved `ClockSettings` → `clock-settings-preview` or `clock-settings-changed` → [clock page](../../../windows/index.html) applies the shared glass class and alpha. [Clock visibility](../clock-visibility.js) then applies its existing whole-stack opacity; the separate Todo window never inherits it.
+
 The page keeps its existing WebView lifecycle and native boundaries after the folder move.
 
 ```mermaid

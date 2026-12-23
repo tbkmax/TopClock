@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-23 - Bind Todo background percentage
+
+- Added a Todo On-top Display slider and applied its saved percentage to the panel background. Existing task controls and the notification popup retain their appearance.
+
 ### 2026-12-20 - Put Todo sorting beside search
 
 - Removed the due controls from Todo Tasks, placed Sort and Add beside Search, and labeled the project action + Project.

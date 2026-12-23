@@ -1,5 +1,7 @@
 # Built-in definition workflow
 
+Todo On-top Display percentage → [Todo editor](../todo.js) checks integer 0–100 → Settings saves the instance option → [panel view](../../views/clock-todo.html) sets shared glass alpha. Missing legacy option falls back to 16%; the separate notification surface has no instance option.
+
 Shared dropdown trigger → built-in CSS applies local sizing → native select emits the same existing change event. These styles do not write settings.
 
 ## Delete-project checkbox styling (2026-12-20)

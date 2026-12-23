@@ -64,6 +64,7 @@ pub(crate) fn valid_settings(settings: &ClockSettings) -> bool {
         && valid_countdown_presets(&settings.progress_countdown_presets)
         && valid_notification_settings(&settings.notifications)
         && settings.default_transparency_percent <= 100
+        && settings.clock_background_transparency_percent <= 100
         && settings.counter_halo_intensity_percent <= 100
         && (1..=240).contains(&settings.counter_afk_idle_minutes)
         && (1..=60).contains(&settings.counter_afk_grace_minutes)

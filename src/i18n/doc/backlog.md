@@ -1,5 +1,7 @@
 # Frontend localization backlog
 
+- [ ] Check the Clock and Todo background labels and accessible slider names in all four languages at the minimum Settings width, including keyboard focus and value announcements.
+
 - [ ] Check grouped Todo editor headings and schedule, priority, tag, and dependency summaries in all four languages, including long translated labels at 500×600.
 
 - [ ] Check Search tasks, + Project, and Sort labels in all four languages at minimum Settings width, including floating Sort choices.

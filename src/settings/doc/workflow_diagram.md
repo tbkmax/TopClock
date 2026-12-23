@@ -1,5 +1,7 @@
 # Settings workflows
 
+Clock background switch or percentage → Settings draft and `save()` → clock preview → native `update_settings` validation and persistence → `clock-settings-changed` to every clock. Todo On-top Display percentage → `editAddonOption` → the same save path → Todo panel reads its instance option. Failed saves use the existing Settings readback and rollback flow.
+
 ## Todo search and task spacing (2026-12-20)
 
 Project tabs and the labeled + Project action remain above the combined Search/Sort/Add row. Search keeps its query and tag-suggestion path; Sort keeps its per-project choice and Add opens the focused editor. The dated-task controls are absent. Tasks use the same complete, edit, transfer, delete, archive, and tag actions with larger spacing, while the sidebar scrolls vertically without horizontal overflow.

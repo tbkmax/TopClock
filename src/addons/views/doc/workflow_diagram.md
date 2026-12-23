@@ -1,5 +1,7 @@
 # Bundled view composition
 
+Todo slider input → `editAddonOption(addon, 'background_transparency_percent', value)` → existing Settings save → Todo panel receives settings → `clock-todo.html` updates `--glass-surface-alpha`. The HTML fragments own only controls and bindings; validation belongs to the built-in definition and Rust registry.
+
 ## Todo toolbar interaction (2026-12-20)
 
 Project tab → existing project selection; + Project → project editor. Search input → global query and tag suggestions. Sort dropdown → existing per-project sort. Add → focused Todo editor. The view composes these controls without changing their native task mutation handlers.

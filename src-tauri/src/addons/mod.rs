@@ -189,6 +189,20 @@ mod tests {
     }
 
     #[test]
+    fn todo_background_transparency_accepts_legacy_options_and_bounds() {
+        let mut addon = legacy_timer();
+        addon.kind = "todo".into();
+        addon.options = serde_json::json!({"horizon_weeks": 2});
+        assert!(valid_addons(&[addon.clone()]));
+        addon.options["background_transparency_percent"] = serde_json::json!(16);
+        assert!(valid_addons(&[addon.clone()]));
+        addon.options["background_transparency_percent"] = serde_json::json!(100);
+        assert!(valid_addons(&[addon.clone()]));
+        addon.options["background_transparency_percent"] = serde_json::json!(101);
+        assert!(!valid_addons(&[addon]));
+    }
+
+    #[test]
     fn validates_repeatable_progress_and_rejects_invalid_boundaries() {
         let mut first = legacy_timer();
         first.id = "progress-one".into();

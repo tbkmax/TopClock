@@ -1,5 +1,9 @@
 # Built-in add-on definitions
 
+## Todo background percentage (2026-12-23)
+
+[todo.js](../todo.js) creates a Todo instance with `background_transparency_percent: 16` and accepts only integer 0–100 edits. Older instances without the option still render at 16%. The [Todo style](../todo.css) imports the shared [glass surface](../../../ui/doc/architecture.md) instead of owning a separate paint recipe; its default fill, blur, border, and Windows fallback are unchanged. The percentage changes only the panel background, not task text or the notification popup.
+
 [todo.css](../todo.css) now sizes the shared dropdown trigger in Todo query and transfer controls. [counter-chart.css](../counter-chart.css) sizes the same trigger for the compact chart average control. The select value and add-on behavior stay with their existing owners.
 
 ## Shared delete-project checkbox (2026-12-20)

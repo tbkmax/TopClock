@@ -1,5 +1,7 @@
 # Shared frontend UI workflow
 
+Clock or Todo saved percentage → page sets `--glass-surface-alpha` → [glass-surface.css](../glass-surface.css) paints only the background at that alpha. The Windows reduced-transparency media rule retains the existing solid fallback; it does not change the saved percentage. Notification uses the same default 84% fill without a setting.
+
 Settings or Todo editor select → `x-dropdown` observes native options and value → trigger opens a body-level choice panel → choice dispatches native `change` → existing Alpine handler saves or updates state. Escape and outside input close the panel; Tab returns focus to the next control in page or dialog order. No native command is issued by the directive.
 
 When option content exceeds the panel's available height, the panel scrolls with the shared thin, dark scrollbar style. This is presentation only and does not change selection flow.

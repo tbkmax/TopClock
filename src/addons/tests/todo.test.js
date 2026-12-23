@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { visibleTodos } from '../builtins/todo.js';
+import { visibleTodos, todoAddon } from '../builtins/todo.js';
 import { addonVisible } from '../visibility.js';
 
 const at = new Date(2026, 10, 25, 12);
@@ -32,4 +32,13 @@ test('on-top Todo filters projects and sorts by newest created by default', () =
     const projects = [{ id: 'work', name: 'Work' }, { id: 'home', name: 'Home' }];
     assert.deepEqual(visibleTodos(tasks, at, 'all', 'created', projects).map((task) => task.id), ['newer', 'older']);
     assert.deepEqual(visibleTodos(tasks, at, 'work', 'created', projects).map((task) => task.id), ['older']);
+});
+
+test('Todo background transparency has a legacy-safe default and bounded editor', () => {
+    const addon = { options: { horizon_weeks: 2 } };
+    assert.equal(todoAddon.createOptions().background_transparency_percent, 16);
+    assert.equal(todoAddon.editor.setOption(addon, 'background_transparency_percent', 72), true);
+    assert.equal(addon.options.background_transparency_percent, 72);
+    assert.equal(todoAddon.editor.setOption(addon, 'background_transparency_percent', 101), false);
+    assert.equal(addon.options.background_transparency_percent, 72);
 });

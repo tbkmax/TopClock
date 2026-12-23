@@ -1,5 +1,7 @@
 # Settings page backlog
 
+- [ ] **Title:** Verify background controls in live Settings. **Problem or opportunity:** The build does not prove slider layout, preview delivery, or failed-save recovery in WebView2. **Desired outcome:** Both percentages and the clock switch save, restore, and update the correct window. **Scope:** [Clock tab](../../../windows/settings/clock.html), [Todo fragment](../../addons/views/todo.html), and [Settings persistence](../settings-persistence.js). **Acceptance criteria:** Check 0%, 16%, and 100% in all four languages, restart, paired add-ons, disabled Todo, Ctrl behavior, tray actions, and a controlled failed save. **Dependencies and risks:** Use a disposable native profile. **Verification:** `npm run tauri:dev`. **Priority:** High because the controls cross the Settings/native boundary.
+
 ## Todo toolbar and sidebar live acceptance
 
 - **Title:** Check Todo toolbar fit and sidebar scrolling in the native Settings window.

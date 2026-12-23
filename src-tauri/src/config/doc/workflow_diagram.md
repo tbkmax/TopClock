@@ -1,5 +1,7 @@
 # Configuration workflow
 
+Clock tab → draft switch or percentage → `update_settings` → [validation](../validation.rs) → JSON save → existing `clock-settings-changed` event. A missing field deserializes to the off switch and 16% setting; an invalid percentage is rejected through the existing settings error path.
+
 The Counter AFK card saves its switch, return choice, and durations through `update_settings`; validation and JSON persistence precede the normal settings event. The native worker reads these preferences at its next observation. A changed grace duration adjusts an active question's deadline, and a changed return choice applies to the next timely response. Turning AFK off dismisses the question without changing the balance.
 
 The tutorial welcome screen calls `set_tutorial_language`, which validates and saves a cloned current settings value, then publishes `clock-settings-changed`. `finish_tutorial` writes `tutorial_seen` through the same atomic JSON writer before the guide hides. The seen flag is outside whole-settings updates; see [tutorial workflow](../../tutorial/doc/workflow_diagram.md).

@@ -163,6 +163,10 @@ pub(crate) struct ClockSettings {
     #[serde(default)]
     pub(crate) default_transparency_percent: u8,
     #[serde(default)]
+    pub(crate) clock_background_enabled: bool,
+    #[serde(default = "default_background_transparency_percent")]
+    pub(crate) clock_background_transparency_percent: u8,
+    #[serde(default)]
     pub(crate) show_only_on_hour: bool,
     #[serde(default)]
     pub(crate) show_on_half_hour: bool,
@@ -263,6 +267,8 @@ impl Default for ClockSettings {
             show_ampm: true,
             time_layout: "hms".into(),
             default_transparency_percent: 0,
+            clock_background_enabled: false,
+            clock_background_transparency_percent: default_background_transparency_percent(),
             show_only_on_hour: false,
             show_on_half_hour: false,
             auto_check_updates: true,
@@ -288,6 +294,10 @@ impl Default for ClockSettings {
 
 fn default_language() -> String {
     "system".into()
+}
+
+fn default_background_transparency_percent() -> u8 {
+    16
 }
 
 fn default_countdown_presets() -> Vec<u16> {

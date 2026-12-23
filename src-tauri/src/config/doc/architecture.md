@@ -1,5 +1,9 @@
 # Configuration architecture
 
+## Clock background preferences (2026-12-23)
+
+[ClockSettings](../model.rs) stores `clock_background_enabled` (false for new and older files) and `clock_background_transparency_percent` (16 by default). [Validation](../validation.rs) bounds the percentage to 0–100. The ordinary `update_settings` save, preview, and event flow applies; the fields do not change window transparency or click-through.
+
 `ClockSettings.counter_afk_stop_enabled` defaults to true, `counter_afk_idle_minutes` to 60, `counter_afk_grace_minutes` to 5, and `counter_afk_continue_on_return` to true for older JSON. [validation.rs](../validation.rs) accepts 1–240 idle minutes and 1–60 grace minutes. The return switch changes only the response path; expiry still stops and corrects the run. These app-wide Counter fields do not enter instance options or `topclock.db`.
 
 `PersistedConfig.tutorial_seen` is separate from the flattened `ClockSettings`: new configurations start false, and older files missing the field deserialize as true. [tutorial/mod.rs](../../tutorial/mod.rs) marks it true before hiding the guide. The `set_tutorial_language` command updates only the language field through the existing validated save and broadcast path, so a welcome-screen choice does not overwrite other Settings edits.

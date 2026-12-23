@@ -2,6 +2,12 @@
 
 ### Changed
 
+#### 2026-12-23 - Share the translucent desktop surface
+
+- Moved the Todo panel's existing glass paint into a shared style for the optional clock background. Todo and notification keep their former default colors, blur, border, shadow, and reduced-transparency fallback. No user action is required.
+
+### Changed
+
 #### 2026-12-20 - Match dropdown scrollbars to Settings
 
 - Styled long dropdown lists with a thin dark scrollbar and a Windows WebView fallback, replacing the bright browser default.

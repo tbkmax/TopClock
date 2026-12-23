@@ -1,5 +1,7 @@
 # Configuration backlog
 
+- [ ] Verify new and legacy clock background fields across restart and a rejected save in a disposable native profile. Confirm the prior clock settings and position remain intact after rollback; the Rust serde test covers defaults and bounds but not a real file round trip.
+
 The [Counter live acceptance](../../addons/doc/backlog.md) includes restart with AFK on/off, both return choices, nondefault idle and grace durations, changes during an active prompt, and rejection of invalid values.
 
 In a disposable profile, verify first-run Skip/Finish survives restart, an old file without `tutorial_seen` does not prompt, and a failed seen or language write leaves the guide visible with an error. See [tutorial native acceptance](../../tutorial/doc/backlog.md#first-run-and-replay-verification).

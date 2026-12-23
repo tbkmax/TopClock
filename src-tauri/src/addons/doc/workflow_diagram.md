@@ -1,5 +1,7 @@
 # Native add-on workflows
 
+Todo On-top Display slider → Settings save → [registry validation](../registry.rs) accepts optional integer 0–100 → JSON settings event → Todo panel updates its background. No Todo database transaction or window command participates in this visual preference.
+
 Timer Start records `has_started` in the saved session. Pause retains it even when elapsed time rounds to zero, so Settings keeps the live face and locks the duration wheels. Reset clears it and returns to the editable setup state. The existing mode and preset transactions require reset confirmation for a started session unless their warning preference was dismissed; a confirmed mode change clears the session.
 
 After the saved idle minutes without input (60 by default), Counter asks if the user is present. Timely input during the saved grace minutes (five by default) keeps the session running by default; the alternate return choice stops at the last input. Both paths publish a durable result, show the return animation briefly, then dismiss the prompt. Prompt expiry stops at that cutoff without a return animation. A grace edit changes the deadline of an open question on the next observation. Sleep, lock, screen saver, and display off close at the transition. A stale event cannot stop a newer run.
