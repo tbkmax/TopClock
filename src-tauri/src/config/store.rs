@@ -7,7 +7,10 @@ use crate::{
     },
 };
 use std::io::Write;
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 use uuid::Uuid;
 
 pub(crate) fn save_config(settings_path: &Path, config: &PersistedConfig) -> Result<(), String> {
@@ -28,10 +31,24 @@ pub(crate) fn save_config(settings_path: &Path, config: &PersistedConfig) -> Res
     result
 }
 
+fn legacy_settings_path(settings_path: &Path) -> Option<PathBuf> {
+    Some(
+        settings_path
+            .parent()?
+            .parent()?
+            .join("com.maxtc.topclock")
+            .join("settings.json"),
+    )
+}
+
+pub(crate) fn has_prior_settings(settings_path: &Path) -> bool {
+    settings_path.exists()
+        || legacy_settings_path(settings_path).is_some_and(|path| path.exists())
+}
+
 pub(crate) fn load_config(settings_path: &Path) -> PersistedConfig {
     if !settings_path.exists() {
-        if let Some(app_data) = settings_path.parent().and_then(|p| p.parent()) {
-            let legacy_path = app_data.join("com.maxtc.topclock").join("settings.json");
+        if let Some(legacy_path) = legacy_settings_path(settings_path) {
             if legacy_path.exists() {
                 if let Some(parent) = settings_path.parent() {
                     let _ = fs::create_dir_all(parent);
@@ -144,6 +161,24 @@ pub(crate) fn load_config(settings_path: &Path) -> PersistedConfig {
 mod tests {
     use super::*;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn first_run_detection_preserves_current_and_legacy_installations() {
+        let root = std::env::temp_dir().join(format!("topclock-first-run-{}", Uuid::new_v4()));
+        let current = root.join("topclock").join("settings.json");
+        let legacy = root.join("com.maxtc.topclock").join("settings.json");
+
+        assert!(!has_prior_settings(&current));
+        fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+        fs::write(&legacy, b"{}").unwrap();
+        assert!(has_prior_settings(&current));
+        fs::remove_file(&legacy).unwrap();
+        fs::create_dir_all(current.parent().unwrap()).unwrap();
+        fs::write(&current, b"{}").unwrap();
+        assert!(has_prior_settings(&current));
+
+        fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn loading_without_counter_addon_retains_saved_balance() {

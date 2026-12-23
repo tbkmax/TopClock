@@ -97,6 +97,7 @@ pub fn run() {
         .setup(|app| {
             let settings_path = app.path().app_config_dir()?.join("settings.json");
             diagnostics::init(&settings_path);
+            let first_run = !config::store::has_prior_settings(&settings_path);
             let config = config::store::load_config(&settings_path);
             let counter_disabled = config
                 .settings
@@ -123,10 +124,20 @@ pub fn run() {
                 todo_db,
                 notification_service,
             ));
-            if let Err(error) =
-                config::store::save_config(&state.settings_path, &state.config.lock().unwrap())
-            {
-                eprintln!("Unable to persist startup settings: {error}");
+            let saved = {
+                let config = state.config.lock().unwrap();
+                config::store::save_config(&state.settings_path, &config)
+            };
+            match saved {
+                Ok(()) if first_run => {
+                    tauri::async_runtime::spawn(async {
+                        if let Err(error) = platform::startup::enable_on_first_run().await {
+                            eprintln!("Unable to enable sign-in launch on first run: {error}");
+                        }
+                    });
+                }
+                Err(error) => eprintln!("Unable to persist startup settings: {error}"),
+                Ok(()) => {}
             }
             app.manage(state);
 

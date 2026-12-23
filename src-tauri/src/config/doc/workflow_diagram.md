@@ -14,6 +14,8 @@ The Clock tab sends the three visibility fields through the existing `update_set
 
 The model is durable; `ClockState` owns its in-process copy. See the [parent workflow](../../doc/workflow_diagram.md) for application startup and other command paths.
 
+At process startup, [store.rs](../store.rs) checks for either the current `settings.json` or the legacy `com.maxtc.topclock/settings.json` before copying or recovering either file. Only when both are absent does `lib.rs` treat the configuration as new. The Windows sign-in initialization follows a successful save and is described in the [platform workflow](../../platform/doc/workflow_diagram.md).
+
 ## Ownership
 
 ```mermaid

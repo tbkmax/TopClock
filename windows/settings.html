@@ -96,6 +96,14 @@
                 <div class="todo-transfer-actions"><button x-ref="todoProjectDeleteCancel" type="button" @click="cancelTodoProjectDelete()" x-text="t('palette.cancel')"></button><button type="button" class="todo-danger-action" @click="deleteTodoProject()" x-text="t('addons.todoDeleteProject')"></button></div>
             </div>
         </div>
+        <div class="todo-transfer-overlay" x-show="pendingTodoDelete" x-cloak @click.self="cancelTodoDelete()" @keydown.escape.stop="cancelTodoDelete()">
+            <div class="todo-transfer todo-project-delete todo-task-delete" role="dialog" aria-modal="true" :aria-label="t('addons.todoDelete')" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoDelete')"></h3>
+                <p x-text="t('addons.todoDeleteConfirm', { name: pendingTodoDelete?.name || '' })"></p>
+                <label x-show="pendingTodoDelete?.repeat_kind !== 'none' && pendingTodoDelete?.completed_at_ms == null"><span x-text="t('addons.todoDeleteScope')"></span><select x-model="todoDeleteScope" x-dropdown="todoDeleteScope"><option value="one" x-text="t('addons.todoThisOccurrence')"></option><option value="future" x-text="t('addons.todoThisAndFuture')"></option></select></label>
+                <div class="todo-transfer-actions"><button x-ref="todoDeleteCancel" type="button" @click="cancelTodoDelete()" x-text="t('palette.cancel')"></button><button type="button" class="todo-danger-action" @click="deleteTodo()" x-text="t('addons.todoDelete')"></button></div>
+            </div>
+        </div>
         <div class="todo-transfer-overlay" x-show="todoTagManageOpen" x-cloak @click.self="closeTodoTagManage()" @keydown.escape.stop="closeTodoTagManage()">
             <div x-ref="todoTagDialog" class="todo-transfer todo-tag-dialog" role="dialog" aria-modal="true" :aria-label="t('addons.todoTags')" @keydown.tab="trapTodoDialogFocus($event)">
                 <h3 x-text="t('addons.todoTags')"></h3>

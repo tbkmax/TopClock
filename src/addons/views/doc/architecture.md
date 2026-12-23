@@ -1,5 +1,9 @@
 # Bundled add-on views
 
+## Todo delete triggers (2026-12-23)
+
+[todo-management.html](../todo-management.html) keeps Delete buttons in both active and archived rows, passing their task and click event to Settings. The warning markup now lives in the [Settings root](../../../settings/doc/architecture.md#todo-task-deletion-dialog-2026-12-23) so inspector scrolling and reveal animation cannot position it offscreen. The view does not own a second confirmation or alter task storage.
+
 ## Background controls and panel binding (2026-12-23)
 
 [todo.html](../todo.html) places a background transparency slider in Todo's On-top Display card and calls the existing `editAddonOption` path. [clock-todo.html](../clock-todo.html) reads that instance option, falling back to 16% for older instances, and sets only the shared glass background alpha. The task rows and notification view are unaffected. The [clock entry](../../../../windows/index.html) applies its separate switch and percentage to the whole in-window stack.

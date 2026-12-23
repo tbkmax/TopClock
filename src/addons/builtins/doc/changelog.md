@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+### 2026-12-23 - Fit Todo task warning in Settings
+
+- Removed the warning's card-relative fixed positioning and reused the window-level Todo dialog treatment. Long task names wrap, and a short window can scroll the warning content.
+
 ### Added
 
 #### 2026-12-23 - Set Todo panel background transparency

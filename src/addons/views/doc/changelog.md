@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+### 2026-12-23 - Open Todo deletion from either list in Settings
+
+- Active and archived task buttons now open the window-level warning and preserve their row as the Cancel focus target. The task delete action and recurrence choices are unchanged.
+
 ### 2026-12-23 - Bind Todo background percentage
 
 - Added a Todo On-top Display slider and applied its saved percentage to the panel background. Existing task controls and the notification popup retain their appearance.

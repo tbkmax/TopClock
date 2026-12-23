@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+## Todo task warning style (2026-12-23)
+
+Settings-root Todo deletion overlay → shared Todo dialog styles → bounded, scrollable task warning when the Settings window is short. The old task-card fixed positioning is gone; deletion and recurrence selection remain in [Settings](../../../settings/doc/workflow_diagram.md#todo-task-deletion-2026-12-23).
+
 Todo On-top Display percentage → [Todo editor](../todo.js) checks integer 0–100 → Settings saves the instance option → [panel view](../../views/clock-todo.html) sets shared glass alpha. Missing legacy option falls back to 16%; the separate notification surface has no instance option.
 
 Shared dropdown trigger → built-in CSS applies local sizing → native select emits the same existing change event. These styles do not write settings.

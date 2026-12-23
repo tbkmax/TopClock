@@ -1,5 +1,7 @@
 # Todo window UI workflow
 
+The Settings-root Todo task deletion overlay inherits the same spacing values as other Todo dialogs. The spacing stylesheet has no task deletion state or command; [Settings workflow](../../../settings/doc/workflow_diagram.md#todo-task-deletion-2026-12-23) owns the interaction.
+
 ## Grouped editor flow (2026-12-20)
 
 ```mermaid

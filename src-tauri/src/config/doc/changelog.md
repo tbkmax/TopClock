@@ -1,5 +1,9 @@
 # Configuration changelog
 
+### 2026-12-23 - Identify new installations for sign-in launch
+
+- Startup now checks both current and legacy settings locations before enabling sign-in launch on first run. Existing settings files, including files requiring recovery, keep their Windows startup choice. No settings schema change or user action is required.
+
 ### 2026-12-23 - Store optional clock background
 
 - Added an off-by-default clock background switch and a validated 0–100% transparency value. Existing files load with the background off and a 16% value; no migration or user action is required.

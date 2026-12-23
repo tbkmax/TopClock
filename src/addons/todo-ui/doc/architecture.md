@@ -1,5 +1,7 @@
 # Todo window UI architecture
 
+The shared [Todo spacing scale](../spacing.css) applies to the panel, Settings Todo surfaces, editor, transfer dialogs, and their overlay. Task deletion now uses that existing overlay and dialog; the unused selector for the former inline warning is removed. [Settings](../../../settings/doc/architecture.md#todo-task-deletion-dialog-2026-12-23) owns the confirmation behavior.
+
 ## Grouped Add/Edit editor (2026-12-20)
 
 [todo-editor.html](../../../../windows/todo-editor.html) keeps Task name, Project, and Due date visible. Schedule contains repeat controls and edit scope; due time and overdue alert appear when a date is set. Organize contains priority, status, tags, and description. Workflow contains dependencies and the related-task graph and appears when related tasks are available. [todo-editor.js](../todo-editor.js) holds the three open/closed states only for the current editor request, derives short summaries from the input, and resets the sections when a different task opens. It sends the same task fields to the native Todo commands, with overdue notification false when no due date is set. [todo-editor.css](../todo-editor.css) gives the fields one scroll area and keeps Save in a fixed footer at the 500×600 native window size. Explanatory helper sentences, the footer hint, and the created timestamp are omitted from this editor.

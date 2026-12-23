@@ -1,5 +1,9 @@
 # Todo window UI changelog
 
+### 2026-12-23 - Remove unused inline warning selector
+
+- Removed the spacing selector for the old task-card warning. The window-level task deletion dialog continues using the shared Todo overlay and dialog spacing.
+
 ### 2026-12-20 - Group Add/Edit Todo fields
 
 - Kept task name, project, and due date at the top; moved other choices into Schedule, Organize, and Workflow with summaries.

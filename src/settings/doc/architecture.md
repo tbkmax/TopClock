@@ -1,5 +1,9 @@
 # Settings page architecture
 
+## Todo task deletion dialog (2026-12-23)
+
+[settings.html](../../../windows/settings.html) now owns the task deletion dialog beside the existing Todo transfer and project dialogs, outside the scrolling inspector and its animated reveal. [settings-todo.js](../settings-todo.js) stores the pending task and deletion scope, focuses Cancel when the dialog opens, restores the row trigger on cancellation when it still exists, and focuses a neighboring row after successful deletion when available, otherwise Todo search. The dialog keeps the existing one-occurrence or future-occurrences choice and calls the same Todo store deletion method. Its overlay, focus trap, and Escape behavior reuse the other Settings Todo dialogs; [the task view](../../addons/views/doc/architecture.md) retains only the delete triggers.
+
 ## Desktop background controls (2026-12-23)
 
 [Clock tab](../../../windows/settings/clock.html) saves an off-by-default background switch and its transparency percentage in `ClockSettings`. The registered [Todo On-top Display fragment](../../addons/views/todo.html) saves an independent background percentage in the Todo instance options. Both use the existing preview, debounced settings save, and native validation paths; no new command is involved. Todo's default is 16%, matching the former 84%-opaque surface.

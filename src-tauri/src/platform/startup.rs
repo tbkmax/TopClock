@@ -51,6 +51,13 @@ pub(crate) async fn get_startup_enabled() -> Result<bool, String> {
         .is_ok())
 }
 
+pub(crate) async fn enable_on_first_run() -> Result<(), String> {
+    if get_startup_enabled().await? {
+        return Ok(());
+    }
+    set_startup_enabled(true).await
+}
+
 #[tauri::command]
 pub(crate) async fn set_startup_enabled(enabled: bool) -> Result<(), String> {
     if is_packaged()? {

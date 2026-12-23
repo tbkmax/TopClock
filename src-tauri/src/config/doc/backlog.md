@@ -1,5 +1,7 @@
 # Configuration backlog
 
+- [ ] **Live-check first-run classification:** In disposable current and legacy config directories, confirm a genuinely new profile enables Windows sign-in launch after the first settings save, while either existing file leaves the prior Windows state untouched. Check a failed startup settings save and restart. The file-presence unit test covers classification; packaged Windows startup state remains in the [platform acceptance](../../platform/doc/backlog.md). Priority: high before release because existing users must retain their choice.
+
 - [ ] Verify new and legacy clock background fields across restart and a rejected save in a disposable native profile. Confirm the prior clock settings and position remain intact after rollback; the Rust serde test covers defaults and bounds but not a real file round trip.
 
 The [Counter live acceptance](../../addons/doc/backlog.md) includes restart with AFK on/off, both return choices, nondefault idle and grace durations, changes during an active prompt, and rejection of invalid values.

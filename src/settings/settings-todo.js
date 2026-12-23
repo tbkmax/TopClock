@@ -7,6 +7,7 @@ let transferTrigger = null;
 let projectCreateTrigger = null;
 let projectEditTrigger = null;
 let tagManageTrigger = null;
+let todoDeleteTrigger = null;
 
 export const todoMethods = {
     get todoProjects() { return this.todoStore?.snapshot.projects || []; },
@@ -73,14 +74,27 @@ export const todoMethods = {
             if (this.todoArchiveOpen) await this.refreshTodoArchive();
         } catch (error) { this.error = String(error); }
     },
-    beginTodoDelete(task) { this.pendingTodoDelete = task; this.todoDeleteScope = 'one'; },
+    beginTodoDelete(task, event) {
+        todoDeleteTrigger = event?.currentTarget || null;
+        this.pendingTodoDelete = task;
+        this.todoDeleteScope = 'one';
+        this.$nextTick(() => this.$refs.todoDeleteCancel?.focus());
+    },
+    cancelTodoDelete() {
+        this.pendingTodoDelete = null;
+        this.$nextTick(() => (todoDeleteTrigger?.isConnected ? todoDeleteTrigger : this.$refs.todoSearchInput)?.focus());
+    },
     async deleteTodo() {
         const task = this.pendingTodoDelete;
         if (!task) return;
+        const row = todoDeleteTrigger?.closest('.todo-settings-task');
+        const nextFocus = row?.nextElementSibling?.querySelector('.todo-delete')
+            || row?.previousElementSibling?.querySelector('.todo-delete');
         try {
             await this.todoStore.delete(task.id, this.todoDeleteScope);
             this.pendingTodoDelete = null;
             if (this.todoArchiveOpen) await this.refreshTodoArchive();
+            this.$nextTick(() => (nextFocus?.isConnected ? nextFocus : this.$refs.todoSearchInput)?.focus());
         } catch (error) { this.error = String(error); }
     },
     async refreshTodoArchive() {

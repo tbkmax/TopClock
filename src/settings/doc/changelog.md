@@ -1,5 +1,9 @@
 # Settings page changelog
 
+### 2026-12-23 - Keep Todo deletion visible while scrolling
+
+- Task deletion now opens in the same window-level dialog layer as other Todo actions. It stays visible for long lists, retains the recurring-task scope choice, and supports Cancel, Escape, and focus return. No saved setting or Todo command changed.
+
 ### 2026-12-23 - Adapt Settings to proportional native resizing
 
 - Settings now uses the existing scrolling panels and responsive widths as its native window resizes at a fixed ratio. No page command or saved setting changed. Live layout checks at the narrowest size and in translated pages remain open.

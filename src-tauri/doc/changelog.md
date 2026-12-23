@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-23 - Default sign-in launch on for new profiles
+
+- New Store and direct-build profiles enable Windows sign-in launch on first run after settings save. Existing users retain their prior Windows setting; the MSIX task declaration stays disabled so an upgrade does not introduce a new manifest default. No user action is required, and installed-package verification remains open.
+
 ### 2026-12-23 - Allow proportional Settings resizing
 
 - Enabled native edge resizing for Settings while keeping its 1280 × 700 initial size and custom titlebar. Rust maintains the same ratio during drags and small-monitor fitting. No settings migration or user action is required; a live packaged and mixed-DPI check remains open.

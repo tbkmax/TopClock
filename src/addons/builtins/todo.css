@@ -40,7 +40,7 @@
 .todo-project-tabs, .todo-query-controls, .todo-row-actions { display:flex; align-items:center; gap:var(--todo-space-2); flex-wrap:wrap; }
 .todo-project-tabs { flex-wrap:nowrap; min-width:0; padding:var(--todo-space-1) 0; }
 .todo-project-scroll { display:flex; align-items:center; gap:var(--todo-space-2); flex:1; min-width:0; overflow-x:auto; scrollbar-width:thin; }
-.todo-project-tabs button, .todo-row-actions button, .todo-transfer button, .todo-delete-project-warning button { border:1px solid #45464a; border-radius:6px; background:#242424; color:#ddd; padding:var(--todo-space-1) var(--todo-space-2); cursor:pointer; font:inherit; }
+.todo-project-tabs button, .todo-row-actions button, .todo-transfer button { border:1px solid #45464a; border-radius:6px; background:#242424; color:#ddd; padding:var(--todo-space-1) var(--todo-space-2); cursor:pointer; font:inherit; }
 .todo-project-tabs button { flex:none; white-space:nowrap; }
 .todo-project-tabs button { min-height:48px; }
 .todo-project-tabs .todo-project-add { width:48px; height:48px; padding:0; border-color:#faff69; color:#faff69; font-size:21px; line-height:1; }
@@ -65,7 +65,7 @@
 .todo-task-meta { grid-column:2/-1; margin-top:var(--todo-space-3); font-size:12px; line-height:20px; color:#aaa; }
 .todo-task-meta summary { box-sizing:border-box; min-height:40px; padding:var(--todo-space-2) 0; cursor:pointer; }
 .todo-task-meta span { display:block; margin-top:var(--todo-space-2); }
-.todo-transfer, .todo-delete-project-warning { border:1px solid #444; border-radius:8px; padding:var(--todo-space-3); display:flex; flex-direction:column; gap:var(--todo-space-2); }
+.todo-transfer { border:1px solid #444; border-radius:8px; padding:var(--todo-space-3); display:flex; flex-direction:column; gap:var(--todo-space-2); }
 .todo-transfer-overlay { position:fixed; inset:0; z-index:1002; display:grid; place-items:center; background:#000a; padding:var(--todo-space-4); }
 .todo-transfer { width:min(420px,100%); padding:var(--todo-space-5); border-color:#3a3a3a; border-radius:12px; background:#1a1a1a; box-shadow:0 18px 50px #000b; gap:var(--todo-space-4); }
 .todo-transfer h3 { margin:0; color:#fff; font-size:17px; line-height:1.4; overflow-wrap:anywhere; }
@@ -82,7 +82,8 @@
 .todo-transfer-actions .todo-transfer-submit { color:#0a0a0a; background:#faff69; border-color:#faff69; font-weight:700; }
 .todo-transfer-actions .todo-danger-action { border-color:#9e5656; color:#ffaaaa; }
 .todo-transfer-actions .todo-danger-action:first-child { margin-right:auto; }
-.todo-project-delete p { margin:0; color:#ddd; line-height:1.45; }
+.todo-project-delete p { margin:0; color:#ddd; line-height:1.45; overflow-wrap:anywhere; }
+.todo-task-delete { max-height:100%; overflow-y:auto; }
 .todo-secondary-actions { display:flex; align-items:center; gap:var(--todo-space-2); flex-wrap:wrap; }
 .todo-tag-dialog { max-height:calc(100vh - 32px); overflow-y:auto; }
 .todo-tag-dialog > label,.todo-tag-create-form label { display:flex; flex-direction:column; align-items:stretch; gap:var(--todo-space-2); color:#ccc; font-size:12px; }
@@ -98,8 +99,6 @@
 .todo-tag-project { flex:none; max-width:112px; border:1px solid #555; border-radius:5px; padding:var(--todo-space-1) var(--todo-space-2); color:#bbb; font-size:10px; overflow-wrap:anywhere; }
 .todo-tag-rename-form { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:var(--todo-space-2); align-items:center; }
 .todo-tag-rename-form button { min-height:40px; }
-.todo-delete-project-warning { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:1000; width:min(420px,calc(100vw - 32px)); box-sizing:border-box; border-color:#975b5b; background:#232326; box-shadow:0 0 0 100vmax #0009,0 16px 45px #000b; }
-.todo-delete-project-warning p { margin:0; }
 .todo-search-wrap { position:relative; min-width:0; }
 .todo-search-field { display:flex; align-items:center; gap:var(--todo-space-3); min-height:48px; padding:0 var(--todo-space-4); border:1px solid #45464a; border-radius:8px; background:#202125; color:#aaa; }
 .todo-search-field:focus-within { border-color:#faff69; box-shadow:0 0 0 2px #faff6926; }

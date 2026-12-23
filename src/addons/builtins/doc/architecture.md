@@ -1,5 +1,9 @@
 # Built-in add-on definitions
 
+## Todo deletion surface (2026-12-23)
+
+[todo.css](../todo.css) uses the existing full-window Todo overlay and transfer-dialog styles for task deletion. The task warning can scroll within the overlay on a short Settings window, and long task names wrap. The former task-card fixed-position warning style was removed. [Settings](../../../settings/doc/architecture.md#todo-task-deletion-dialog-2026-12-23) owns dialog state and the store call.
+
 ## Todo background percentage (2026-12-23)
 
 [todo.js](../todo.js) creates a Todo instance with `background_transparency_percent: 16` and accepts only integer 0–100 edits. Older instances without the option still render at 16%. The [Todo style](../todo.css) imports the shared [glass surface](../../../ui/doc/architecture.md) instead of owning a separate paint recipe; its default fill, blur, border, and Windows fallback are unchanged. The percentage changes only the panel background, not task text or the notification popup.

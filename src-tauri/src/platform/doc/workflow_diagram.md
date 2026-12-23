@@ -22,6 +22,29 @@ classDiagram
 
 [startup.rs](../startup.rs) selects StartupTask or the direct-build Run key. [store_updates.rs](../store_updates.rs) owns `WinRtApartment` and uses `StoreContext` only for packaged builds. The diagram shows API relationships, not application-owned persisted fields.
 
+## First-run sign-in launch
+
+```mermaid
+sequenceDiagram
+    participant App as lib.rs
+    participant Config as config/store.rs
+    participant Startup as platform/startup.rs
+    participant Windows as Windows startup state
+    App->>Config: Check current and legacy settings paths
+    App->>Config: Load and save settings.json
+    alt New configuration saved
+        App->>Startup: enable_on_first_run
+        Startup->>Windows: Read StartupTask or Run value
+        opt Not already enabled
+            Startup->>Windows: Request enable or write Run value
+        end
+    else Prior settings or save failed
+        App->>App: Keep Windows startup state
+    end
+```
+
+The app logs an enable failure and continues opening its windows. Windows may refuse a task disabled by the user or policy; the Settings switch later reads the real OS state. The manifest declaration stays `Enabled="false"`; on a new packaged user's first launch, the runtime request can enable the Windows task state. Existing installations skip the request.
+
 ## Runtime startup gate
 
 ```mermaid

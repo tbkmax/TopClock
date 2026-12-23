@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-23 - Start new installations at sign-in
+
+- After saving a new profile, application startup requests the existing Windows sign-in integration while opening the webviews. Existing current or legacy settings profiles retain their prior startup state. A failure is logged and does not block the clock. No migration or user action is required.
+
 ### 2026-12-23 - Preserve the Settings resize ratio
 
 - Installed a Settings-only native sizing handler and reused its ratio geometry when the window opens on a smaller monitor. Clock window geometry, input behavior, and saved settings are unchanged. No user action is required; live drag and mixed-DPI checks remain open.

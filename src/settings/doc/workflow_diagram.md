@@ -1,5 +1,9 @@
 # Settings workflows
 
+## Todo task deletion (2026-12-23)
+
+Task row Delete in the active list or archive → `beginTodoDelete` records the task and trigger → Settings-root overlay opens with Cancel focused → Cancel, Escape, or backdrop closes and restores the trigger → Confirm sends the selected scope through the existing Todo store → the dialog closes and a neighboring row receives focus when available, otherwise Todo search. A failed store call keeps the dialog open and shows the existing Settings error. The overlay stays inside the Settings viewport while the task list and inspector scroll.
+
 Clock background switch or percentage → Settings draft and `save()` → clock preview → native `update_settings` validation and persistence → `clock-settings-changed` to every clock. Todo On-top Display percentage → `editAddonOption` → the same save path → Todo panel reads its instance option. Failed saves use the existing Settings readback and rollback flow.
 
 ## Todo search and task spacing (2026-12-20)

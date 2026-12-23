@@ -1,5 +1,9 @@
 # Bundled view composition
 
+## Todo task delete trigger (2026-12-23)
+
+Active or archive row Delete → `beginTodoDelete(task, event)` in Settings → Settings-root warning → existing Todo store command after confirmation. The row passes its button as the focus-return target on cancellation; [Settings workflow](../../../settings/doc/workflow_diagram.md#todo-task-deletion-2026-12-23) owns the overlay and scope choice.
+
 Todo slider input → `editAddonOption(addon, 'background_transparency_percent', value)` → existing Settings save → Todo panel receives settings → `clock-todo.html` updates `--glass-surface-alpha`. The HTML fragments own only controls and bindings; validation belongs to the built-in definition and Rust registry.
 
 ## Todo toolbar interaction (2026-12-20)
