@@ -49,7 +49,7 @@ sequenceDiagram
     Settings-->>User: Remove sidebar child
 ```
 
-The overview retains rail ordering, pairing, switches, removal, and the Add catalog. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; Todo Settings keeps the existing On-top Display options and Appearance save path. Timer Controls keeps its existing actions and session display; Timer Settings keeps the countdown-only preset card and Appearance. Other add-ons keep their registered inspector cards without new sections.
+The overview retains rail ordering, pairing, switches, removal, and the Add catalog. Its centered content scrolls in the full-width rail, placing the scrollbar at the Settings edge; “+ Add” opens the same catalog from the overview heading. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; Todo Settings keeps the existing On-top Display options and Appearance save path. Timer Controls keeps its existing actions and session display; Timer Settings keeps the countdown-only preset card and Appearance. Other add-ons keep their registered inspector cards without new sections.
 
 Native select → shared dropdown trigger and floating choice panel → native `change` → existing Settings handler or model → serialized save when that setting requires one. Region search follows its existing specialized picker flow.
 

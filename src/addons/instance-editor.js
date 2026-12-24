@@ -145,9 +145,13 @@ export const addonMethods = {
         const pointer = this.addonPointer;
         if (!pointer || pointer.pointerId !== event.pointerId) return;
         this.moveAddonPointer(event);
-        const rect = document.getElementById('addon-layout-rail').getBoundingClientRect();
-        const insidePanel = event.clientX >= rect.left && event.clientX <= rect.right
-            && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        const rail = document.getElementById('addon-layout-rail');
+        const railRect = rail.getBoundingClientRect();
+        const contentRect = rail.querySelector?.('.addon-rail-content')?.getBoundingClientRect()
+            ?? railRect;
+        const insidePanel = event.clientX >= Math.max(railRect.left, contentRect.left)
+            && event.clientX <= Math.min(railRect.right, contentRect.right)
+            && event.clientY >= railRect.top && event.clientY <= railRect.bottom;
         const target = insidePanel ? this.addonDropTarget : null;
         const sourceId = this.draggedAddonId;
         const wholePair = this.dragWholePair;

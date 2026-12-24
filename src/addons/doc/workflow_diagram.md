@@ -38,6 +38,8 @@ sequenceDiagram
 
 The editor still saves add, remove, order, enabled state, and pair changes through the existing Settings controller. The page selection itself is local UI state.
 
+Pointer drag reads scroll offset from the full-width rail and chooses a drop target from the existing cards or clock block. Release outside the centered `.addon-rail-content` width or the visible rail height cancels the drop; release inside both keeps the existing reorder, combine, swap, or split route. See [instance-editor.js](../instance-editor.js).
+
 ## Todo sort default (2026-12-20)
 
 Unspecified sort → shared `created` default → newest task first; explicit manual sort → saved per-project position. Search uses the selected sort without changing stored task order. The pure query still accepts a due-period option for callers that supply one.

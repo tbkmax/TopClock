@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Widened the centered Add-ons stack, moved its scrollbar to the Settings edge, and placed the shorter “+ Add” action beside the installed count. Ordering, pairing, and saved settings are unchanged.
 - Timer Settings gained a default-off Appearance switch to show its clock row from Start until Reset. It uses the existing Settings save and rollback path; older saved Timers remain always visible.
 
 ## 2026-12-23

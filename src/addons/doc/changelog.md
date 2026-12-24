@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- Dragging still auto-scrolls the wider Add-ons overview, while release in its new outer margins no longer splits a pair. Saved pair and order formats are unchanged.
 - Timer now contributes an Appearance switch and optional pre-Start clock hiding through existing definition and display hooks. Actions and paired layout remain available without new host routes.
 
 ## 2026-12-23

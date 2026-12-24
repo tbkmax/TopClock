@@ -180,7 +180,7 @@ test('pointer drag moves the card and commits its new placement on release', () 
     }
 });
 
-test('horizontal drag swaps paired members without splitting on a small movement', () => {
+test('horizontal drag swaps paired members and ignores releases outside the centered rail', () => {
     const member = (id, left, right) => ({
         dataset: { addonId: id },
         getBoundingClientRect: () => ({ left, right, top: 80, bottom: 140 }),
@@ -190,6 +190,7 @@ test('horizontal drag swaps paired members without splitting on a small movement
     const panel = {
         scrollTop: 0,
         getBoundingClientRect: () => ({ left: 0, right: 500, top: 0, bottom: 400 }),
+        querySelector: () => ({ getBoundingClientRect: () => ({ left: 100, right: 400, top: 0, bottom: 400 }) }),
         querySelectorAll: () => [member('date', 100, 220), member('region', 240, 360)],
     };
     const originalDocument = globalThis.document;
@@ -216,6 +217,14 @@ test('horizontal drag swaps paired members without splitting on a small movement
         app.finishAddonPointer({ pointerId: 2, clientX: 160, clientY: 100 });
         assert.deepEqual(app.settings.addons.map((addon) => addon.id), ['region', 'date']);
         assert.equal(app.settings.addon_pairs[0].left_id, 'region');
+        assert.equal(app.saves, 1);
+        app.startAddonPointer({ button: 0, isPrimary: true, pointerId: 3, clientX: 300, clientY: 100, currentTarget: handle, preventDefault() {} }, 'region');
+        app.finishAddonPointer({ pointerId: 3, clientX: 30, clientY: 100 });
+        assert.equal(app.settings.addon_pairs.length, 1);
+        assert.equal(app.saves, 1);
+        app.startAddonPointer({ button: 0, isPrimary: true, pointerId: 4, clientX: 300, clientY: 100, currentTarget: handle, preventDefault() {} }, 'region');
+        app.finishAddonPointer({ pointerId: 4, clientX: 300, clientY: 450 });
+        assert.equal(app.settings.addon_pairs.length, 1);
         assert.equal(app.saves, 1);
     } finally {
         globalThis.document = originalDocument;

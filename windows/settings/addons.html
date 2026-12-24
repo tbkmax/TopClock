@@ -76,7 +76,8 @@
                             </div>
                         </div>
                         <aside class="addon-layout-rail" id="addon-layout-rail" :aria-label="t('addons.yours')" x-show="addonPageId === null && !catalogOpen && settings.addons.length > 0" x-cloak>
-                            <div class="addon-dashboard-heading"><div class="addon-section-title"><span x-text="t('addons.yours')"></span> <span class="addon-count" x-text="settings.addons.length"></span></div></div>
+                            <div class="addon-rail-content">
+                            <div class="addon-dashboard-heading"><div class="addon-section-title"><span x-text="t('addons.yours')"></span> <span class="addon-count" x-text="settings.addons.length"></span></div><button type="button" class="addon-add-shortcut addon-rail-add" :aria-expanded="catalogOpen || settings.addons.length === 0" aria-controls="addon-catalog-content" @click="catalogOpen = !catalogOpen; if (catalogOpen) $nextTick(() => document.querySelector('#addon-catalog-content .addon-catalog-card .action-button:not(:disabled)')?.focus())" x-text="'+ ' + t('addons.addButton')" :aria-label="t('addons.add')"></button></div>
                     <template x-for="row in addonDashboardRows()" :key="row.id">
                         <div class="addon-dashboard-row">
                         <template x-if="row.kind === 'clock'"><div class="addon-clock-block" :class="{ 'drop-above': addonDropTarget?.placement === 'above', 'drop-below': addonDropTarget?.placement === 'below' }">
@@ -93,7 +94,7 @@
                         </div></template>
                         </div>
                     </template>
-                    <button type="button" class="addon-add-shortcut addon-rail-add" :aria-expanded="catalogOpen || settings.addons.length === 0" aria-controls="addon-catalog-content" @click="catalogOpen = !catalogOpen; if (catalogOpen) $nextTick(() => document.querySelector('#addon-catalog-content .addon-catalog-card .action-button:not(:disabled)')?.focus())" x-text="'+ ' + t('addons.addButton')" :aria-label="t('addons.add')"></button>
+                            </div>
                         </aside>
                     </div>
                     <template x-if="pendingTimerChange">

@@ -20,6 +20,6 @@ Run these checks in a disposable Windows profile with `npm run tauri:dev` at def
 
 ## Wide workspace live acceptance
 
-- [ ] Check zero, one, paired, and 16-instance Add-ons layouts. Verify overview rail and catalog, child-page selection and fallback after Remove or failed save, drag/reorder/combine/swap/split across the clock boundary, keyboard placement, clock-edge highlight, pair switches and Shared size, one-line names and tooltips, sidebar scrolling, and no clipping. Reopen Settings to confirm saved order and page state.
+- [ ] Check zero, one, paired, and 16-instance Add-ons layouts at default and narrow window widths. Verify the overview cards use the available width, the scrollbar stays at the right edge, “+ Add” remains reachable, and catalog and child pages still scroll. Check drag/reorder/combine/swap/split across the clock boundary, releases in the outer margins, keyboard placement, clock-edge highlight, pair switches and Shared size, one-line names and tooltips, sidebar scrolling, and no clipping. Reopen Settings to confirm saved order and page state.
 
 For clock, tray, Ctrl, multi-display, and position-restore acceptance, follow the [frontend backlog](../../doc/backlog.md). The [Counter view backlog](../../addons/views/doc/backlog.md) owns fragment-specific visual details; the [native notification backlog](../../../src-tauri/src/notifications/doc/backlog.md) owns popup delivery.
