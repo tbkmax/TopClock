@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Timer optional display visibility (2026-12-24)
+
+Registered Appearance switch → Settings option edit → native settings save → all clock hosts receive settings → Timer display returns `hidden` until Start and after Reset when the option is on. Native session events make Pause and finish remain visible. Menu, Settings, and shortcut actions use the same host and native commands even while the clock row is absent.
+
 ## Counter Today only (2026-12-23)
 
 Clock render → `displayAddon` → Counter definition. When the shared `counter_today_only` preference is on, the clock supplies the chart-derived signed change; otherwise Counter formats the selected balance. See the [clock workflow](../../clock/doc/workflow_diagram.md) for the history read and midnight refresh.

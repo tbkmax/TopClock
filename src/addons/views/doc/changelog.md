@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+## 2026-12-24
+
+- Timer Appearance gained a default-off Show from Start until Reset switch in the shared row layout. The Controls face remains available while the clock row is hidden.
+
 ## 2026-12-23
 
 - Counter Appearance gained the translated Today only switch; its Display format and Direction glow controls now follow the shared Appearance row design.

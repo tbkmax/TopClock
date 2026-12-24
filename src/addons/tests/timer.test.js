@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createAddon } from '../model.js';
+import { createAddon, displayAddon } from '../model.js';
 import { createAddonController } from '../controller.js';
 import { timerAddon, timerDurationEditable, timerText } from '../builtins/timer.js';
 import { TIMER_WHEEL_UNITS, setTimerDurationPart, stepTimerDuration, timerWheelNeighbor, timerWheelValue } from '../builtins/timer-wheel.js';
@@ -42,6 +42,26 @@ test('Timer display formats a saved countdown session', () => {
     assert.equal(timerText(timer, null, 0), '1:00');
     timer.options.duration_seconds = 30;
     assert.equal(timerText(timer, null, 0), '0:30');
+});
+
+test('Opt-in Timer display stays visible from first Start until Reset', () => {
+    const timer = createAddon('timer');
+    const now = new Date('2026-12-24T00:00:00.000Z');
+    const hidden = (session) => displayAddon(timer, now, {}, { timerSession: session }).hidden;
+    assert.equal(timer.options.show_after_start, false);
+    assert.equal(hidden(null), false);
+    assert.equal(timerAddon.editor.setOption(timer, 'show_after_start', true), true);
+    assert.equal(hidden(null), true);
+    assert.equal(hidden({ running: true, elapsed_ms: 0, has_started: true }), false);
+    assert.equal(hidden({ running: false, elapsed_ms: 0, has_started: true }), false);
+    assert.equal(hidden({ running: false, elapsed_ms: 300_000, finished: true }), false);
+    assert.equal(hidden({ running: false, elapsed_ms: 1000 }), false); // older saved session
+    assert.equal(hidden({ running: false, elapsed_ms: 0, finished: false, has_started: false }), true);
+    timer.options.mode = 'stopwatch';
+    assert.equal(hidden({ running: false, elapsed_ms: 0, has_started: true }), false);
+    assert.equal(timerAddon.editor.setOption(timer, 'show_after_start', false), true);
+    assert.equal(hidden(null), false);
+    assert.equal(timerAddon.editor.setOption(timer, 'show_after_start', 'true'), false);
 });
 
 test('Typing a wheel value updates one duration part within bounds', () => {

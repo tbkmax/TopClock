@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+## 2026-12-24
+
+- Timer gained an opt-in Show from Start until Reset appearance rule. Its clock row appears after Start and remains through Pause or completion; old Timers keep their previous always-visible behavior. No operator action is required.
+
 ## 2026-12-23
 
 - Counter gained a default-off Today only display using its existing formatter, with no balance transaction. Its Chart and balances now share a Controls workbench; the chart resizes after returning from Settings.

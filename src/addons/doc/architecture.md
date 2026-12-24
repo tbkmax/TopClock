@@ -1,5 +1,9 @@
 # Frontend add-on host architecture
 
+## Timer display visibility contribution (2026-12-24)
+
+Timer registers `timer-appearance` through the existing allowlisted Appearance slot. Its definition reads the optional `show_after_start` instance option and returns `hidden` from the normal display contract until the native session starts; the host's action and menu routes do not depend on clock visibility. The clock already removes hidden display results before paired layout. See the [Timer definition](../builtins/doc/architecture.md) and [view](../views/doc/architecture.md).
+
 ## Counter Today only (2026-12-23)
 
 The shared [display model](../model.js) passes the clock page's optional Counter today change to the [Counter definition](../builtins/counter.js). Other consumers omit it and keep the saved all-time balance; the native Counter collection remains authoritative.

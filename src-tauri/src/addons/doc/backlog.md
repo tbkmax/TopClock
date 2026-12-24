@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+- [ ] Check Timer `show_after_start` persistence with legacy and new instances, restart after Start/Pause/finish, a switch edit during a run, and failed-save readback in a disposable native profile. Confirm its session does not reset and other add-on options remain valid.
+
 - [ ] Check optional Todo background option persistence with an older instance, a new instance, invalid values, and failed-save readback in a disposable Windows profile. Confirm task data, panel placement, and click-through remain unchanged; Rust validation does not establish WebView rendering.
 
 Live-check Timer Start/Pause/Reset and preset starts after restart with a disposable profile. Confirm a paused countdown keeps its live face and locked duration until Reset, including a very short run, and that mode reset confirmation and warning dismissal stay aligned with the menu and Settings.

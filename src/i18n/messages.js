@@ -334,6 +334,7 @@ export const messages = {
     'addons.timer': ['Timer', '计时器', '計時器', 'タイマー'],
     'addons.timerDescription': ['Count down or use a stopwatch.', '倒计时或正计时。', '倒數計時或碼錶。', 'カウントダウンまたはストップウォッチを使います。'],
     'addons.timerSubtitle': ['Countdown or stopwatch', '倒计时或正计时', '倒數計時或碼錶', 'カウントダウンまたはストップウォッチ'],
+    'addons.showAfterStart': ['Show from Start until Reset', '从开始到重置期间显示', '從開始到重設期間顯示', '開始からリセットまで表示'],
     'addons.progress': ['Progress', '进度', '進度', '進捗'],
     'addons.progressInstance': ['Progress {count}', '进度 {count}', '進度 {count}', '進捗 {count}'],
     'addons.progressDescription': ['Track a date, daily time ranges, or a countdown.', '跟踪日期、每日时段或倒计时。', '追蹤日期、每日時段或倒數計時。', '日付、毎日の時間帯、またはカウントダウンの進捗を表示します。'],

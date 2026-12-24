@@ -1,5 +1,9 @@
 # Bundled add-on views
 
+## Timer Appearance switch (2026-12-24)
+
+[timer-appearance.html](../timer-appearance.html) contributes a translated Show from Start until Reset switch through Timer's registered Appearance view. It uses the [shared row contract](../../../../doc/design/ADDON_APPEARANCE.md), calls `editAddonOption` with a Boolean, and shows an absent option as off. The Timer Controls face and countdown-only presets card remain separate.
+
 ## Counter Appearance controls (2026-12-23)
 
 [counter-appearance.html](../counter-appearance.html) contributes Display format, the on-top Today only switch, and Direction glow to the shared [Appearance row layout](../../../../doc/design/ADDON_APPEARANCE.md). The switch edits the app-wide `counter_today_only` preference through Settings' existing save path; the other controls retain their handlers.
@@ -93,7 +97,7 @@ The [Settings row](../settings-row.html) is an Add-ons overview rail member with
 
 These fragments contain static Alpine markup for the clock and Settings. See the [host architecture](../../doc/architecture.md) and [frontend architecture](../../../doc/architecture.md) for their data sources.
 
-[clock-row.html](../clock-row.html) owns the shared clock row and its click boundary. A later compiled type can register a special clock view without changing the row. [settings-row.html](../settings-row.html) owns only rail selection, drag, and visibility. [date.html](../date.html), [region-clock.html](../region-clock.html), [timer.html](../timer.html), [progress.html](../progress.html), and [todo.html](../todo.html) contain type-specific Settings controls; [counter-appearance.html](../counter-appearance.html) contributes Counter's display controls to Appearance instead. Timer contributes an allowlisted preferences card, while Progress retains an allowlisted Details fragment. The type slots expand from the fixed [registry](../../registry.js).
+[clock-row.html](../clock-row.html) owns the shared clock row and its click boundary. A later compiled type can register a special clock view without changing the row. [settings-row.html](../settings-row.html) owns only rail selection, drag, and visibility. [date.html](../date.html), [region-clock.html](../region-clock.html), [timer.html](../timer.html), [progress.html](../progress.html), and [todo.html](../todo.html) contain type-specific Settings controls; [counter-appearance.html](../counter-appearance.html) and [timer-appearance.html](../timer-appearance.html) contribute display controls to Appearance. Timer also contributes an allowlisted preferences card, while Progress retains an allowlisted Details fragment. The type slots expand from the fixed [registry](../../registry.js).
 
 [counter-appearance.html](../counter-appearance.html) saves a per-instance format choice through `editAddonOption`, using hours/minutes/seconds for older options without a format field. Reset stays in the Controls card. [clock-row.html](../clock-row.html) renders the resulting text at the configured add-on size; the parent [clock page](../../../clock/main.js) measures the container and resizes the native window when the hour or day count widens.
 

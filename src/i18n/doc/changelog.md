@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+## 2026-12-24
+
+- Added four-language text for Timer's default-off Show from Start until Reset switch.
+
 ## 2026-12-23
 
 - Added four-language labels for Counter's on-top Today only switch, Clock and Todo background controls, and Timer's concise Countdown presets card. Saved values remain language-independent.

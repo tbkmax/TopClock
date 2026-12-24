@@ -1,5 +1,9 @@
 # Settings workflows
 
+## Timer visibility preference (2026-12-24)
+
+Timer Settings → Appearance switch → instance option edit → existing preview and debounced native save → clock settings event → all clock displays recalculate Timer visibility. A failed save follows the existing settings readback and rollback route; it does not modify the Timer session.
+
 ## Add-on Appearance (2026-12-23)
 
 Any add-on Settings tab → shared Appearance rows → registered add-on rows → existing save handlers. Counter's Today only switch saves `counter_today_only` through the normal queue; `clock-settings-changed` makes the clock display the chart-derived signed day change. Turning it off restores the all-time display. See the [Appearance design guide](../../../doc/design/ADDON_APPEARANCE.md) for row placement.

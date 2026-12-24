@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+## Timer visibility label (2026-12-24)
+
+[messages.js](../messages.js) gives Timer's Appearance switch one Show from Start until Reset label in all four bundled languages. The label is also the switch's accessible name; the saved `show_after_start` Boolean is language-independent.
+
 ## Timer preset card copy (2026-12-23)
 
 [messages.js](../messages.js) reuses the existing four-language Countdown presets title for Timer's Settings card and adds a short No presets empty state. The former Timer-only helper sentence and redundant Timer-specific title are removed. Preset values, warning flags, and menu labels keep their existing keys.

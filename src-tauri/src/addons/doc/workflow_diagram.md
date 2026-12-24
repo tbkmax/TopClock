@@ -1,5 +1,9 @@
 # Native add-on workflows
 
+## Timer visibility settings validation (2026-12-24)
+
+Settings save → `valid_addons` → Timer `valid_options`: require mode and duration, and accept only an optional Boolean `show_after_start`. The normal settings transaction saves and broadcasts the preference without changing the native session. The clock's Timer definition decides whether to hide its row from the saved option and session snapshot; native Timer commands remain unchanged.
+
 Todo On-top Display slider → Settings save → [registry validation](../registry.rs) accepts optional integer 0–100 → JSON settings event → Todo panel updates its background. No Todo database transaction or window command participates in this visual preference.
 
 Timer Start records `has_started` in the saved session. Pause retains it even when elapsed time rounds to zero, so Settings keeps the live face and locks the duration wheels. Reset clears it and returns to the editable setup state. The existing mode and preset transactions require reset confirmation for a started session unless their warning preference was dismissed; a confirmed mode change clears the session.

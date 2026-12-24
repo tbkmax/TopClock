@@ -1,6 +1,6 @@
 # Add-on Appearance design guide
 
-All add-ons use the Appearance card in [addons.html](../../windows/settings/addons.html). Its shared controls and registered add-on controls form one full-width row list styled by [settings-workspace.css](../../src/settings/settings-workspace.css). The Counter fragment in [counter-appearance.html](../../src/addons/views/counter-appearance.html) shows how to add a type-specific row.
+All add-ons use the Appearance card in [addons.html](../../windows/settings/addons.html). Its shared controls and registered add-on controls form one full-width row list styled by [settings-workspace.css](../../src/settings/settings-workspace.css). The [Counter](../../src/addons/views/counter-appearance.html) and [Timer](../../src/addons/views/timer-appearance.html) fragments show how to add a type-specific row.
 
 ## Row contract
 
@@ -12,6 +12,10 @@ All add-ons use the Appearance card in [addons.html](../../windows/settings/addo
 When an Appearance control changes, append a dated expansion note with the control's purpose, row position, layout at narrow widths, and any intentional exception. Update the owning folder's documentation and check the assembled Settings page. For visual changes, compare the minimum and default Windows Settings widths and all four languages.
 
 ## Expansion notes
+
+### 2026-12-24 — Timer display visibility
+
+Timer adds Show from Start until Reset after the shared Modifier only and Text size rows. Its label wraps at narrow Settings widths while the switch remains on the right. The row uses the shared spacing and divider rules without an exception; the switch is off for new and older Timers.
 
 ### 2026-12-23 — Shared Appearance rows
 

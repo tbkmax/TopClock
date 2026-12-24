@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+### 2026-12-24 - Validate Timer display visibility
+
+- Added an optional Boolean Timer appearance option. Older settings files without it remain valid and default to the previous always-visible display; no migration or user action is required.
+
 ### 2026-12-23 - Validate Todo background transparency
 
 - Added an optional 0–100% Todo panel background value to instance options. Existing instances and task data remain valid; no migration or user action is required.

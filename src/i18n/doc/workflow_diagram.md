@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+## Timer Appearance label (2026-12-24)
+
+The registered Timer Appearance fragment requests `addons.showAfterStart` from the shared translator for its visible label and accessible switch name. Changing language replaces the text without editing the saved Timer option.
+
 ## Timer preset card labels (2026-12-23)
 
 Settings language → shared Countdown presets card title, concise Timer No presets state, and existing warning labels → inline Timer Settings card. Saved presets and warning values stay language-independent.

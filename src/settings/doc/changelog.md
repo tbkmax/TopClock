@@ -1,5 +1,9 @@
 # Settings page changelog
 
+## 2026-12-24
+
+- Timer Settings gained a default-off Appearance switch to show its clock row from Start until Reset. It uses the existing Settings save and rollback path; older saved Timers remain always visible.
+
 ## 2026-12-23
 
 - All add-on Appearance cards now use full-width rows. Counter gained a default-off Today only switch for its on-top value; the chart and balances keep all-time data.

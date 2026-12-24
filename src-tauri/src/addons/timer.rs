@@ -26,7 +26,11 @@ pub(crate) fn timer_options(addons: &[AddonInstance]) -> Option<(&str, u64)> {
 }
 
 pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
-    options.len() == 2
+    (options.len() == 2
+        || (options.len() == 3
+            && options
+                .get("show_after_start")
+                .is_some_and(Value::is_boolean)))
         && matches!(
             options.get("mode").and_then(Value::as_str),
             Some("countdown" | "stopwatch")
@@ -69,6 +73,33 @@ mod tests {
         assert!(session.has_started);
         apply_action(&mut session, "reset", 1_000, "countdown", 300).unwrap();
         assert!(!session.has_started);
+    }
+
+    #[test]
+    fn optional_visibility_setting_keeps_legacy_timer_valid() {
+        let mut options = serde_json::json!({"mode":"countdown","duration_seconds":300});
+        assert!(valid_options(options.as_object().unwrap()));
+        options["show_after_start"] = serde_json::json!(false);
+        assert!(valid_options(options.as_object().unwrap()));
+        options["show_after_start"] = serde_json::json!(true);
+        assert!(valid_options(options.as_object().unwrap()));
+        options["show_after_start"] = serde_json::json!("true");
+        assert!(!valid_options(options.as_object().unwrap()));
+        options.as_object_mut().unwrap().remove("show_after_start");
+        options["unknown"] = serde_json::json!(true);
+        assert!(!valid_options(options.as_object().unwrap()));
+    }
+
+    #[test]
+    fn visibility_edit_does_not_reset_a_running_session() {
+        let old = vec![legacy_timer()];
+        let mut new = old.clone();
+        new[0].options["show_after_start"] = serde_json::json!(true);
+        let mut session = TimerSession::default();
+        apply_action(&mut session, "toggle", 1_000, "countdown", 300).unwrap();
+        let before = session.clone();
+        assert!(!reconcile_settings(&old, &new, &mut session).unwrap());
+        assert!(session == before);
     }
 }
 

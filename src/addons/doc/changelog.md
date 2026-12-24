@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+## 2026-12-24
+
+- Timer now contributes an Appearance switch and optional pre-Start clock hiding through existing definition and display hooks. Actions and paired layout remain available without new host routes.
+
 ## 2026-12-23
 
 - Added an optional chart-derived Today value to Counter's display context; the saved all-time balance remains the default and native Counter storage is unchanged.

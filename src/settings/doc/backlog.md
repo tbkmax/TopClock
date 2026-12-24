@@ -1,5 +1,7 @@
 # Settings page backlog
 
+- [ ] Live-check Timer's Show from Start until Reset switch with Start, Pause, completion, Reset, restart, a paired row, and a failed settings save. Confirm Settings Controls and the menu still start a hidden Timer; test narrow and default window widths.
+
 Run these checks in a disposable Windows profile with `npm run tauri:dev` at default and minimum window widths, in all four languages. Frontend tests and Vite cannot prove WebView focus, pointer input, persistence, or native window geometry.
 
 - [ ] **Appearance and Counter:** Check row alignment, wrapping, dividers, select/switch/slider focus, and keyboard access for every add-on. Compare Counter Today only with the Chart's Today change while running, stopped, and after reopening or restart. In Counter Controls, check chart resizing after tab switches, table actions and inline rename, icon names, and the smaller confirmed Reset.

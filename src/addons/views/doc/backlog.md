@@ -1,5 +1,7 @@
 # Bundled view backlog
 
+- [ ] Live-check the Timer Appearance switch at default and minimum Settings widths in all four languages, including keyboard focus, saved state after restart, and paired clock layout. The [built-in Timer backlog](../../builtins/doc/backlog.md) covers session transitions.
+
 Use a disposable native Settings profile at default and minimum widths, with pointer and keyboard input in all four languages. The [Settings backlog](../../../settings/doc/backlog.md) owns shared layout, navigation, and persistence checks.
 
 - [ ] **Counter Appearance and Controls:** Check the five aligned rows, translated labels, focus, Today only, both formats, and 0/50/100% glow. Confirm the Controls workbench resizes Chart after tab switches; check quote, local-midnight change, averages, cursor, drag/wheel/right-axis controls, running pulse, and loading text. Verify the table's Add, inline name edit, Select/Delete, Default protection, long-name fit, and confirmed Reset.

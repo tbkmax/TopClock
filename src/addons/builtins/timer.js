@@ -25,16 +25,18 @@ export const timerAddon = {
     kind: 'timer', label: 'Timer', labelKey: 'addons.timer',
     iconPath: 'M9 2h6M12 5v3M19 7l2-2M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 10v4l3 2',
     description: 'Count down or use a stopwatch.', maxInstances: 1,
-    viewKey: 'shared', settingsViewKey: 'timer',
+    viewKey: 'shared', settingsViewKey: 'timer', appearanceViewKey: 'timer-appearance',
     preferencesViewKey: 'timer-preferences', preferencesTitleKey: 'addons.countdownPresets',
     preferencesVisible: (addon) => addon.options.mode === 'countdown',
     inspectorTitleKey: 'addons.controls',
-    createOptions: () => ({ mode: 'countdown', duration_seconds: 300 }),
+    createOptions: () => ({ mode: 'countdown', duration_seconds: 300, show_after_start: false }),
     describe: (_addon, { t }) => ({ name: t('addons.timer'), subtitle: t('addons.timerSubtitle') }),
     display(addon, { now, session }) {
         const nowMs = now.getTime();
         return {
             text: timerText(addon, session, nowMs),
+            hidden: addon.options.show_after_start === true
+                && !(session?.has_started || session?.running || session?.finished || (session?.elapsed_ms ?? 0) > 0),
             finished: Boolean(session?.finished) || (addon.options.mode === 'countdown'
                 && session?.running && timerElapsed(session, nowMs) >= addon.options.duration_seconds * 1000),
         };
@@ -71,6 +73,11 @@ export const timerAddon = {
 };
 
 export const timerEditorMethods = {
+    setOption(addon, field, value) {
+        if (field !== 'show_after_start' || typeof value !== 'boolean') return false;
+        addon.options.show_after_start = value;
+        return true;
+    },
     timerWheelUnits: TIMER_WHEEL_UNITS,
     timerWheelValue,
     timerWheelNeighbor,

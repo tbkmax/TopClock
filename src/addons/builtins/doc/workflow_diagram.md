@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+## Timer optional on-top visibility (2026-12-24)
+
+Timer Appearance switch → `show_after_start` in the instance options → normal Settings save → clock settings event → Timer definition returns `hidden` only before the first Start or after Reset. The existing `has_started` session flag keeps a zero-elapsed Pause visible; elapsed or finished state covers older saved sessions. Paused and completed rows remain in the clock layout, including when paired. The Settings control face and Timer menu are separate from this display rule.
+
 ## Counter Today only (2026-12-23)
 
 Counter display receives the selected session, shared settings, and optional today change. The off/default path formats `counterValue`; the on path formats the signed day change through the same text and appearance formatter. [Clock](../../../clock/doc/workflow_diagram.md) obtains the value from chart history.

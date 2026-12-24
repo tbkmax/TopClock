@@ -1,0 +1,8 @@
+<template x-if="addon.kind === 'timer'">
+    <div class="setting-row addon-appearance-row">
+        <div class="control-title" x-text="t('addons.showAfterStart')"></div>
+        <button type="button" class="switch" role="switch" :aria-checked="addon.options.show_after_start === true"
+            :class="{ on: addon.options.show_after_start === true }" :aria-label="t('addons.showAfterStart')"
+            @click="editAddonOption(addon, 'show_after_start', addon.options.show_after_start !== true)"><span></span></button>
+    </div>
+</template>

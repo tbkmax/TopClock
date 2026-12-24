@@ -1,5 +1,9 @@
 # Settings page architecture
 
+## Timer on-top visibility setting (2026-12-24)
+
+Timer Settings places the registered [Timer Appearance switch](../../addons/views/timer-appearance.html) after the common rows. It edits the per-instance `show_after_start` Boolean through the existing `editAddonOption` and serialized save path; a missing value renders off. Controls stays available while the on-top Timer row is hidden. The [Appearance guide](../../../doc/design/ADDON_APPEARANCE.md) owns the shared row layout.
+
 ## Add-on Appearance (2026-12-23)
 
 [addons.html](../../../windows/settings/addons.html) and [settings-workspace.css](../settings-workspace.css) give every add-on a shared full-width row layout for Modifier only, Text size, and registered controls. Labels and controls align like Away detection and the Clock tab. The [Appearance design guide](../../../doc/design/ADDON_APPEARANCE.md) records the row contract. Counter adds the `counter_today_only` switch through its [view](../../addons/views/counter-appearance.html); the normal Settings save updates the on-top display without changing the Controls chart or balance table.
