@@ -184,6 +184,8 @@ pub(crate) struct ClockSettings {
     pub(crate) addon_pairs: Vec<crate::addons::AddonPair>,
     #[serde(default = "default_counter_halo_intensity_percent")]
     pub(crate) counter_halo_intensity_percent: u8,
+    #[serde(default)]
+    pub(crate) counter_today_only: bool,
     #[serde(default = "default_counter_afk_stop_enabled")]
     pub(crate) counter_afk_stop_enabled: bool,
     #[serde(default = "default_counter_afk_idle_minutes")]
@@ -278,6 +280,7 @@ impl Default for ClockSettings {
             addons: Vec::new(),
             addon_pairs: Vec::new(),
             counter_halo_intensity_percent: default_counter_halo_intensity_percent(),
+            counter_today_only: false,
             counter_afk_stop_enabled: default_counter_afk_stop_enabled(),
             counter_afk_idle_minutes: default_counter_afk_idle_minutes(),
             counter_afk_grace_minutes: default_counter_afk_grace_minutes(),

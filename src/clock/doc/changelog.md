@@ -1,5 +1,10 @@
 # Clock page changelog
 
+### 2026-12-23 - Counter Today only
+
+- Added an on-top Today only Counter display using the chart's local-midnight change. The clock reads history on selection, Counter state changes, and day rollover; all-time remains the default.
+- A failed history read now gets at most three timed retries before the dash remains until a new state, day, or mode selection.
+
 ### Added
 
 #### 2026-12-23 - Offer a background for the clock stack

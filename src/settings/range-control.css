@@ -88,7 +88,6 @@
 .addon-inspector-common .range-control,
 .addon-inspector-specific .range-control,
 .addon-layout-rail .addon-pair-scale .range-control { width: 100%; }
-.addon-inspector-common > label:not(.addon-modifier-toggle) .range-control,
 .addon-layout-rail .addon-pair-scale .range-control { grid-column: 1 / -1; }
 .addon-inspector-specific .addon-instance-controls label:has(> .range-control) { gap: 8px; }
 @media (prefers-reduced-motion: reduce) {

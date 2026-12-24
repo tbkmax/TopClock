@@ -1,5 +1,11 @@
 # Bundled add-on views
 
+## Counter Appearance controls (2026-12-23)
+
+[counter-appearance.html](../counter-appearance.html) contributes Display format, the on-top Today only switch, and Direction glow to the shared [Appearance row layout](../../../../doc/design/ADDON_APPEARANCE.md). The switch edits the app-wide `counter_today_only` preference through Settings' existing save path; the other controls retain their handlers.
+
+Before changing an Appearance fragment, read that guide and append a dated expansion note for the control's position, narrow-width layout, and any exception.
+
 ## Counter Controls workbench (2026-12-23)
 
 [counter-workbench.html](../counter-workbench.html) is the registered Counter Settings view used on the Controls tab. Its chart controller spans the live quote, icon actions, and chart; it includes the existing [balance table fragment](../counter-management.html) through its allowlisted management slot. The quote and actions sit above one divided Chart and Counting balances workspace, which stacks at narrow widths. Count up/down/Stop dispatch the existing host actions; the smaller red Reset icon opens Settings' existing confirmation. Behavior and Appearance remain separate cards on the Settings tab. The chart uses the same local average preference and native history read, and resizes after the Controls tab returns.
@@ -48,7 +54,7 @@ The Todo project strip contains All, named projects, and the + action. A second 
 
 [timer.html](../timer.html) renders the selected Timer's Settings-only Controls surface: icon mode buttons, hour/minute/second wheels before Start or after Reset, a numeric countdown face with an SVG progress ring during an active/paused/finished run, and icon-only Reset and Start/Pause actions. A center wheel value opens a numeric input for direct entry; its draft is local to Settings and only a validated duration reaches the saved option. The two countdown displays are mutually exclusive to save vertical space. The shared inspector omits Timer from its text action row. [timer-preferences.html](../timer-preferences.html) uses the shared switch style for its two warning preferences on the Settings tab only in countdown mode; the mode reset dialog uses the same style for “Don't show again.” The desktop clock row, menu, and Mouse palette remain separate views.
 
-[counter-afk.html](../counter-afk.html) owns a separate Behavior card with the app-wide AFK switch, 1–240-minute idle timeout, 1–60-minute grace duration, default-on Continue on return switch, and Reset to defaults button. It uses the shared `setting-row`, switch, and action-button patterns from [DESIGN.md](../../../../doc/DESIGN.md) and the existing Settings save route. The final visible setting row has no bottom divider. The card keeps only control labels; [Counter away detection](../../../../doc/feature/COUNTER_AFK.md) holds the longer explanation about reading, video, and corrected time. [counter-appearance.html](../counter-appearance.html) retains Display format and Direction glow; Counter instance options still own format only.
+[counter-afk.html](../counter-afk.html) owns a separate Behavior card with the app-wide AFK switch, 1–240-minute idle timeout, 1–60-minute grace duration, default-on Continue on return switch, and Reset to defaults button. It uses the shared `setting-row`, switch, and action-button patterns from [DESIGN.md](../../../../doc/design/DESIGN.md) and the existing Settings save route. The final visible setting row has no bottom divider. The card keeps only control labels; [Counter away detection](../../../../doc/feature/COUNTER_AFK.md) holds the longer explanation about reading, video, and corrected time. [counter-appearance.html](../counter-appearance.html) retains Display format and Direction glow; Counter instance options still own format only.
 
 [counter-workbench.html](../counter-workbench.html) contains the Counter chart and its white current-balance quote, signed daily change, range buttons, Off/Auto/10/50/200-day average selector, Fit, canvas, cursor readout, right-axis hit area, running pulse, and conditional loading/error text. Fixed periods without enough history are unavailable. The view stores no history or native settings.
 
@@ -72,7 +78,7 @@ Static labels in [date.html](../date.html), [region-clock.html](../region-clock.
 
 [settings.html](../../../../windows/settings.html) keeps Counter's Reset confirmation dialog. [counter-appearance.html](../counter-appearance.html) owns the app-wide 0–100% Direction glow slider in the selected Counter's Appearance card. The Controls workbench dispatches Count up, Count down, and Stop through the existing action IDs. The [clock row](../clock-row.html) colors Counter text by signed state and gives it a spoken signed label; it does not add a modifier-click action. Its `up`/`down` class and glow alpha use [text-glow.css](../../../ui/text-glow.css), which also styles the clock's Ctrl glow. A paired neighbor receives no glow. The fragments are selected from the fixed [registry](../../registry.js) at build time.
 
-The glow stylesheet selects `.addon-line.addon-motion-*` explicitly for the desktop clock. This outranks the clock's later base text-shadow rule in the production bundle. The glow colors are lighter blue/red shades of the [DESIGN.md](../../../../doc/DESIGN.md) accents; Counter's signed text color is independent.
+The glow stylesheet selects `.addon-line.addon-motion-*` explicitly for the desktop clock. This outranks the clock's later base text-shadow rule in the production bundle. The glow colors are lighter blue/red shades of the [DESIGN.md](../../../../doc/design/DESIGN.md) accents; Counter's signed text color is independent.
 
 The Counter selectors set 4px and 8px blur distances to keep the glow close to its smaller text. The Ctrl-held clock leaves those variables unset and keeps the 10px and 20px defaults in the same CSS rule.
 

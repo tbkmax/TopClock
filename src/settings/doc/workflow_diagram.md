@@ -1,5 +1,9 @@
 # Settings workflows
 
+## Add-on Appearance (2026-12-23)
+
+Any add-on Settings tab → shared Appearance rows → registered add-on rows → existing save handlers. Counter's Today only switch saves `counter_today_only` through the normal queue; `clock-settings-changed` makes the clock display the chart-derived signed day change. Turning it off restores the all-time display. See the [Appearance design guide](../../../doc/design/ADDON_APPEARANCE.md) for row placement.
+
 ## Counter Controls and Settings tabs (2026-12-23)
 
 Open Counter → Controls shows the live quote, icon actions, Chart, and Counting balances → select Settings for Behavior and Appearance cards → return to Controls and resize the existing chart. Count up/down/Stop use the current add-on host action route. The separated red Reset icon opens the existing named-balance warning; Confirm sends `counter_action(reset, confirmedReset, expectedSelectedId)` and Cancel sends nothing. Balance Add, Select, Rename, and Delete use the existing `counter_manage` route. The tab choice remains local to Settings.

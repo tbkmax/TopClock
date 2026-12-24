@@ -1,5 +1,9 @@
 # Built-in add-on definitions
 
+## Counter Today only (2026-12-23)
+
+The [Counter definition](../counter.js) formats the chart-derived signed today change when `settings.counter_today_only` is true. It keeps `options.format` for both modes, and Direction glow still follows the active direction. A missing today value shows a dash until history loads; the saved balance and chart are unchanged.
+
 ## Counter Controls workbench (2026-12-23)
 
 [counter.js](../counter.js) now registers `counter-workbench.html` as its Settings view. Its actions, management view, Behavior view, Appearance view, native settings, and menu contract remain in place; the optional separate Chart view is no longer registered. [counter-chart.js](../counter-chart.js) still owns the Chart.js instance and native history read, and resizes the chart once when the Controls tab becomes visible again. The view places Count up/down/Stop beside the live quote and sends them through the existing host; Reset remains a separately confirmed native action. [Settings CSS](../../../settings/settings-workspace.css) owns the split layout and small red Reset styling.
@@ -77,7 +81,7 @@ This folder owns type-specific behavior for the six compiled add-ons. See the [h
 | [region-clock.js](../region-clock.js) | Named time zone with main clock format and animation parts | Time zone and label switch |
 | [timer.js](../timer.js) | Numeric countdown or stopwatch from the singleton session | Mode/duration confirmation and reset warning |
 | [progress.js](../progress.js) | Date, daily-range, or per-instance countdown bar | Range, weekday, appearance, mode, and duration rules |
-| [counter.js](../counter.js) | Signed time balance in a selected `H:MM:SS` or `D:HH:MM` format with app-wide direction halo | Instance format editor, Details for shared halo intensity, Count up/down, Stop, and confirmed Settings Reset |
+| [counter.js](../counter.js) | Signed time balance in a selected `H:MM:SS` or `D:HH:MM` format with app-wide direction halo | Appearance format, Today only, and shared halo intensity; Count up/down, Stop, and confirmed Settings Reset |
 | [signed-balance-appearance.js](../signed-balance-appearance.js) | Pure signed balance and running/stopped color mapping | No editor or saved options |
 | [progress-display.js](../progress-display.js) | Pure local date, daily-range, countdown, phase, and completion calculations | No editor behavior |
 | [progress.css](../progress.css) | Clock and Settings Progress bar phases, fill, pulse, and reduced-motion styling | No editor behavior |

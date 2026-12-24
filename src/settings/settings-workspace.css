@@ -43,13 +43,20 @@
 @media (prefers-reduced-motion: reduce) {
     .addon-inspector-block,.addon-inspector-block h2,.addon-inspector-chevron,.addon-inspector-reveal,.addon-inspector-block.is-collapsed .addon-inspector-reveal,.addon-inspector-reveal-inner { transition:none; }
 }
-.addon-inspector-common { display:flex; flex-direction:column; align-items:stretch; gap:24px; margin:0; }
-.addon-inspector-common label { font-size:14px; line-height:1.5; }
-.addon-inspector-common .addon-modifier-toggle { flex-direction:row-reverse; justify-content:space-between; align-self:flex-start; width:min(var(--addon-control-width),100%); min-width:0; min-height:40px; gap:16px; }
-.addon-inspector-common > label:not(.addon-modifier-toggle) { display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center; width:min(var(--addon-control-width),100%); gap:8px 14px; }
-.addon-inspector-common > label.counter-format-label { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
-.addon-inspector-common .counter-format-label .select-control { width:min(240px,100%); min-height:44px; font-size:14px; }
-.counter-afk-settings .setting-row { min-height:64px; margin:0; padding:12px 0; border:0; border-bottom:1px solid #2b2b2b; border-radius:0; background:transparent; }
+/* Shared Appearance rows follow doc/design/ADDON_APPEARANCE.md. */
+.addon-inspector-common { display:flex; flex-direction:column; align-items:stretch; gap:0; margin:0; }
+.counter-afk-settings .setting-row,
+.addon-inspector-appearance .addon-appearance-row {
+    display:flex; align-items:center; justify-content:space-between; width:100%; min-width:0;
+    min-height:64px; margin:0; padding:12px 0; gap:16px;
+    border:0; border-bottom:1px solid #2b2b2b; border-radius:0; background:transparent;
+    color:#e2e2e2; font-size:14px; line-height:1.4;
+}
+.addon-inspector-appearance .addon-appearance-row:last-of-type { border-bottom:0; }
+.addon-inspector-appearance .addon-appearance-row .control-title { min-width:0; font-size:14px; line-height:1.4; }
+.addon-inspector-appearance .addon-appearance-row .select-control { flex:none; width:min(200px,48%); min-height:40px; font-size:14px; }
+.addon-inspector-appearance .addon-appearance-row .range-control { flex:none; width:clamp(120px,42%,240px); }
+.addon-inspector-appearance .addon-appearance-row .switch { flex:none; }
 .counter-afk-settings .counter-afk-last-row { border-bottom:0; }
 .counter-afk-actions { display:flex; justify-content:flex-end; margin-top:16px; }
 .counter-afk-actions .action-button { min-height:40px; padding:10px 16px; font-size:13px; }

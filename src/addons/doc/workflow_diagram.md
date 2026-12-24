@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Counter Today only (2026-12-23)
+
+Clock render → `displayAddon` → Counter definition. When the shared `counter_today_only` preference is on, the clock supplies the chart-derived signed change; otherwise Counter formats the selected balance. See the [clock workflow](../../clock/doc/workflow_diagram.md) for the history read and midnight refresh.
+
 ## Counter workbench composition (2026-12-23)
 
 Selected Counter → registered Settings view becomes Controls workbench → nested registered management view supplies the balance table → chart controller reads native history and host state. The tab is local Settings state. Count up/down/Stop use `settings-button` action dispatch; Reset opens Settings' existing confirmation and then uses its `counter-reset` role.

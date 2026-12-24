@@ -72,6 +72,19 @@ fn counter_halo_preference_is_shared_and_legacy_safe() {
 }
 
 #[test]
+fn counter_today_display_defaults_to_all_time_and_round_trips() {
+    let mut settings = ClockSettings::default();
+    assert!(!settings.counter_today_only);
+    settings.counter_today_only = true;
+    let mut saved = serde_json::to_value(&settings).unwrap();
+    let restored: ClockSettings = serde_json::from_value(saved.clone()).unwrap();
+    assert!(restored.counter_today_only);
+    saved.as_object_mut().unwrap().remove("counter_today_only");
+    let legacy: ClockSettings = serde_json::from_value(saved).unwrap();
+    assert!(!legacy.counter_today_only);
+}
+
+#[test]
 fn counter_afk_defaults_on_and_rejects_invalid_timeout() {
     let mut raw = serde_json::to_value(ClockSettings::default()).unwrap();
     raw.as_object_mut().unwrap().remove("counter_afk_stop_enabled");

@@ -1,5 +1,9 @@
 # Clock page architecture
 
+## Counter Today only (2026-12-23)
+
+[main.js](../main.js) requests the existing `get_counter_chart` projection only while Counter's Today only preference is enabled. It caches that selected-balance snapshot and reuses [chart data helpers](../../addons/builtins/counter-chart-data.js) once per displayed second to calculate the signed change since local midnight, including a live run crossing midnight. Counter state changes and local midnight refresh the snapshot; stale responses are ignored. A pending or failed read shows a dash rather than an all-time value. A failed read gets at most three retries, after 2, 5, and 15 seconds; changing the selected Counter or local day starts a new budget, while turning the mode off cancels pending retries.
+
 ## Optional stack background (2026-12-23)
 
 The [clock page](../../../windows/index.html) adds the shared [glass surface](../../ui/doc/architecture.md) to `.clock-container` only when `clock_background_enabled` is true. It covers the digits and rendered in-window add-ons; the Todo panel remains a separate native window. `clock_background_transparency_percent` changes only the background alpha, defaulting to 16% transparency for older files while the background switch defaults off. The existing [visibility helper](../clock-visibility.js) still fades the entire clock for schedule and pointer proximity, and the tight clock window omits the external glass shadow.

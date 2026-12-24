@@ -1,5 +1,11 @@
 # Settings page architecture
 
+## Add-on Appearance (2026-12-23)
+
+[addons.html](../../../windows/settings/addons.html) and [settings-workspace.css](../settings-workspace.css) give every add-on a shared full-width row layout for Modifier only, Text size, and registered controls. Labels and controls align like Away detection and the Clock tab. The [Appearance design guide](../../../doc/design/ADDON_APPEARANCE.md) records the row contract. Counter adds the `counter_today_only` switch through its [view](../../addons/views/counter-appearance.html); the normal Settings save updates the on-top display without changing the Controls chart or balance table.
+
+Before adding or changing an Appearance control, read that guide and append its dated expansion note describing placement, narrow-width behavior, and any exception.
+
 ## Counter Controls workbench (2026-12-23)
 
 Counter now uses the same transient Controls and Settings tabs as Timer. Controls mounts the registered [Counter workbench](../../addons/views/counter-workbench.html): a live quote and icon actions above a split Chart and Counting balances area. The two areas use a divider rather than separate inspector cards, and stack when the Settings window narrows. Count up, Count down, and Stop keep their add-on host actions. The smaller red Reset control stays apart from them and opens the existing selected-balance confirmation before any reset command. Settings contains the existing Behavior and Appearance cards, with the same fold state and save routes. The chart controller resizes when Controls becomes visible after a tab switch; tab choice and layout do not alter native Counter data.

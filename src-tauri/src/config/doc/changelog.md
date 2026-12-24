@@ -1,57 +1,25 @@
 # Configuration changelog
 
-### 2026-12-23 - Identify new installations for sign-in launch
+## 2026-12-23
 
-- Startup now checks both current and legacy settings locations before enabling sign-in launch on first run. Existing settings files, including files requiring recovery, keep their Windows startup choice. No settings schema change or user action is required.
+- Added default-off `counter_today_only`; older settings keep the all-time Counter display without migration.
+- Added a default-off clock background and validated 0–100% transparency, defaulting to 16% for older files.
+- First-run sign-in launch now checks both current and legacy settings locations. Existing files, including recoverable files, keep their Windows startup choice.
 
-### 2026-12-23 - Store optional clock background
+## 2026-12-11 to 2026-12-12
 
-- Added an off-by-default clock background switch and a validated 0–100% transparency value. Existing files load with the background off and a 16% value; no migration or user action is required.
+- Added Counter Away detection defaults and validation: idle timeout defaults to 60 minutes, grace to five minutes, and Continue on return is on. Existing files load without migration.
+- Added notification preferences with legacy-safe defaults, Timer overrides, retention choices, and bounded snooze duration. Notification history stays outside `settings.json`; a pending Timer notice ID supports restart recovery.
 
-### 2026-12-12 - Choose the response behavior
+## 2026-12-03 to 2026-12-07
 
-- Added a default-on Continue on return preference for Counter AFK. Older settings files receive the default; expiry still stops and removes idle time.
+- Added tutorial seen state, welcome language, and interaction activation mode. Older profiles do not unexpectedly open the guide; former `shift_activation_mode` and `near_hold` values remain readable.
+- Disabling a running Counter now broadcasts its full collection after the selected balance is stopped.
 
-### 2026-12-12 - Save Counter grace duration
+## 2026-11-17 to 2026-11-19
 
-- Added a validated 1–60-minute response window, defaulting to five minutes for older settings files.
+- Counter disable stages a SQLite Stop, replaces the synced JSON settings file, and then commits the Stop. Legacy `counter_session` is read for first import but no longer written. An older binary cannot read new Counter balances after downgrade.
+- Added Clock visibility defaults and bounds. `set_addon_enabled` targets one member of a pair, while the Settings group control writes both through `update_settings`.
+- Grouped configuration code and created this folder's documentation without changing command names or requiring a settings migration.
 
-### 2026-12-12 - Save Counter AFK preference
-
-- Added a default-on Counter setting and bounded idle timeout. Older files load with 60 minutes; no migration or operator action is required.
-
-### 2026-12-07 - Save tutorial seen state and welcome language
-
-- Fresh configurations offer the guide once, while older files without the field remain uninterrupted. The welcome language saves through the normal validated settings path; no migration or operator action is required.
-
-### 2026-12-07 - Save interaction activation mode
-
-- Added a validated `shortcuts.interaction_activation_mode` field for Ctrl, Alt, and Shift with an Immediate default and three choices. Prior `shift_activation_mode` files remain readable; a removed `near_hold` value loads as Near clock. The existing save and broadcast path is unchanged.
-
-### 2026-12-03 - Broadcast Counter collection after disable
-
-- The settings save path now emits the complete Counter collection after stopping the selected balance on disable, matching the updated Counter command and event contract.
-
-### Changed
-
-#### 2026-11-19 - Save Clock visibility preferences
-
-- Added defaults and percentage validation for baseline transparency and the hourly and half-hourly display flags. Older settings files remain compatible; no migration is needed.
-
-#### 2026-11-19 - Coordinate Counter disable with database state
-
-- A settings change that disables a running Counter now stages a SQLite Stop, replaces JSON, then commits the Stop. JSON writes use a synced temporary file. The old `counter_session` field is still read for first import but is no longer written. Existing settings migrate automatically; an older binary cannot read the new Counter balance after downgrade.
-
-#### 2026-11-17 - Target one paired member from menu and palette
-
-- `set_addon_enabled` now changes only the requested instance, including inside a pair. The Settings group control saves both flags through the existing `update_settings` path. Validation, session reconciliation, rollback, and settings events remain shared; no new saved field is required.
-
-#### 2026-11-17 - Group configuration code and add folder documentation
-
-- The same saved fields, validation, recovery, and Settings commands now have one source folder. Existing `settings.json` files and frontend command names require no user action.
-
-Earlier configuration history remains in the [Rust application changelog](../../doc/changelog.md).
-### 2026-12-11 - Save notification preferences
-
-- Added validated notification settings with legacy-safe defaults, Timer overrides, five read-retention choices, and 1–120-minute snooze. History remains separate from `settings.json`.
-- Timer completion temporarily saves a pending notification ID with its session so an interrupted database insert can resume after restart without creating a duplicate.
+Earlier configuration history is in the [Rust application changelog](../../doc/changelog.md).

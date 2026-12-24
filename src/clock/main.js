@@ -12,6 +12,8 @@ import { displayLayout } from '../addons/layout.js';
 import { createAddonHost } from '../addons/host.js';
 import { addonVisible } from '../addons/visibility.js';
 import { markCountdownCompletion, progressBarStyle } from '../addons/builtins/progress-display.js';
+import { counterValue } from '../addons/builtins/counter.js';
+import { counterDayChange, counterRunPoints } from '../addons/builtins/counter-chart-data.js';
 import { localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
 import { reportTutorialAction } from '../tutorial/report.js';
 import './style.css';
@@ -25,6 +27,7 @@ let dragMoveQueue = Promise.resolve();
 let isFirstResize = true;
 let lastMainRightOffset = 0;
 let lastMainTopOffset = 0;
+const COUNTER_TODAY_RETRY_DELAYS_MS = [2_000, 5_000, 15_000];
 
 window.Alpine = Alpine;
 
@@ -38,6 +41,14 @@ Alpine.data('clockApp', () => ({
     get timerSession() { return this.addonHost?.snapshot.timerSession ?? null; },
     get progressTimerSessions() { return this.addonHost?.snapshot.progressTimerSessions ?? {}; },
     get counterSession() { return this.addonHost?.snapshot.counterSession ?? null; },
+    counterTodaySnapshot: null,
+    counterTodayChange: null,
+    counterTodaySecond: null,
+    counterTodayState: null,
+    counterTodayDayStart: null,
+    counterTodayRequest: 0,
+    counterTodayFailures: 0,
+    counterTodayRetryTimer: null,
     progressPreviousPercent: {},
     progressCompletionUntil: {},
     previousNumbers: {},
@@ -60,7 +71,7 @@ Alpine.data('clockApp', () => ({
         this.addonHost = createAddonHost({
             reactive: Alpine.reactive,
             getSettings: () => this.settings,
-            onChange: () => this.updateClock(),
+            onChange: () => { this.refreshCounterToday(); this.updateClock(); },
         });
         this.systemLocale = await invoke('get_system_locale').catch(() => navigator.language || 'en');
         this.syncLanguage();
@@ -101,6 +112,8 @@ Alpine.data('clockApp', () => ({
     },
 
     destroy() {
+        this.counterTodayRequest++;
+        clearTimeout(this.counterTodayRetryTimer);
         this.addonHost?.dispose();
         clearInterval(this.clockInterval);
     },
@@ -124,6 +137,7 @@ Alpine.data('clockApp', () => ({
 
     applySettings(settings) {
         this.settings = settings;
+        this.refreshCounterToday();
         this.syncLanguage();
         this.updateClock();
         document.documentElement.style.setProperty('--clock-font-color', settings.font_color);
@@ -144,6 +158,59 @@ Alpine.data('clockApp', () => ({
 
     progressStyle(addon) { return progressBarStyle(addon, this.settings?.font_size || 42); },
     clockOpacity() { return clockContentOpacity(this.settings, new Date(this.currentTimeMs), this.isNear, this.isInteractionActive); },
+
+    async refreshCounterToday(retry = false) {
+        const addon = this.settings?.addons?.find((item) => item.kind === 'counter');
+        const state = this.addonHost?.snapshot.counterState;
+        if (!addon?.enabled || this.settings?.counter_today_only !== true || !state) {
+            this.counterTodayRequest++;
+            clearTimeout(this.counterTodayRetryTimer);
+            this.counterTodayRetryTimer = null;
+            this.counterTodayFailures = 0;
+            this.counterTodayState = null;
+            this.counterTodayDayStart = null;
+            this.counterTodaySnapshot = null;
+            this.counterTodayChange = null;
+            this.counterTodaySecond = null;
+            return;
+        }
+        const now = Date.now();
+        const start = new Date(now);
+        start.setHours(0, 0, 0, 0);
+        const dayStart = start.getTime();
+        const sameTarget = state === this.counterTodayState && dayStart === this.counterTodayDayStart;
+        if (sameTarget && !retry) return;
+        if (!sameTarget) {
+            clearTimeout(this.counterTodayRetryTimer);
+            this.counterTodayRetryTimer = null;
+            this.counterTodayFailures = 0;
+            this.counterTodayState = state;
+            this.counterTodayDayStart = dayStart;
+            this.counterTodaySnapshot = null;
+            this.counterTodayChange = null;
+            this.counterTodaySecond = null;
+        }
+        const request = ++this.counterTodayRequest;
+        try {
+            const snapshot = await invoke('get_counter_chart', { fromUtcMs: dayStart });
+            if (request !== this.counterTodayRequest || this.addonHost?.snapshot.counterState !== state) return;
+            if (snapshot.selected_id !== state.selected_id) throw new Error('Counter chart selection changed');
+            this.counterTodaySnapshot = snapshot;
+            this.updateClock();
+        } catch (error) {
+            if (request !== this.counterTodayRequest) return;
+            console.error('Could not load Counter today value:', error);
+            const delay = COUNTER_TODAY_RETRY_DELAYS_MS[this.counterTodayFailures++];
+            if (delay != null) {
+                this.counterTodayRetryTimer = setTimeout(() => {
+                    this.counterTodayRetryTimer = null;
+                    if (this.counterTodayState === state && this.counterTodayDayStart === dayStart) {
+                        this.refreshCounterToday(true);
+                    }
+                }, delay);
+            }
+        }
+    },
 
     scheduleResize() {
         if (!this.settings) return;
@@ -190,6 +257,17 @@ Alpine.data('clockApp', () => ({
 
     updateClock() {
         const now = new Date();
+        if (this.counterTodayDayStart != null) {
+            const start = new Date(now);
+            start.setHours(0, 0, 0, 0);
+            if (start.getTime() !== this.counterTodayDayStart) this.refreshCounterToday();
+        }
+        if (this.counterTodaySnapshot && this.counterTodaySecond !== Math.floor(now.getTime() / 1000)) {
+            const live = this.counterSession?.running ? counterValue(this.counterSession, now.getTime()) : null;
+            this.counterTodayChange = counterDayChange(
+                counterRunPoints(this.counterTodaySnapshot, now.getTime(), live), now.getTime()).change;
+            this.counterTodaySecond = Math.floor(now.getTime() / 1000);
+        }
         this.currentTimeMs = now.getTime();
         const result = markChangedNumbers(
             timeParts(now, this.settings || { time_layout: 'hms', twenty_four_hour: true }),
@@ -203,7 +281,9 @@ Alpine.data('clockApp', () => ({
         this.renderedAddons = (this.settings?.addons || []).filter((addon) => addon.kind !== 'todo' && addonVisible(addon, this.isInteractionActive)).map((addon) => {
             const display = displayAddon(addon, now, this.settings, {
                 timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
-                counterSession: this.counterSession, language: this.language,
+                counterSession: this.counterSession,
+                counterTodayChange: this.counterTodayChange,
+                language: this.language,
             });
             markCountdownCompletion(display, addon, this.progressPreviousPercent, this.progressCompletionUntil, now.getTime());
             if (display.parts) {

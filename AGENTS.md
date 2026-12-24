@@ -24,7 +24,9 @@ This require accept from user, not doing this automatically: Folders containing 
 
 Use the four prompts in [`templates/doc/`](templates/doc/) when creating or maintaining those files. Fill them with facts about that folder's actual code and links to the relevant files; do not merely copy the prompts or keep their first-edit instruction. Keep each document scoped to its folder and link to a parent document for wider context. If a template asks for a diagram or section that would misrepresent the code, briefly explain why it does not apply.
 
-Before editing a code folder, read its `doc/` files and the parent code folder's `doc/` files. After a meaningful change, update the affected folders' architecture and workflow descriptions, add a dated changelog entry in `YYYY-MM-DD` form, and update the backlog if work remains or an item was completed. Creating a `doc/` folder is itself a changelog entry. Keep entries about observable behavior and preserve existing history. Never treat backlog proposals as implemented behavior.
+Before editing a code folder, read its `doc/` files and the parent code folder's `doc/` files. After a meaningful change, update the affected folders' architecture and workflow descriptions, add a dated changelog entry in `YYYY-MM-DD` form, and update the backlog if work remains or an item was completed. Creating a `doc/` folder is itself a changelog entry. Keep entries about observable behavior and preserve meaningful history, including compatibility and upgrade notes; summarize or remove superseded minor detail. Never treat backlog proposals as implemented behavior.
+
+As the finishing step for a medium or larger change, review the related documentation beyond the new entries. Condense repetitive or obsolete detail, especially in changelogs, while keeping current architecture and core workflows accurate. Compare the documents with source and configuration; report conflicts, stale claims, and likely bugs. Fix small, low-risk issues within scope and ask the user to decide before a medium- or high-risk change.
 
 ## Work and verification
 

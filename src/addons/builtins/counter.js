@@ -10,8 +10,9 @@ export function counterValue(session, nowMs, monotonicNowMs = performance.now())
     return session.value_ms + elapsed * (session.direction || 0);
 }
 
-export function counterDisplay(session, nowMs, intensityPercent = DEFAULT_HALO_INTENSITY_PERCENT, format = 'hms') {
-    const value = counterValue(session, nowMs);
+export function counterDisplay(session, nowMs, intensityPercent = DEFAULT_HALO_INTENSITY_PERCENT, format = 'hms', displayValue) {
+    if (displayValue === null) return { text: '—', color: null, direction: 'zero', motion: null, glowStyle: null };
+    const value = displayValue === undefined ? counterValue(session, nowMs) : displayValue;
     const totalSeconds = Math.floor(Math.abs(value) / 1000);
     const hours = Math.floor(totalSeconds / 3600);
     const minutes = String(Math.floor(totalSeconds / 60) % 60).padStart(2, '0');
@@ -32,8 +33,9 @@ export const counterAddon = {
     // An absent format means hours and keeps untouched instances readable by older builds.
     createOptions: () => ({}),
     describe: (_addon, { t }) => ({ name: t('addons.counter'), subtitle: t('addons.counterSubtitle') }),
-    display(addon, { now, settings, counterSession }) {
-        return counterDisplay(counterSession, now.getTime(), settings?.counter_halo_intensity_percent, addon.options.format);
+    display(addon, { now, settings, counterSession, counterTodayChange }) {
+        return counterDisplay(counterSession, now.getTime(), settings?.counter_halo_intensity_percent,
+            addon.options.format, settings?.counter_today_only ? counterTodayChange ?? null : undefined);
     },
     actions(addon) {
         return [

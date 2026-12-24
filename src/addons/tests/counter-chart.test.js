@@ -92,3 +92,14 @@ test('today change resets at local midnight and handles a zero baseline', () => 
         { x: midnight, y: 0 }, { x: midnight + HOUR, y: HOUR },
     ], midnight + HOUR).percent, null);
 });
+
+test('today change splits a run crossing local midnight', () => {
+    const midnight = new Date(2026, 6, 15).getTime();
+    const snapshot = { opening_balance_ms: 2 * HOUR, runs: [
+        { direction: -1, started_at_utc_ms: midnight - HOUR,
+            ended_at_utc_ms: midnight + HOUR, measured_duration_ms: 2 * HOUR },
+    ] };
+    const day = counterDayChange(counterRunPoints(snapshot, midnight + HOUR), midnight + HOUR);
+    assert.equal(day.baseline, HOUR);
+    assert.equal(day.change, -HOUR);
+});

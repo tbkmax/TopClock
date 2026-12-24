@@ -1,5 +1,9 @@
 # Configuration architecture
 
+## Counter Today only (2026-12-23)
+
+[ClockSettings](../model.rs) stores `counter_today_only` as a default-false app-wide Counter display preference beside Direction glow. It is serialized in `settings.json`, not in Counter instance options or `topclock.db`; older settings files continue to display the all-time balance.
+
 ## Clock background preferences (2026-12-23)
 
 [ClockSettings](../model.rs) stores `clock_background_enabled` (false for new and older files) and `clock_background_transparency_percent` (16 by default). [Validation](../validation.rs) bounds the percentage to 0–100. The ordinary `update_settings` save, preview, and event flow applies; the fields do not change window transparency or click-through.

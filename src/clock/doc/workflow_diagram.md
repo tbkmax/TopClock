@@ -1,5 +1,11 @@
 # Clock page workflow
 
+## Counter Today only (2026-12-23)
+
+Today only on → selected Counter state or new local day → `get_counter_chart` from local midnight → once per displayed second, `counterRunPoints` and `counterDayChange` compute the signed change from the live Counter value. Today only off renders the selected all-time balance without a chart read. The query changes no stored run or window input behavior.
+
+A failed history read keeps the dash and schedules at most three more attempts (2, 5, then 15 seconds). A new selected state or local day resets the budget; disabling Today only or destroying the clock cancels pending work. Requests from an older selection cannot overwrite a newer result.
+
 Clock Settings switch and percentage → saved `ClockSettings` → `clock-settings-preview` or `clock-settings-changed` → [clock page](../../../windows/index.html) applies the shared glass class and alpha. [Clock visibility](../clock-visibility.js) then applies its existing whole-stack opacity; the separate Todo window never inherits it.
 
 The page keeps its existing WebView lifecycle and native boundaries after the folder move.

@@ -16,8 +16,9 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
         assert.match(html, /addon-instance|addon-line/);
         if (page === 'settings.html') {
             assert.match(html, /class="addon-inspector-specific"/);
-            assert.match(html, /class="addon-counter-glow"/);
-            assert.match(html, /class="counter-format-label"/);
+            assert.match(html, /@input="setCounterHaloIntensity\(/);
+            assert.match(html, /@change="editAddonOption\(addon, 'format'/);
+            assert.match(html, /t\('addons.counterTodayOnly'\)/);
             const cardOrder = ['addon-inspector-management"', 'addon-inspector-options"', 'addon-inspector-appearance"']
                 .map((name) => html.indexOf(name));
             assert.ok(cardOrder.every((position) => position >= 0));

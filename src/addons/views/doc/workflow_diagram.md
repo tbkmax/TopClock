@@ -1,5 +1,9 @@
 # Bundled view composition
 
+## Appearance row composition (2026-12-23)
+
+Shared Modifier only and Text size rows → registered add-on rows. Counter contributes Display format, on-top Today only, and Direction glow. The Today only switch saves `settings.counter_today_only` through Settings, then the clock settings event updates the on-top display. The chart and balance table keep their data.
+
 ## Counter workbench composition (2026-12-23)
 
 Counter Controls → registered `settingsViewKey` inserts `counter-workbench.html` → its allowlisted management slot inserts `counter-management.html` beside the chart → existing Counter state and chart controller update the quote, plot, and table. Icon Count up/down/Stop dispatch through the add-on host; the smaller red Reset opens Settings' existing confirmation. Settings tab hides the workbench and shows Behavior and Appearance; returning to Controls resizes the mounted chart.

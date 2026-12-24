@@ -91,6 +91,7 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         addons: [],
         addon_pairs: [],
         counter_halo_intensity_percent: DEFAULT_HALO_INTENSITY_PERCENT,
+        counter_today_only: false,
         ...COUNTER_AFK_DEFAULTS,
         timer_reset_warning_dismissed: false,
         timer_countdown_presets: [10, 30, 60],

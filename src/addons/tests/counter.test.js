@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAddon, displayAddon } from '../model.js';
 import { counterDisplay, counterValue } from '../builtins/counter.js';
+import { counterDayChange, counterRunPoints } from '../builtins/counter-chart-data.js';
 import { addonCatalog, addonDefinitions } from '../registry.js';
 import { createAddonController } from '../controller.js';
 
@@ -77,4 +78,26 @@ test('Counter live display uses the monotonic receipt anchor after a clock adjus
     };
     assert.equal(counterValue(session, 1_000, 2_500), 28_000);
     assert.equal(counterValue(session, 9_000_000, 2_500), 28_000);
+});
+
+test('Counter Today only matches the chart change and leaves the saved balance intact', () => {
+    const midnight = new Date(2026, 6, 15).getTime();
+    const hour = 3_600_000;
+    const snapshot = { opening_balance_ms: 2 * hour, runs: [
+        { direction: -1, started_at_utc_ms: midnight + hour,
+            ended_at_utc_ms: midnight + 2 * hour, measured_duration_ms: hour },
+    ] };
+    const today = counterDayChange(counterRunPoints(snapshot, midnight + 3 * hour), midnight + 3 * hour);
+    const counter = createAddon('counter');
+    const session = { value_ms: hour, running: false };
+    assert.equal(today.change, -hour);
+    assert.equal(displayAddon(counter, new Date(midnight + 3 * hour), { counter_today_only: true },
+        { counterSession: session, counterTodayChange: today.change }).text, '1:00:00');
+    assert.equal(displayAddon(counter, new Date(midnight + 3 * hour), { counter_today_only: true },
+        { counterSession: session, counterTodayChange: today.change }).direction, 'negative');
+    assert.equal(displayAddon(counter, new Date(midnight + 3 * hour), { counter_today_only: false },
+        { counterSession: session }).direction, 'positive');
+    assert.equal(displayAddon(counter, new Date(midnight + 3 * hour), { counter_today_only: true },
+        { counterSession: session }).text, '—');
+    assert.deepEqual(counter.options, {});
 });

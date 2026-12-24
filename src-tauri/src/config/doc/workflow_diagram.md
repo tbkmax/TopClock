@@ -1,5 +1,9 @@
 # Configuration workflow
 
+## Counter Today only (2026-12-23)
+
+Counter Appearance switch → `update_settings` → JSON save → `clock-settings-changed`. Missing `counter_today_only` deserializes to false, while true tells clock WebViews to read the existing chart projection. Counter actions and stored runs are unchanged.
+
 Clock tab → draft switch or percentage → `update_settings` → [validation](../validation.rs) → JSON save → existing `clock-settings-changed` event. A missing field deserializes to the off switch and 16% setting; an invalid percentage is rejected through the existing settings error path.
 
 The Counter AFK card saves its switch, return choice, and durations through `update_settings`; validation and JSON persistence precede the normal settings event. The native worker reads these preferences at its next observation. A changed grace duration adjusts an active question's deadline, and a changed return choice applies to the next timely response. Turning AFK off dismisses the question without changing the balance.

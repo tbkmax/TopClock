@@ -1,19 +1,27 @@
 <template x-if="addon.kind === 'counter'">
-    <label class="counter-format-label">
-        <span x-text="t('addons.counterFormat')"></span>
+    <div class="setting-row addon-appearance-row">
+        <div class="control-title" x-text="t('addons.counterFormat')"></div>
         <select x-dropdown="addon.options.format || 'hms'" class="select-control" :value="addon.options.format || 'hms'"
             @change="editAddonOption(addon, 'format', $event.target.value)"
             :aria-label="t('addons.counterFormat')">
             <option value="hms" x-text="t('addons.counterFormatHours')"></option>
             <option value="dhm" x-text="t('addons.counterFormatDays')"></option>
         </select>
-    </label>
+    </div>
 </template>
 <template x-if="addon.kind === 'counter'">
-    <label class="addon-counter-glow">
-        <span x-text="t('addons.haloIntensity')"></span>
+    <div class="setting-row addon-appearance-row">
+        <div class="control-title" x-text="t('addons.counterTodayOnly')"></div>
+        <button type="button" class="switch" role="switch" :aria-checked="settings.counter_today_only === true"
+            :class="{ on: settings.counter_today_only === true }" :aria-label="t('addons.counterTodayOnly')"
+            @click="settings.counter_today_only = !settings.counter_today_only; save()"><span></span></button>
+    </div>
+</template>
+<template x-if="addon.kind === 'counter'">
+    <div class="setting-row addon-appearance-row">
+        <div class="control-title" x-text="t('addons.haloIntensity')"></div>
         <span class="range-control" :style="rangeStyle(counterHaloIntensity(), 0, 100)"><input class="size-range" type="range" min="0" max="100" step="5"
             :value="counterHaloIntensity()"
             @input="setCounterHaloIntensity(Number($event.target.value))" :aria-label="t('addons.haloIntensity')"><span class="range-bubble" aria-hidden="true" x-text="counterHaloIntensity()"></span></span>
-    </label>
+    </div>
 </template>

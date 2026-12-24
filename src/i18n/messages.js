@@ -173,6 +173,7 @@ export const messages = {
     'addons.counterFormat': ['Display format', '显示格式', '顯示格式', '表示形式'],
     'addons.counterFormatHours': ['Hours : minutes : seconds', '小时 : 分钟 : 秒', '小時 : 分鐘 : 秒', '時間 : 分 : 秒'],
     'addons.counterFormatDays': ['Days : hours : minutes', '天 : 小时 : 分钟', '天 : 小時 : 分鐘', '日 : 時間 : 分'],
+    'addons.counterTodayOnly': ["On-top display: Show only today's counting", '置顶显示：仅显示今天的计时变化', '置頂顯示：僅顯示今天的計時變化', '常に手前の表示：今日の計測分のみ表示'],
     'addons.counterAfkStop': ['Stop Counter when away', '离开时停止计数器', '離開時停止計數器', '離席中にカウンターを停止'],
     'addons.counterAfkCard': ['Away detection', '离开检测', '離開偵測', '離席検知'],
     'addons.counterAfkIdle': ['Ask after minutes without input', '无输入后多少分钟提醒', '無輸入後多少分鐘提醒', '操作がない場合に確認する分数'],

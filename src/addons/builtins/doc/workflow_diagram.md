@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+## Counter Today only (2026-12-23)
+
+Counter display receives the selected session, shared settings, and optional today change. The off/default path formats `counterValue`; the on path formats the signed day change through the same text and appearance formatter. [Clock](../../../clock/doc/workflow_diagram.md) obtains the value from chart history.
+
 ## Counter workbench view (2026-12-23)
 
 Counter definition → existing Settings view slot → Counter workbench with chart and balance table → current host actions and native history read. Returning from Settings to Controls calls the chart controller's visibility resize once. The chart average remains in WebView localStorage; Count up/down/Stop and confirmed Reset retain their existing commands.
