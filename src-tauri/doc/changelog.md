@@ -1,5 +1,9 @@
 # Tauri package changelog
 
+### 2026-12-26 - Give the guide room for readable steps
+
+- Increased the tutorial WebView to 500 × 580 so the separated instructions fit at normal text size. Its first-run and replay behavior, permissions, and saved configuration are unchanged; no user action is required.
+
 ### 2026-12-23 - Default sign-in launch on for new profiles
 
 - New Store and direct-build profiles enable Windows sign-in launch on first run after settings save. Existing users retain their prior Windows setting; the MSIX task declaration stays disabled so an upgrade does not introduce a new manifest default. No user action is required, and installed-package verification remains open.

@@ -2,7 +2,7 @@
 
 ## Localization build check
 
-[check-i18n.mjs](../check-i18n.mjs) imports the four bundled [locale catalogs](../../src/i18n/locales/doc/architecture.md) and validates their key, variable, and control-reference contracts. It scans literal frontend lookups and checks the native tray's shared Quit and Settings names. The repository's `build` and `test:frontend` npm scripts run it before Vite or Node tests. It reads source only and does not rewrite catalog files. Dynamic key families must be declared in the check script; [localization contributor rules](../../src/i18n/doc/architecture.md#adding-or-changing-text) describe the workflow.
+[check-i18n.mjs](../check-i18n.mjs) imports the four bundled [locale catalogs](../../src/i18n/locales/doc/architecture.md) and validates their key, variable, and control-reference contracts. It checks every [guide action row](../../src/tutorial/presentation.js) for a translated message and requires each illustrated control to appear by reference in that action's sentence. It scans literal frontend lookups and checks the native tray's shared Quit and Settings names. The repository's `build` and `test:frontend` npm scripts run it before Vite or Node tests. It reads source only and does not rewrite catalog files. Dynamic key families must be declared in the check script; [localization contributor rules](../../src/i18n/doc/architecture.md#adding-or-changing-text) describe the workflow.
 
 ## Code line ranking
 

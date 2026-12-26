@@ -2,6 +2,7 @@
 
 ## 2026-12-26
 
+- Replaced the guide's paragraph messages with shorter action-row messages and gesture captions in every language. Control hints and sentences resolve the same named UI keys; saved language choices are unchanged.
 - Split the shared catalog into four per-language files and moved guide copy into the same keyed translation path. Named guide controls, auxiliary page titles, notification and update labels reuse their relevant UI keys. Existing saved language choices need no migration.
 - Added the locale folder and its four documentation files. The build and frontend test scripts now reject incomplete catalogs, invalid references, and mismatched named controls. The frontend's Simplified Chinese Quit action now matches the existing native tray name.
 

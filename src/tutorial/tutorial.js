@@ -2,8 +2,9 @@ import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { languageOptions, localizeDocument, resolveLanguage } from '../i18n/index.js';
+import { languageOptions, localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
 import { tutorialText } from './copy.js';
+import { guideActions, guideIconPaths } from './presentation.js';
 import { settingStepCompleted, stepAlreadySatisfied, steps } from './steps.js';
 import '../ui/window-titlebar.css';
 import './tutorial.css';
@@ -16,6 +17,8 @@ Alpine.data('tutorialApp', () => ({
     view: 'welcome',
     index: 0,
     steps,
+    guideActions,
+    guideIconPaths,
     settings: null,
     baseline: null,
     systemLocale: 'en',
@@ -27,6 +30,14 @@ Alpine.data('tutorialApp', () => ({
     get language() { return resolveLanguage(this.settings?.language || 'system', this.systemLocale); },
     get already() { return this.view === 'step' && stepAlreadySatisfied(this.step?.id, this.settings); },
     t(key, vars) { return tutorialText(this.language, key, vars); },
+    label(key) { return translate(this.language, key); },
+    hintValue(value) {
+        return value === 'modifier' ? this.settings?.shortcuts?.interaction_modifier || 'Ctrl'
+            : this.settings?.shortcuts?.palette_key || this.label('shortcuts.none');
+    },
+    resetActionScroll() {
+        this.$nextTick(() => { if (this.$refs.actionList) this.$refs.actionList.scrollTop = 0; });
+    },
     syncLanguage() {
         document.documentElement.lang = this.language;
         localizeDocument(this.language);
@@ -83,6 +94,7 @@ Alpine.data('tutorialApp', () => ({
             this.index = 0;
             this.view = 'step';
             this.error = '';
+            this.resetActionScroll();
         } catch (error) { this.error = String(error); }
         finally { this.busy = false; }
     },
@@ -93,6 +105,7 @@ Alpine.data('tutorialApp', () => ({
         this.baseline = snapshotSettings(settings);
         this.index = index;
         this.error = '';
+        this.resetActionScroll();
     },
     async advance() {
         if (this.busy || this.view !== 'step') return;

@@ -8,7 +8,7 @@
 sequenceDiagram
     participant Caller as npm script
     participant Check as check-i18n.mjs
-    participant Sources as Locale, UI, tutorial, and tray source
+    participant Sources as Locale, UI, guide rows, and tray source
     participant Next as Vite or Node tests
     Caller->>Check: Validate localization
     Check->>Sources: Read keys and references
@@ -21,7 +21,7 @@ sequenceDiagram
     end
 ```
 
-This gate does not judge linguistic quality or WebView text fit; live review is tracked in the [localization backlog](../../src/i18n/doc/backlog.md).
+This gate also compares the guide's hint labels with references in their action sentences. It does not judge linguistic quality or WebView text fit; live review is tracked in the [localization backlog](../../src/i18n/doc/backlog.md).
 
 ## Code line ranking
 

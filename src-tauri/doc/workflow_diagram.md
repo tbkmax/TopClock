@@ -2,7 +2,7 @@
 
 Startup starts the Counter AFK worker after the main clock exists. The worker uses Windows signals, the Counter database, and TopClock notifications; package capabilities still restrict the popup.
 
-When startup loads a fresh configuration, the hidden undecorated tutorial window is shown and focused. Its frontend handles titlebar dragging and minimizing through narrow window permissions; closing calls the native finish path, which saves the seen flag before hiding.
+When startup loads a fresh configuration, the hidden undecorated 500 × 580 tutorial window is shown and focused. Its frontend handles titlebar dragging and minimizing through narrow window permissions; closing calls the native finish path, which saves the seen flag before hiding. Its size does not change during the 12 steps.
 
 The configured tutorial WebView starts hidden. After display reconciliation, [tutorial/mod.rs](../src/tutorial/doc/workflow_diagram.md) shows it only for a fresh configuration. General can reopen it, and Finish or Skip saves the seen flag before hiding it.
 

@@ -2,6 +2,10 @@
 
 ## Added
 
+### 2026-12-26 - Validate guide action hints
+
+- The localization gate now checks each guide action row and requires its illustrated control label to match a reference in the translated sentence. No build command or user setting changed.
+
 ### 2026-12-26 - Check every bundled language before build
 
 - Added a read-only localization gate for catalog completeness, tutorial control names, source keys, and native tray parity. `npm run build` and `npm run test:frontend` now stop on violations; no user or operator migration is required.

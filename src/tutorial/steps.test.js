@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { settingStepCompleted, stepAlreadySatisfied, steps } from './steps.js';
 import { tutorialText } from './copy.js';
+import { guideActions, guideIconPaths } from './presentation.js';
 import { translate } from '../i18n/index.js';
 
 const date = { id: 'd', kind: 'date', placement: 'below' };
@@ -19,11 +20,15 @@ test('every guide step has complete localized copy', () => {
     const variables = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
     for (const language of ['en', 'zh-Hans', 'zh-Hant', 'ja']) {
         for (const step of steps) {
-            for (const part of ['title', 'body']) {
-                const key = `${step.id}.${part}`;
+            assert.ok(guideActions[step.id]?.length, `${step.id} needs readable action rows`);
+            for (const key of [`${step.id}.title`, ...guideActions[step.id].map((action) => action.key)]) {
                 assert.notEqual(tutorialText(language, key), key);
                 assert.doesNotMatch(tutorialText(language, key), /\{\{[\w.]+\}\}/);
                 assert.deepEqual(variables(tutorialText(language, key)), variables(tutorialText('en', key)));
+            }
+            for (const action of guideActions[step.id]) {
+                assert.ok(guideIconPaths[action.icon], `${action.key} needs an icon`);
+                if (action.hint?.type === 'gesture') assert.notEqual(tutorialText(language, action.hint.label), action.hint.label);
             }
         }
     }
@@ -34,26 +39,15 @@ test('guide navigation and named controls use the Settings labels in every langu
         welcomeBody: ['tab.general'],
         doneBody: ['palette.title', 'app.settings', 'tab.general'],
         paletteOffAfterTour: ['palette.title', 'app.settings', 'tab.general'],
-        'open-menu.body': ['app.settings'],
         'open-settings.title': ['app.settings'],
-        'open-settings.body': ['app.settings'],
         'add-date.title': ['addons.date'],
-        'add-date.body': ['app.settings', 'tab.addons', 'addons.yours', 'addons.addButton', 'addons.date'],
         'add-timer.title': ['addons.timer'],
-        'add-timer.body': ['tab.addons', 'addons.addButton', 'addons.timer'],
-        'move-addon.body': ['tab.addons', 'addons.yours', 'addons.date', 'addons.timer'],
         'combine.title': ['addons.date', 'addons.timer'],
-        'combine.body': ['addons.yours', 'addons.date', 'addons.timer'],
         'split.title': ['addons.split', 'addons.combined'],
-        'split.body': ['addons.combined', 'addons.split', 'addons.date', 'addons.timer'],
         'menu-timer.title': ['addons.timer'],
-        'menu-timer.body': ['addons.timer', 'addons.start', 'addons.pause', 'app.settings'],
         'change-modifier.title': ['shortcuts.modifier'],
-        'change-modifier.body': ['tab.shortcuts', 'shortcuts.modifier'],
         'enable-palette.title': ['palette.title'],
-        'enable-palette.body': ['tab.general', 'tab.shortcuts', 'palette.title', 'shortcuts.modifier'],
         'use-palette.title': ['palette.title'],
-        'use-palette.body': ['addons.timer'],
     };
     for (const language of ['en', 'zh-Hans', 'zh-Hant', 'ja']) {
         for (const [step, keys] of Object.entries(labels)) {
@@ -63,6 +57,14 @@ test('guide navigation and named controls use the Settings labels in every langu
                 const label = translate(language, key);
                 assert.notEqual(label, key, `Missing UI label ${key}`);
                 assert.ok(body.includes(label), `${language} ${step} should include ${label}`);
+            }
+        }
+        for (const actions of Object.values(guideActions)) for (const action of actions) {
+            const keys = action.hint?.labels || (action.hint?.label && action.hint.type !== 'gesture' ? [action.hint.label] : []);
+            for (const key of keys) {
+                const label = translate(language, key);
+                assert.notEqual(label, key, `Missing UI label ${key}`);
+                assert.ok(tutorialText(language, action.key).includes(label), `${language} ${action.key} should include ${label}`);
             }
         }
     }

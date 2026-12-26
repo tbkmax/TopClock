@@ -2,7 +2,7 @@
 
 Add-on HTML composition and its remaining live checks are tracked in the [view backlog](../../src/addons/views/doc/backlog.md). This folder's unfinished work concerns Windows diagnostics and release tooling below.
 
-The code line ranking CLI is complete; no follow-up work is currently identified.
+The code line ranking CLI and guide action localization gate are complete; no follow-up work is currently identified for them.
 
 ## Store candidate memory soak
 

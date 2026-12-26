@@ -4,6 +4,7 @@ import { join, relative } from 'node:path';
 import { catalogs, supportedLanguages } from '../src/i18n/locales/index.js';
 import { languageOptions } from '../src/i18n/index.js';
 import { steps } from '../src/tutorial/steps.js';
+import { guideActions } from '../src/tutorial/presentation.js';
 import { addonCatalog } from '../src/addons/registry.js';
 import { colonAnimations, numberAnimations } from '../src/clock/clock-animations.js';
 
@@ -35,7 +36,6 @@ const dynamicTemplates = {
     'animation.${animation.value}': [...new Set([...colonAnimations, ...numberAnimations].map(({ value }) => `animation.${value}`))],
     'shortcuts.${shortcutActionKey(action.key)}': ['openSettings', 'quit', 'timerToggle', 'timerReset'].map((action) => `shortcuts.${action}`),
     '${step.id}.title': steps.map(({ id }) => `tutorial.${id}.title`),
-    '${step.id}.body': steps.map(({ id }) => `tutorial.${id}.body`),
     'tutorial.${key}': [], // copy.js delegates all guide keys to the catalog.
 };
 const requiredLanguages = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
@@ -86,34 +86,36 @@ const guideControls = {
     doneBody: ['palette.title', 'app.settings', 'tab.general'],
     paletteOffAfterTour: ['palette.title', 'app.settings', 'tab.general'],
     'move-clock.title': [],
-    'move-clock.body': [],
     'open-menu.title': [],
-    'open-menu.body': ['app.settings'],
     'open-settings.title': ['app.settings'],
-    'open-settings.body': ['app.settings'],
     'add-date.title': ['addons.date'],
-    'add-date.body': ['app.settings', 'tab.addons', 'addons.yours', 'addons.addButton', 'addons.date'],
     'add-timer.title': ['addons.timer'],
-    'add-timer.body': ['tab.addons', 'addons.addButton', 'addons.timer'],
     'move-addon.title': [],
-    'move-addon.body': ['tab.addons', 'addons.yours', 'addons.date', 'addons.timer'],
     'combine.title': ['addons.date', 'addons.timer'],
-    'combine.body': ['addons.yours', 'addons.date', 'addons.timer'],
     'split.title': ['addons.split', 'addons.combined'],
-    'split.body': ['addons.combined', 'addons.split', 'addons.date', 'addons.timer'],
     'menu-timer.title': ['addons.timer'],
-    'menu-timer.body': ['addons.timer', 'addons.start', 'addons.pause', 'app.settings'],
     'change-modifier.title': ['shortcuts.modifier'],
-    'change-modifier.body': ['app.settings', 'tab.shortcuts', 'shortcuts.modifier'],
     'enable-palette.title': ['palette.title'],
-    'enable-palette.body': ['app.settings', 'tab.general', 'tab.shortcuts', 'palette.title', 'shortcuts.modifier'],
     'use-palette.title': ['palette.title'],
-    'use-palette.body': ['addons.timer'],
 };
-for (const step of steps) for (const part of ['title', 'body']) {
-    const message = `${step.id}.${part}`;
-    if (!(message in guideControls)) fail(`Guide step ${message} needs a control-reference declaration`);
+for (const step of steps) {
+    const title = `${step.id}.title`;
+    if (!(title in guideControls)) fail(`Guide step ${title} needs a control-reference declaration`);
+    const actions = guideActions[step.id];
+    if (!Array.isArray(actions) || actions.length === 0) { fail(`Guide step ${step.id} needs action rows`); continue; }
+    for (const action of actions) {
+        const message = `tutorial.${action.key}`;
+        if (!(message in english)) { fail(`Guide action ${message} is missing`); continue; }
+        const hint = action.hint;
+        const labels = hint?.labels || (hint?.label && hint.type !== 'gesture' ? [hint.label] : []);
+        for (const label of labels) {
+            if (!(label in english)) fail(`Guide hint ${action.key} names unknown control ${label}`);
+            if (!refs(english[message]).includes(label)) fail(`Guide action ${message} must reference its hinted control ${label}`);
+        }
+        if (hint?.type === 'gesture' && !(`tutorial.${hint.label}` in english)) fail(`Guide gesture ${hint.label} is missing`);
+    }
 }
+for (const id of Object.keys(guideActions)) if (!steps.some((step) => step.id === id)) fail(`Guide actions have unknown step ${id}`);
 for (const [message, required] of Object.entries(guideControls)) {
     if (!(`tutorial.${message}` in english)) fail(`Guide control declaration has no tutorial.${message} message`);
     for (const language of supportedLanguages) {

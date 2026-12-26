@@ -6,7 +6,7 @@ Windows API features in [Cargo.toml](../Cargo.toml) support the local Counter AF
 
 The tutorial window now uses `decorations: false` so its bundled page renders the same titlebar style as Settings. [tutorial.json](../capabilities/tutorial.json) grants only its additional drag and minimize window operations; native tutorial commands still own first-run, replay, and completion.
 
-[tauri.conf.json](../tauri.conf.json) now declares a small, movable, always-on-top tutorial WebView, bundled from [tutorial.html](../../windows/tutorial.html). It is shown on a fresh configuration or from General; the [native tutorial module](../src/tutorial/doc/architecture.md) owns its visibility and first-run flag. The package needs no new dependency or filesystem capability.
+[tauri.conf.json](../tauri.conf.json) declares a movable, always-on-top 500 × 580 tutorial WebView, bundled from [tutorial.html](../../windows/tutorial.html). Its larger fixed size fits the guide's action rows in the four bundled languages at normal text size. It is shown on a fresh configuration or from General; the [native tutorial module](../src/tutorial/doc/architecture.md) owns its visibility and first-run flag. The package needs no new dependency or filesystem capability.
 
 The Counter format option is saved with its add-on instance in `settings.json` and validated by [native add-ons](../src/addons/doc/architecture.md). Existing clock window measurement handles extra digits in either format. No package window or capability change is needed.
 

@@ -4,7 +4,7 @@ Before release, run a packaged Windows smoke check for all eight moved page URLs
 
 The [native add-on backlog](../src/addons/doc/backlog.md) owns the packaged-app AFK live checks.
 
-Verify the undecorated tutorial window's titlebar, drag, minimize, close, and focus in direct and packaged Windows builds, including a small monitor.
+Verify the 500 × 580 undecorated tutorial window's fit, titlebar, drag, minimize, close, and focus in direct and packaged Windows builds, including a small monitor. Confirm the larger topmost guide can be moved away from every Settings target.
 
 The [tutorial native acceptance](../src/tutorial/doc/backlog.md#first-run-and-replay-verification) includes a packaged check of the new WebView, capability, focus, and first-run persistence.
 

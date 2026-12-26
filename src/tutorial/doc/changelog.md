@@ -1,5 +1,9 @@
 # Tutorial frontend changelog
 
+### 2026-12-26 - Make guide steps easier to scan
+
+- Replaced dense step paragraphs with numbered action rows, matching control hints, keycaps, gesture icons, and shorter copy in all four languages. The larger 500 × 580 guide fits the bundled steps at normal text size and keeps navigation visible. Back and Continue are labeled arrows; an unset palette key now shows None instead of an incorrect Alt hint. Step completion and saved settings are unchanged; no user action is required.
+
 ### 2026-12-26 - Use the per-language catalog
 
 - Guide copy now lives with the UI text in each language's catalog and uses the same translator. The page title, language choice, and shared titlebar name follow those keys too. A build check requires named control references in every language; step order and saved tutorial state are unchanged.

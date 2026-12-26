@@ -44,6 +44,6 @@ sequenceDiagram
     Settings->>Settings: Save language through native settings
 ```
 
-The same lookup serves Alpine `t()` labels and `tutorial.*` guide messages. A saved settings event makes each WebView resolve its effective language again; the native tray updates through its separate Rust path. A failed Settings save follows the [Settings recovery workflow](../../settings/doc/workflow_diagram.md).
+The same lookup serves Alpine `t()` labels and the guide's `tutorial.*` action rows. The guide renders the matching control label in a separate visual hint from the same catalog key; the sentence remains a complete translation. A saved settings event makes each WebView resolve its effective language again; the native tray updates through its separate Rust path. A failed Settings save follows the [Settings recovery workflow](../../settings/doc/workflow_diagram.md).
 
 Before Vite builds, [check-i18n.mjs](../../../scripts/check-i18n.mjs) reads every locale and referenced source file. It exits nonzero for catalog or control-name contract violations. Runtime fallback to English applies to an unsupported system language, not to a supported catalog missing a key; missing supported values are a build error.
