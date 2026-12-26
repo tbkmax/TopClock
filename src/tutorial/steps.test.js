@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { settingStepCompleted, stepAlreadySatisfied, steps } from './steps.js';
 import { tutorialText } from './copy.js';
+import { translate } from '../i18n/index.js';
 
 const date = { id: 'd', kind: 'date', placement: 'below' };
 const timer = { id: 't', kind: 'timer', placement: 'below' };
@@ -21,7 +22,47 @@ test('every guide step has complete localized copy', () => {
             for (const part of ['title', 'body']) {
                 const key = `${step.id}.${part}`;
                 assert.notEqual(tutorialText(language, key), key);
+                assert.doesNotMatch(tutorialText(language, key), /\{\{[\w.]+\}\}/);
                 assert.deepEqual(variables(tutorialText(language, key)), variables(tutorialText('en', key)));
+            }
+        }
+    }
+});
+
+test('guide navigation and named controls use the Settings labels in every language', () => {
+    const labels = {
+        welcomeBody: ['tab.general'],
+        doneBody: ['palette.title', 'app.settings', 'tab.general'],
+        paletteOffAfterTour: ['palette.title', 'app.settings', 'tab.general'],
+        'open-menu.body': ['app.settings'],
+        'open-settings.title': ['app.settings'],
+        'open-settings.body': ['app.settings'],
+        'add-date.title': ['addons.date'],
+        'add-date.body': ['app.settings', 'tab.addons', 'addons.yours', 'addons.addButton', 'addons.date'],
+        'add-timer.title': ['addons.timer'],
+        'add-timer.body': ['tab.addons', 'addons.addButton', 'addons.timer'],
+        'move-addon.body': ['tab.addons', 'addons.yours', 'addons.date', 'addons.timer'],
+        'combine.title': ['addons.date', 'addons.timer'],
+        'combine.body': ['addons.yours', 'addons.date', 'addons.timer'],
+        'split.title': ['addons.split', 'addons.combined'],
+        'split.body': ['addons.combined', 'addons.split', 'addons.date', 'addons.timer'],
+        'menu-timer.title': ['addons.timer'],
+        'menu-timer.body': ['addons.timer', 'addons.start', 'addons.pause', 'app.settings'],
+        'change-modifier.title': ['shortcuts.modifier'],
+        'change-modifier.body': ['tab.shortcuts', 'shortcuts.modifier'],
+        'enable-palette.title': ['palette.title'],
+        'enable-palette.body': ['tab.general', 'tab.shortcuts', 'palette.title', 'shortcuts.modifier'],
+        'use-palette.title': ['palette.title'],
+        'use-palette.body': ['addons.timer'],
+    };
+    for (const language of ['en', 'zh-Hans', 'zh-Hant', 'ja']) {
+        for (const [step, keys] of Object.entries(labels)) {
+            const body = tutorialText(language, step);
+            assert.doesNotMatch(body, /\{\{[\w.]+\}\}/);
+            for (const key of keys) {
+                const label = translate(language, key);
+                assert.notEqual(label, key, `Missing UI label ${key}`);
+                assert.ok(body.includes(label), `${language} ${step} should include ${label}`);
             }
         }
     }

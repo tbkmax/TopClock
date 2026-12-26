@@ -1,5 +1,10 @@
 # Tutorial frontend changelog
 
+### 2026-12-26 - Align guide with Add-ons pages and UI labels
+
+- Updated all four languages to describe the centered Add-ons overview, the detail page opened after adding an item, and using the Add-ons tab to return before adding Timer or moving items. Pairing and splitting now refer to their current overview controls.
+- Named UI controls in guide text now resolve from the shared translations, so their labels match Settings in every language. Added a focused localization check; step completion and saved settings behavior are unchanged.
+
 ### 2026-12-07 - End the palette tour after use
 
 - Removed the turn-off and re-enable exercises. The guide now ends after using Mouse palette and mentions in all four languages that General can turn it off anytime. An off-state reminder remains if the palette is disabled.
