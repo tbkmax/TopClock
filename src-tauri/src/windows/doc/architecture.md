@@ -10,6 +10,8 @@ The [Todo panel registry](../addon_panel.rs) now points to the bundled [windows/
 
 [window_commands.rs](../window_commands.rs) opens and focuses the preconfigured Todo editor, optionally loading one active task for editing. Only that WebView can invoke its hide command. The menu, tray, and Settings window behavior remains under their existing commands.
 
+[tray.rs](../tray.rs) keeps native menu and tooltip strings for the four supported languages. Its shared Quit and Settings names are checked against the [frontend locale catalogs](../../../../src/i18n/locales/doc/architecture.md) by the [localization gate](../../../../scripts/check-i18n.mjs). Language changes still update the tray through `update_language`; no frontend WebView is needed to construct its menu.
+
 The pending editor request is retained in [ClockState](../../state.rs) so a first show cannot lose its add/edit payload before the hidden WebView registers an event listener. Hiding the editor clears that request.
 
 This folder owns the separate clock menu, Settings window commands, tray actions, and topmost recovery. The [Rust application architecture](../../doc/architecture.md) describes their startup wiring and shared state.

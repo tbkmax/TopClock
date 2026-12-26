@@ -1,5 +1,9 @@
 # Rust application changelog
 
+### 2026-12-26 - Check native tray terminology at build time
+
+- The frontend build now compares the existing native tray's shared Quit and Settings names with its four locale catalogs. Rust runtime behavior and saved language values are unchanged.
+
 ### 2026-12-23 - Start new installations at sign-in
 
 - After saving a new profile, application startup requests the existing Windows sign-in integration while opening the webviews. Existing current or legacy settings profiles retain their prior startup state. A failure is logged and does not block the clock. No migration or user action is required.

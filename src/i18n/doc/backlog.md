@@ -2,6 +2,8 @@
 
 Check English, Simplified Chinese, Traditional Chinese, and Japanese in native WebViews at minimum Settings and popup widths. Translation-key tests confirm coverage but cannot prove fit, focus, or screen-reader names.
 
+The per-language catalog and build-time contract check are complete. During live review, compare guide instructions with the actual Settings tabs and named buttons in all four languages; report wording or fit problems separately from key coverage.
+
 - [ ] **Counter:** Check Today only, Display format and both choices, Direction glow, Controls actions, Chart average/quote/cursor/loading text, balance table, named confirmations, and Reset warning. Reopen Settings after language and format changes; long custom names must remain accessible without table overflow.
 - [ ] **Timer and add-on navigation:** Check wheel and click-to-type hints, icon names, mode reset copy, Countdown presets and both warnings, Expand/Fold all names, and labels for selected add-ons and paired members. Verify narrow-width focus and hover titles.
 - [ ] **Todo:** Check editor headings and summaries, project/search/sort/tag/transfer dialogs, + Project and Add names, on-top controls, task details, recurrence, long translated titles, and panel remainder text. Use active and archived tasks, including duplicate tag names from different projects.

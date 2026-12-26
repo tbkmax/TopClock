@@ -1,5 +1,10 @@
 # Frontend localization changelog
 
+## 2026-12-26
+
+- Split the shared catalog into four per-language files and moved guide copy into the same keyed translation path. Named guide controls, auxiliary page titles, notification and update labels reuse their relevant UI keys. Existing saved language choices need no migration.
+- Added the locale folder and its four documentation files. The build and frontend test scripts now reject incomplete catalogs, invalid references, and mismatched named controls. The frontend's Simplified Chinese Quit action now matches the existing native tray name.
+
 ## 2026-12-24
 
 - Added four-language text for Timer's default-off Show from Start until Reset switch.

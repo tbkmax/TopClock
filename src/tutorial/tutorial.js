@@ -2,7 +2,7 @@ import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import { languageOptions, resolveLanguage } from '../i18n/index.js';
+import { languageOptions, localizeDocument, resolveLanguage } from '../i18n/index.js';
 import { tutorialText } from './copy.js';
 import { settingStepCompleted, stepAlreadySatisfied, steps } from './steps.js';
 import '../ui/window-titlebar.css';
@@ -27,6 +27,10 @@ Alpine.data('tutorialApp', () => ({
     get language() { return resolveLanguage(this.settings?.language || 'system', this.systemLocale); },
     get already() { return this.view === 'step' && stepAlreadySatisfied(this.step?.id, this.settings); },
     t(key, vars) { return tutorialText(this.language, key, vars); },
+    syncLanguage() {
+        document.documentElement.lang = this.language;
+        localizeDocument(this.language);
+    },
 
     startDrag(event) {
         if (event.button === 0 && !event.target.closest('button')) {
@@ -49,7 +53,7 @@ Alpine.data('tutorialApp', () => ({
             }));
             this.systemLocale = await invoke('get_system_locale').catch(() => navigator.language || 'en');
             this.settings = await invoke('get_settings');
-            document.documentElement.lang = this.language;
+            this.syncLanguage();
         } catch (error) { this.error = String(error); }
     },
     destroy() { for (const stop of this.unlisten.splice(0)) stop(); },
@@ -57,14 +61,14 @@ Alpine.data('tutorialApp', () => ({
         this.view = 'welcome';
         this.index = 0;
         this.error = '';
-        try { this.settings = await invoke('get_settings'); }
+        try { this.settings = await invoke('get_settings'); this.syncLanguage(); }
         catch (error) { this.error = String(error); }
     },
     async changeLanguage(language) {
         this.busy = true;
         try {
             this.settings = await invoke('set_tutorial_language', { language });
-            document.documentElement.lang = this.language;
+            this.syncLanguage();
             this.error = '';
         } catch (error) { this.error = String(error); }
         finally { this.busy = false; }
@@ -74,6 +78,7 @@ Alpine.data('tutorialApp', () => ({
         this.busy = true;
         try {
             this.settings = await invoke('get_settings');
+            this.syncLanguage();
             this.baseline = snapshotSettings(this.settings);
             this.index = 0;
             this.view = 'step';
@@ -84,6 +89,7 @@ Alpine.data('tutorialApp', () => ({
     async enter(index) {
         const settings = await invoke('get_settings');
         this.settings = settings;
+        this.syncLanguage();
         this.baseline = snapshotSettings(settings);
         this.index = index;
         this.error = '';
@@ -94,6 +100,7 @@ Alpine.data('tutorialApp', () => ({
         try {
             if (this.index + 1 === this.steps.length) {
                 this.settings = await invoke('get_settings');
+                this.syncLanguage();
                 this.view = 'done';
             }
             else await this.enter(this.index + 1);
@@ -114,7 +121,7 @@ Alpine.data('tutorialApp', () => ({
         const completed = this.view === 'step' && !this.busy && this.step.setting
             && settingStepCompleted(this.step.id, this.baseline, settings);
         this.settings = settings;
-        document.documentElement.lang = this.language;
+        this.syncLanguage();
         if (completed) void this.advance();
     },
     async finish() {

@@ -1,5 +1,7 @@
 # Tutorial frontend backlog
 
+The guide's shared catalog migration is complete. Native guide fit and control-name acceptance remain open for all four supported languages; see the [localization backlog](../../i18n/doc/backlog.md).
+
 Live-check the palette on → use sequence, including a skipped enable step, an older profile with no saved key, and replay from an existing profile. Confirm Finish reflects the saved state and the chosen key works after completion.
 
 During the live guide check, verify titlebar drag, minimize, close, keyboard focus, and the completion notice when Mouse palette is off. Reopen from General after minimizing and confirm the welcome screen is restored.

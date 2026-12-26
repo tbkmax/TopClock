@@ -1,5 +1,7 @@
 # Window and tray backlog
 
+Live-check the tray's localized Quit and Settings tooltip names after changing languages, including Simplified Chinese. The build-time parity check covers text equality but not native menu refresh or WebView focus.
+
 Include the moved `windows/addon-panel.html` path in the existing live panel acceptance check. Verify first load, reveal, Ctrl interaction, and cleanup; compilation does not confirm WebView2 loading.
 
 The [tutorial native acceptance](../../tutorial/doc/backlog.md#first-run-and-replay-verification) includes tray and menu routes while the guide is open; verify the guide receives Open Settings without stealing focus from native controls.

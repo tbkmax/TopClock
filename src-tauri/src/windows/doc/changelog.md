@@ -1,5 +1,9 @@
 # Window and tray changelog
 
+### 2026-12-26 - Check native names against the shared catalog
+
+- A build-time check now compares the tray's Quit and Settings names with all four frontend locales. The frontend's Simplified Chinese Quit wording was aligned with the existing tray label. Native tray strings and saved settings are unchanged.
+
 ### 2026-12-23 - Smooth Settings corner resizing
 
 - Corner dragging now changes size continuously with pointer motion instead of switching between width and height control on successive messages. Edge resizing, the 64:35 ratio, and monitor fitting remain the same. No user action is required; live corner and mixed-DPI checks remain open.

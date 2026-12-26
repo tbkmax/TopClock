@@ -1,5 +1,7 @@
 # Rust application architecture
 
+The native [tray module](../windows/doc/architecture.md) keeps its own bundled strings; the frontend [localization gate](../../../scripts/check-i18n.mjs) checks its shared Quit and Settings names against every supported locale. This adds no native dependency or persisted language field.
+
 Native window creation now uses bundled [windows/*.html entries](../../../windows/README.md). Tauri configuration supplies configured window URLs; the display manager, following-panel registry, and notification service supply the same directory paths for runtime-created WebViews. No window label, capability, or persisted setting changed.
 
 [lib.rs](../lib.rs) starts one Counter AFK worker. It reads the saved idle and grace durations and return choice through the existing configuration state; no separate developer mode or test path is needed. Timely return results are saved before the worker briefly holds the popup for its confirmation animation. [state.rs](../state.rs) holds an interrupted notification ID while a priority question is visible. [Windows activity](../platform/doc/architecture.md), [Counter persistence](../addons/doc/architecture.md), and [notification delivery](../notifications/doc/architecture.md) retain separate ownership.

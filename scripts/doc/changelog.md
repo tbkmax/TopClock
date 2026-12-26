@@ -2,6 +2,10 @@
 
 ## Added
 
+### 2026-12-26 - Check every bundled language before build
+
+- Added a read-only localization gate for catalog completeness, tutorial control names, source keys, and native tray parity. `npm run build` and `npm run test:frontend` now stop on violations; no user or operator migration is required.
+
 ### 2026-12-12 - Rank project code by physical line count
 
 - Added [Measure-TopClockCodeLines.ps1](../Measure-TopClockCodeLines.ps1) to show largest source directories and files, along with the total counted lines and file count. It skips documentation folders and generated/dependency output.
@@ -10,7 +14,7 @@
 
 ### 2026-11-08 - Move add-on HTML composition to its owning folder
 
-- Moved the Vite fragment helper from `scripts/` to [build-fragments.js](../../src/addons/build-fragments.js). Vite still composes the same allowlisted local views in development and production; scripts now contain only Windows tooling, release, cleanup, and diagnostics.
+- Moved the Vite fragment helper from `scripts/` to [build-fragments.js](../../src/addons/build-fragments.js). Vite still composes the same allowlisted local views in development and production; the current script inventory also includes the localization check.
 
 ## Added
 

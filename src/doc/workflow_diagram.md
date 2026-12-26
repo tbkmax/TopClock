@@ -1,5 +1,9 @@
 # Frontend workflows
 
+## Shared language flow
+
+Each page resolves its saved or system language through [i18n/index.js](../i18n/index.js). Static markup and Alpine `t()` lookups read the matching [locale file](../i18n/locales/doc/architecture.md); the tutorial uses the same path for `tutorial.*` messages. The [localization check](../../scripts/check-i18n.mjs) runs before frontend tests or Vite packaging. Native tray language updates follow the [window workflow](../../src-tauri/src/windows/doc/workflow_diagram.md).
+
 ## Counter Controls and Settings (2026-12-23)
 
 Counter selection → Controls mounts the combined workbench → chart history reads through the existing command and balance actions dispatch through the add-on host. Settings shows Behavior and Appearance. Switching back to Controls resizes the mounted chart; Reset still requires the selected-balance confirmation before the native reset action.

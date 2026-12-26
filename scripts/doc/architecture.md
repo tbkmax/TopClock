@@ -1,5 +1,9 @@
 # Scripts architecture
 
+## Localization build check
+
+[check-i18n.mjs](../check-i18n.mjs) imports the four bundled [locale catalogs](../../src/i18n/locales/doc/architecture.md) and validates their key, variable, and control-reference contracts. It scans literal frontend lookups and checks the native tray's shared Quit and Settings names. The repository's `build` and `test:frontend` npm scripts run it before Vite or Node tests. It reads source only and does not rewrite catalog files. Dynamic key families must be declared in the check script; [localization contributor rules](../../src/i18n/doc/architecture.md#adding-or-changing-text) describe the workflow.
+
 ## Code line ranking
 
 [Measure-TopClockCodeLines.ps1](../Measure-TopClockCodeLines.ps1) scans project files with selected source and configuration extensions, counts physical lines, and prints the largest directories and files plus a total. It ignores `doc/` folders and generated/dependency directories (`.git`, `.tools`, `dist`, `gen`, `node_modules`, and `target`). Run it from any directory with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Measure-TopClockCodeLines.ps1`; `-Top` changes the number of ranked entries and `-RootPath` selects a project root. Directory totals group source files by their immediate parent directory.

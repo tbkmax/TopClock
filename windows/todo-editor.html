@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add Todo</title></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title data-i18n-text="addons.todoAdd">Add Todo</title></head>
 <body><main class="todo-editor" x-data="todoEditor" @keydown.escape.window="close()">
     <header><span x-text="t(editingId ? 'addons.todoEdit' : 'addons.todoAdd')"></span><button type="button" @click="close()" :aria-label="t('app.closeSettings')">×</button></header>
     <form @submit.prevent="save()">

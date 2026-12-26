@@ -1,6 +1,5 @@
-import { messages } from './messages.js';
+import { catalogs } from './locales/index.js';
 
-const indexes = { en: 0, 'zh-Hans': 1, 'zh-Hant': 2, ja: 3 };
 const originalText = new WeakMap();
 let domLanguage = 'en';
 let observer;
@@ -16,10 +15,15 @@ export function resolveLanguage(preference = 'system', systemLocale = 'en') {
 }
 
 export function translate(language, key, vars = {}) {
-    const row = messages[key];
-    if (!row) return key;
-    const template = row[indexes[language] ?? 0] || row[0];
-    return template.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
+    const catalog = catalogs[language] || catalogs.en;
+    function render(messageKey, chain) {
+        if (chain.includes(messageKey)) throw new Error(`Translation reference cycle: ${[...chain, messageKey].join(' -> ')}`);
+        const template = catalog[messageKey] ?? catalogs.en[messageKey];
+        if (template === undefined) return messageKey;
+        const referenced = template.replace(/\{\{([\w.]+)\}\}/g, (_, reference) => render(reference, [...chain, messageKey]));
+        return referenced.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? `{${name}}`));
+    }
+    return render(key, []);
 }
 
 // Explicit keys survive English copy edits and distinguish equal phrases in

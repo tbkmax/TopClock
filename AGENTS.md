@@ -16,6 +16,8 @@ The README is the first stop for people who only want general information about 
 
 The clock's settings file lives in Tauri's app config directory. The sign-in launch setting uses the current user's Windows Run registry key. Keep the frontend command names, event names, serialized settings fields, and Tauri capabilities aligned when changing either side of a boundary. Preserve click-through behavior unless the user requests a change.
 
+Before editing user-facing text or translation files, read [the localization architecture and contributor rules](src/i18n/doc/architecture.md#adding-or-changing-text). Keep named controls and tutorial references aligned in every supported language.
+
 ## Documentation in every code folder
 
 Every maintained folder under `src/`, `src-tauri/`, or `scripts/` must have its **own** `doc/` folder containing `architecture.md`, `workflow_diagram.md`, `changelog.md`, and `backlog.md`. Apply this recursively: if `src/a/` or `src/a/b/` is added, each gets its own `doc/` folder, including asset and configuration subfolders. The repository root is exempt; its existing `doc/` folder is separate. Do not recurse into a `doc/` folder, dependencies, or generated output (`dist/`, `node_modules/`, `.tools/`, `src-tauri/target/`, and `src-tauri/gen/` are examples).

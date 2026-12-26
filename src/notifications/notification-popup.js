@@ -1,7 +1,7 @@
 import Alpine from 'alpinejs';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { resolveLanguage, translate } from '../i18n/index.js';
+import { localizeDocument, resolveLanguage, translate } from '../i18n/index.js';
 import '../ui/floating-surface.css';
 import '../addons/builtins/todo.css';
 import './notification.css';
@@ -45,12 +45,14 @@ Alpine.data('notificationPopup', () => ({
         this.continueOnReturn = settings.counter_afk_continue_on_return ?? true;
         this.language = resolveLanguage(settings.language, locale);
         document.documentElement.lang = this.language;
+        localizeDocument(this.language);
         this.dispose.push(await listen('clock-settings-changed', (event) => {
             this.language = resolveLanguage(event.payload.language, locale);
             this.graceMinutes = event.payload.counter_afk_grace_minutes || 5;
             this.continueOnReturn = event.payload.counter_afk_continue_on_return ?? true;
             this.updateCountdown();
             document.documentElement.lang = this.language;
+            localizeDocument(this.language);
         }));
         this.dispose.push(await listen('notification-show', (event) => { this.receivedShow = true; this.notice = event.payload; this.resolutionKey = this.resolvedKeyFor(this.notice); this.error = ''; this.updateCountdown(); this.reveal(); }));
         this.dispose.push(await listen('notification-resolved', (event) => {

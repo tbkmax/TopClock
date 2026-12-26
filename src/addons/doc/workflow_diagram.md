@@ -89,7 +89,7 @@ sequenceDiagram
 
 The [test folder](../tests/) keeps shared architecture checks separate from built-in behavior checks. Node discovers new `*.test.js` files through the [package script](../../../package.json); tests do not exercise native WebView input or persistence, which remain in the live acceptance backlog.
 
-Localized add-on names continue through the existing model and definitions. The text source is now [i18n/messages.js](../../i18n/messages.js), reached through [i18n/index.js](../../i18n/index.js); action routing below is unchanged.
+Localized add-on names continue through the existing model and definitions. Text comes from the [per-language catalogs](../../i18n/locales/doc/architecture.md) through [i18n/index.js](../../i18n/index.js); action routing below is unchanged.
 
 The separate [mouse palette](../../palette/doc/workflow_diagram.md) consumes the same `menuEntries` and `toggleEntries` as the separate clock menu. It fits their current labels to each radial sector, maps the final cursor position to an existing action descriptor, closes its overlay on key release, then dispatches through this folder's host. The palette adds no instance type or native add-on action pathway; the normal controller and native validators still reject stale selections.
 

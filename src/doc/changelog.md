@@ -2,6 +2,10 @@
 
 This file records cross-page changes. Folder changelogs hold the detail for Settings, add-ons, clock, menu, notifications, and Todo.
 
+## 2026-12-26
+
+- Bundled UI and tutorial copy now uses per-language catalogs. The shared translator resolves named control references, including auxiliary window titles, and frontend build/test commands check completeness before running. Existing saved language preferences and the eight page entries remain unchanged.
+
 ## 2026-12-23
 
 - Counter Controls combines Chart and Counting balances with icon actions and a separately confirmed Reset. Behavior and Appearance stay on Settings; saved fields and native commands are unchanged.

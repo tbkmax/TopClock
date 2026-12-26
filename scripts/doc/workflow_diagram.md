@@ -1,5 +1,28 @@
 # Script workflow
 
+## Localization gate
+
+`npm run build` and `npm run test:frontend` both call the read-only [localization check](../check-i18n.mjs) first. Its failure prevents the subsequent command from running.
+
+```mermaid
+sequenceDiagram
+    participant Caller as npm script
+    participant Check as check-i18n.mjs
+    participant Sources as Locale, UI, tutorial, and tray source
+    participant Next as Vite or Node tests
+    Caller->>Check: Validate localization
+    Check->>Sources: Read keys and references
+    Sources-->>Check: Source text and catalogs
+    alt Valid
+        Check-->>Caller: Exit 0
+        Caller->>Next: Continue
+    else Invalid
+        Check-->>Caller: Exit nonzero with diagnostics
+    end
+```
+
+This gate does not judge linguistic quality or WebView text fit; live review is tracked in the [localization backlog](../../src/i18n/doc/backlog.md).
+
 ## Code line ranking
 
 The ranking tool resolves the selected project root, filters source/configuration files, counts physical lines, groups counts by immediate parent directory, then prints descending directory and file rankings.

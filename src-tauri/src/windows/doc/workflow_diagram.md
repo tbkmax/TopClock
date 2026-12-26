@@ -16,6 +16,8 @@ The editor subscribes to `todo-editor-open` before reading `get_todo_editor_requ
 
 The menu and tray route actions into existing commands. See the [parent workflow](../../doc/workflow_diagram.md) for startup and display reconciliation.
 
+The tray resolves the native effective language during construction and after a saved language change, then rebuilds its Quit menu item and tooltip. The shared action name is checked against the frontend catalog at build time; the tray remains usable before any WebView loads.
+
 ## Runtime relationships
 
 ```mermaid

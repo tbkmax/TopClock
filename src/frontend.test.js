@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync, readdirSync } from 'node:fs';
 import { languageOptions, localizeDocument, resolveLanguage, translate } from './i18n/index.js';
-import { messages } from './i18n/messages.js';
+import { catalogs, supportedLanguages } from './i18n/locales/index.js';
 import { addonCatalog } from './addons/registry.js';
 import { markChangedNumbers } from './clock/clock-animations.js';
 import { createSettingsPersistence } from './settings/settings-persistence.js';
@@ -45,15 +45,36 @@ test('explicit markup keys have complete translations and matching variables', (
     for (const path of htmlFiles) {
         const markup = readFileSync(new URL(path, import.meta.url), 'utf8');
         for (const [, key] of markup.matchAll(/data-i18n-(?:text|title|aria-label|placeholder)="([^"]+)"/g)) {
-            assert.ok(messages[key], `${path}: missing ${key}`);
+            assert.ok(catalogs.en[key], `${path}: missing ${key}`);
         }
     }
-    for (const [key, row] of Object.entries(messages)) {
-        assert.equal(row.length, 4, `${key}: expected four languages`);
-        const englishVars = [...row[0].matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-        for (const value of row) {
+    for (const [key, source] of Object.entries(catalogs.en)) {
+        const englishVars = [...source.matchAll(/(?<!\{)\{(\w+)\}(?!\})/g)].map((match) => match[1]).sort();
+        for (const language of supportedLanguages) {
+            const value = catalogs[language][key];
             assert.ok(value, `${key}: empty translation`);
-            assert.deepEqual([...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort(), englishVars, `${key}: variables differ`);
+            assert.deepEqual([...value.matchAll(/(?<!\{)\{(\w+)\}(?!\})/g)].map((match) => match[1]).sort(), englishVars, `${key}: variables differ`);
+        }
+    }
+});
+
+test('named controls resolve consistently across UI contexts in every language', () => {
+    for (const language of supportedLanguages) {
+        for (const [message, control] of [
+            ['app.settingsTitle', 'app.settings'],
+            ['app.paletteTitle', 'palette.title'],
+            ['app.todoTitle', 'addons.todo'],
+            ['notifications.pageTitle', 'notifications.title'],
+            ['tab.generalUpdate', 'tab.general'],
+            ['notifications.useGeneral', 'notifications.global'],
+            ['shortcuts.openSettings', 'app.settings'],
+            ['shortcuts.enableOpenSettings', 'shortcuts.openSettings'],
+            ['shortcuts.quit', 'app.quit'],
+            ['shortcuts.enableQuit', 'app.quit'],
+        ]) {
+            const rendered = translate(language, message);
+            assert.ok(rendered.includes(translate(language, control)), `${language}: ${message} should name ${control}`);
+            assert.doesNotMatch(rendered, /[{}]/, `${language}: ${message} left a reference unresolved`);
         }
     }
 });

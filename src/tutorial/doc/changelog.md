@@ -1,5 +1,9 @@
 # Tutorial frontend changelog
 
+### 2026-12-26 - Use the per-language catalog
+
+- Guide copy now lives with the UI text in each language's catalog and uses the same translator. The page title, language choice, and shared titlebar name follow those keys too. A build check requires named control references in every language; step order and saved tutorial state are unchanged.
+
 ### 2026-12-26 - Align guide with Add-ons pages and UI labels
 
 - Updated all four languages to describe the centered Add-ons overview, the detail page opened after adding an item, and using the Add-ons tab to return before adding Timer or moving items. Pairing and splitting now refer to their current overview controls.

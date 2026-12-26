@@ -5,7 +5,7 @@ import { createAddon } from '../model.js';
 import { addonCatalog, addonDefinitions } from '../registry.js';
 import { composeAddonFragments } from '../build-fragments.js';
 import { composeSettingsFragments } from '../../../windows/settings/assemble.js';
-import { messages } from '../../i18n/messages.js';
+import { catalogs, supportedLanguages } from '../../i18n/locales/index.js';
 
 test('bundled add-on views reject unknown slots and never use runtime HTML injection', () => {
     for (const page of ['index.html', 'settings.html']) {
@@ -55,9 +55,10 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.equal(addonCatalog.find(({ kind }) => kind === 'timer').hasDetails, false);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, 'counter-workbench');
     assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
-    assert.ok(addonDefinitions.every(({ managementTitleKey }) => !managementTitleKey || messages[managementTitleKey]?.length === 4));
-    assert.ok(addonDefinitions.every(({ behaviorTitleKey }) => !behaviorTitleKey || messages[behaviorTitleKey]?.length === 4));
-    assert.ok(addonDefinitions.every(({ preferencesTitleKey }) => !preferencesTitleKey || messages[preferencesTitleKey]?.length === 4));
+    for (const field of ['managementTitleKey', 'behaviorTitleKey', 'preferencesTitleKey']) {
+        assert.ok(addonDefinitions.every((definition) => !definition[field] ||
+            supportedLanguages.every((language) => catalogs[language][definition[field]])));
+    }
     assert.deepEqual(addonCatalog.map(({ iconPath }) => iconPath), addonDefinitions.map(({ iconPath }) => iconPath));
 });
 
