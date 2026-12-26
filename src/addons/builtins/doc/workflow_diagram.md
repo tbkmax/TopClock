@@ -36,9 +36,9 @@ Project navigation → 24px → search → 16px → filters → 24px → scrolla
 
 Shared Todo spacing scale → floating panel rows, Settings controls and task rows, project/tag/transfer dialogs → content-driven row height and wrapping at narrow widths.
 
-## Todo horizon flow (2026-12-13)
+## Todo display scope and recurrence (2026-12-25)
 
-Todo option → translated On-top display card → saved `horizon_weeks` → panel date filter and native recurrence preparation.
+Todo project and sort options → translated On-top Display card → panel query. The saved `horizon_weeks` option is not shown in the card and is read only for native recurrence preparation.
 
 ## Project and tag styling flow (2026-12-13)
 
@@ -62,7 +62,7 @@ Counter and Todo definitions register a management view and heading key. Vite's 
 
 The Todo panel uses content width until the screen-width cap, then [addon-panel.js](../../todo-ui/addon-panel.js) reduces a long task name's font size before ellipsis. The separate panel bounds and scrolls a long list and offers a Settings link for rows beyond its visible limit. The outer glass remains translucent, while the expanded detail card is opaque to keep text readable over a bright desktop. Its shared shadow fits within the floating-surface paint inset. Settings task lists retain a thin themed scrollbar.
 
-Todo display receives a native task snapshot and local time, filters future dates through the configured week horizon while retaining overdue and undated tasks, then supplies colored due indicators and recent completed rows. Recurrence and durable completion are native responsibilities.
+Todo display receives a native task snapshot and local time, filters by the saved project and sort choices without a due-week limit, then supplies colored due indicators and recent completed rows. Recurrence and durable completion are native responsibilities.
 
 For a running native Counter snapshot, [state.js](../../state.js) records receipt time and [counter.js](../counter.js) advances the visible balance from that monotonic anchor. A native Stop replaces the estimate with the committed database balance. No history query or graph is rendered in this folder.
 
@@ -122,7 +122,7 @@ Definitions calculate display data without writes. Timer and Progress editors re
 
 ## Todo List improvement flow (2026-12-13)
 
-Todo display receives the native task snapshot and current local date → applies the configured week horizon → renders due colors and recent completions. The same horizon option drives native future generation.
+Todo display receives the native task snapshot and current local date → applies saved project and sort choices → renders due colors and recent completions. The hidden horizon option drives native future generation only.
 
 ## Todo display flow (2026-12-21)
 

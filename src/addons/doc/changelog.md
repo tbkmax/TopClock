@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+## 2026-12-25
+
+- Corrected the Todo display workflow description: the panel uses saved project and sort choices, while the hidden horizon remains for native recurrence generation.
+
 ## 2026-12-24
 
 - Dragging still auto-scrolls the wider Add-ons overview, while release in its new outer margins no longer splits a pair. Saved pair and order formats are unchanged.

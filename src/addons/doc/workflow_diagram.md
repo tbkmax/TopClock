@@ -224,4 +224,4 @@ Native `get_todo_snapshot` and `todos-changed` → `todo-store.js` → pure Todo
 
 ## Todo display flow (2026-12-21)
 
-On-top Todo options -> horizon and project filter -> shared query sort -> panel rows. Settings sort -> shared query -> active and archive rows.
+On-top Todo project and sort options -> shared query -> panel rows. The hidden horizon option affects native recurrence generation only. The separate Tasks project and sort choices -> shared query -> active and archive rows.

@@ -1,7 +1,15 @@
-// Presents native selects as floating menus while keeping the native select as
-// the single value source for Alpine x-model and change handlers.
+// Presents native selects as floating menus. Alpine supplies the current value;
+// the native select carries user choices and change events to existing handlers.
 let activeDropdown = null;
 let nextId = 0;
+
+export function reconcileDropdownSelection(select, value) {
+    if (select.multiple || value == null) return;
+    const expected = String(value);
+    if (select.value !== expected && [...select.options].some((option) => option.value === expected)) {
+        select.value = expected;
+    }
+}
 
 export function registerDropdown(Alpine) {
     Alpine.directive('dropdown', (select, { expression }, { evaluateLater, effect, cleanup }) => {
@@ -14,6 +22,7 @@ export function registerDropdown(Alpine) {
         let selectedIndex = 0;
         let open = false;
         let frame = 0;
+        const readModel = evaluateLater(expression);
 
         trigger.type = 'button';
         trigger.className = `dropdown-trigger ${select.className}`.trim();
@@ -82,6 +91,7 @@ export function registerDropdown(Alpine) {
             close(true);
         };
         const sync = () => {
+            readModel((value) => reconcileDropdownSelection(select, value));
             options = [...select.options].map((option) => ({ value: option.value, label: option.textContent.trim(), disabled: option.disabled }));
             selectedIndex = Math.max(0, options.findIndex((option) => option.value === select.value));
             caption.textContent = options[selectedIndex]?.label || '';
@@ -145,7 +155,6 @@ export function registerDropdown(Alpine) {
         const onFocusOutside = (event) => { if (open && !panel.contains(event.target) && event.target !== trigger) close(); };
         const observer = new MutationObserver(scheduleSync);
         observer.observe(select, { attributes: true, childList: true, characterData: true, subtree: true });
-        const readModel = evaluateLater(expression);
         effect(() => readModel(() => scheduleSync()));
         select.addEventListener('change', scheduleSync);
         trigger.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); open ? close() : openPanel(); });

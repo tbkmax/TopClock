@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+## 2026-12-25
+
+- Todo's on-top project and sort dropdowns now read their saved option values. Reopening Settings shows the saved on-top project after project choices load; the Tasks tab's project filter stays independent.
+
 ## 2026-12-24
 
 - Timer Appearance gained a default-off Show from Start until Reset switch in the shared row layout. The Controls face remains available while the clock row is hidden.

@@ -52,11 +52,11 @@ The eight numeric Settings sliders use one [range control stylesheet](../range-c
 
 ## Todo inspector spacing (2026-12-20)
 
-[settings-workspace.css](../settings-workspace.css) aligns Todo management sections, task rows, the Add control, and the On-top display horizon to 4px-based spacing while leaving the shared inspector layout unchanged. The horizon retains its inset focus ring.
+[settings-workspace.css](../settings-workspace.css) aligns Todo management sections, task rows, the Add control, and On-top Display controls to 4px-based spacing while leaving the shared inspector layout unchanged.
 
-## Todo display card spacing (2026-12-13)
+## Todo display card controls (2026-12-25)
 
-[settings-workspace.css](../settings-workspace.css) gives the Todo weeks input an inset inside the inspector's clipped reveal body so its focus outline stays visible. The card also shows a short helper below the setting.
+[settings-workspace.css](../settings-workspace.css) lays out the On-top Display project and sort dropdowns and background slider inside the inspector card. [todo.html](../../addons/views/todo.html) supplies the saved project and sort values to the shared dropdown. Todo Tasks has a separate, transient project selection that opens on All.
 
 ## Todo management dialogs (2026-12-13)
 

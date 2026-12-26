@@ -1,5 +1,9 @@
 # Settings page changelog
 
+## 2026-12-25
+
+- Documented the current Todo On-top Display controls and their independent Tasks filter, replacing obsolete weeks-input descriptions. The shared dropdown now restores a saved project choice when its option loads later.
+
 ## 2026-12-24
 
 - Widened the centered Add-ons stack, moved its scrollbar to the Settings edge, and placed the shorter “+ Add” action beside the installed count. Ordering, pairing, and saved settings are unchanged.

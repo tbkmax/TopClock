@@ -1,5 +1,11 @@
 # Shared frontend UI changelog
 
+### Fixed
+
+#### 2026-12-25 - Restore selections after options load
+
+- Floating dropdowns now show a saved value when its option arrives after the select first renders. Reconciliation does not fire a change event or write settings; unavailable values keep the current selection.
+
 ### Changed
 
 #### 2026-12-23 - Share the translucent desktop surface

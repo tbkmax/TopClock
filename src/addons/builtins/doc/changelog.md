@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+## 2026-12-25
+
+- Corrected Todo workflow notes that still described a due-week panel filter. The current panel uses project and sort; the hidden horizon remains for native recurrence generation.
+
 ## 2026-12-24
 
 - Timer gained an opt-in Show from Start until Reset appearance rule. Its clock row appears after Start and remains through Pause or completion; old Timers keep their previous always-visible behavior. No operator action is required.

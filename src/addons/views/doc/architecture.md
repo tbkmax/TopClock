@@ -28,7 +28,7 @@ Before changing an Appearance fragment, read that guide and append a dated expan
 
 ## Combined Todo search row (2026-12-20)
 
-[todo-management.html](../todo-management.html) keeps the project strip with a labeled + Project button, then groups Search, Sort, and Add in one toolbar. Search retains tag suggestions and global search; Sort retains the shared floating dropdown and per-project choice. [Settings](../../../settings/doc/architecture.md) owns responsive widths, 20px task-row padding, and completion-circle alignment.
+[todo-management.html](../todo-management.html) keeps the project strip with a labeled + Project button, then groups Search, Sort, and Add in one toolbar. Search retains tag suggestions and global search; Sort retains the shared floating dropdown and per-project choice. The Tasks project filter remains independent of the saved on-top project choice in [todo.html](../todo.html). That on-top dropdown supplies its saved option to the [shared directive](../../../ui/doc/architecture.md), which restores selection after project options load. [Settings](../../../settings/doc/architecture.md) owns responsive widths, 20px task-row padding, and completion-circle alignment.
 
 ## Todo task rows on the child page (2026-12-20)
 
@@ -115,7 +115,7 @@ Todo Tasks removes manual order controls and hides an empty support row in a sel
 
 ## Todo display correction (2026-12-21)
 
-On-top Display shows only project scope and sort controls. In Todo Tasks, Details is nested in the title column so a project row without metadata has no reserved gap.
+On-top Display shows project scope, sort, and background transparency controls. In Todo Tasks, Details is nested in the title column so a project row without metadata has no reserved gap.
 
 ## Todo description visibility (2026-12-21)
 

@@ -83,7 +83,7 @@ Todo management and options fragments → 4px-based section and control spacing 
 
 ## Todo display card (2026-12-13)
 
-Open Todo options disclosure → inset weeks input and helper → existing `editAddonOption` save path.
+Open Todo Settings → choose the on-top project, sort, or background percentage → existing `editAddonOption` save path. Opening Tasks still uses its independent project filter.
 
 ## Todo management dialog flow (2026-12-13)
 
@@ -157,7 +157,7 @@ The category and nested action blocks keep the existing shortcut dispatch. Inter
 
 In Add-ons, clicking a rail name or its sidebar child opens that instance’s existing registered inspector. The rail’s Add button opens the existing catalog in the same main area; adding selects the new child page. Removing an instance clears its pair metadata and sidebar child. The rail still supports reorder, combine, swap, split, switches, and the live clock boundary through the existing handlers. Todo Tasks reads the Todo store while Todo Settings keeps its On-top Display and Appearance cards. Timer Controls keeps the native session actions while Timer Settings shows Countdown presets for countdown and Appearance in both modes. These navigation choices are local UI state; native settings own order, enabled flags, pairs, and options.
 
-Changing the horizon or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
+Changing the on-top project, sort, background percentage, or modifier-only switch follows the normal `update_settings` preview/save path. Adding or editing a task opens the focused Todo editor. A checkbox calls `complete_todo` or `uncomplete_todo` according to its row state; Delete confirms and calls `delete_todo` for one occurrence. The open archive refreshes after task mutations and at minute changes. Completed rows leave the active list after the three-minute cutoff.
 
 ## Clock visibility controls
 

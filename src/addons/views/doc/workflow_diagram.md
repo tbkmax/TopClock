@@ -34,9 +34,9 @@ Settings add-on select → shared floating options → native `change` → the f
 
 The Add-on range fragments send the same input values to Settings methods as before. Their shared [visual interaction](../../../settings/doc/workflow_diagram.md#numeric-slider-interaction) reveals a value over the track while dragging or using keyboard focus, then hides it; the bubble does not write settings.
 
-## Todo display setting (2026-12-13)
+## Todo display setting (2026-12-25)
 
-Weeks input → existing Settings option save → floating panel filtering and native recurrence horizon; helper text describes the shared range.
+Saved on-top project ID → project options arrive from the Todo store → shared dropdown restores the matching native selection without saving → user changes Show tasks from → existing Settings option save → on-top panel filters tasks. The Tasks tab retains its own independent project filter. The saved recurrence horizon is not a panel display limit and has no visible control here.
 
 Todo task row → project name and color from the current snapshot → visible chip before due metadata, independent of selected tab and dialog state.
 
