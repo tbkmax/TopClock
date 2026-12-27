@@ -1,5 +1,9 @@
 # Todo window UI workflow
 
+## Dependency choice flow (2026-12-27)
+
+Open editor → load task snapshot and archive → show unfinished, same-project tasks in Depends on → leave saved completed links in the draft and connected graph. Saving another field sends those existing prerequisite IDs unchanged to the native Todo command; Undo can make a completed task eligible again.
+
 The Settings-root Todo task deletion overlay inherits the same spacing values as other Todo dialogs. The spacing stylesheet has no task deletion state or command; [Settings workflow](../../../settings/doc/workflow_diagram.md#todo-task-deletion-2026-12-23) owns the interaction.
 
 ## Grouped editor flow (2026-12-20)

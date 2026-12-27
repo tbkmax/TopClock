@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+## 2026-12-27
+
+- Added a shared prerequisite-choice selector that excludes completed Todos while leaving saved dependency edges available to the graph.
+
 ## 2026-12-25
 
 - Corrected the Todo display workflow description: the panel uses saved project and sort choices, while the hidden horizon remains for native recurrence generation.

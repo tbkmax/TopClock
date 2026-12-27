@@ -1,5 +1,9 @@
 # Todo window UI changelog
 
+### 2026-12-27 - Hide completed Todo prerequisite choices
+
+- Depends on now offers only unfinished tasks in the same project. Saved links to completed tasks remain in the related-task graph and editor draft.
+
 ### 2026-12-23 - Remove unused inline warning selector
 
 - Removed the spacing selector for the old task-card warning. The window-level task deletion dialog continues using the shared Todo overlay and dialog spacing.

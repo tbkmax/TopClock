@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Todo prerequisite choices (2026-12-27)
+
+Editor task snapshot and archive → `availableTodoPrerequisites` checks project, current task, and `completed_at_ms` → Depends on checkboxes. Existing edges still feed `connectedTodoRows`, including completed tasks, so the graph can show saved history. See the [Todo editor workflow](../todo-ui/doc/workflow_diagram.md).
+
 ## Timer optional display visibility (2026-12-24)
 
 Registered Appearance switch → Settings option edit → native settings save → all clock hosts receive settings → Timer display returns `hidden` until Start and after Reset when the option is on. Native session events make Pause and finish remain visible. Menu, Settings, and shortcut actions use the same host and native commands even while the clock row is absent.

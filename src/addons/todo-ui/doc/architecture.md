@@ -1,5 +1,9 @@
 # Todo window UI architecture
 
+## Dependency choices (2026-12-27)
+
+[todo-editor.js](../todo-editor.js) uses the [shared prerequisite selector](../../todo-graph.js) for the Depends on checkboxes. It offers only unfinished tasks in the same project, excluding the task being edited. The connected graph still includes completed tasks linked by saved edges, and the editor draft retains those edges when unrelated fields are saved.
+
 The shared [Todo spacing scale](../spacing.css) applies to the panel, Settings Todo surfaces, editor, transfer dialogs, and their overlay. Task deletion now uses that existing overlay and dialog; the unused selector for the former inline warning is removed. [Settings](../../../settings/doc/architecture.md#todo-task-deletion-dialog-2026-12-23) owns the confirmation behavior.
 
 ## Grouped Add/Edit editor (2026-12-20)

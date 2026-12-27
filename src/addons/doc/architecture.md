@@ -1,5 +1,9 @@
 # Frontend add-on host architecture
 
+## Todo prerequisite choices (2026-12-27)
+
+[todo-graph.js](../todo-graph.js) selects prerequisite choices by project and completion timestamp. Completed tasks remain available to the connected graph for existing links, but cannot be newly selected from the Depends on list. The editor keeps saved links in its draft and native storage continues to own dependency changes.
+
 ## Timer display visibility contribution (2026-12-24)
 
 Timer registers `timer-appearance` through the existing allowlisted Appearance slot. Its definition reads the optional `show_after_start` instance option and returns `hidden` from the normal display contract until the native session starts; the host's action and menu routes do not depend on clock visibility. The clock already removes hidden display results before paired layout. See the [Timer definition](../builtins/doc/architecture.md) and [view](../views/doc/architecture.md).

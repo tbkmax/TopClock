@@ -1,5 +1,10 @@
 // A dependency graph is a DAG. The editor shows every task connected to the
 // selected task, including both prerequisites and downstream work.
+export function availableTodoPrerequisites(tasks, selectedId, projectId) {
+    return tasks.filter((task) => task.id !== selectedId
+        && task.project_id === projectId && task.completed_at_ms == null);
+}
+
 export function connectedTodoRows(tasks, edges, selectedId) {
     if (!selectedId) return [];
     const byId = new Map(tasks.map((task) => [task.id, task]));

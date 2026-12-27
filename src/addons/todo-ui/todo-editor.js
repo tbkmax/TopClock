@@ -3,7 +3,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { localizeDocument, resolveLanguage, translate } from '../../i18n/index.js';
 import { createTodoStore } from '../todo-store.js';
-import { connectedTodoRows } from '../todo-graph.js';
+import { availableTodoPrerequisites, connectedTodoRows } from '../todo-graph.js';
 import { registerDropdown } from '../../ui/dropdown.js';
 import './todo-editor.css';
 import '../../ui/dropdown.css';
@@ -21,7 +21,7 @@ Alpine.data('todoEditor', () => ({
     get projects() { return this.todoStore?.snapshot.projects || []; },
     get tags() { return (this.todoStore?.snapshot.tags || []).filter((tag) => tag.project_id === (this.input.project_id || null)); },
     get allTasks() { return [...(this.todoStore?.snapshot.tasks || []), ...this.archive]; },
-    get availableDependencies() { return this.allTasks.filter((task) => task.id !== this.editingId && task.project_id === (this.input.project_id || null)); },
+    get availableDependencies() { return availableTodoPrerequisites(this.allTasks, this.editingId, this.input.project_id || null); },
     get graphRows() { return connectedTodoRows(this.allTasks, this.todoStore?.snapshot.dependencies || [], this.editingId); },
     get scheduleSummary() {
         const due = this.input.due_date || this.t('addons.todoScheduleEmpty');
