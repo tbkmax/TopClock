@@ -8,8 +8,9 @@ export const progressAddon = {
     kind: 'progress', label: 'Progress', labelKey: 'addons.progress',
     iconPath: 'M4 5v14M4 19h17M8 15l4-5 3 3 5-7',
     description: 'Track a date, daily time ranges, or a countdown.', maxInstances: 16,
-    viewKey: 'shared', settingsViewKey: 'progress', detailsViewKey: 'progress-details',
-    detailsInit(settingsPage) { settingsPage.presetInput = ''; },
+    viewKey: 'shared', settingsViewKey: 'progress', appearanceViewKey: 'progress-appearance',
+    preferencesViewKey: 'progress-preferences', preferencesTitleKey: 'addons.countdownPresets',
+    preferencesVisible(addon) { return addon.options.mode === 'countdown'; },
     createOptions({ now = new Date() } = {}) {
         return {
             mode: 'date', start_date: localDateValue(now), end_date: nextLocalDateValue(now),
@@ -91,12 +92,20 @@ function availableProgressRange(ranges) {
 }
 
 export const progressEditorMethods = {
+    progressControlPercent(addon) {
+        const progress = progressDisplay(
+            addon.options,
+            new Date(this.todoNowMs),
+            this.progressTimerSessions[addon.id],
+        );
+        return progress.rows[0]?.percentText ?? '0%';
+    },
     addProgressPreset() {
-        if (!addPreset(this.settings, 'progress_countdown_presets', this.presetInput)) {
+        if (!addPreset(this.settings, 'progress_countdown_presets', this.progressPresetInput)) {
             this.error = this.t('addons.invalidPreset');
             return;
         }
-        this.presetInput = '';
+        this.progressPresetInput = '';
         this.error = '';
         this.save();
     },

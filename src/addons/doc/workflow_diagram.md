@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Progress Controls value (2026-12-27)
+
+Settings ticker and host Progress session → built-in `progressDisplay` → one selected clock bar and matching Controls percentage beside the registered mode buttons. The Progress view groups these controls, the date arrow, and the icon-led Daily time grid within a common body width. Committing a valid start or end time saves and may reorder its range; an invalid pair remains an unsaved draft until corrected or dismissed. Mode, date, weekday, and countdown actions continue through their existing editor and host methods. The Controls percentage does not write the on-clock Show percentage option.
+
 ## Todo prerequisite choices (2026-12-27)
 
 Editor task snapshot and archive → `availableTodoPrerequisites` checks project, current task, and `completed_at_ms` → Depends on checkboxes. Existing edges still feed `connectedTodoRows`, including completed tasks, so the graph can show saved history. See the [Todo editor workflow](../todo-ui/doc/workflow_diagram.md).
@@ -18,7 +22,7 @@ Selected Counter → registered Settings view becomes Controls workbench → nes
 
 ## Timer inline preset card (2026-12-23)
 
-Timer definition → optional preferences view and countdown-only visibility → build-time `preferences-types` composition → Timer Settings card → existing preset and warning methods → Settings save queue. Progress remains in the Details dialog. Timer action and menu dispatch do not pass through the new card slot.
+Timer definition → optional preferences view and countdown-only visibility → build-time `preferences-types` composition → Timer Settings card → existing preset and warning methods → Settings save queue. Progress uses the same preferences slot for its countdown-only card. Timer action and menu dispatch do not pass through the new card slot.
 
 ## Todo Tasks query controls (2026-12-20)
 
@@ -62,7 +66,7 @@ After an AFK stop, the native collection event updates clock, menu, and Settings
 
 When Settings selects Counter Controls, its registered workbench asks Rust for that selected balance's runs. `counter-state-changed` replaces the host snapshot, which triggers a fresh chart read after count actions, Reset, and selection changes. The chart's live endpoint and white quote use the same monotonic receipt anchor as the clock display; the endpoint pulses while running. Local midnight supplies the daily change baseline, and cursor movement shows the balance and selected average at one timestamp. Range and zoom are view-local; right-axis dragging sets a manual vertical range until auto-fit or Fit. The selected average term, including Auto, is read from and written to WebView localStorage; the legacy on/off key remains synchronized for older builds.
 
-For a selected Counter, the fragment composer inserts the Controls workbench and the optional Appearance view on their respective tabs. Display format still uses `editAddonOption`; Direction glow still uses `setCounterHaloIntensity`. The workbench's icon actions use the shared host, and Reset opens Settings' existing confirmation. Timer uses an inline preset card; Progress still uses the Details modal route.
+For a selected Counter, the fragment composer inserts the Controls workbench and the optional Appearance view on their respective tabs. Display format still uses `editAddonOption`; Direction glow still uses `setCounterHaloIntensity`. The workbench's icon actions use the shared host, and Reset opens Settings' existing confirmation. Timer and Progress use inline preset cards; Progress also contributes its bar controls to Appearance.
 
 On `get_counter_state` or `counter-state-changed`, the host stores the collection and derives the selected numeric session. Count actions send the expected selected ID; native rejects a stale target. A management result updates the same store, while a newer broadcast takes precedence over an older response. Settings uses the collection for the keyed Balances table, including selection and naming. The clock formatter and menu keep consuming the selected session. The optional registry management view is composed at build time into a separate inspector card; Todo's Tasks card continues to use its existing store and editor.
 
@@ -154,7 +158,7 @@ classDiagram
 
 [layout.js](../layout.js) derives rows without moving type options or sessions into the pair. [instance-editor.js](../instance-editor.js) updates the flat list and pair metadata together; pointer hit testing uses the Add-ons overview rail’s scroll bounds and member coordinates. Date, Region clock, Timer, and Counter are eligible, while Progress is not. The Rust validator enforces two adjacent eligible members with shared placement, while enabled flags remain independent. The overview keeps member switches and a group control: the group shows on when either member is enabled, and clicking it disables both; when both are off, clicking it enables both. Clicking a member name opens its full-width child page without saving. A lone visible member keeps the pair scale and centers; removing a member removes its pair record.
 
-For the separate menu webview, `menuEntries()` combines enabled action descriptors and optional grouped sections from each compiled definition. Timer supplies Mode and countdown Set choices, while Progress supplies its own preset choices and confirmation metadata. `dispatchMenuChoice()` revalidates the chosen ID, then the native adapter invokes the corresponding Timer or Progress command; Rust atomically saves settings and the affected session. Settings and each clock observe its broadcasts. The registry declares optional preferences card and Details dialog fragments for the selected inspector and requires one icon path per definition for catalog and rail rendering.
+For the separate menu webview, `menuEntries()` combines enabled action descriptors and optional grouped sections from each compiled definition. Timer supplies Mode and countdown Set choices, while Progress supplies its own preset choices and confirmation metadata. `dispatchMenuChoice()` revalidates the chosen ID, then the native adapter invokes the corresponding Timer or Progress command; Rust atomically saves settings and the affected session. Settings and each clock observe its broadcasts. The registry declares optional preferences and Appearance fragments for the selected inspector and requires one icon path per definition for catalog and rail rendering.
 
 The diagram represents JavaScript objects and their contracts, not inheritance.
 

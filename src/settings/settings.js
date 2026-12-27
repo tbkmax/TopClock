@@ -162,7 +162,6 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     timerNumberEditValue: '',
     timerModeGesture: null,
     suppressResetPrompt: false,
-    activeAddonDetailsKind: null,
     selectedAddonId: null,
     addonPageId: null,
     catalogOpen: false,
@@ -175,9 +174,11 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         this.inspectorFolds = toggleInspectorSection(this.inspectorFolds, id, section);
         writeInspectorFolds(this.inspectorFolds);
     },
+    addonHasSettingsTab(kind) { return ['todo', 'timer', 'counter', 'progress'].includes(kind); },
+    addonHasFlatControls(kind) { return ['timer', 'counter', 'progress'].includes(kind); },
     inspectorSections(addon) {
         if (addon.kind === 'counter') return ['behavior', 'appearance'];
-        if (addon.kind === 'timer') return [
+        if (['timer', 'progress'].includes(addon.kind)) return [
             ...(this.addonHasPreferences(addon) ? ['preferences'] : []), 'appearance',
         ];
         if (addon.kind === 'todo') return ['options', 'appearance'];
@@ -196,6 +197,7 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         writeInspectorFolds(this.inspectorFolds);
     },
     presetInput: '',
+    progressPresetInput: '',
     draggedAddonId: null,
     addonPointer: null,
     addonDragOffsetY: 0,
@@ -394,10 +396,6 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     editAddonOption(addon, field, value) {
         if (getAddonDefinition(addon.kind)?.editor.setOption?.(addon, field, value)) this.save();
     },
-    addonHasDetails(addon) {
-        const definition = getAddonDefinition(addon.kind);
-        return Boolean(definition?.detailsViewKey) && (definition.detailsVisible?.(addon) ?? true);
-    },
     addonHasPreferences(addon) {
         const definition = getAddonDefinition(addon.kind);
         return Boolean(definition?.preferencesViewKey) && (definition.preferencesVisible?.(addon) ?? true);
@@ -411,14 +409,6 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     addonChartTitleKey(kind) { return getAddonDefinition(kind)?.chartTitleKey ?? ''; },
     addonManagementTitleKey(kind) { return getAddonDefinition(kind)?.managementTitleKey ?? ''; },
     addonIconPath(kind) { return getAddonDefinition(kind)?.iconPath ?? ''; },
-    openAddonDetails(addon) {
-        const definition = getAddonDefinition(addon.kind);
-        if (!this.addonHasDetails(addon)) return;
-        definition.detailsInit?.(this);
-        this.activeAddonDetailsKind = addon.kind;
-        this.$nextTick(() => this.$refs.addonDetails?.querySelector('[data-detail-initial-focus]')?.focus());
-    },
-    closeAddonDetails() { this.activeAddonDetailsKind = null; },
 
     ...createTickerMethods(() => settingsTicker),
     resetCounterAfkDefaults() {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAddon, displayAddon } from '../model.js';
 import { markCountdownCompletion, progressBarStyle, progressDisplay, validDateValue } from '../builtins/progress-display.js';
+import { progressEditorMethods } from '../builtins/progress.js';
 import { addonMethods } from '../instance-editor.js';
 
 test('date progress follows local calendar days and reaches a finished state', () => {
@@ -17,21 +18,55 @@ test('date progress follows local calendar days and reaches a finished state', (
     assert.equal(validDateValue('2026-02-29'), false);
 });
 
-test('daily ranges have independent bars, finish pulse, final hide, and midnight reset', () => {
+test('daily ranges show one current bar, final pulse and hide, and midnight reset', () => {
     const options = {
         mode: 'time', start_date: '2026-10-30', end_date: '2026-10-31',
         ranges: [{ start: '09:00', end: '10:00' }, { start: '12:00', end: '13:00' }],
         auto_hide: true,
     };
-    assert.deepEqual(progressDisplay(options, new Date(2026, 9, 30, 11)).rows.map((row) => row.percent), [100, 0]);
-    assert.deepEqual(progressDisplay(options, new Date(2026, 9, 30, 12, 30)).rows.map((row) => row.percent), [100, 50]);
+    const between = progressDisplay(options, new Date(2026, 9, 30, 11));
+    assert.deepEqual(between.rows.map((row) => row.percent), [0]);
+    assert.equal(between.rows[0].label, '12:00–13:00');
+    assert.deepEqual(progressDisplay(options, new Date(2026, 9, 30, 12, 30)).rows.map((row) => row.percent), [50]);
     const finished = progressDisplay(options, new Date(2026, 9, 30, 13, 0, 0, 200));
-    assert.equal(finished.rows[1].celebrating, true);
+    assert.deepEqual(finished.rows.map((row) => row.percent), [100]);
+    assert.equal(finished.rows[0].celebrating, true);
     assert.equal(finished.hidden, false);
     assert.equal(progressDisplay(options, new Date(2026, 9, 30, 13, 1)).hidden, true);
     const tomorrow = progressDisplay(options, new Date(2026, 9, 31, 8));
     assert.equal(tomorrow.hidden, false);
-    assert.deepEqual(tomorrow.rows.map((row) => row.percent), [0, 0]);
+    assert.deepEqual(tomorrow.rows.map((row) => row.percent), [0]);
+});
+
+test('Controls shows one percentage from the current daily range and keeps other modes in sync', () => {
+    const addon = {
+        id: 'progress-1',
+        options: {
+            mode: 'time',
+            ranges: [
+                { start: '09:00', end: '10:00', days: ['mon'] },
+                { start: '12:00', end: '13:00', days: ['mon'] },
+            ],
+        },
+    };
+    const app = { todoNowMs: 0, progressTimerSessions: {} };
+    const valueAt = (date) => {
+        app.todoNowMs = date.getTime();
+        return progressEditorMethods.progressControlPercent.call(app, addon);
+    };
+    assert.equal(valueAt(new Date(2026, 10, 2, 8)), '0%');
+    assert.equal(valueAt(new Date(2026, 10, 2, 9, 30)), '50%');
+    assert.equal(valueAt(new Date(2026, 10, 2, 11)), '0%');
+    assert.equal(valueAt(new Date(2026, 10, 2, 12, 30)), '50%');
+    assert.equal(valueAt(new Date(2026, 10, 2, 14)), '100%');
+    assert.equal(valueAt(new Date(2026, 10, 3, 12)), '0%');
+
+    addon.options = { mode: 'date', start_date: '2026-11-02', end_date: '2026-11-04' };
+    assert.equal(valueAt(new Date(2026, 10, 3, 12)), '50%');
+    addon.options = { mode: 'countdown', countdown_seconds: 300 };
+    assert.equal(valueAt(new Date(2026, 10, 3, 12)), '0%');
+    app.progressTimerSessions[addon.id] = { elapsed_ms: 150_000, running: false };
+    assert.equal(valueAt(new Date(2026, 10, 3, 12)), '50%');
 });
 
 test('weekday ranges show only scheduled bars and hide on unscheduled days', () => {
@@ -52,7 +87,8 @@ test('weekday ranges show only scheduled bars and hide on unscheduled days', () 
     options.auto_hide = false;
     assert.equal(progressDisplay(options, new Date(2026, 10, 3, 9, 30)).hidden, true);
     const wednesday = progressDisplay(options, new Date(2026, 10, 4, 11, 30));
-    assert.deepEqual(wednesday.rows.map((item) => item.percent), [100, 50]);
+    assert.deepEqual(wednesday.rows.map((item) => item.percent), [50]);
+    assert.equal(wednesday.rows[0].label, '11:00–12:00');
     options.ranges[0].days = [];
     assert.equal(progressDisplay(options, new Date(2026, 10, 3, 9, 30)).rows.length, 1);
 });
@@ -132,6 +168,29 @@ test('progress Settings edits preserve valid saved ranges and mode values', () =
     assert.equal(saves, afterAppearance);
     app.updateProgressAppearance(addon.id, 'bar_length_percent', 90);
     assert.equal(addon.options.bar_length_percent, 90);
+});
+
+test('time auto-save can finish a two-field move after an invalid intermediate pair', () => {
+    const addon = createAddon('progress');
+    addon.options.ranges = [
+        { start: '09:00', end: '10:00' },
+        { start: '17:00', end: '18:00' },
+    ];
+    let saves = 0;
+    const app = {
+        ...progressEditorMethods,
+        settings: { addons: [addon] },
+        save() { saves++; },
+        t(key) { return key; },
+        error: '',
+    };
+    assert.equal(app.updateProgressRangeTimes(addon.id, 1, '08:00', '18:00'), null);
+    assert.equal(saves, 0);
+    assert.equal(addon.options.ranges[1].start, '17:00');
+    assert.equal(app.updateProgressRangeTimes(addon.id, 1, '08:00', '09:00'), 0);
+    assert.equal(saves, 1);
+    assert.deepEqual(addon.options.ranges.map((range) => range.start), ['08:00', '09:00']);
+    assert.equal(app.error, '');
 });
 
 test('adding a period reuses an hour on weekdays where that hour is free', () => {

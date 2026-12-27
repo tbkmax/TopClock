@@ -1,5 +1,9 @@
 # Clock page changelog
 
+### 2026-12-27 - Show one current Daily time bar
+
+- A Progress add-on with several daily ranges now draws one bar for the current range instead of stacking every scheduled range. Between ranges it shows the next empty bar; after all ranges it shows the final completed bar until auto-hide or midnight.
+
 ### 2026-12-23 - Counter Today only
 
 - Added an on-top Today only Counter display using the chart's local-midnight change. The clock reads history on selection, Counter state changes, and day rollover; all-time remains the default.

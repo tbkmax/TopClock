@@ -1,5 +1,9 @@
 # Clock page architecture
 
+## Progress daily range display (2026-12-27)
+
+The [shared Progress calculation](../../addons/builtins/progress-display.js) now supplies one row for a Daily time instance: the first scheduled range that has not finished, or the final range after all finish. The [clock row](../../addons/views/clock-row.html) continues rendering the supplied rows, so it shows one bar without a clock-specific selection rule. Date and countdown remain single-bar modes. The saved ranges, clock click behavior, and window measurement path are unchanged.
+
 ## Counter Today only (2026-12-23)
 
 [main.js](../main.js) requests the existing `get_counter_chart` projection only while Counter's Today only preference is enabled. It caches that selected-balance snapshot and reuses [chart data helpers](../../addons/builtins/counter-chart-data.js) once per displayed second to calculate the signed change since local midnight, including a live run crossing midnight. Counter state changes and local midnight refresh the snapshot; stale responses are ignored. A pending or failed read shows a dash rather than an all-time value. A failed read gets at most three retries, after 2, 5, and 15 seconds; changing the selected Counter or local day starts a new budget, while turning the mode off cancels pending retries.

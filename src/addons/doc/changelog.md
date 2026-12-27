@@ -2,7 +2,13 @@
 
 ## 2026-12-27
 
+- Daily time now selects one clock bar from its scheduled ranges to match the Controls percentage. Its time editor saves valid committed changes and uses a right-aligned trash icon. Saved ranges and native session routes are unchanged.
+- Progress Controls now selects one live percentage beside icon-led mode buttons. A bounded body aligns the date arrow, Add action, week grid, and auto-hide row.
 - Added a shared prerequisite-choice selector that excludes completed Todos while leaving saved dependency edges available to the graph.
+
+## 2026-12-26
+
+- Progress uses the existing Appearance and countdown-only preferences fragment slots. The unused Details registry and build slot were removed; native kind, options, actions, and menu contracts remain unchanged.
 
 ## 2026-12-25
 
@@ -16,7 +22,7 @@
 ## 2026-12-23
 
 - Added an optional chart-derived Today value to Counter's display context; the saved all-time balance remains the default and native Counter storage is unchanged.
-- Registered Counter's combined Controls workbench through its existing Settings view slot. Added an allowlisted preferences card slot for Timer countdown presets and warnings; Progress keeps Details.
+- Registered Counter's combined Controls workbench through its existing Settings view slot. Added an allowlisted preferences card slot for Timer countdown presets and warnings.
 - Created [tests/doc](../tests/doc/architecture.md) for the add-on test folder.
 
 ## 2026-12-20 to 2026-12-21
@@ -43,5 +49,5 @@
 
 ## 2026-11-07 to 2026-11-10
 
-- Created this folder's documentation and routed built-in display, action, menu, and optional Details contributions through one registered host. Each WebView uses one reactive session store; native events remain authoritative.
+- Created this folder's documentation and routed built-in display, action, menu, and optional card contributions through one registered host. Each WebView uses one reactive session store; native events remain authoritative.
 - Pair layout and menu choice validation live in the shared host. Existing settings files and command names remained compatible; no user migration was required.

@@ -78,28 +78,92 @@
 .addon-inspector-specific .region-zone-input { min-height:44px; padding:10px 12px; font-size:14px; }
 .addon-inspector-specific .region-zone-options { max-height:240px; }
 .addon-inspector-specific .region-zone-option,.addon-inspector-specific .region-zone-empty { padding:11px 12px; font-size:13px; line-height:1.5; }
-.addon-inspector-specific .progress-settings { display:flex; flex-direction:column; gap:40px; margin:0; border:0; }
-.addon-inspector-specific .progress-settings > .addon-instance-controls + .addon-instance-controls { margin-top:0; }
-.addon-inspector-specific .progress-appearance { gap:16px; }
-.addon-inspector-specific .progress-appearance > label { min-width:0; }
-.addon-inspector-specific .progress-range-heading { margin:0 0 14px; font-size:14px; line-height:1.4; }
-.addon-inspector-specific .progress-hint { margin:14px 0 0; font-size:12px; line-height:1.5; }
-.addon-inspector-specific .progress-week-time,.addon-inspector-specific .progress-week-cell { height:40px; }
-.addon-inspector-specific .progress-time-editor { margin:20px 0 0; padding:20px; }
-.addon-inspector-specific .progress-time-editor-heading,.addon-inspector-specific .progress-time-editor-actions { gap:12px; }
-.addon-inspector-specific .progress-time-editor-heading { font-size:14px; }
-.addon-inspector-specific .progress-range { gap:16px; margin:16px 0; }
-.addon-inspector-specific .progress-range label { gap:10px; font-size:13px; }
-.addon-inspector-specific .progress-time-editor-actions { margin-top:20px; }
-.addon-inspector-specific .progress-time-editor .action-button,.addon-inspector-specific .progress-add-range { min-height:40px; padding:9px 14px; font-size:13px; }
-.addon-inspector-specific .progress-add-range { margin-top:20px; }
-.addon-inspector-specific .progress-hide-option { margin-top:24px; gap:16px; font-size:14px; }
+.addon-inspector-specific .progress-settings { display:grid; width:min(100%,880px); gap:24px; margin:0; border:0; }
+.progress-control-page .progress-ui-icon { flex:none; width:20px; height:20px; }
+.progress-control-page .progress-mode-surface { min-width:0; padding:20px 24px 24px; border:1px solid #333; border-radius:12px; background:#171717; }
+.progress-control-page .progress-mode-heading { display:flex; align-items:center; gap:8px; margin-bottom:16px; color:#e2e2e2; font-size:14px; font-weight:700; line-height:20px; }
+.progress-control-page .progress-mode-heading .progress-ui-icon { color:#faff69; }
+.progress-control-page .progress-mode-line { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:24px; }
+.progress-control-page .progress-mode-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; min-width:0; padding:4px; border:1px solid #373737; border-radius:10px; background:#202020; }
+.progress-control-page .progress-mode-switch button { display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:48px; padding:8px; border:0; border-radius:7px; background:transparent; color:#c9c9c9; font-size:13px; font-weight:700; line-height:20px; cursor:pointer; }
+.progress-control-page .progress-mode-switch button span { min-width:0; overflow-wrap:anywhere; }
+.progress-control-page .progress-mode-switch button.is-selected { background:#343722; color:#faff69; }
+.progress-control-page .progress-mode-switch button:hover:not(.is-selected) { background:#292929; color:#fff; }
+.progress-control-page .progress-mode-switch button:focus-visible { outline:2px solid #faff69; outline-offset:1px; }
+.progress-control-page .progress-current-percent { display:block; min-width:104px; padding-left:24px; border-left:1px solid #393939; color:#faff69; font-size:32px; font-weight:700; line-height:40px; text-align:right; font-variant-numeric:tabular-nums; }
+.progress-control-page .progress-date-section,.progress-control-page .progress-countdown-section,.progress-control-page .progress-time-section { min-width:0; padding-top:24px; border-top:1px solid #303030; }
+.progress-control-page .progress-section-heading { display:flex; align-items:center; gap:8px; min-height:24px; margin-bottom:16px; }
+.progress-control-page .progress-section-heading .progress-ui-icon { color:#bfc581; }
+.progress-control-page .progress-section-heading h2 { margin:0; color:#e6e6e6; font-size:18px; font-weight:700; line-height:24px; }
+.progress-control-page .progress-section-heading h2::before { content:none; }
+.progress-control-page .progress-date-fields { display:grid; grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr); align-items:end; width:min(100%,760px); gap:16px; }
+.progress-control-page .progress-date-fields label { display:flex; flex-direction:column; gap:8px; min-width:0; color:#e2e2e2; font-size:14px; line-height:20px; }
+.progress-control-page .progress-date-fields .addon-date { width:100%; min-width:0; min-height:48px; padding:10px 12px; font-size:14px; }
+.progress-control-page .progress-date-arrow { display:grid; place-items:center; width:40px; height:48px; color:#bfc581; }
+.progress-control-page .progress-date-arrow svg { width:24px; height:24px; }
+.progress-control-page .progress-range-heading-row { display:flex; align-items:center; justify-content:space-between; min-height:48px; gap:16px; margin-bottom:16px; }
+.progress-control-page .progress-range-heading-row .progress-section-heading { margin:0; }
+.progress-control-page .progress-range-heading-row .progress-add-range { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; min-height:48px; margin:0; padding:10px 16px; }
+.progress-control-page .progress-week-grid { width:100%; min-width:640px; border-spacing:0 8px; }
+.progress-control-page .progress-week-time-column { width:184px; }
+.progress-control-page .progress-week-grid thead th { padding:0 4px 8px; color:#aaa; font-size:12px; line-height:16px; }
+.progress-control-page .progress-week-grid thead th:first-child { padding-left:12px; }
+.progress-control-page .progress-week-grid tbody th,.progress-control-page .progress-week-grid td { padding:0 4px; }
+.addon-inspector-specific .progress-week-time,.addon-inspector-specific .progress-week-cell { height:48px; }
+.progress-control-page .progress-week-time { justify-content:flex-start; gap:8px; padding:0 12px; font-size:12px; }
+.progress-control-page .progress-week-time .progress-ui-icon { width:16px; height:16px; color:#bfc581; }
+.progress-control-page .progress-week-time span { flex:1; text-align:left; }
+.progress-control-page .progress-time-chevron { flex:none; width:16px; height:16px; color:#aaa; }
+.progress-control-page .progress-week-cell { width:48px; margin-inline:auto; }
+.progress-control-page .progress-week-cell svg { width:18px; height:18px; }
+.addon-inspector-specific .progress-time-editor { margin:20px 0 0; padding:24px; }
+.addon-inspector-specific .progress-time-editor-heading { gap:16px; font-size:14px; }
+.addon-inspector-specific .progress-time-editor-heading .action-button { min-height:48px; padding:10px 16px; font-size:13px; }
+.addon-inspector-specific .progress-range { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:24px 0 0; }
+.addon-inspector-specific .progress-range label { min-width:0; gap:8px; font-size:14px; }
+.addon-inspector-specific .progress-range .addon-time-input { width:100%; min-height:48px; font-size:14px; }
+.progress-control-page .progress-time-editor-footer { display:flex; justify-content:flex-end; margin-top:24px; }
+.progress-control-page .progress-remove-range { display:grid; place-items:center; width:48px; height:48px; min-height:48px; padding:0; color:#e6adad; }
+.progress-control-page .progress-remove-range svg { width:20px; height:20px; }
+.progress-control-page .progress-remove-range:hover:not(:disabled) { border-color:#c97676; background:#372525; color:#fff; }
+.addon-inspector-specific .progress-add-range { min-height:48px; padding:10px 16px; font-size:13px; }
+.progress-control-page .progress-hide-option { justify-content:space-between; min-height:72px; margin-top:24px; padding-top:16px; gap:16px; border-top:1px solid #303030; font-size:14px; }
+.progress-control-page .progress-hide-label { display:flex; align-items:center; gap:12px; min-width:0; }
+.progress-control-page .progress-hide-label .progress-ui-icon { color:#bfc581; }
+.progress-control-page .progress-hide-option .switch { flex:none; }
+.progress-control-page .progress-countdown-section .addon-instance-controls { margin-top:0; }
+@media (max-width:700px) {
+    .progress-control-page .progress-mode-surface { padding:16px; }
+    .progress-control-page .progress-mode-line { gap:12px; }
+    .progress-control-page .progress-mode-switch { grid-template-columns:1fr; }
+    .progress-control-page .progress-mode-switch button { justify-content:flex-start; }
+    .progress-control-page .progress-current-percent { min-width:68px; padding-left:12px; font-size:24px; line-height:32px; }
+    .progress-control-page .progress-date-fields { grid-template-columns:1fr; gap:12px; }
+    .progress-control-page .progress-date-arrow { width:40px; height:24px; transform:rotate(90deg); }
+    .progress-control-page .progress-range-heading-row { flex-wrap:wrap; }
+    .addon-inspector-specific .progress-range { grid-template-columns:1fr; gap:16px; }
+}
+@media (max-width:500px) {
+    .progress-control-page .progress-mode-surface { padding:12px; }
+    .progress-control-page .progress-mode-line { display:flex; flex-direction:column; align-items:stretch; }
+    .progress-control-page .progress-current-percent { align-self:flex-end; min-width:0; padding:0; border:0; }
+}
 .addon-inspector-specific .todo-settings { gap:12px; padding:4px; }
 .addon-inspector-specific .todo-add-button,.addon-inspector-specific .todo-archive-button { min-height:40px; padding:8px 16px; font-size:13px; }
 .addon-inspector-specific .todo-settings-task { min-height:56px; gap:12px; padding:12px 16px; }
 .addon-inspector .addon-instance-actions { gap:12px; margin-top:32px; }
 .addon-inspector .addon-instance-actions .action-button { min-height:40px; padding:10px 16px; font-size:13px; }
-.addon-inspector .addon-utility-actions { display:inline-flex; align-items:center; gap:8px; margin-left:auto; }
+.countdown-presets-content { width:min(480px,100%); }
+.countdown-presets-content .progress-preset-list { gap:8px; min-height:42px; color:#d9dcdf; font-size:14px; }
+.countdown-presets-content .progress-preset-chip { padding:6px 8px 6px 11px; border-radius:8px; background:#252525; font-size:12px; }
+.countdown-presets-content .progress-preset-chip button { min-width:22px; min-height:22px; }
+.countdown-presets-content .progress-preset-form { align-items:end; gap:10px; margin-top:19px; }
+.countdown-presets-content .progress-preset-form label { gap:8px; color:#ddd; font-size:12px; }
+.countdown-presets-content .progress-preset-form .addon-number { min-height:40px; font-size:14px; }
+.countdown-presets-content .progress-preset-form .action-button { min-height:40px; }
+.progress-preferences-content > p { margin:0 0 16px; color:#aaa; font-size:12px; line-height:1.5; }
+.progress-preferences-content .progress-preset-warning { display:flex; align-items:flex-start; gap:8px; margin-top:24px; color:#ddd; font-size:13px; line-height:1.45; }
+.progress-preferences-content .progress-preset-warning input { flex:none; margin-top:2px; accent-color:#faff69; }
 .addon-inspector .todo-settings-list { max-height:420px; }
 .addon-management-specific { min-width:0; }
 .counter-balances { min-width:0; }
@@ -222,6 +286,8 @@
 .addon-detail-tabs button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
 .timer-control-page .addon-inspector-options { margin:0; padding:4px 0 0; border:0; background:transparent; }
 .timer-control-page .addon-inspector-options .addon-inspector-reveal-inner { overflow:visible; }
+.progress-control-page .addon-inspector-options { margin:0; padding:0; border:0; background:transparent; }
+.progress-control-page .addon-inspector-options .addon-inspector-reveal-inner { overflow:visible; }
 .counter-control-page .addon-inspector-options { margin:0; padding:0; border:0; background:transparent; }
 .counter-control-page .addon-inspector-options .addon-inspector-reveal-inner { overflow:visible; }
 .counter-workbench { min-width:0; }

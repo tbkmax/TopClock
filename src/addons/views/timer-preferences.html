@@ -1,5 +1,5 @@
 <template x-if="addon.kind === 'timer'">
-    <div class="timer-preferences-content">
+    <div class="timer-preferences-content countdown-presets-content">
         <div class="progress-preset-list">
             <template x-for="minutes in settings.timer_countdown_presets" :key="minutes"><span class="progress-preset-chip"><span x-text="t('addons.presetMinutes', { minutes })"></span><button type="button" @click="removeTimerPreset(minutes)" :aria-label="t('addons.removePreset', { minutes })">×</button></span></template>
             <span x-show="!settings.timer_countdown_presets.length" x-text="t('addons.timerNoPresets')"></span>

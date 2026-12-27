@@ -26,7 +26,11 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
             assert.ok(cardOrder[0] < cardOrder[1] && cardOrder[1] < cardOrder[2]);
             assert.match(html, /class="addon-management-specific"/);
             assert.match(html, /class="addon-preferences-specific"/);
-            assert.match(html, /class="timer-preferences-content"/);
+            assert.match(html, /class="timer-preferences-content countdown-presets-content"/);
+            assert.match(html, /class="progress-preferences-content countdown-presets-content"/);
+            assert.match(html, /progress-control-page/);
+            assert.match(html, /@input="updateProgressAppearance\(addon.id, 'bar_length_percent'/);
+            assert.doesNotMatch(html, /addon-view:details-types|openAddonDetails\(|activeAddonDetailsKind/);
             assert.match(html, /class="counter-balances-table"/);
             assert.match(html, /class="counter-chart-plot"/);
             assert.match(html, /class="counter-workbench"/);
@@ -49,12 +53,12 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.ok(addonDefinitions.every(({ iconPath }) => typeof iconPath === 'string' && iconPath.startsWith('M')));
     assert.deepEqual(addonDefinitions.filter(({ managementViewKey }) => managementViewKey).map(({ kind }) => kind), ['counter', 'todo']);
     assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), []);
-    assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['timer', 'counter']);
+    assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['timer', 'progress', 'counter']);
     assert.deepEqual(addonDefinitions.filter(({ behaviorViewKey }) => behaviorViewKey).map(({ kind }) => kind), ['counter']);
-    assert.deepEqual(addonDefinitions.filter(({ preferencesViewKey }) => preferencesViewKey).map(({ kind }) => kind), ['timer']);
-    assert.equal(addonCatalog.find(({ kind }) => kind === 'timer').hasDetails, false);
+    assert.deepEqual(addonDefinitions.filter(({ preferencesViewKey }) => preferencesViewKey).map(({ kind }) => kind), ['timer', 'progress']);
+    assert.equal(addonDefinitions.find(({ kind }) => kind === 'progress').preferencesVisible({ options: { mode: 'countdown' } }), true);
+    assert.equal(addonDefinitions.find(({ kind }) => kind === 'progress').preferencesVisible({ options: { mode: 'date' } }), false);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, 'counter-workbench');
-    assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
     for (const field of ['managementTitleKey', 'behaviorTitleKey', 'preferencesTitleKey']) {
         assert.ok(addonDefinitions.every((definition) => !definition[field] ||
             supportedLanguages.every((language) => catalogs[language][definition[field]])));

@@ -1,5 +1,7 @@
 # Frontend localization workflow
 
+Progress Controls mode and date labels → `t()` → four locale catalogs. The computed single percentage → `t('addons.currentProgressPercent', { percent })` → output accessible name. The existing runtime language choice re-renders these bindings; no saved percentage string is introduced.
+
 One selected language drives all bundled WebView text. The locale files and their ownership are described in [architecture.md](architecture.md); the [tutorial adapter](../../tutorial/copy.js) uses the same translator.
 
 ```mermaid
@@ -45,5 +47,7 @@ sequenceDiagram
 ```
 
 The same lookup serves Alpine `t()` labels and the guide's `tutorial.*` action rows. The guide renders the matching control label in a separate visual hint from the same catalog key; the sentence remains a complete translation. A saved settings event makes each WebView resolve its effective language again; the native tray updates through its separate Rust path. A failed Settings save follows the [Settings recovery workflow](../../settings/doc/workflow_diagram.md).
+
+Progress and Timer both resolve the Countdown presets card title through `addons.countdownPresets`. Progress bar Appearance rows resolve their existing length, thickness, and percentage keys in the same way; no new translated value is persisted.
 
 Before Vite builds, [check-i18n.mjs](../../../scripts/check-i18n.mjs) reads every locale and referenced source file. It exits nonzero for catalog or control-name contract violations. Runtime fallback to English applies to an unsupported system language, not to a supported catalog missing a key; missing supported values are a build error.

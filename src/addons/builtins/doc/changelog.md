@@ -1,5 +1,14 @@
 # Built-in definitions changelog
 
+## 2026-12-27
+
+- Daily time now renders one clock bar for the first unfinished scheduled range, then the final range. Controls reads that same percentage; saved ranges and countdown sessions are unchanged.
+- Progress Controls gained one live percentage from the existing display calculation. It follows the first unfinished scheduled range, then the final range, with 0% for no scheduled range or an unstarted countdown.
+
+## 2026-12-26
+
+- Progress registered its bar controls in Appearance and its shared preset list and warning in a countdown-only Settings card. The definition no longer advertises Details; saved options and native countdown sessions are unchanged.
+
 ## 2026-12-25
 
 - Corrected Todo workflow notes that still described a due-week panel filter. The current panel uses project and sort; the hidden horizon remains for native recurrence generation.

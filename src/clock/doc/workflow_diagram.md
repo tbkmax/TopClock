@@ -1,5 +1,9 @@
 # Clock page workflow
 
+## Progress daily range display (2026-12-27)
+
+Clock tick → add-on display calculation filters ranges for the local weekday → first unfinished range, otherwise final range → one rendered Progress row. Between ranges the next row is empty; after the last range it stays complete until the configured auto-hide time or midnight. The same selected row supplies the Settings Controls percentage. Existing clock sizing and click-through consume the resulting row without a new native command.
+
 ## Counter Today only (2026-12-23)
 
 Today only on → selected Counter state or new local day → `get_counter_chart` from local midnight → once per displayed second, `counterRunPoints` and `counterDayChange` compute the signed change from the live Counter value. Today only off renders the selected all-time balance without a chart read. The query changes no stored run or window input behavior.

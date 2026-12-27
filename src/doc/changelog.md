@@ -2,8 +2,14 @@
 
 This file records cross-page changes. Folder changelogs hold the detail for Settings, add-ons, clock, menu, notifications, and Todo.
 
+## 2026-12-27
+
+- Daily time now shows one clock bar for the current scheduled range, matching the single Controls percentage. Its editor saves valid time changes on commit and has a right-aligned trash action. Saved range options and native countdown actions remain unchanged.
+- Progress Controls now presents an icon-led mode surface, directional date fields, and an aligned Daily time grid.
+
 ## 2026-12-26
 
+- Progress gained Controls and Settings tabs. Bar length, thickness, and percentage moved to Appearance; countdown presets moved from the removed Details dialog into a countdown-only card. Saved settings and native actions are unchanged.
 - Bundled UI and tutorial copy now uses per-language catalogs. The shared translator resolves named control references, including auxiliary window titles, and frontend build/test commands check completeness before running. Existing saved language preferences and the eight page entries remain unchanged.
 
 ## 2026-12-23

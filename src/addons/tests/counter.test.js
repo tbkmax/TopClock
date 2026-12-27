@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createAddon, displayAddon } from '../model.js';
 import { counterDisplay, counterValue } from '../builtins/counter.js';
 import { counterDayChange, counterRunPoints } from '../builtins/counter-chart-data.js';
-import { addonCatalog, addonDefinitions } from '../registry.js';
+import { addonDefinitions } from '../registry.js';
 import { createAddonController } from '../controller.js';
 
 test('Counter display keeps a signed balance and uses the selected format', async () => {
@@ -42,8 +42,6 @@ test('Counter display keeps a signed balance and uses the selected format', asyn
     assert.deepEqual(counter.options, {});
     const definition = addonDefinitions.find(({ kind }) => kind === 'counter');
     assert.equal(definition.appearanceViewKey, 'counter-appearance');
-    assert.equal(definition.detailsViewKey, undefined);
-    assert.equal(addonCatalog.find(({ kind }) => kind === 'counter').hasDetails, false);
     assert.equal(definition.editor.setOption(counter, 'format', 'dhm'), true);
     assert.equal(displayAddon(counter, new Date(1000), {}, { counterSession: { value_ms: 100 * 3600000, running: false } }).text, '4:04:00');
     assert.equal(definition.editor.setOption(counter, 'format', 'automatic'), false);

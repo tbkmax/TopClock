@@ -1,5 +1,14 @@
 # Bundled view changelog
 
+## 2026-12-27
+
+- The Daily time editor now saves valid start/end time changes when committed, keeps invalid pairs as unsaved drafts, spreads the fields across its width, and places an icon-only Remove action on the right. Save and Cancel buttons were removed.
+- Progress Controls now groups icon-led mode buttons and one live percentage in a bounded surface. Date fields share a row with a directional arrow; Daily time aligns its Add action, grid, and auto-hide row on one body keyline. Countdown actions and the Settings card remain available.
+
+## 2026-12-26
+
+- Progress bar controls moved into Appearance, and its preset editor and warning moved into a countdown-only Settings card. The former Details fragment was removed; its Controls content and save handlers remain the same.
+
 ## 2026-12-25
 
 - Todo's on-top project and sort dropdowns now read their saved option values. Reopening Settings shows the saved on-top project after project choices load; the Tasks tab's project filter stays independent.
@@ -12,7 +21,7 @@
 
 - Counter Appearance gained the translated Today only switch; its Display format and Direction glow controls now follow the shared Appearance row design.
 - Counter Controls now combines the live quote, icon actions, Chart, and Counting balances in one workbench. Reset remains separately confirmed.
-- Timer countdown presets and warnings moved into a Settings card; Progress retains its Details dialog.
+- Timer countdown presets and warnings moved into a Settings card.
 - Todo Delete opens the Settings-root dialog. Todo's on-top panel gained an independent background percentage.
 
 ## 2026-12-20 to 2026-12-21

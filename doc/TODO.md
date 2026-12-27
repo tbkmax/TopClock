@@ -33,7 +33,6 @@
 
 ### TODO 12: Mouse palette (Completed)
 
-### TODO 13: First install tutorial  (Partially archive in Completed)
-- [ ] fix other languages specific name didn't fit same in tutorial and real name 
+### TODO 13: First install tutorial  (Completed)
 
 ### TODO 14: Notification Tab (Completed)

@@ -1,5 +1,9 @@
 # Built-in add-on definitions
 
+## Progress Controls value (2026-12-27)
+
+[progress.js](../progress.js) asks the shared [progress display calculation](../progress-display.js) for the selected instance's current row at the Settings ticker time. Controls and the clock use the same single percentage and bar: the first unfinished range scheduled today, or the final range after all finish. A day without a scheduled range and an unstarted countdown show 0%. Date and countdown also have one row. The native countdown session and saved options are unchanged.
+
 ## Timer display visibility (2026-12-24)
 
 [timer.js](../timer.js) owns the optional `show_after_start` instance option and reports `hidden` through the existing display contract when the switch is on and the session has not started. Start, Pause, and completion leave the row visible; Reset clears the session and hides it. A missing option remains off, and older sessions with elapsed or finished state still count as started. The [clock page](../../../clock/main.js) filters hidden display results before paired layout and measurement. Timer actions remain available in Settings, the menu, and shortcuts while its row is hidden; no native action or event changes. The [native validator](../../../../src-tauri/src/addons/timer.rs) accepts only a Boolean when the optional field is present.
@@ -14,7 +18,7 @@ The [Counter definition](../counter.js) formats the chart-derived signed today c
 
 ## Timer preferences card (2026-12-23)
 
-[timer.js](../timer.js) registers the preset and reset-warning controls as a countdown-only inline Countdown presets card. The definition no longer advertises a Details dialog. Its mode and preset menu sections, native action descriptors, saved preset fields, and warning flags are unchanged. The presets feed both the clock menu and Mouse palette. [timer-control.css](../timer-control.css) styles the same controls inside the Settings card width instead of the former modal, without small explanatory copy.
+[timer.js](../timer.js) registers the preset and reset-warning controls as a countdown-only inline Countdown presets card. The definition no longer advertises a Details dialog. Its mode and preset menu sections, native action descriptors, saved preset fields, and warning flags are unchanged. The presets feed both the clock menu and Mouse palette. Shared [Settings workspace styles](../../../settings/settings-workspace.css) size the preset cards; Timer keeps its concise empty state and no explanatory copy.
 
 ## Todo deletion surface (2026-12-23)
 
@@ -73,7 +77,7 @@ Date, Region clock, and Progress now import shared translation and weekday funct
 
 [timer.js](../timer.js) declares grouped Mode and Set menu sections plus a countdown-only preferences card. [countdown-presets.js](../countdown-presets.js) shares preset list editing and confirmation choice metadata with Progress; each definition supplies its own settings fields and copy. Timer's mode choice resets even a running session through the native mode command, while preset choices restart countdown from zero. The two warning preferences are independent, as are Timer and Progress preset lists. Timer Start/Pause and Reset are available in the menu in either mode.
 
-[progress.js](../progress.js) now declares `toggle` and `reset` for the clock menu as well as its existing Settings and click roles. It still derives Start/Pause from the shared per-instance session. The definition declares an optional `menu` contribution and `detailsViewKey`. The menu contribution supplies shared preset choices and reset-confirmation metadata; the Details fragment edits that app-wide list in Settings. A preset restart uses a dedicated native command because it changes both an option and session. No custom Progress naming field was added; menu rows use the existing localized instance numbers.
+[progress.js](../progress.js) now declares `toggle` and `reset` for the clock menu as well as its existing Settings and click roles. It still derives Start/Pause from the shared per-instance session. The definition declares an optional `menu` contribution, a countdown-only preferences card, and an Appearance fragment. The menu contribution supplies shared preset choices and reset-confirmation metadata; the Settings card edits that app-wide list, while Appearance edits each instance's bar presentation. A preset restart uses a dedicated native command because it changes both an option and session. No custom Progress naming field was added; menu rows use the existing localized instance numbers.
 
 This folder owns type-specific behavior for the six compiled add-ons. See the [host architecture](../../doc/architecture.md) for registry, state, and action routing.
 

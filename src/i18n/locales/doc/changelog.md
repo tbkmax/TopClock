@@ -1,6 +1,14 @@
 # Locale catalog changelog
 
+### 2026-12-27 - Name Progress Controls values
+
+- Added Date range and an accessible Current progress percentage message in all four languages. Removed the two unused Progress helper sentences; existing mode names and saved language choices are unchanged.
+
 ## Changed
+
+### 2026-12-26 - Remove unused add-on Details copy
+
+- Removed the former add-on Details action and dialog-close labels from all four catalogs. Progress now uses the existing Countdown presets key, and Todo task Details keeps its own key. No saved language migration is needed.
 
 ### 2026-12-26 - Split guide instructions into action rows
 

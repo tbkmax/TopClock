@@ -1,3 +1,3 @@
 # Add-on test backlog
 
-No test-only work remains for the Add-ons overview width or Counter Today only. Live WebView drag, scrolling, and midnight behavior still need the [Settings acceptance check](../../../settings/doc/backlog.md#wide-workspace-live-acceptance) and [clock acceptance check](../../../clock/doc/backlog.md).
+No test-only work remains for the Add-ons overview width, Counter Today only, Progress fragment registration, or single current-row selection. Live WebView drag, scrolling, Progress time-field auto-save and invalid draft handling, Controls/Settings transitions, narrow translated mode buttons, and midnight behavior still need the [Settings acceptance check](../../../settings/doc/backlog.md) and [clock acceptance check](../../../clock/doc/backlog.md).

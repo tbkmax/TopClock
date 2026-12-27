@@ -96,7 +96,6 @@ test('menu choices come from the definition and revalidate the selected instance
     await assert.rejects(controller.dispatchMenuChoice(first.id, 'preset-10'), /unavailable/);
     second.enabled = false;
     await assert.rejects(controller.dispatchMenuChoice(second.id, 'preset-30'), /unavailable/);
-    assert.equal(addonDefinitions.find((definition) => definition.kind === 'progress').detailsViewKey, 'progress-details');
 });
 
 test('add-on host labels read one reactive native session store', async () => {

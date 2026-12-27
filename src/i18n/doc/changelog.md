@@ -1,7 +1,12 @@
 # Frontend localization changelog
 
+## 2026-12-27
+
+- Added four-language Date range and accessible Current progress percentage names for the redesigned Progress Controls, and removed the two retired helper messages. Existing mode names remain shared with their buttons; saved language settings are unchanged.
+
 ## 2026-12-26
 
+- Removed the unused add-on Details and dialog-close labels in all four catalogs after Progress moved to a Countdown presets card. Todo task Details retains its separate label; saved language choices are unchanged.
 - Replaced the guide's paragraph messages with shorter action-row messages and gesture captions in every language. Control hints and sentences resolve the same named UI keys; saved language choices are unchanged.
 - Split the shared catalog into four per-language files and moved guide copy into the same keyed translation path. Named guide controls, auxiliary page titles, notification and update labels reuse their relevant UI keys. Existing saved language choices need no migration.
 - Added the locale folder and its four documentation files. The build and frontend test scripts now reject incomplete catalogs, invalid references, and mismatched named controls. The frontend's Simplified Chinese Quit action now matches the existing native tray name.

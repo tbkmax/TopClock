@@ -1,5 +1,9 @@
 # Bundled view composition
 
+## Progress Controls selection (2026-12-27)
+
+Icon-led mode button → `setProgressMode` → existing Settings save. The [built-in display](../../builtins/doc/workflow_diagram.md) computes one live percentage and matching clock bar from the ticker and session; the mode surface keeps the value to the right of the buttons. The calendar fields and arrow express start-to-end direction without changing date validation. Daily time's Add action, range row, weekday buttons, and auto-hide switch retain their edit methods. A committed start or end time calls `updateProgressRangeTimes` immediately, keeps the editor open at the range's new sorted index, and keeps an invalid pair as an unsaved draft until corrected or dismissed. The right-aligned trash icon calls `removeProgressRange`; Save and Cancel buttons are absent. The shared instance actions still render Start/Pause and Reset for countdown. The Controls percentage is independent of the Appearance switch that shows a percentage on the clock bar.
+
 ## Timer Appearance visibility switch (2026-12-24)
 
 Timer Settings → Appearance card → registered `timer-appearance.html` switch → `editAddonOption(addon, 'show_after_start', boolean)` → ordinary Settings save. The clock receives the committed option and filters the Timer definition's `hidden` result before row layout; the Settings Controls face remains visible for Start and Reset.
@@ -14,7 +18,7 @@ Counter Controls → registered `settingsViewKey` inserts `counter-workbench.htm
 
 ## Timer preferences in the Settings tab (2026-12-23)
 
-Timer countdown selection → optional preferences slot inserts `timer-preferences.html` into the Settings card → preset add/remove and warning switches call their existing Settings methods. Stopwatch selection removes the card; Progress still uses `progress-details.html` in the modal slot.
+Timer countdown selection → optional preferences slot inserts `timer-preferences.html` into the Settings card → preset add/remove and warning switches call their existing Settings methods. Stopwatch selection removes the card; Progress uses `progress-preferences.html` in the same countdown-only card slot.
 
 ## Todo task delete trigger (2026-12-23)
 
@@ -91,7 +95,7 @@ The [Region editor fragment](../region-clock.html) mounts only when its parent `
 
 The [rail member fragment](../settings-row.html) has one root for each configured instance, including pair members. Clicking its icon-and-name button opens that instance’s full-width Settings child page; Remove calls the existing deletion path and clears its pair metadata. A grip still reorders, swaps, combines, or splits through [instance-editor.js](../../instance-editor.js). Pair and member switches, shared scale, and Split remain in the Add-ons overview rail. Navigation state is local and is not saved.
 
-A selected Progress instance calls `openAddonDetails(kind)` on the Settings Alpine component. The compiled definition selects the allowlisted `progress-details.html` fragment. The dialog edits shared presets through the ordinary Settings save controller; the view fragment does not invoke native commands. Its content stays in a vertical block above a separately styled modal action footer.
+Selecting Progress opens its existing controls on the Controls tab. Switching to Settings shows `progress-preferences.html` only in countdown mode and `progress-appearance.html` in every mode. The preset list, warning, and bar controls use their existing Settings save methods; neither view invokes a native action or opens an add-on Details dialog.
 
 These are static HTML fragments and a build process, so a class diagram would imply runtime objects that do not exist. The sequence below shows the actual ownership boundary.
 

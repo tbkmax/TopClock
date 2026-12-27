@@ -1,5 +1,14 @@
 # Add-on test changelog
 
+### 2026-12-27 - Match the clock bar to the Controls percentage
+
+- Added date, daily-range, unscheduled-day, and countdown cases for the read-only percentage. Updated multi-range display cases to assert one selected clock bar between ranges, during a later range, after completion, and after midnight.
+- Covered an invalid intermediate time pair followed by a valid two-field move that saves once and changes the range's sorted index.
+
+### 2026-12-26 - Cover Progress card registration
+
+- Registry composition now checks Progress's appearance and preferences slots, its countdown-only visibility predicate, and removal of the add-on Details route. Native behavior fixtures are unchanged.
+
 ### 2026-12-26 - Follow per-language catalogs
 
 - Registry title-key assertions now read each supported locale file after the shared catalog migration. Add-on runtime behavior is unchanged.

@@ -1,5 +1,9 @@
 # Bundled locale catalogs
 
+Progress Controls adds `addons.dateRange` as a visible heading and `addons.currentProgressPercent` as the full accessible name for its single read-only percentage. The mode buttons reuse the existing three mode names. The removed week-grid and auto-hide helper paragraphs no longer have catalog entries. All four catalogs provide the same `{percent}` placeholder; no saved locale value or native message shape changed.
+
 This folder owns one JavaScript message object per supported language: [English](../en.js), [Simplified Chinese](../zh-Hans.js), [Traditional Chinese](../zh-Hant.js), and [Japanese](../ja.js). [index.js](../index.js) imports them synchronously for all frontend WebViews. Each object uses the same stable keys; the English file defines the key set. The objects contain UI and `tutorial.*` messages, including `{{control.key}}` references and `{variable}` placeholders.
 
 The guide now stores one `tutorial.<step>.<action>` sentence per action row rather than one paragraph per step. Its gesture captions and arrow button names are also localized here. Named controls in those sentences still use `{{control.key}}` references; [presentation.js](../../../tutorial/presentation.js) supplies the same keys to the guide's illustrated hints. The [parent localization architecture](../../doc/architecture.md) defines key ownership, fallback, validation, and the native tray boundary. These files contain bundled data only: no settings persistence, network loading, or locale detection occurs here. A class diagram would imply runtime objects or inheritance that these plain message maps do not have.
+
+Both Timer and Progress use `addons.countdownPresets` for their Settings card heading. The former add-on Details action labels are absent from all four catalogs; `addons.todoDetails` still labels the Todo task disclosure.

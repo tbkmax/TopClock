@@ -56,7 +56,7 @@ These are unfinished native acceptance checks. Use disposable settings and task 
 
 ## Progress add-on live verification
 
-- [ ] Check independent date, daily-range, and countdown instances; weekday overlap validation, legacy every-day ranges, week-grid editing, bar size/percentage, pulse and auto-hide, modifier-click, Timer independence, restart, dense stacks, and daylight-saving transitions.
+- [ ] Check Progress Controls' icon-led mode surface, directional date fields, aligned week grid and auto-hide row, 48px controls, and matching single clock bar and live percentage across active/gap/completed/unscheduled daily ranges and countdown Start/Pause/Reset at default and minimum widths in all four languages. Check time-field auto-save, invalid draft handling, sorted-index retention, trash icon focus and last-range disablement. Check Settings tabs, the countdown-only preset card, Appearance sliders and separate on-clock percentage switch, fold state, and no add-on Details button. Then check independent instances, weekday overlap validation, legacy every-day ranges, week-grid editing, final pulse and auto-hide, modifier-click, Timer independence, restart, dense stacks, and daylight-saving transitions.
 
 ## Language layout and live package check
 

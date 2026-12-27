@@ -8,7 +8,7 @@ import { todoAddon } from './builtins/todo.js';
 /** @typedef {{kind:string, label:string, labelKey:string, description:string, iconPath:string, maxInstances:number,
  * viewKey:string, settingsViewKey?:string, inspectorTitleKey?:string, appearanceViewKey?:string, behaviorViewKey?:string, behaviorTitleKey?:string, chartViewKey?:string, chartTitleKey?:string, managementViewKey?:string, managementTitleKey?:string,
  * preferencesViewKey?:string, preferencesTitleKey?:string, preferencesVisible?:function,
- * detailsViewKey?:string, detailsVisible?:function, createOptions:function, describe:function,
+ * createOptions:function, describe:function,
  * display:function, actions:function, editor:object}} AddonDefinition */
 const definitions = [dateAddon, regionClockAddon, timerAddon, progressAddon, counterAddon, todoAddon];
 const knownActions = new Set(['toggle', 'reset', 'start_positive', 'start_negative', 'stop', 'add']);
@@ -19,7 +19,6 @@ for (const definition of definitions) {
         || (definition.inspectorTitleKey !== undefined && (typeof definition.inspectorTitleKey !== 'string' || !definition.inspectorTitleKey))
         || Boolean(definition.preferencesViewKey) !== Boolean(definition.preferencesTitleKey)
         || (definition.preferencesVisible !== undefined && typeof definition.preferencesVisible !== 'function')
-        || (definition.detailsVisible !== undefined && typeof definition.detailsVisible !== 'function')
         || typeof definition.iconPath !== 'string' || !definition.iconPath.trim()
         || !Number.isInteger(definition.maxInstances)
         || Boolean(definition.managementViewKey) !== Boolean(definition.managementTitleKey)
@@ -39,7 +38,6 @@ export const addonDefinitions = Object.freeze(definitions);
 export const addonCatalog = definitions.map((definition) => ({
     kind: definition.kind, label: definition.label, description: definition.description,
     iconPath: definition.iconPath,
-    hasDetails: Boolean(definition.detailsViewKey),
     options: definition.createOptions({ now: new Date() }),
 }));
 export function getAddonDefinition(kind) {

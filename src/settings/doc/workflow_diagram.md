@@ -1,5 +1,9 @@
 # Settings workflows
 
+## Progress Controls and Settings (2026-12-27)
+
+Select Progress → Controls opens with the icon-led mode surface and one percentage beside its buttons → the aligned date, weekday-range, or countdown section. The existing Settings ticker refreshes the percentage through `progressDisplay`, selecting the same one daily range as the clock bar; an unscheduled day and an unstarted countdown show 0%. The date arrow and new icons are visual only. A Daily time field change invokes `updateProgressRangeTimes` and saves a valid range immediately, retaining the editor even if sorting changes its index; an invalid pair remains an unsaved draft until corrected or dismissed. The trash icon removes a range when more than one exists. Date, Add range, weekday, auto-hide, and countdown actions keep their save handlers. Choose Settings → Countdown presets appears only for countdown mode, followed by Appearance in every mode. Bar length, thickness, and the on-clock Show percentage option save through existing setters. Returning to Controls does not reset the native countdown session; tab choice is transient.
+
 ## Timer visibility preference (2026-12-24)
 
 Timer Settings → Appearance switch → instance option edit → existing preview and debounced native save → clock settings event → all clock displays recalculate Timer visibility. A failed save follows the existing settings readback and rollback route; it does not modify the Timer session.
@@ -14,7 +18,7 @@ Open Counter → Controls shows the live quote, icon actions, Chart, and Countin
 
 ## Timer Countdown presets card (2026-12-23)
 
-Select Timer Settings in countdown mode → registered Countdown presets card → edit preset list or warning switches → existing Settings save queue. Switching to Stopwatch removes that card while Appearance remains; switching back restores the saved presets and warnings. Preset choices still feed the clock menu and Mouse palette. Progress still opens its separate Details dialog. Fold/Expand uses the existing per-instance inspector state without changing native settings.
+Select Timer Settings in countdown mode → registered Countdown presets card → edit preset list or warning switches → existing Settings save queue. Switching to Stopwatch removes that card while Appearance remains; switching back restores the saved presets and warnings. Preset choices still feed the clock menu and Mouse palette. Progress uses the same countdown-only card pattern. Fold/Expand uses the existing per-instance inspector state without changing native settings.
 
 ## Timer and Todo child-page tabs (2026-12-23)
 

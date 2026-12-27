@@ -93,13 +93,12 @@ export function progressDisplay(options, now, session = null) {
     const weekday = PROGRESS_WEEKDAYS[now.getDay()];
     const activeRanges = options.ranges.filter((range) => !range.days?.length || range.days.includes(weekday));
     if (!activeRanges.length) return { rows: [], hidden: true };
-    const rows = activeRanges.map((range) => {
-        const start = timeMinutes(range.start);
-        const end = timeMinutes(range.end);
-        const percent = 100 * (minute - start) / (end - start);
-        return row(`${range.start}–${range.end}`, percent, nowMs, boundary(end));
-    });
+    const activeRange = activeRanges.find((range) => minute < timeMinutes(range.end)) ?? activeRanges.at(-1);
+    const start = timeMinutes(activeRange.start);
+    const end = timeMinutes(activeRange.end);
+    const percent = 100 * (minute - start) / (end - start);
+    const currentRow = row(`${activeRange.start}–${activeRange.end}`, percent, nowMs, boundary(end));
     const finalEnd = timeMinutes(activeRanges.at(-1).end);
     const hidden = options.auto_hide === true && nowMs >= boundary(finalEnd) + 60_000;
-    return { rows, hidden };
+    return { rows: [currentRow], hidden };
 }

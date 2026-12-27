@@ -42,6 +42,18 @@ The floating Todo panel and focused editor may use denser values because their w
 
 In the focused 500×600 Todo editor, give the Task name, Project, and Due date group a **24px** separation from the section list. Use **12px** between Project and Due date, **16px** between fields inside an expanded section, and **24px** between major field groups. Keep each section toggle at least **48px** high and the Save button in a footer outside the scrolling field area. Section summaries describe existing values; explanatory helper sentences do not need space in this form.
 
+## Progress Controls layout recipe (2026-12-27)
+
+The [Material baseline grid](https://m2.material.io/design/layout/spacing-methods.html#baseline-grid) calls for 8dp component rhythm and 4dp alignment for icons and type. Its [layout principles](https://m2.material.io/design/layout/understanding-layout.html#principles) call for predictable regions, consistent keylines, and responsive grouping. TopClock applies those relationships in pixels inside its existing Windows Settings shell:
+
+- Keep the Progress Controls body at up to 880px. Align the mode surface, mode-specific heading, Daily time grid, Add action, and auto-hide row to that body edge instead of stretching each to a different width.
+- Use 24px between the mode surface and the next section, 16px within date and heading groups, and 8px between a 20px icon and its label. The mode surface uses 24px horizontal padding and a restrained border to group the switch with its current percentage.
+- Keep mode buttons, Add, date inputs, and weekday targets at least 48px high. Center 20px or smaller icons within those targets; the date arrow sits between Start and End without becoming another control.
+- In the Daily time editor, give Start and End equal-width fields with 24px separation, then place the 48px trash action at the far right of its own footer. Stack the fields at narrow widths.
+- At narrow Settings widths, stack mode buttons and date fields while leaving the percentage beside the switch. Below 500px, place the percentage beneath the switch so mode labels remain readable. Let the Daily time table scroll horizontally rather than shrinking day targets or clipping translated labels.
+
+These values describe the current Progress Controls implementation in [the view](../../src/addons/views/progress.html) and [Settings CSS](../../src/settings/settings-workspace.css). They are not a global replacement for the compact Clock or Todo surfaces.
+
 ## Review checklist
 
 - At the narrowest Settings window, no title, chip, translated option, action, or focus ring is cut off.

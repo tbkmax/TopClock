@@ -1,5 +1,14 @@
 # Settings page changelog
 
+## 2026-12-27
+
+- The Daily time range editor now gives its two time fields more room and saves each valid committed change. Save and Cancel were removed; a labeled trash icon alone sits at the far right. The clock now renders one selected range bar instead of stacking all ranges.
+- Progress Controls now has an aligned 880px body with an icon-led mode surface and one live percentage beside the buttons. Date fields have a directional arrow, and Daily time aligns Add, the week grid, and auto-hide. Narrow layouts stack mode buttons and date fields; the existing ticker, saved fields, and native actions are unchanged.
+
+## 2026-12-26
+
+- Progress now opens on Controls with a Settings tab for countdown presets and Appearance. The Details action and add-on dialog were removed. Existing option values, preset lists, warnings, and native actions need no migration.
+
 ## 2026-12-25
 
 - Documented the current Todo On-top Display controls and their independent Tasks filter, replacing obsolete weeks-input descriptions. The shared dropdown now restores a saved project choice when its option loads later.
@@ -13,7 +22,7 @@
 
 - All add-on Appearance cards now use full-width rows. Counter gained a default-off Today only switch for its on-top value; the chart and balances keep all-time data.
 - Counter Controls now combines Chart and Counting balances, with icon actions and a separately confirmed Reset. Behavior and Appearance stay on Settings.
-- Timer countdown presets and reset warnings moved from Details into a foldable Settings card; Progress keeps its Details dialog. Timer and Todo use transient child-page tabs, with controls or tasks first and Settings second.
+- Timer countdown presets and reset warnings moved from Details into a foldable Settings card. Timer and Todo use transient child-page tabs, with controls or tasks first and Settings second.
 - Todo task deletion moved to a Settings-root dialog so scrolling cannot hide it; recurring scope, cancellation, and focus return remain available.
 - Settings supports proportional native resizing. Clock gained an off-by-default background and Todo gained an independent background percentage. Existing save and rollback paths remain; no user action is required.
 

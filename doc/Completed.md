@@ -111,6 +111,7 @@
 - [x] 9. how to use mouse palette (turn it on and use it; mention it can be turned off anytime in General)
 - [x] make sure the user can skip tutorial at the beginning or any steps, and in first start tutorial screen should be possible to set language
 - [x] Add any of necessary part that I forgot to mention
+- [x] fix other languages specific name didn't fit same in tutorial and real name 
 
 ### TODO 14: Notification Tab
 - [x] create a Notification page, it should have button to click to open setting page, but the default UI for Notification Tab should be clean, only have notification, setting button. notification will have read and unread state, and each notification will have send from which add-on, and what message. For UI difference in read and unread notification should be clear that for order unread will be at top and read will go to button and order in read and unread also order by when it sent. each notification card will also have delete button. UI design should follow DESIGN.md. For where entry of notification page should be will be replace where it is "CLOCK RUNNING v?.?.?" places completely (also don't need that green light use to show it works), and notification should use icon only and also consider the icon for if there is notification. For unread and read notification's difference should be different (read should not attract user's attention). for send from which add-on's add-on name should user some UI design to make it clear no just pure text. 
