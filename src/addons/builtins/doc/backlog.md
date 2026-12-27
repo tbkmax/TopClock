@@ -1,5 +1,9 @@
 # Built-in definitions backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] In native Settings, check long translated names, countdown wheel focus and pointer input, and restart persistence; confirm clock bars remain name-free.
+
 Run live checks with disposable data; unit tests cover pure display and routing rules but cannot establish native WebView geometry or event timing.
 
 - [ ] **Counter:** Compare Today only with Chart Today across up/down, Stop, zero, midnight, both formats, colors, and glow. Check wall-clock correction, sleep/resume, selected balance, chart resize after tab return, average continuity across ranges, large-run performance, cursor and right-axis controls, and restart persistence. See the [clock checklist](../../../clock/doc/backlog.md) and [Settings checklist](../../../settings/doc/backlog.md).

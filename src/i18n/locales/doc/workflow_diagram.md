@@ -1,5 +1,9 @@
 # Locale catalog workflow
 
+## Progress names and controls (2026-12-27)
+
+Locale lookup supplies the numbered fallback for unnamed Daily time rows in Settings Controls. Renamed values persist as user content. The Progress wheel reads translated labels from each catalog.
+
 Progress mode buttons and the Date range heading read their catalog keys when Settings renders. The Controls output passes its computed `percent` into `addons.currentProgressPercent` for one complete accessible name. The normal localization check verifies the key and placeholder in all four files.
 
 The four [catalog files](architecture.md) are static inputs to the [shared translator](../../index.js). The parent [localization workflow](../../doc/workflow_diagram.md) covers page rendering and language changes.

@@ -92,7 +92,7 @@ fn progress_days_mask(range: &Map<String, Value>) -> Option<u8> {
 }
 
 pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
-    if !(5..=9).contains(&options.len())
+    if !(5..=10).contains(&options.len())
         || !options.keys().all(|key| {
             matches!(
                 key.as_str(),
@@ -102,6 +102,7 @@ pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
                     | "ranges"
                     | "auto_hide"
                     | "show_percentage"
+                    | "show_range_name"
                     | "bar_length_percent"
                     | "bar_thickness_percent"
                     | "countdown_seconds"
@@ -113,6 +114,9 @@ pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
         )
         || options
             .get("show_percentage")
+            .is_some_and(|value| !value.is_boolean())
+        || options
+            .get("show_range_name")
             .is_some_and(|value| !value.is_boolean())
         || options.get("bar_length_percent").is_some_and(|value| {
             !value
@@ -174,11 +178,22 @@ pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
         let Some(days) = progress_days_mask(range) else {
             return false;
         };
+        if range.get("name").is_some_and(|value| {
+            !value.as_str().is_some_and(|name| {
+                let trimmed = name.trim();
+                !trimmed.is_empty()
+                    && trimmed == name
+                    && trimmed.chars().count() <= 40
+                    && !trimmed.chars().any(char::is_control)
+            })
+        }) {
+            return false;
+        }
         if !range
             .keys()
-            .all(|key| matches!(key.as_str(), "start" | "end" | "days"))
+            .all(|key| matches!(key.as_str(), "start" | "end" | "days" | "name"))
             || range.len() < 2
-            || range.len() > 3
+            || range.len() > 4
             || start < previous_start
             || start >= end
             || validated_ranges

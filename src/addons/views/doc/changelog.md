@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Added inline Daily time names in Controls and independent Progress countdown controls. The clock bar remains name-free.
+
 - The Daily time editor now saves valid start/end time changes when committed, keeps invalid pairs as unsaved drafts, spreads the fields across its width, and places an icon-only Remove action on the right. Save and Cancel buttons were removed.
 - Progress Controls now groups icon-led mode buttons and one live percentage in a bounded surface. Date fields share a row with a directional arrow; Daily time aligns its Add action, grid, and auto-hide row on one body keyline. Countdown actions and the Settings card remain available.
 

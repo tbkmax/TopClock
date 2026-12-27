@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Daily time Controls gained optional names and localized numbered fallbacks. Added an independent Progress countdown wheel and ring. Timer code was not changed.
+
 - Daily time now renders one clock bar for the first unfinished scheduled range, then the final range. Controls reads that same percentage; saved ranges and countdown sessions are unchanged.
 - Progress Controls gained one live percentage from the existing display calculation. It follows the first unfinished scheduled range, then the final range, with 0% for no scheduled range or an unstarted countdown.
 

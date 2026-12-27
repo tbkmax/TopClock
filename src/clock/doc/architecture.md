@@ -1,5 +1,9 @@
 # Clock page architecture
 
+## Progress range names and countdown (2026-12-27)
+
+The Progress clock row shows one selected Daily time bar and optional percentage. Range names stay in Settings Controls; the bar's accessible label keeps the selected time interval.
+
 ## Progress daily range display (2026-12-27)
 
 The [shared Progress calculation](../../addons/builtins/progress-display.js) now supplies one row for a Daily time instance: the first scheduled range that has not finished, or the final range after all finish. The [clock row](../../addons/views/clock-row.html) continues rendering the supplied rows, so it shows one bar without a clock-specific selection rule. Date and countdown remain single-bar modes. The saved ranges, clock click behavior, and window measurement path are unchanged.

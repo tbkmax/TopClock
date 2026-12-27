@@ -1,5 +1,9 @@
 # Clock page backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Check the single Progress bar at several font, add-on size, and thickness settings, including mixed DPI, Ctrl click-through, and window position restore; confirm no range name is drawn.
+
 Use `npm run tauri:dev` with a disposable profile, then repeat window and input checks in a packaged build where available. Frontend tests and Vite cannot prove native WebView timing or physical input.
 
 - [ ] **Progress daily ranges:** With two scheduled periods on the same day, confirm one bar before, during, between, and after them; compare the Settings percentage, completion pulse, auto-hide, midnight reset, clock resize, click-through, and position restore.

@@ -1,5 +1,9 @@
 # Bundled view backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Review the name column and Progress countdown controls at minimum and default Settings widths in all four languages; confirm no clock name or name switch appears.
+
 - [ ] Live-check the Timer Appearance switch at default and minimum Settings widths in all four languages, including keyboard focus, saved state after restart, and paired clock layout. The [built-in Timer backlog](../../builtins/doc/backlog.md) covers session transitions.
 
 Use a disposable native Settings profile at default and minimum widths, with pointer and keyboard input in all four languages. The [Settings backlog](../../../settings/doc/backlog.md) owns shared layout, navigation, and persistence checks.

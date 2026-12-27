@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Added Progress range names and separate Progress countdown controls without changing Timer code or host action contracts.
+
 - Daily time now selects one clock bar from its scheduled ranges to match the Controls percentage. Its time editor saves valid committed changes and uses a right-aligned trash icon. Saved ranges and native session routes are unchanged.
 - Progress Controls now selects one live percentage beside icon-led mode buttons. A bounded body aligns the date arrow, Add action, week grid, and auto-hide row.
 - Added a shared prerequisite-choice selector that excludes completed Todos while leaving saved dependency edges available to the graph.

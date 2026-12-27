@@ -1,5 +1,9 @@
 # Locale catalog changelog
 
+## 2026-12-27
+
+- Added matched Progress range name and countdown wheel strings in English, Japanese, Simplified Chinese, and Traditional Chinese.
+
 ### 2026-12-27 - Name Progress Controls values
 
 - Added Date range and an accessible Current progress percentage message in all four languages. Removed the two unused Progress helper sentences; existing mode names and saved language choices are unchanged.

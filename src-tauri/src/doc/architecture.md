@@ -1,5 +1,9 @@
 # Rust application architecture
 
+## Progress names and countdown (2026-12-27)
+
+The native Progress validator permits optional range names. It also tolerates a previously saved Boolean `show_range_name` as an inert compatibility field, preserving old settings and the separate Progress session map. New frontend instances do not create that field. Timer validation and commands remain independent.
+
 The native [tray module](../windows/doc/architecture.md) keeps its own bundled strings; the frontend [localization gate](../../../scripts/check-i18n.mjs) checks its shared Quit and Settings names against every supported locale. This adds no native dependency or persisted language field.
 
 Native window creation now uses bundled [windows/*.html entries](../../../windows/README.md). Tauri configuration supplies configured window URLs; the display manager, following-panel registry, and notification service supply the same directory paths for runtime-created WebViews. No window label, capability, or persisted setting changed.

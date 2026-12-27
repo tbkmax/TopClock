@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+## Progress names and countdown (2026-12-27)
+
+Progress's range names use a localized numbered fallback for old and new unnamed ranges in the Controls grid. Countdown wheel labels have matching keys in all four catalogs. The clock does not display range names.
+
 Progress Controls uses existing localized mode names and new Date range and Current progress keys. The percentage output supplies `{percent}` to one complete accessible message, while the visible number remains language-independent. [Locale catalogs](../locales/doc/architecture.md) own those values.
 
 The [locale catalog folder](../locales/doc/architecture.md) contains one bundled JavaScript file for each supported language: English (`en`), Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`), and Japanese (`ja`). [locales/index.js](../locales/index.js) imports them synchronously; pages need no network request for text. [index.js](../index.js) resolves the saved `system` or explicit language, translates stable keys, substitutes named variables, resolves `{{other.key}}` references, formats weekdays, and updates marked static markup and later Alpine template clones. Reactive labels call `translate` through their page's `t()` method.

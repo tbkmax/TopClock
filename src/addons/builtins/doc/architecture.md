@@ -1,5 +1,9 @@
 # Built-in add-on definitions
 
+## Progress range names and countdown (2026-12-27)
+
+Progress range names are optional saved strings. The Daily time Controls grid shows each saved name or a localized numbered fallback; the clock bar does not show names. Progress owns its countdown wheel helpers and styles independently from Timer.
+
 ## Progress Controls value (2026-12-27)
 
 [progress.js](../progress.js) asks the shared [progress display calculation](../progress-display.js) for the selected instance's current row at the Settings ticker time. Controls and the clock use the same single percentage and bar: the first unfinished range scheduled today, or the final range after all finish. A day without a scheduled range and an unstarted countdown show 0%. Date and countdown also have one row. The native countdown session and saved options are unchanged.

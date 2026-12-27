@@ -1,5 +1,9 @@
 # Rust application backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Confirm Progress name readback, restart, and failed-save behavior in a disposable Windows profile; check that a saved legacy `show_range_name` field does not reject the file.
+
 Live-check first-run sign-in initialization with disposable Store and direct-build profiles, including a prior disabled setting, an existing legacy settings file, and a failed initial settings save. The [platform backlog](../platform/doc/backlog.md#installed-package-acceptance) owns the installed Windows task and upgrade checks; unit tests cover current and legacy path classification.
 
 Live-check the moved `windows/*.html` pages in a running Windows build, especially secondary clocks, following Todo panels, and notification popups. Verify click-through, modifier input, tray routes, persistence, and position restore with a disposable profile.

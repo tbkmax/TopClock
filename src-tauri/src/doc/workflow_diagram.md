@@ -1,5 +1,9 @@
 # Rust workflows
 
+## Progress settings and display (2026-12-27)
+
+A Progress settings save checks optional range names; unnamed old ranges remain valid. A previously saved `show_range_name` Boolean is accepted but has no display effect. Frontend-only wheel interactions still dispatch the existing Progress action and settings paths.
+
 Tray setup and saved-language updates resolve the existing native effective language, then choose native menu and tooltip strings. The [frontend localization gate](../../../scripts/check-i18n.mjs) checks shared names before packaging; [window and tray workflows](../windows/doc/workflow_diagram.md) own the native actions.
 
 During startup and later display reconciliation, native builders load the page paths emitted by [Vite](../../../vite.config.js) under `dist/windows/`. The main clock, secondary clocks, Settings, and auxiliary windows keep their existing state and event flows.

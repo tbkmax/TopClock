@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+## 2026-12-27
+
+- Validated optional Progress range names. Retained acceptance of a previously saved name-visibility Boolean as an inert compatibility field, without migrating existing settings.
+
 ### 2026-12-24 - Validate Timer display visibility
 
 - Added an optional Boolean Timer appearance option. Older settings files without it remain valid and default to the previous always-visible display; no migration or user action is required.

@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+## Progress settings and display (2026-12-27)
+
+Lookup provides the fallback range name in Controls; user-entered names remain persisted content. Build-time catalog checks keep Progress controls and accessibility labels aligned in all languages.
+
 Progress Controls mode and date labels → `t()` → four locale catalogs. The computed single percentage → `t('addons.currentProgressPercent', { percent })` → output accessible name. The existing runtime language choice re-renders these bindings; no saved percentage string is introduced.
 
 One selected language drives all bundled WebView text. The locale files and their ownership are described in [architecture.md](architecture.md); the [tutorial adapter](../../tutorial/copy.js) uses the same translator.

@@ -1,5 +1,9 @@
 # Add-on test changelog
 
+## 2026-12-27
+
+- Extended Progress coverage for named Controls ranges, countdown wheel edits, session locks, and the name-free clock bar.
+
 ### 2026-12-27 - Match the clock bar to the Controls percentage
 
 - Added date, daily-range, unscheduled-day, and countdown cases for the read-only percentage. Updated multi-range display cases to assert one selected clock bar between ranges, during a later range, after completion, and after midnight.

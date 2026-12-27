@@ -1,5 +1,9 @@
 # Frontend architecture
 
+## Progress names and countdown (2026-12-27)
+
+Progress Daily time names are edited and shown in the Controls grid. The clock keeps its single selected bar without the name. Progress countdown Settings controls have their own wheel, ring, and styles.
+
 ## Progress Controls layout (2026-12-27)
 
 The Settings [Progress fragment](../addons/views/progress.html) groups three icon-led mode buttons and one live percentage, then aligns date or Daily time controls on the same body keyline. The date arrow and range icons are presentation cues; the buttons retain their localized names. The Daily time editor saves valid committed time changes and has one right-aligned trash action. [Progress calculations](../addons/builtins/progress-display.js) select one scheduled range for both the clock bar and Settings value. The existing Settings ticker and native session store supply time and countdown state. No serialized option, command, or event changed.

@@ -1,5 +1,9 @@
 # Frontend backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Complete a native Windows pass for Progress names, countdown input, switches, click-through, tray routes, settings persistence, and position restore.
+
 These are unfinished native acceptance checks. Use disposable settings and task data with `npm run tauri:dev`; repeat package-specific checks in an installed build. Automated tests and Vite verify logic and composition but cannot establish physical input, WebView layout, tray behavior, or position restore. Folder backlogs own detailed UI checks.
 
 ## Todo shadow and detail contrast acceptance

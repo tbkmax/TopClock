@@ -1,5 +1,9 @@
 # Add-on test architecture
 
+## Progress range names and countdown (2026-12-27)
+
+`progress.test.js` covers range name fallback and editing in Controls, countdown wheel parts and session locking, and the name-free single clock bar.
+
 [progress.test.js](../progress.test.js) checks the Controls percentage against the same date, daily-range, and countdown display calculation used for the clock. Its daily fixtures include before, during, between, after, and unscheduled-day states; the clock's single selected bar is checked with two configured ranges.
 
 The editor fixture also checks that an invalid intermediate time pair does not save or alter the stored range, and that the corrected pair saves once at its new sorted index.

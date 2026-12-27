@@ -1,5 +1,9 @@
 # Native add-on backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Read back named and unnamed Progress ranges after restart and failed saves in a disposable native profile; confirm legacy `show_range_name` does not invalidate the profile.
+
 - [ ] Check Timer `show_after_start` persistence with legacy and new instances, restart after Start/Pause/finish, a switch edit during a run, and failed-save readback in a disposable native profile. Confirm its session does not reset and other add-on options remain valid.
 
 - [ ] Check optional Todo background option persistence with an older instance, a new instance, invalid values, and failed-save readback in a disposable Windows profile. Confirm task data, panel placement, and click-through remain unchanged; Rust validation does not establish WebView rendering.

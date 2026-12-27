@@ -1,5 +1,9 @@
 # Frontend workflows
 
+## Progress settings and display (2026-12-27)
+
+Settings renames a range or changes the Progress countdown duration, then the existing save and Progress session routes update the selected instance. The clock renders one selected Daily time bar without its Settings name.
+
 ## Progress Controls value (2026-12-27)
 
 Select Progress → icon-led Controls mode buttons and live percentage → existing `setProgressMode` or mode-specific editor methods for changes. A calendar arrow clarifies date order, while the Daily time Add, range, and weekday icons preserve the same click targets. Committing a time field saves a valid change immediately; the only editor footer action is Remove. The Settings ticker and host session feed `progressDisplay`; Controls and the clock use the first unfinished scheduled range, the final range after completion, or 0% when no range is scheduled. [Settings](../settings/doc/workflow_diagram.md) owns the layout and [built-ins](../addons/builtins/doc/workflow_diagram.md) own selection.

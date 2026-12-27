@@ -1,5 +1,9 @@
 # Clock page workflow
 
+## Progress names and controls (2026-12-27)
+
+Display selects the current Daily time row and supplies one bar and optional percentage. Range names remain in Settings Controls and do not affect clock layout.
+
 ## Progress daily range display (2026-12-27)
 
 Clock tick → add-on display calculation filters ranges for the local weekday → first unfinished range, otherwise final range → one rendered Progress row. Between ranges the next row is empty; after the last range it stays complete until the configured auto-hide time or midnight. The same selected row supplies the Settings Controls percentage. Existing clock sizing and click-through consume the resulting row without a new native command.

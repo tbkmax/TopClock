@@ -4,6 +4,7 @@ This file records cross-page changes. Folder changelogs hold the detail for Sett
 
 ## 2026-12-27
 
+- Progress gained editable Daily time names in Controls and a separate countdown wheel and ring in Settings. The clock bar stays unlabeled.
 - Daily time now shows one clock bar for the current scheduled range, matching the single Controls percentage. Its editor saves valid time changes on commit and has a right-aligned trash action. Saved range options and native countdown actions remain unchanged.
 - Progress Controls now presents an icon-led mode surface, directional date fields, and an aligned Daily time grid.
 

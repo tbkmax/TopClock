@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Added matched Progress range naming and countdown wheel strings in all four supported languages.
+
 - Added four-language Date range and accessible Current progress percentage names for the redesigned Progress Controls, and removed the two retired helper messages. Existing mode names remain shared with their buttons; saved language settings are unchanged.
 
 ## 2026-12-26

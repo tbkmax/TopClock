@@ -1,5 +1,9 @@
 # Native add-on workflows
 
+## Progress names and controls (2026-12-27)
+
+Settings saves validate each Progress range's optional name. A previously saved name-visibility Boolean is accepted for compatibility and has no display effect. Existing unnamed ranges remain untouched on disk and receive their Controls fallback in the frontend.
+
 ## Timer visibility settings validation (2026-12-24)
 
 Settings save → `valid_addons` → Timer `valid_options`: require mode and duration, and accept only an optional Boolean `show_after_start`. The normal settings transaction saves and broadcasts the preference without changing the native session. The clock's Timer definition decides whether to hide its row from the saved option and session snapshot; native Timer commands remain unchanged.

@@ -1,8 +1,12 @@
 # Frontend add-on host architecture
 
+## Progress names and countdown (2026-12-27)
+
+Progress's optional Daily time name stays in the existing instance shape and appears only in Controls. Its countdown wheel is frontend-only and its session remains keyed by Progress ID. The Timer definition and its UI are independent.
+
 ## Progress Controls live value (2026-12-27)
 
-The registered [Progress view](../views/progress.html) groups direct icon-led mode buttons and one read-only percentage in a bounded Controls surface. Its date, week-grid, and auto-hide sections share a body keyline; the date arrow and other SVGs are visual cues with hidden accessibility semantics. [Progress display](../builtins/progress-display.js) selects one range scheduled today: the first unfinished one, or the final one after completion. The clock renders that single bar and [Progress editor methods](../builtins/progress.js) read its percentage at the Settings ticker time; a day without a scheduled range reads 0%. Time fields save a valid change on commit and keep an invalid pair as an unsaved draft. The add-on host session subscription, saved option shape, and native action routing are unchanged.
+The registered [Progress view](../views/progress.html) groups direct icon-led mode buttons and one read-only percentage in a bounded Controls surface. Its date, named week-grid, and auto-hide sections share a body keyline; the date arrow and other SVGs are visual cues with hidden accessibility semantics. [Progress display](../builtins/progress-display.js) selects one range scheduled today: the first unfinished one, or the final one after completion. The clock renders that single bar without the name, and [Progress editor methods](../builtins/progress.js) read its percentage at the Settings ticker time; a day without a scheduled range reads 0%. Time fields save a valid change on commit and keep an invalid pair as an unsaved draft. The add-on host session subscription and native action routing are unchanged; optional range names extend the saved options.
 
 ## Todo prerequisite choices (2026-12-27)
 

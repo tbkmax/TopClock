@@ -1,5 +1,9 @@
 # Rust application changelog
 
+## 2026-12-27
+
+- Extended native Progress validation for optional range names; a previously saved name-visibility Boolean remains accepted but inert so existing settings need no migration.
+
 ### 2026-12-26 - Check native tray terminology at build time
 
 - The frontend build now compares the existing native tray's shared Quit and Settings names with its four locale catalogs. Rust runtime behavior and saved language values are unchanged.

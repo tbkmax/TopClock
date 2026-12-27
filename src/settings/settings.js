@@ -37,6 +37,7 @@ import '../addons/builtins/todo.css';
 import '../ui/dropdown.css';
 import '../addons/builtins/counter-chart.css';
 import '../addons/builtins/timer-control.css';
+import '../addons/builtins/progress-control.css';
 import './settings-workspace.css';
 import './settings-pages.css';
 import './settings-notifications.css';
@@ -161,6 +162,11 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     timerNumberEditUnit: null,
     timerNumberEditValue: '',
     timerModeGesture: null,
+    progressWheelGesture: null,
+    progressWheelScrollState: null,
+    progressNumberEditId: null,
+    progressNumberEditUnit: null,
+    progressNumberEditValue: '',
     suppressResetPrompt: false,
     selectedAddonId: null,
     addonPageId: null,

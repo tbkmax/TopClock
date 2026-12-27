@@ -1,5 +1,9 @@
 # Frontend add-on host backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Check both Progress and Timer side by side in Settings and on the clock, including independently saved durations and actions.
+
 Use a disposable Windows profile with `npm run tauri:dev`; focused host tests cover pure routing and stale-event guards, while native WebView delivery and pointer input remain open.
 
 - [ ] **Registered views and navigation:** Switch between Counter, Timer, Progress, and Todo and back. Confirm Counter's nested balance table composes once and stays interactive, Counter's Behavior fragment appears only for Counter, Timer's Appearance switch appears only for Timer, Timer and Progress presets appear only in countdown, Progress's icon-led mode buttons and one Controls percentage match its single clock bar, its date and Daily time sections fit the shared body width, time-field auto-save and trash action work, bar controls appear in Appearance, and neither shows an add-on Details button. Add/remove single, paired, and disabled instances; verify sidebar fallback and saved order after readback.

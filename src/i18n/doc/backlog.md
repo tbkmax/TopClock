@@ -1,5 +1,9 @@
 # Frontend localization backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Review translated Progress names and countdown controls in native WebViews at narrow and default widths.
+
 Check English, Simplified Chinese, Traditional Chinese, and Japanese in native WebViews at minimum Settings and popup widths. Translation-key tests confirm coverage but cannot prove fit, focus, or screen-reader names.
 
 The per-language catalog and build-time contract check are complete. During live review, compare the guide's action rows and hints with the actual Settings tabs and named buttons in all four languages at the 500 × 580 guide size; report wording or fit problems separately from key coverage.

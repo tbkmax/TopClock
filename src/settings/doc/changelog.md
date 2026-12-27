@@ -2,6 +2,8 @@
 
 ## 2026-12-27
 
+- Added inline Progress range naming in Controls and separate Progress countdown controls.
+
 - The Daily time range editor now gives its two time fields more room and saves each valid committed change. Save and Cancel were removed; a labeled trash icon alone sits at the far right. The clock now renders one selected range bar instead of stacking all ranges.
 - Progress Controls now has an aligned 880px body with an icon-led mode surface and one live percentage beside the buttons. Date fields have a directional arrow, and Daily time aligns Add, the week grid, and auto-hide. Narrow layouts stack mode buttons and date fields; the existing ticker, saved fields, and native actions are unchanged.
 

@@ -1,8 +1,12 @@
 # Bundled view composition
 
+## Progress names and controls (2026-12-27)
+
+Rename commits through `renameProgressRange`, preserving optional saved names and a localized fallback in Controls. The Progress duration wheel calls Progress editor methods and native Progress actions; it never dispatches Timer controls. The clock bar remains name-free.
+
 ## Progress Controls selection (2026-12-27)
 
-Icon-led mode button → `setProgressMode` → existing Settings save. The [built-in display](../../builtins/doc/workflow_diagram.md) computes one live percentage and matching clock bar from the ticker and session; the mode surface keeps the value to the right of the buttons. The calendar fields and arrow express start-to-end direction without changing date validation. Daily time's Add action, range row, weekday buttons, and auto-hide switch retain their edit methods. A committed start or end time calls `updateProgressRangeTimes` immediately, keeps the editor open at the range's new sorted index, and keeps an invalid pair as an unsaved draft until corrected or dismissed. The right-aligned trash icon calls `removeProgressRange`; Save and Cancel buttons are absent. The shared instance actions still render Start/Pause and Reset for countdown. The Controls percentage is independent of the Appearance switch that shows a percentage on the clock bar.
+Icon-led mode button → `setProgressMode` → existing Settings save. The [built-in display](../../builtins/doc/workflow_diagram.md) computes one live percentage and matching clock bar from the ticker and session; the mode surface keeps the value to the right of the buttons. The calendar fields and arrow express start-to-end direction without changing date validation. Daily time's Add action, named range row, weekday buttons, and auto-hide switch retain their edit methods. A committed start or end time calls `updateProgressRangeTimes` immediately, keeps the editor open at the range's new sorted index, and keeps an invalid pair as an unsaved draft until corrected or dismissed. The right-aligned trash icon calls `removeProgressRange`; Save and Cancel buttons are absent. Progress's own wheel, ring, and Start/Pause and Reset actions appear for countdown. The Controls percentage is independent of the Appearance switch that shows a percentage on the clock bar.
 
 ## Timer Appearance visibility switch (2026-12-24)
 

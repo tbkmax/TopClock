@@ -104,11 +104,20 @@
 .progress-control-page .progress-range-heading-row { display:flex; align-items:center; justify-content:space-between; min-height:48px; gap:16px; margin-bottom:16px; }
 .progress-control-page .progress-range-heading-row .progress-section-heading { margin:0; }
 .progress-control-page .progress-range-heading-row .progress-add-range { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:none; min-height:48px; margin:0; padding:10px 16px; }
-.progress-control-page .progress-week-grid { width:100%; min-width:640px; border-spacing:0 8px; }
-.progress-control-page .progress-week-time-column { width:184px; }
+.progress-control-page .progress-week-grid { width:100%; min-width:860px; border-spacing:0 8px; }
+.progress-control-page .progress-week-name-column { width:216px; }
+.progress-control-page .progress-week-time-column { width:168px; }
 .progress-control-page .progress-week-grid thead th { padding:0 4px 8px; color:#aaa; font-size:12px; line-height:16px; }
-.progress-control-page .progress-week-grid thead th:first-child { padding-left:12px; }
+.progress-control-page .progress-week-grid thead th:first-child,.progress-control-page .progress-week-grid thead th:nth-child(2) { padding-left:12px; text-align:left; }
 .progress-control-page .progress-week-grid tbody th,.progress-control-page .progress-week-grid td { padding:0 4px; }
+.progress-control-page .progress-range-name-button { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-width:0; min-height:48px; padding:0 12px; border:1px solid #444; border-radius:7px; background:#242424; color:#eee; font-size:13px; text-align:left; cursor:pointer; }
+.progress-control-page .progress-range-name-button span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.progress-control-page .progress-range-name-button span:last-child { flex:none; color:#aeb58c; }
+.progress-control-page .progress-range-name-button:hover,.progress-control-page .progress-range-name-button:focus-visible { border-color:#faff69; }
+.progress-control-page .progress-range-name-edit { display:flex; align-items:center; gap:4px; min-height:48px; }
+.progress-control-page .progress-range-name-input { width:100%; min-width:0; height:40px; padding:6px 8px; border:1px solid #777d36; border-radius:6px; background:#242424; color:#fff; font-size:13px; }
+.progress-control-page .progress-range-name-edit button { flex:none; width:34px; height:40px; border:1px solid #484848; border-radius:6px; background:#292929; color:#faff69; cursor:pointer; }
+.progress-control-page .progress-range-name-edit button:focus-visible,.progress-control-page .progress-range-name-input:focus-visible { outline:2px solid #faff69; outline-offset:1px; }
 .addon-inspector-specific .progress-week-time,.addon-inspector-specific .progress-week-cell { height:48px; }
 .progress-control-page .progress-week-time { justify-content:flex-start; gap:8px; padding:0 12px; font-size:12px; }
 .progress-control-page .progress-week-time .progress-ui-icon { width:16px; height:16px; color:#bfc581; }
@@ -131,7 +140,6 @@
 .progress-control-page .progress-hide-label { display:flex; align-items:center; gap:12px; min-width:0; }
 .progress-control-page .progress-hide-label .progress-ui-icon { color:#bfc581; }
 .progress-control-page .progress-hide-option .switch { flex:none; }
-.progress-control-page .progress-countdown-section .addon-instance-controls { margin-top:0; }
 @media (max-width:700px) {
     .progress-control-page .progress-mode-surface { padding:16px; }
     .progress-control-page .progress-mode-line { gap:12px; }

@@ -1,0 +1,27 @@
+.progress-countdown-control { width:min(340px,100%); margin:0 auto; touch-action:pan-y; }
+.progress-countdown-wheel-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0 auto 22px; padding:8px 11px 10px; border:1px solid #333; border-radius:16px; background:linear-gradient(180deg,#202020,#191919 50%,#202020); }
+.progress-countdown-wheel-column { display:flex; flex-direction:column; align-items:center; min-width:0; touch-action:none; user-select:none; }
+.progress-countdown-wheel-neighbor { width:100%; height:36px; padding:0; border:0; background:transparent; color:#747474; font-variant-numeric:tabular-nums; font-size:22px; cursor:pointer; }
+.progress-countdown-wheel-neighbor:hover { color:#d3d3d3; }
+.progress-countdown-wheel-value,.progress-countdown-wheel-input { box-sizing:border-box; width:100%; height:54px; border:0; border-top:1px solid #555; border-bottom:1px solid #555; background:transparent; color:#fff; font-variant-numeric:tabular-nums; font-size:34px; font-weight:600; line-height:1; text-align:center; }
+.progress-countdown-wheel-value { display:grid; place-items:center; cursor:text; }
+.progress-countdown-wheel-input { padding:0 3px; border-radius:0; background:#313520; outline:0; }
+.progress-countdown-wheel-input:focus-visible { border-top-color:#faff69; border-bottom-color:#faff69; outline:2px solid #faff69; outline-offset:-2px; }
+.progress-countdown-wheel-label { margin-top:7px; color:#aaa; font-size:11px; line-height:1.3; }
+.progress-countdown-live-face { position:relative; display:grid; place-items:center; width:min(230px,100%); aspect-ratio:1; margin:0 auto; border-radius:50%; }
+.progress-countdown-live-ring { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+.progress-countdown-live-ring circle { fill:none; stroke-width:9; }
+.progress-countdown-ring-track { stroke:#414141; }
+.progress-countdown-ring-progress { stroke:#faff69; stroke-dasharray:628.319; transition:stroke-dashoffset 220ms linear; }
+.progress-countdown-live-face-inner { position:relative; display:grid; place-items:center; width:calc(100% - 24px); aspect-ratio:1; border-radius:50%; background:#161616; }
+.progress-countdown-live-face-inner span { color:#fff; font-variant-numeric:tabular-nums; font-size:42px; font-weight:300; letter-spacing:-1.5px; white-space:nowrap; }
+.progress-countdown-live-face.is-finished .progress-countdown-ring-progress { stroke:#e6ad50; }
+.progress-countdown-actions { display:flex; align-items:center; justify-content:space-between; width:min(230px,100%); margin:26px auto 0; }
+.progress-countdown-round-action { display:grid; place-items:center; width:62px; height:62px; padding:0; border:2px solid transparent; border-radius:50%; cursor:pointer; transition:filter .15s,transform .15s; }
+.progress-countdown-round-action:hover:not(:disabled) { filter:brightness(1.2); transform:scale(1.04); }
+.progress-countdown-round-action:disabled { opacity:.4; cursor:not-allowed; }
+.progress-countdown-round-action svg { width:25px; height:25px; }
+.progress-countdown-secondary-action { border-color:#4b4b4b; background:#303030; color:#e6e6e6; }
+.progress-countdown-primary-action { border-color:#687333; background:#37401e; color:#dfff68; }
+.progress-countdown-wheel-neighbor:focus-visible,.progress-countdown-wheel-value:focus-visible,.progress-countdown-round-action:focus-visible { outline:2px solid #faff69; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { .progress-countdown-round-action,.progress-countdown-ring-progress { transition:none; } }

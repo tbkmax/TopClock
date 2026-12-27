@@ -1,8 +1,12 @@
 # Settings page architecture
 
+## Progress range names and countdown (2026-12-27)
+
+Progress Controls supports Counter-style inline names and a Progress-owned countdown wheel and live ring. `settings.js` keeps transient wheel edit state; the new Progress CSS is imported separately. Names remain in Controls and do not add an Appearance setting.
+
 ## Progress child page (2026-12-27)
 
-[Add-ons](../../../windows/settings/addons.html) gives Progress the existing Controls and Settings tabs. Controls constrains its body to 880px: one subtle mode surface groups three icon-led buttons and a live percentage, followed by a mode-specific section aligned to the same left edge. Date inputs share a row with a directional arrow. Daily time retains its weekday grid, Add action, and auto-hide switch. Its expanded editor uses two broad time fields that stack at narrow widths and saves valid committed changes immediately; the only footer action is a right-aligned trash icon. [Settings workspace CSS](../settings-workspace.css) uses 8px spacing steps, 4px icon adjustments, and 48px targets; at narrow widths it stacks mode buttons and dates, and below 500px moves the percentage beneath the buttons. Settings shows the registered Countdown presets card only in countdown mode and always shows Appearance. [settings.js](../settings.js) centralizes tab and page visibility. The read-only Controls value matches the single on-clock bar and is separate from the saved on-clock percentage switch. Saved fields and native actions are unchanged.
+[Add-ons](../../../windows/settings/addons.html) gives Progress the existing Controls and Settings tabs. Controls constrains its body to 880px: one subtle mode surface groups three icon-led buttons and a live percentage, followed by a mode-specific section aligned to the same left edge. Date inputs share a row with a directional arrow. Daily time retains its named weekday grid, Add action, and auto-hide switch. Its expanded editor uses two broad time fields that stack at narrow widths and saves valid committed changes immediately; the only footer action is a right-aligned trash icon. [Settings workspace CSS](../settings-workspace.css) uses 8px spacing steps, 4px icon adjustments, and 48px targets; at narrow widths it stacks mode buttons and dates, and below 500px moves the percentage beneath the buttons. Settings shows the registered Countdown presets card only in countdown mode and always shows Appearance. [settings.js](../settings.js) centralizes tab and page visibility. The read-only Controls value matches the single on-clock bar and is separate from the saved on-clock percentage switch. Native Progress actions keep their existing route.
 
 ## Timer on-top visibility setting (2026-12-24)
 

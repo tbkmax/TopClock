@@ -1,8 +1,8 @@
-import { PROGRESS_WEEKDAYS, timeMinutes, validDateValue } from './progress-display.js';
+import { PROGRESS_WEEKDAYS, localDateValue, nextLocalDateValue, progressDisplay, timeMinutes, validDateValue } from './progress-display.js';
 import { weekdayText } from '../../i18n/index.js';
 import { addPreset, removePreset, presetChoices } from './countdown-presets.js';
 
-import { localDateValue, nextLocalDateValue, progressDisplay } from './progress-display.js';
+import { PROGRESS_WHEEL_UNITS, progressWheelValue, progressWheelNeighbor, stepProgressDuration, setProgressDurationPart } from './progress-wheel.js';
 
 export const progressAddon = {
     kind: 'progress', label: 'Progress', labelKey: 'addons.progress',
@@ -23,7 +23,9 @@ export const progressAddon = {
         const options = addon.options;
         let subtitle;
         if (options.mode === 'date') subtitle = `${options.start_date} → ${options.end_date}`;
-        else if (options.mode === 'countdown') subtitle = t('addons.progressCountdownSubtitle', { minutes: Math.round((options.countdown_seconds ?? 300) / 60) });
+        else if (options.mode === 'countdown') subtitle = t('addons.progressCountdownDurationSubtitle', {
+            duration: progressCountdownText(options.countdown_seconds ?? 300, null, 0),
+        });
         else subtitle = t('addons.progressRangeCount', { count: options.ranges.length });
         const count = settings?.addons?.filter((item) => item.kind === 'progress')
             .findIndex((item) => item.id === addon.id) + 1;
@@ -75,6 +77,31 @@ function rangeRunsOnDay(range, day) {
     return !range.days?.length || range.days.includes(day);
 }
 
+function validRangeName(value) {
+    const name = String(value).trim();
+    return name.length > 0 && [...name].length <= 40 && !/\p{Cc}/u.test(name);
+}
+
+export function progressCountdownEditable(session) {
+    return !session?.running && !session?.finished && !session?.has_started
+        && !(session?.elapsed_ms > 0);
+}
+
+export function progressCountdownElapsed(session, nowMs) {
+    return (session?.elapsed_ms ?? 0) + (session?.running
+        ? Math.max(0, nowMs - (session.started_at_ms ?? nowMs)) : 0);
+}
+
+export function progressCountdownText(seconds, session, nowMs) {
+    const remaining = Math.max(0, seconds * 1000 - progressCountdownElapsed(session, nowMs));
+    const total = Math.ceil(remaining / 1000);
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const rest = total % 60;
+    return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(rest).padStart(2, '0')}`
+        : `${minutes}:${String(rest).padStart(2, '0')}`;
+}
+
 function availableProgressRange(ranges) {
     // Prefer a daytime hour, then an earlier hour, on each day where it is free.
     const starts = [...Array.from({ length: 15 }, (_, hour) => (hour + 9) * 60),
@@ -92,6 +119,120 @@ function availableProgressRange(ranges) {
 }
 
 export const progressEditorMethods = {
+    progressWheelUnits: PROGRESS_WHEEL_UNITS,
+    progressWheelValue,
+    progressWheelNeighbor,
+    progressCountdownSession(addon) { return this.progressTimerSessions[addon.id]; },
+    progressCountdownCanEdit(addon) { return progressCountdownEditable(this.progressCountdownSession(addon)); },
+    progressCountdownControlText(addon) {
+        return progressCountdownText(addon.options.countdown_seconds ?? 300,
+            this.progressCountdownSession(addon), this.todoNowMs);
+    },
+    progressCountdownRingOffset(addon) {
+        const duration = (addon.options.countdown_seconds ?? 300) * 1000;
+        const remaining = Math.max(0, Math.min(1,
+            1 - progressCountdownElapsed(this.progressCountdownSession(addon), this.todoNowMs) / duration));
+        return 628.319 * (1 - remaining);
+    },
+    progressSyncNumberEdit(addon) {
+        if (this.progressNumberEditUnit && (this.progressNumberEditId !== addon.id
+            || addon.options.mode !== 'countdown' || !this.progressCountdownCanEdit(addon))) {
+            this.progressNumberEditUnit = null;
+        }
+    },
+    progressBeginNumberEdit(addon, unit, source) {
+        if (!this.progressCountdownCanEdit(addon)) return;
+        this.progressNumberEditId = addon.id;
+        this.progressNumberEditUnit = unit.id;
+        this.progressNumberEditValue = String(progressWheelValue(addon.options.countdown_seconds, unit));
+        const column = source.closest('.progress-countdown-wheel-column');
+        this.$nextTick(() => {
+            const input = column?.querySelector('.progress-countdown-wheel-input');
+            input?.focus();
+            input?.select();
+        });
+    },
+    progressCommitNumberEdit(addon, unit, source, restoreFocus = false) {
+        if (this.progressNumberEditId !== addon.id || this.progressNumberEditUnit !== unit.id) return;
+        const seconds = setProgressDurationPart(addon.options.countdown_seconds, unit, this.progressNumberEditValue);
+        this.progressNumberEditUnit = null;
+        this.progressNumberEditValue = '';
+        if (seconds !== addon.options.countdown_seconds) this.updateProgressCountdownSeconds(addon.id, seconds);
+        if (restoreFocus) this.$nextTick(() => source.closest('.progress-countdown-wheel-column')?.querySelector('.progress-countdown-wheel-value')?.focus());
+    },
+    progressCancelNumberEdit(source = null) {
+        if (!this.progressNumberEditUnit) return;
+        this.progressNumberEditUnit = null;
+        this.progressNumberEditValue = '';
+        if (source) this.$nextTick(() => source.closest('.progress-countdown-wheel-column')?.querySelector('.progress-countdown-wheel-value')?.focus());
+    },
+    progressWheelStep(addon, unit, direction) {
+        if (this.progressNumberEditUnit || !this.progressCountdownCanEdit(addon)) return;
+        const seconds = stepProgressDuration(addon.options.countdown_seconds, unit, direction);
+        if (seconds !== addon.options.countdown_seconds) this.updateProgressCountdownSeconds(addon.id, seconds);
+    },
+    progressWheelScroll(event, addon, unit) {
+        if (this.progressNumberEditUnit) {
+            this.progressWheelScrollState = null;
+            return;
+        }
+        const previous = this.progressWheelScrollState;
+        const delta = previous?.unit === unit.id ? previous.delta + event.deltaY : event.deltaY;
+        if (Math.abs(delta) < 40) {
+            this.progressWheelScrollState = { unit: unit.id, delta };
+            return;
+        }
+        this.progressWheelScrollState = { unit: unit.id, delta: 0 };
+        this.progressWheelStep(addon, unit, delta > 0 ? 1 : -1);
+    },
+    progressWheelStart(event, unit) {
+        if (event.button !== 0 || event.target.closest('button, input')) return;
+        (event.target.closest('.progress-countdown-wheel-value') || event.currentTarget).setPointerCapture(event.pointerId);
+        this.progressWheelGesture = { pointerId: event.pointerId, y: event.clientY, unit };
+    },
+    progressWheelEnd(event, addon) {
+        const gesture = this.progressWheelGesture;
+        this.progressWheelGesture = null;
+        if (!gesture || gesture.pointerId !== event.pointerId) return;
+        const delta = event.clientY - gesture.y;
+        if (Math.abs(delta) >= 18) {
+            const steps = Math.min(8, Math.max(1, Math.round(Math.abs(delta) / 42)));
+            this.progressWheelStep(addon, gesture.unit, (delta < 0 ? 1 : -1) * steps);
+        } else if (event.target.closest('.progress-countdown-wheel-value')) {
+            this.progressBeginNumberEdit(addon, gesture.unit, event.target);
+        }
+    },
+    progressRangeName(range, index) {
+        return range.name || this.t('addons.progressRangeDefaultName', { number: index + 1 });
+    },
+    renameProgressRange(id, index, value) {
+        const addon = this.settings.addons.find((item) => item.id === id && item.kind === 'progress');
+        const range = addon?.options.ranges[index];
+        if (!range) return false;
+        const name = String(value).trim();
+        if (!name) return true;
+        if (!validRangeName(name)) {
+            this.error = this.t('addons.invalidProgressRangeName');
+            return false;
+        }
+        if (range.name === name || (!range.name && name === this.progressRangeName(range, index))) return true;
+        range.name = name;
+        this.error = '';
+        this.save();
+        return true;
+    },
+    progressFocusRangeNameInput(source) {
+        const cell = source.closest('th');
+        this.$nextTick(() => {
+            const input = cell?.querySelector('.progress-range-name-input');
+            input?.focus();
+            input?.select();
+        });
+    },
+    progressFocusRangeNameButton(source) {
+        const cell = source.closest('th');
+        this.$nextTick(() => cell?.querySelector('.progress-range-name-button')?.focus());
+    },
     progressControlPercent(addon) {
         const progress = progressDisplay(
             addon.options,
@@ -147,8 +288,7 @@ export const progressEditorMethods = {
         this.save();
     },
     progressCountdownDurationLocked(id) {
-        const session = this.progressTimerSessions[id];
-        return session?.has_started === true && session.finished !== true;
+        return !progressCountdownEditable(this.progressTimerSessions[id]);
     },
 
     setProgressMode(id, mode) {
@@ -159,10 +299,10 @@ export const progressEditorMethods = {
         this.save();
     },
 
-    updateProgressCountdownDuration(id, minutes) {
+    updateProgressCountdownSeconds(id, seconds) {
         const addon = this.settings.addons.find((item) => item.id === id && item.kind === 'progress');
-        if (!addon || this.progressCountdownDurationLocked(id) || !Number.isInteger(minutes) || minutes < 1 || minutes > 5999) return;
-        const seconds = minutes * 60;
+        if (!addon || this.progressCountdownDurationLocked(id)
+            || !Number.isInteger(seconds) || seconds < 1 || seconds > 359_999) return;
         if (addon.options.countdown_seconds === seconds) return;
         addon.options.countdown_seconds = seconds;
         const nextSessions = {

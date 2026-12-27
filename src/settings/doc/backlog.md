@@ -1,5 +1,9 @@
 # Settings page backlog
 
+## Progress live review (2026-12-27)
+
+- [ ] Check the Progress grid, wheel, ring, switches, persistence, and narrow Settings layouts in a native Windows run.
+
 - [ ] Live-check Timer's Show from Start until Reset switch with Start, Pause, completion, Reset, restart, a paired row, and a failed settings save. Confirm Settings Controls and the menu still start a hidden Timer; test narrow and default window widths.
 
 Run these checks in a disposable Windows profile with `npm run tauri:dev` at default and minimum window widths, in all four languages. Frontend tests and Vite cannot prove WebView focus, pointer input, persistence, or native window geometry.

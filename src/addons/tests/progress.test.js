@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createAddon, displayAddon } from '../model.js';
 import { markCountdownCompletion, progressBarStyle, progressDisplay, validDateValue } from '../builtins/progress-display.js';
-import { progressEditorMethods } from '../builtins/progress.js';
+import { progressEditorMethods, progressCountdownEditable, progressCountdownText } from '../builtins/progress.js';
+import { PROGRESS_WHEEL_UNITS, progressWheelValue, stepProgressDuration, setProgressDurationPart } from '../builtins/progress-wheel.js';
 import { addonMethods } from '../instance-editor.js';
 
 test('date progress follows local calendar days and reaches a finished state', () => {
@@ -106,6 +107,7 @@ test('new progress instances do not share ranges or dates', () => {
 test('Progress defaults to bar-only display and scales length and thickness independently', () => {
     const addon = createAddon('progress');
     assert.equal(addon.options.show_percentage, false);
+    assert.equal('show_range_name' in addon.options, false);
     const defaultStyle = progressBarStyle(addon, 42);
     assert.ok(Math.abs(parseFloat(defaultStyle['--progress-length']) - 128.52) < 1e-9);
     assert.ok(Math.abs(parseFloat(defaultStyle['--progress-thickness']) - 5.67) < 1e-9);
@@ -193,6 +195,53 @@ test('time auto-save can finish a two-field move after an invalid intermediate p
     assert.equal(app.error, '');
 });
 
+test('legacy and new daily ranges use localized default names until renamed', () => {
+    const addon = createAddon('progress');
+    const app = {
+        ...progressEditorMethods,
+        settings: { addons: [addon] },
+        t(key, vars) { return key === 'addons.progressRangeDefaultName' ? `Time range ${vars.number}` : key; },
+        saves: 0,
+        save() { this.saves++; },
+        error: '',
+    };
+    assert.equal(app.progressRangeName(addon.options.ranges[0], 0), 'Time range 1');
+    addon.options.ranges.push({ start: '18:00', end: '19:00' });
+    assert.equal(app.progressRangeName(addon.options.ranges[1], 1), 'Time range 2');
+    assert.equal(app.renameProgressRange(addon.id, 1, '  Evening  '), true);
+    assert.equal(addon.options.ranges[1].name, 'Evening');
+    assert.equal(app.saves, 1);
+    assert.equal(app.renameProgressRange(addon.id, 1, ' '), true);
+    assert.equal(app.saves, 1);
+});
+
+test('clock display keeps the selected daily range as one bar without its Settings name', () => {
+    const addon = createAddon('progress');
+    addon.options.mode = 'time';
+    const now = new Date(2026, 10, 2, 10);
+    const display = () => displayAddon(addon, now, { font_size: 42 }, {
+        progressTimerSessions: {}, language: 'en',
+    });
+    assert.equal(display().progress.rows.length, 1);
+    assert.equal(display().progress.rows[0].label, '09:00–17:00');
+    assert.equal('rangeName' in display().progress.rows[0], false);
+    addon.options.ranges[0].name = 'Work';
+    assert.equal(display().progress.rows[0].label, '09:00–17:00');
+    addon.options.show_range_name = true;
+    assert.equal('rangeName' in display().progress.rows[0], false);
+});
+
+test('Progress countdown wheel edits seconds independently of Timer', () => {
+    const [hours, minutes, seconds] = PROGRESS_WHEEL_UNITS;
+    assert.equal(progressWheelValue(3661, hours), 1);
+    assert.equal(stepProgressDuration(300, seconds, 1), 301);
+    assert.equal(setProgressDurationPart(300, minutes, '12'), 720);
+    assert.equal(setProgressDurationPart(1, seconds, '0'), 1);
+    assert.equal(progressCountdownText(3661, null, 0), '1:01:01');
+    assert.equal(progressCountdownText(300, { elapsed_ms: 60_000, running: false }, 0), '4:00');
+    assert.equal(progressCountdownEditable({ finished: true, has_started: true }), false);
+});
+
 test('adding a period reuses an hour on weekdays where that hour is free', () => {
     const addon = createAddon('progress');
     addon.options.ranges = [{ start: '09:00', end: '10:00', days: ['mon'] }];
@@ -231,7 +280,7 @@ test('Progress countdowns have independent elapsed bars and a completion pulse',
     assert.equal(later.progress.rows[0].celebrating, false);
 });
 
-test('Progress countdown minutes lock after Start through Pause, then unlock on finish or Reset', () => {
+test('Progress countdown wheels lock after Start through finish and unlock on Reset', () => {
     const first = createAddon('progress');
     const second = createAddon('progress');
     const app = {
@@ -249,19 +298,21 @@ test('Progress countdown minutes lock after Start through Pause, then unlock on 
     app.setProgressMode(second.id, 'countdown');
     assert.equal(app.progressCountdownDurationLocked(first.id), true);
     assert.equal(app.progressCountdownDurationLocked(second.id), true);
-    app.updateProgressCountdownDuration(first.id, 12);
+    app.updateProgressCountdownSeconds(first.id, 720);
     assert.equal(first.options.countdown_seconds, 300);
-    app.updateProgressCountdownDuration(second.id, 12);
+    app.updateProgressCountdownSeconds(second.id, 720);
     assert.equal(second.options.countdown_seconds, 300);
     assert.equal(app.saveCount, 2);
     app.progressTimerSessions[first.id] = { ...app.progressTimerSessions[first.id], finished: true };
-    assert.equal(app.progressCountdownDurationLocked(first.id), false);
-    app.updateProgressCountdownDuration(first.id, 12);
-    assert.equal(first.options.countdown_seconds, 720);
-    assert.equal(app.progressTimerSessions[first.id].has_started, false);
+    assert.equal(app.progressCountdownDurationLocked(first.id), true);
+    app.updateProgressCountdownSeconds(first.id, 720);
+    assert.equal(first.options.countdown_seconds, 300);
     assert.equal(app.progressTimerSessions[second.id].running, true);
     app.progressTimerSessions[first.id] = { running: false, elapsed_ms: 0, started_at_ms: null, finished: false, has_started: false };
-    app.updateProgressCountdownDuration(first.id, 13);
-    assert.equal(first.options.countdown_seconds, 780);
+    app.updateProgressCountdownSeconds(first.id, 720);
+    assert.equal(first.options.countdown_seconds, 720);
+    assert.equal(app.progressTimerSessions[first.id].has_started, false);
+    app.updateProgressCountdownSeconds(first.id, 781);
+    assert.equal(first.options.countdown_seconds, 781);
     assert.equal(app.saveCount, 4);
 });

@@ -1,8 +1,12 @@
 # Bundled add-on views
 
+## Progress range names and countdown (2026-12-27)
+
+The Progress Controls grid has an inline editable Name column. Its countdown face has Progress-owned hours/minutes/seconds wheels, a live ring, and round Reset and Start/Pause actions. The clock row shows only the selected bar and optional percentage; Progress Appearance has bar length, thickness, and percentage controls.
+
 ## Progress Controls and Settings (2026-12-27)
 
-[progress.html](../progress.html) groups the three icon-led mode buttons and one live percentage in a single Controls surface. Date inputs have a directional arrow between them; Daily time keeps its full weekday grid, Add action, and auto-hide switch. The expanded range editor spreads the start and end fields across its width, saves each valid committed time change, keeps invalid pairs as unsaved drafts, and places its only trailing action, a labeled trash icon, on the right. Every day remains in the heading. Countdown keeps its duration and native actions. The mode surface and each editor share an 880px body keyline. The small grid and auto-hide helper paragraphs remain absent. [progress-preferences.html](../progress-preferences.html) supplies the countdown-only preset and warning card, while [progress-appearance.html](../progress-appearance.html) supplies bar length, thickness, and percentage rows under the shared Appearance heading. [Settings workspace CSS](../../../settings/settings-workspace.css) owns the responsive layout and sizes both preset cards. Saved fields and native action handlers are unchanged.
+[progress.html](../progress.html) groups the three icon-led mode buttons and one live percentage in a single Controls surface. Date inputs have a directional arrow between them; Daily time keeps its full weekday grid, Add action, inline names, and auto-hide switch. The expanded range editor spreads the start and end fields across its width, saves each valid committed time change, keeps invalid pairs as unsaved drafts, and places its only trailing action, a labeled trash icon, on the right. Every day remains in the heading. Countdown uses its own wheel, ring, and native Progress actions. The mode surface and each editor share an 880px body keyline. The small grid and auto-hide helper paragraphs remain absent. [progress-preferences.html](../progress-preferences.html) supplies the countdown-only preset and warning card, while [progress-appearance.html](../progress-appearance.html) supplies bar length, thickness, and percentage rows under the shared Appearance heading. [Settings workspace CSS](../../../settings/settings-workspace.css) owns the responsive layout and sizes both preset cards.
 
 ## Timer Appearance switch (2026-12-24)
 

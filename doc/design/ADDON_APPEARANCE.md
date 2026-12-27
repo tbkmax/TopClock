@@ -15,7 +15,7 @@ When an Appearance control changes, append a dated expansion note with the contr
 
 ### 2026-12-26 — Progress bar presentation
 
-Progress adds Bar length, Bar thickness, and Show percentage after the shared Modifier only and Text size rows. The two sliders and switch use the existing option setters and shared row spacing. At narrow Settings widths, labels can wrap while controls remain right aligned. No row layout exception is needed; the percentage switch is the final row without a divider.
+Progress adds Bar length, Bar thickness, and Show percentage after the shared Modifier only and Text size rows. The two sliders and switch use the existing option setters and shared row spacing. At narrow Settings widths, labels can wrap while controls remain right aligned. No row layout exception is needed; the percentage switch is the final row.
 
 ### 2026-12-24 — Timer display visibility
 

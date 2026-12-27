@@ -268,6 +268,11 @@ mod tests {
         addon.options["show_percentage"] = serde_json::json!(false);
         addon.options["bar_length_percent"] = serde_json::json!(85);
         addon.options["bar_thickness_percent"] = serde_json::json!(100);
+        addon.options["show_range_name"] = serde_json::json!(true);
+        assert!(valid_addons(&[addon.clone()]));
+        addon.options["show_range_name"] = serde_json::json!("true");
+        assert!(!valid_addons(&[addon.clone()]));
+        addon.options["show_range_name"] = serde_json::json!(false);
         assert!(valid_addons(&[addon.clone()]));
         addon.options["bar_length_percent"] = serde_json::json!(151);
         assert!(!valid_addons(&[addon.clone()]));
@@ -306,6 +311,11 @@ mod tests {
         second.id = "progress-two".into();
         second.options["countdown_seconds"] = serde_json::json!(20);
         assert!(valid_addons(&[first.clone(), second.clone()]));
+        first.options["ranges"][0]["name"] = serde_json::json!("Work");
+        assert!(valid_addons(&[first.clone()]));
+        first.options["ranges"][0]["name"] = serde_json::json!(" ");
+        assert!(!valid_addons(&[first.clone()]));
+        first.options["ranges"][0]["name"] = serde_json::json!("Work");
         let durations = progress_countdown_options(&[first.clone(), second]);
         assert_eq!(durations["progress-one"], 10);
         assert_eq!(durations["progress-two"], 20);

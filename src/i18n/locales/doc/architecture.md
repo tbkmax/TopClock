@@ -1,5 +1,9 @@
 # Bundled locale catalogs
 
+## Progress range names and countdown (2026-12-27)
+
+All four catalogs provide Progress range name labels, numbered fallback names, rename and validation controls, and Progress countdown wheel terms. Progress wheel messages use their own keys so Timer wording can evolve independently.
+
 Progress Controls adds `addons.dateRange` as a visible heading and `addons.currentProgressPercent` as the full accessible name for its single read-only percentage. The mode buttons reuse the existing three mode names. The removed week-grid and auto-hide helper paragraphs no longer have catalog entries. All four catalogs provide the same `{percent}` placeholder; no saved locale value or native message shape changed.
 
 This folder owns one JavaScript message object per supported language: [English](../en.js), [Simplified Chinese](../zh-Hans.js), [Traditional Chinese](../zh-Hant.js), and [Japanese](../ja.js). [index.js](../index.js) imports them synchronously for all frontend WebViews. Each object uses the same stable keys; the English file defines the key set. The objects contain UI and `tutorial.*` messages, including `{{control.key}}` references and `{variable}` placeholders.

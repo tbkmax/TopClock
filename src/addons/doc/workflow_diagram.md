@@ -1,5 +1,9 @@
 # Frontend add-on host workflows
 
+## Progress settings and display (2026-12-27)
+
+Name edits save through the Progress editor and remain visible in the Daily time Controls grid. The clock displays the selected range's bar without a name. The Progress countdown wheel edits duration before Start and native Progress actions manage the session.
+
 ## Progress Controls value (2026-12-27)
 
 Settings ticker and host Progress session → built-in `progressDisplay` → one selected clock bar and matching Controls percentage beside the registered mode buttons. The Progress view groups these controls, the date arrow, and the icon-led Daily time grid within a common body width. Committing a valid start or end time saves and may reorder its range; an invalid pair remains an unsaved draft until corrected or dismissed. Mode, date, weekday, and countdown actions continue through their existing editor and host methods. The Controls percentage does not write the on-clock Show percentage option.

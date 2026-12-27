@@ -1,5 +1,9 @@
 # Built-in definition workflow
 
+## Progress names and controls (2026-12-27)
+
+Progress selects one Daily time range for the Controls percentage and clock bar. Its name stays in the Controls grid. Progress countdown wheel changes write seconds to only that instance; Start locks editing until Reset, while its ring reads the Progress session.
+
 ## Progress Controls live percentage (2026-12-27)
 
 Settings ticker time and the selected Progress session → `progressDisplay` → first unfinished range, otherwise final range → one Controls percentage and one clock bar. The fallback is 0% when no range runs today or a countdown has no elapsed session. Mode buttons still call `setProgressMode`; date, weekday, auto-hide, duration, and countdown actions retain their existing save and native event routes.

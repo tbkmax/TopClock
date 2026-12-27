@@ -1,5 +1,9 @@
 # Native add-on architecture
 
+## Progress range names and countdown (2026-12-27)
+
+`progress.rs` accepts an optional trimmed, nonempty range name up to 40 characters. It tolerates a previously saved Boolean `show_range_name` as an inert compatibility field; new frontend instances omit it. Older saved ranges and options remain valid. Countdown sessions and Timer validation are unchanged.
+
 ## Timer visibility option (2026-12-24)
 
 [timer.rs](../timer.rs) accepts an optional Boolean `show_after_start` in Timer instance options. New frontend instances save false; older instances without the field remain valid and behave as off. The preference changes frontend clock visibility only, so `timer_options` still returns mode and duration and a switch edit does not reconcile or reset `TimerSession`. Start, Pause, completion, and Reset retain their existing durable action and event paths.

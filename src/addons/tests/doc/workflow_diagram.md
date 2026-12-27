@@ -1,5 +1,9 @@
 # Add-on test workflow
 
+## Progress names and controls (2026-12-27)
+
+Run the focused Progress test after changing the display calculation, editor methods, appearance options, or countdown wheel. It checks one selected Daily time row and the option's independent per-instance behavior.
+
 Progress test fixture → `progressDisplay` with multiple saved ranges → one currently tracked clock row; `progressControlPercent` with a Settings ticker time and optional countdown session → the same text value. Tests advance across two Monday ranges, then an unscheduled day, a date interval, and an unstarted or partially elapsed countdown. They do not open the Settings WebView.
 
 An editor fixture submits an invalid intermediate pair, observes no save, then submits a corrected pair and observes one save plus the new sorted index. The WebView owns the temporary input draft.
