@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- Todo gained a Recurring child page with compact series rows and Edit, reversible Pause/Resume, and Delete controls. Pause/Resume uses SVG bars and a play triangle; the separate square Stop control was removed. Trash remains on active and previously stopped rows, and confirmed removal turns retained instances into one-time tasks. A separate Archive retention Settings card keeps its choices. The Recurring and retention helper sentences were removed; row metadata, empty state, option labels, and confirmations remain. Existing Tasks controls and on-top display fragment remain available. The retention warning is rendered above the scrolling inspector.
+
 - Timer Appearance gained a default-off Hide 30 seconds after finish switch below Show only after Start. The second row appears only when the first switch is on; both retain the shared Appearance row layout and Boolean save path.
 
 ## 2026-12-27

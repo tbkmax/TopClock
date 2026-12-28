@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- Registered Todo archive-retention and recurring-series commands against the existing SQLite owner. The native Todo worker checks cleanup at startup and each minute; removing the visual add-on does not remove its task or series data. Series removal now publishes a task snapshot after converting occurrences to one-time tasks, including repair of previously removed series on database upgrade. No settings-file migration is required.
+
 - Timer completion now saves its deadline and matching notification ID so the new optional display rule survives restart. Snooze or Stop saves a visibility hold and broadcasts Timer state; native window and input behavior is unchanged.
 
 ## 2026-12-27

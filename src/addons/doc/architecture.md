@@ -1,5 +1,10 @@
 # Frontend add-on host architecture
 
+## Todo retention and recurring management (2026-12-28)
+
+[todo-store.js](../todo-store.js) keeps the existing task snapshot path and forwards an optional future-edit flag to the focused editor. The Todo add-on definition registers a separate [retention Preferences fragment](../views/todo-retention.html); the policy and recurring-series rows are fetched by [Settings](../../settings/settings-todo.js) directly from native `todo.db` commands, not stored in the visual add-on instance. Series Delete hides its rule and keeps its task instances as independent one-time tasks; the existing snapshot event refreshes every task view. Removing the visual instance leaves task, series, and retention records available to native maintenance.
+
+
 ## Progress names and countdown (2026-12-27)
 
 Progress's optional Daily time name stays in the existing instance shape and appears only in Controls. Its countdown wheel is frontend-only and its session remains keyed by Progress ID. The Timer definition and its UI are independent.

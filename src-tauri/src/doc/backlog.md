@@ -1,5 +1,8 @@
 # Rust application backlog
 
+- [ ] Run the Todo retention and recurring-series flow in a disposable native profile alongside clock, Settings, tray, Ctrl interaction, settings persistence, and position restore. Confirm series Delete refreshes task and archive views with Repeat set to None, and removal/re-addition of the Todo display instance leaves `todo.db` records and its retention choice intact; automated tests do not cover those Windows surfaces.
+
+
 ## Timer finish visibility (2026-12-28)
 
 - [ ] Live-check Timer completion, 30-second hide, Snooze or Stop hold, restart, popup copy races, tray, Ctrl interactions, settings persistence, and position restore with a disposable Windows profile.

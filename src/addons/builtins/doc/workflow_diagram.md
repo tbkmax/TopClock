@@ -1,5 +1,8 @@
 # Built-in definition workflow
 
+Todo definition → `preferencesViewKey: todo-retention` → build-time fragment composer → Todo Settings Preferences card. A choice invokes Settings' native preview/save handlers; the definition does not calculate cleanup or alter its on-top display path. See [view composition](../../views/doc/workflow_diagram.md).
+
+
 ## Progress names and controls (2026-12-27)
 
 Progress selects one Daily time range for the Controls percentage and clock bar. Its name stays in the Controls grid. Progress countdown wheel changes write seconds to only that instance; Start locks editing until Reset, while its ring reads the Progress session.

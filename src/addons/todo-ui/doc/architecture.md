@@ -1,5 +1,8 @@
 # Todo window UI architecture
 
+The [focused editor](../todo-editor.js) now accepts `edit_future` in its existing native open request. Recurring-tab Edit selects This and future initially; regular task entry points continue to select This occurrence. The same editor fields, save command, window, and dependency graph remain in use. See [native window ownership](../../../../src-tauri/src/windows/doc/architecture.md).
+
+
 ## Dependency choices (2026-12-27)
 
 [todo-editor.js](../todo-editor.js) uses the [shared prerequisite selector](../../todo-graph.js) for the Depends on checkboxes. It offers only unfinished tasks in the same project, excluding the task being edited. The connected graph still includes completed tasks linked by saved edges, and the editor draft retains those edges when unrelated fields are saved.

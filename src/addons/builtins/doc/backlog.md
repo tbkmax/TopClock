@@ -1,5 +1,8 @@
 # Built-in definitions backlog
 
+- [ ] In a disposable Windows profile, confirm Todo's retention card appears only for Todo on its Settings tab, preserves its native value after removing/re-adding the display instance, and does not alter on-clock project, sort, transparency, or modifier behavior.
+
+
 ## Timer finish visibility live review (2026-12-28)
 
 - [ ] With both Timer Appearance switches on, check a 30-second countdown through Start, Pause, completion, the 30-second hide, Snooze, Stop, Reset, restart, paired layout, and two displays. Check a stopwatch Pause and an older finished session without a timestamp. Confirm a hidden Timer can still be started from Settings, menu, and shortcuts.

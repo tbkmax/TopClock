@@ -1,5 +1,12 @@
 # Native add-on backlog
 
+## Todo retention live acceptance (2026-12-28)
+
+- [ ] In a disposable profile, confirm Recurring Pause/Resume is reversible and Delete hides an active or previously stopped rule after confirmation, converts active and archived occurrences to independent one-time tasks, keeps due dates, completion state, and occurrence links, and prevents further generation after reopening. Upgrade a disposable schema 7 database with an already removed rule and confirm its tasks are repaired.
+
+- [ ] With disposable `todo.db` data, verify Never and each finite period across restart, a local calendar month/year boundary, and a clock correction. Complete, reopen, connect, and delete linked tasks; confirm cleanup waits for the whole group, removes only eligible occurrences, and leaves series definitions and active tasks. Check immediate-deletion confirmation, paused/resumed generation and the existing >20 missed-task review. A database backup is needed before testing a real profile because cleanup cannot be undone. Run native tests and inspect Settings and the clock after each transition.
+
+
 ## Timer finish visibility live review (2026-12-28)
 
 - [ ] Test finish-time persistence, matching versus stale notice IDs, Snooze/Stop holds, Reset, failed JSON or SQLite saves, and restart with a disposable native profile. Confirm Progress sessions and Timer actions remain independent.

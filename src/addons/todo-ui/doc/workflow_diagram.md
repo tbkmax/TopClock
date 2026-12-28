@@ -1,5 +1,8 @@
 # Todo window UI workflow
 
+Recurring row Edit → native `open_todo_editor` request with `edit_future` → editor loads the active occurrence and selects This and future → `update_todo` with future scope on Save. Regular Edit requests omit the flag and still default to one occurrence. Cancel or hide performs no Todo database write. See [Settings flow](../../../settings/doc/workflow_diagram.md).
+
+
 ## Dependency choice flow (2026-12-27)
 
 Open editor → load task snapshot and archive → show unfinished, same-project tasks in Depends on → leave saved completed links in the draft and connected graph. Saving another field sends those existing prerequisite IDs unchanged to the native Todo command; Undo can make a completed task eligible again.

@@ -74,7 +74,7 @@ Alpine.data('todoEditor', () => ({
             tags: [...(task.tags || [])], prerequisites: (this.todoStore?.snapshot.dependencies || [])
                 .filter((edge) => edge.dependent_id === task.id).map((edge) => edge.prerequisite_id),
             notify_overdue: task.notify_overdue || false } : emptyInput(request.project_id || null);
-        this.editScope = 'one';
+        this.editScope = task && request.edit_future ? 'future' : 'one';
         this.editorSections = { schedule: false, organize: false, workflow: false };
         this.error = '';
         this.$nextTick(() => this.$refs.name?.focus());

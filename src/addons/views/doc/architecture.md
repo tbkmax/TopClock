@@ -1,5 +1,10 @@
 # Bundled add-on views
 
+## Todo Recurring and retention views (2026-12-28)
+
+[todo-management.html](../todo-management.html) renders separate Tasks and Recurring content under the same registered management slot. Recurring rows show native series status and Edit, reversible Pause/Resume, and Delete icon actions. The pause bars and play triangle are SVG paths; the former square Stop control is absent. Editing passes the next active occurrence to the existing future-scoped editor, while pause/resume/remove call Settings methods. The trash icon remains available on previously stopped rows; after removal, all retained instances appear in Tasks or Archive with Repeat set to None. [todo-retention.html](../todo-retention.html) is a registered Preferences fragment with Never/week/month/year choices. The two new helper sentences were removed, leaving row metadata and the choice label. [Settings](../../../settings/doc/architecture.md) owns confirmation and responsive row styling. Neither fragment writes task or preference data directly.
+
+
 ## Progress range names and countdown (2026-12-27)
 
 The Progress Controls grid has an inline editable Name column. Its countdown face has Progress-owned hours/minutes/seconds wheels, a live ring, and round Reset and Start/Pause actions. The clock row shows only the selected bar and optional percentage; Progress Appearance has bar length, thickness, and percentage controls.

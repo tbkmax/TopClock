@@ -1,5 +1,8 @@
 # Bundled view composition
 
+Todo tab selection → shared management fragment shows Tasks or Recurring. A Recurring icon calls Settings' series handler; Pause becomes Resume after a successful pause, and Delete remains available on previously stopped rows. Delete confirms before removing the series rule and resetting its existing tasks to one-time. Edit opens the existing focused editor with future scope. Todo Settings → registered retention fragment → preview and optional confirmation in the Settings root → native save. The views bind text and actions only; [Settings](../../../settings/doc/workflow_diagram.md) and [native Todo](../../../../src-tauri/src/addons/doc/workflow_diagram.md) own behavior.
+
+
 ## Progress names and controls (2026-12-27)
 
 Rename commits through `renameProgressRange`, preserving optional saved names and a localized fallback in Controls. The Progress duration wheel calls Progress editor methods and native Progress actions; it never dispatches Timer controls. The clock bar remains name-free.

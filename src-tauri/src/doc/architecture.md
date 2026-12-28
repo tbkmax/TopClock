@@ -1,5 +1,8 @@
 # Rust application architecture
 
+The [command registry](../lib.rs) exposes Todo retention read/preview/save and recurring-series list/manage commands. Both use the existing Todo database mutex and native worker; task data and the retention preference stay in `todo.db`, while the display instance remains in JSON. Removing a series converts its task instances to one-time tasks and emits the existing `todos-changed` snapshot. See [native Todo ownership](../addons/doc/architecture.md).
+
+
 ## Timer finish visibility (2026-12-28)
 
 The [native Timer session](../addons/doc/architecture.md) saves completion time and a matching notification ID for the optional auto-hide display rule. The [notification command](../notifications/doc/architecture.md) saves a visibility hold on matching Snooze or Stop before acknowledging the alert. The existing `timer-state-changed` event updates all clock WebViews; no window, input, tray, or shortcut contract changed.

@@ -1,5 +1,8 @@
 # Frontend add-on host backlog
 
+- [ ] With disposable native data, switch Todo Tasks, Recurring, and Settings while the clock panel is open. Verify cleanup events refresh visible and archived rows, a recurring future edit opens the focused editor, series Delete keeps task instances and changes every Repeat value to None, and removing/re-adding the visual add-on leaves native series and retention data intact. Check narrow Settings widths and keyboard access; frontend unit tests do not exercise WebView focus.
+
+
 ## Timer finish visibility (2026-12-28)
 
 - [ ] Verify a hidden, paired Timer can still receive menu, shortcut, Settings, and modifier-click actions; confirm both clock hosts update together after completion and Snooze or Stop.

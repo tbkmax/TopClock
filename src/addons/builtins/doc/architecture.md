@@ -1,5 +1,8 @@
 # Built-in add-on definitions
 
+The [Todo definition](../todo.js) now contributes a registered Preferences card for archive retention. Its display options and `createOptions` remain unchanged; the retention value is read from native `todo.db` through Settings rather than from `AddonInstance.options`. The native [Todo architecture](../../../../src-tauri/src/addons/doc/architecture.md) owns deletion timing.
+
+
 ## Progress range names and countdown (2026-12-27)
 
 Progress range names are optional saved strings. The Daily time Controls grid shows each saved name or a localized numbered fallback; the clock bar does not show names. Progress owns its countdown wheel helpers and styles independently from Timer.

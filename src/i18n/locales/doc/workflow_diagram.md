@@ -1,5 +1,8 @@
 # Locale catalog workflow
 
+Todo Tasks/Recurring/Settings navigation and icon actions → `t()` → matched keys in [all four catalogs](architecture.md). Retention confirmation substitutes `{count}`; Pause/Resume, Delete, and the series Delete confirmation substitute `{name}`. The latter explains that retained task instances become one-time tasks. The native commands receive stable enum values (`never`, `week`, `month`, `year`, and series actions), not translated labels. The build-time localization check verifies key and placeholder parity.
+
+
 ## Timer auto-hide labels (2026-12-28)
 
 Timer Appearance renders `addons.showAfterStart` and, when enabled, `addons.hideFinishedAfter30Seconds` through `t()`. The same translated strings supply the visible titles and switch accessible names; the localization check verifies all four catalogs.

@@ -1,5 +1,8 @@
 # Window and tray backlog
 
+- [ ] Open a recurring series from Settings on Windows and verify the editor focuses, selects This and future, saves, and returns to the same Settings tab. Repeat ordinary task Edit to verify its one-occurrence default; check Ctrl interaction and tray Settings access.
+
+
 Live-check the tray's localized Quit and Settings tooltip names after changing languages, including Simplified Chinese. The build-time parity check covers text equality but not native menu refresh or WebView focus.
 
 Include the moved `windows/addon-panel.html` path in the existing live panel acceptance check. Verify first load, reveal, Ctrl interaction, and cleanup; compilation does not confirm WebView2 loading.

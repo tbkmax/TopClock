@@ -1,5 +1,10 @@
 # Settings page changelog
 
+## 2026-12-28
+
+- Todo gained a Recurring child tab with Edit, reversible Pause/Resume, and confirmed Delete. The separate square Stop control was removed; the toggle uses recognizable pause bars and a play triangle. Delete remains available on active and previously stopped rules, keeps task instances, and resets all of their Repeat settings to None. A separate Archive retention card under Settings previews existing deletions when choosing a finite period and confirms before applying them. The small Recurring and retention helper sentences are gone. Native Todo storage keeps series and retention state across visual add-on removal; existing on-top display settings still use their prior JSON path.
+
+
 ## 2026-12-27
 
 - Added inline Progress range naming in Controls and separate Progress countdown controls.

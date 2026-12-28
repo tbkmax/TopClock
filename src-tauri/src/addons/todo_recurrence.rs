@@ -1,10 +1,11 @@
 //! Calendar-driven Todo occurrences. Completion does not advance a series.
-use super::todo::TodoDatabase;
+use super::todo::{detach_series_tasks, TodoDatabase};
 use crate::state::ClockState;
 use chrono::{Datelike, Duration, Local, NaiveDate, NaiveTime};
 use rusqlite::{params, Connection, Row};
 use std::{sync::Arc, thread, time::Duration as StdDuration};
 use tauri::Emitter;
+use serde::Serialize;
 use uuid::Uuid;
 
 const BATCH_SIZE: usize = 500;
@@ -70,7 +71,7 @@ fn read_series(row: &Row<'_>) -> rusqlite::Result<Series> {
 }
 fn series(db: &Connection) -> Result<Vec<Series>, String> {
     db.prepare("SELECT id,last_generated,end_date,name,description,project_id,due_time,priority,tags,notify_overdue,repeat_kind,repeat_days,anchor_day
-        FROM todo_series WHERE active=1 ORDER BY id").map_err(error)?
+        FROM todo_series WHERE active=1 AND paused=0 AND removed=0 ORDER BY id").map_err(error)?
         .query_map([],read_series).map_err(error)?.collect::<rusqlite::Result<Vec<_>>>().map_err(error)
 }
 fn next(series: &Series) -> Result<NaiveDate, String> {
@@ -153,6 +154,84 @@ fn configured_horizon(state: &Arc<ClockState>) -> u16 {
         .and_then(|value| value.as_u64())
         .unwrap_or(2)
         .min(u16::MAX as u64) as u16
+}
+
+#[derive(Serialize)]
+pub(crate) struct TodoSeriesInfo {
+    id: String,
+    name: String,
+    project_id: Option<String>,
+    repeat_kind: String,
+    last_generated: String,
+    end_date: Option<String>,
+    active: bool,
+    paused: bool,
+    ended: bool,
+    edit_task_id: Option<String>,
+}
+
+impl TodoDatabase {
+    fn series_info(&self) -> Result<Vec<TodoSeriesInfo>, String> {
+        let today = text(Local::now().date_naive());
+        self.connection.prepare("SELECT s.id,s.name,s.project_id,s.repeat_kind,s.last_generated,s.end_date,s.active,s.paused,
+            (SELECT t.id FROM todo_task t WHERE t.series_id=s.id AND t.completed_at_ms IS NULL AND t.repeat_kind<>'none'
+             ORDER BY t.due_date,t.created_at_ms LIMIT 1)
+            FROM todo_series s WHERE s.removed=0 ORDER BY s.active DESC,s.paused,s.name COLLATE NOCASE,s.id")
+            .map_err(error)?.query_map([], |row| {
+                let end_date: Option<String> = row.get(5)?;
+                let active: bool = row.get(6)?;
+                Ok(TodoSeriesInfo {
+                    id: row.get(0)?, name: row.get(1)?, project_id: row.get(2)?, repeat_kind: row.get(3)?,
+                    last_generated: row.get(4)?, ended: active && end_date.as_deref().is_some_and(|end| end < today.as_str()),
+                    end_date, active, paused: row.get(7)?, edit_task_id: row.get(8)?,
+                })
+            }).map_err(error)?.collect::<rusqlite::Result<Vec<_>>>().map_err(error)
+    }
+
+    fn manage_series(&mut self, id: &str, action: &str) -> Result<(), String> {
+        if action == "remove" {
+            let tx = self.connection.transaction().map_err(error)?;
+            let changed = tx.execute("UPDATE todo_series SET active=0,paused=0,removed=1 WHERE id=?1 AND removed=0", [id]).map_err(error)?;
+            if changed == 0 { return Err("Todo series is no longer available".into()); }
+            tx.execute("DELETE FROM todo_series_dependency WHERE prerequisite_series_id=?1 OR dependent_series_id=?1", [id]).map_err(error)?;
+            detach_series_tasks(&tx, id)?;
+            return tx.commit().map_err(error);
+        }
+        let changed = match action {
+            "pause" => self.connection.execute("UPDATE todo_series SET paused=1 WHERE id=?1 AND active=1 AND paused=0 AND removed=0", [id]),
+            "resume" => self.connection.execute("UPDATE todo_series SET paused=0 WHERE id=?1 AND active=1 AND paused=1 AND removed=0", [id]),
+            _ => return Err("Invalid Todo series action".into()),
+        }.map_err(error)?;
+        if changed == 0 { return Err("Todo series is no longer in that state".into()); }
+        Ok(())
+    }
+}
+
+#[tauri::command]
+pub(crate) fn get_todo_series(state: tauri::State<'_, Arc<ClockState>>) -> Result<Vec<TodoSeriesInfo>, String> {
+    state.todo_db.lock().unwrap().series_info()
+}
+
+#[tauri::command]
+pub(crate) fn manage_todo_series(app: tauri::AppHandle, state: tauri::State<'_, Arc<ClockState>>,
+    id: String, action: String) -> Result<Vec<TodoSeriesInfo>, String> {
+    if action == "remove" {
+        let mut db = state.todo_db.lock().unwrap();
+        db.manage_series(&id, &action)?;
+        let series = db.series_info()?;
+        let snapshot = db.snapshot()?;
+        drop(db);
+        let _ = app.emit("todos-changed", &snapshot);
+        return Ok(series);
+    }
+    state.todo_db.lock().unwrap().manage_series(&id, &action)?;
+    if action == "resume" {
+        if let Err(error) = generate_now(&app, state.inner()) {
+            let _ = state.todo_db.lock().unwrap().manage_series(&id, "pause");
+            return Err(error);
+        }
+    }
+    state.todo_db.lock().unwrap().series_info()
 }
 impl TodoDatabase {
     pub(crate) fn overdue_candidates(
@@ -363,6 +442,9 @@ pub(crate) fn start_monitor(app: tauri::AppHandle, state: Arc<ClockState>) {
     thread::spawn(move || {
         let mut checked: Option<(NaiveDate, u16)> = None;
         loop {
+            if let Err(error) = super::todo_retention::run_cleanup(&app, &state) {
+                eprintln!("Todo archive cleanup failed: {error}");
+            }
             let today = Local::now().date_naive();
             let overdue = state
                 .todo_db
@@ -415,6 +497,21 @@ mod tests {
         db.connection.execute("INSERT INTO todo_series
             (id,last_generated,start_date,end_date,name,description,due_time,priority,tags,notify_overdue,repeat_kind,repeat_days,anchor_day)
             VALUES (?1,?2,?2,?3,?1,'',NULL,'medium','[]',0,'daily','[]',1)",params![id,start,end]).unwrap();
+    }
+    fn assert_one_time(db: &TodoDatabase, id: &str, due: &str, completed: Option<i64>) {
+        let row: (String, String, String, Option<String>, Option<i64>, bool, String, Option<i64>) =
+            db.connection.query_row("SELECT series_id,repeat_kind,repeat_days,repeat_end_date,
+                anchor_day,recurrence_head,due_date,completed_at_ms FROM todo_task WHERE id=?1",
+                [id], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?,
+                    row.get(4)?, row.get(5)?, row.get(6)?, row.get(7)?))).unwrap();
+        assert_eq!(row.0, id);
+        assert_eq!(row.1, "none");
+        assert_eq!(row.2, "[]");
+        assert_eq!(row.3, None);
+        assert_eq!(row.4, None);
+        assert_eq!(row.5, completed.is_none());
+        assert_eq!(row.6, due);
+        assert_eq!(row.7, completed);
     }
     #[test]
     fn daily_generation_fills_horizon_independent_of_completion_and_respects_end() {
@@ -551,5 +648,70 @@ mod tests {
         assert_eq!(days, ["2026-01-31", "2026-02-28", "2026-03-31"]);
         drop(db);
         std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn paused_series_keeps_occurrences_and_resumes_generation() {
+        let (mut db, path) = sample_db();
+        add_series(&db, "paused", "2026-01-01", Some("2026-01-03"));
+        db.manage_series("paused", "pause").unwrap();
+        assert_eq!(db.generate_daily(date("2026-01-01").unwrap(), 2).unwrap(), GenerationOutcome::UpToDate);
+        let count: i64 = db.connection.query_row("SELECT COUNT(*) FROM todo_task", [], |row| row.get(0)).unwrap();
+        assert_eq!(count, 1);
+        db.manage_series("paused", "resume").unwrap();
+        assert_eq!(db.generate_daily(date("2026-01-01").unwrap(), 2).unwrap(), GenerationOutcome::Created(2));
+        drop(db); std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn removing_series_detaches_every_occurrence_and_preserves_links() {
+        let (mut db, path) = sample_db();
+        add_series(&db, "removed", "2026-01-01", None);
+        add_series(&db, "other", "2026-01-01", None);
+        db.connection.execute("INSERT INTO todo_task
+            (id,series_id,name,description,due_date,repeat_kind,repeat_days,completed_at_ms,created_at_ms,recurrence_head,status)
+            VALUES ('old','removed','old','','2025-12-31','daily','[]',1000,0,0,'completed')", []).unwrap();
+        db.connection.execute("INSERT INTO todo_dependency VALUES ('removed','other')", []).unwrap();
+        db.connection.execute("INSERT INTO todo_series_dependency VALUES ('removed','other')", []).unwrap();
+        db.manage_series("removed", "remove").unwrap();
+        assert_eq!(db.series_info().unwrap().len(), 1);
+        assert!(db.manage_series("removed", "resume").is_err());
+        assert_one_time(&db, "removed", "2026-01-01", None);
+        assert_one_time(&db, "old", "2025-12-31", Some(1000));
+        let count: i64 = db.connection.query_row("SELECT COUNT(*) FROM todo_task", [], |row| row.get(0)).unwrap();
+        assert_eq!(count, 3);
+        let links: i64 = db.connection.query_row("SELECT COUNT(*) FROM todo_dependency", [], |row| row.get(0)).unwrap();
+        assert_eq!(links, 1);
+        let templates: i64 = db.connection.query_row("SELECT COUNT(*) FROM todo_series_dependency", [], |row| row.get(0)).unwrap();
+        assert_eq!(templates, 0);
+        drop(db);
+        let mut reopened = TodoDatabase::open(&path).unwrap();
+        assert_eq!(reopened.series_info().unwrap().len(), 1);
+        assert_eq!(reopened.generate_daily(date("2026-01-01").unwrap(), 2).unwrap(), GenerationOutcome::Created(14));
+        assert_one_time(&reopened, "removed", "2026-01-01", None);
+        assert_one_time(&reopened, "old", "2025-12-31", Some(1000));
+        drop(reopened); std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn version_six_upgrade_keeps_existing_series_visible() {
+        let (db, path) = sample_db();
+        add_series(&db, "kept", "2026-01-01", None);
+        db.connection.execute_batch("ALTER TABLE todo_series DROP COLUMN removed; PRAGMA user_version=6;").unwrap();
+        drop(db);
+        let upgraded = TodoDatabase::open(&path).unwrap();
+        assert_eq!(upgraded.series_info().unwrap().len(), 1);
+        let version: i64 = upgraded.connection.query_row("PRAGMA user_version", [], |row| row.get(0)).unwrap();
+        assert_eq!(version, 8);
+        drop(upgraded); std::fs::remove_file(path).unwrap();
+    }
+    #[test]
+    fn version_seven_upgrade_detaches_tasks_from_previously_removed_series() {
+        let (db, path) = sample_db();
+        add_series(&db, "legacy", "2026-01-01", None);
+        db.connection.execute_batch("UPDATE todo_series SET active=0,removed=1 WHERE id='legacy';
+            PRAGMA user_version=7;").unwrap();
+        drop(db);
+        let upgraded = TodoDatabase::open(&path).unwrap();
+        assert!(upgraded.series_info().unwrap().is_empty());
+        assert_one_time(&upgraded, "legacy", "2026-01-01", None);
+        drop(upgraded); std::fs::remove_file(path).unwrap();
     }
 }

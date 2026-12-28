@@ -64,6 +64,13 @@
                 <div class="error-toast" x-show="error" x-transition.opacity x-text="error" x-cloak role="alert"></div>
             </main>
         </div>
+        <div class="todo-transfer-overlay" x-show="todoRetentionPending" x-cloak @click.self="cancelTodoRetention()" @keydown.escape.stop="cancelTodoRetention()">
+            <div class="todo-transfer todo-project-delete" role="dialog" aria-modal="true" :aria-label="t('addons.todoRetentionConfirmTitle')" @keydown.tab="trapTodoDialogFocus($event)">
+                <h3 x-text="t('addons.todoRetentionConfirmTitle')"></h3>
+                <p x-text="t('addons.todoRetentionConfirm', { count: todoRetentionPending?.count || 0 })"></p>
+                <div class="todo-transfer-actions"><button x-ref="todoRetentionCancel" type="button" @click="cancelTodoRetention()" x-text="t('palette.cancel')"></button><button type="button" class="todo-danger-action" @click="saveTodoRetention(todoRetentionPending.value, true)" x-text="t('addons.todoRetentionDeleteNow')"></button></div>
+            </div>
+        </div>
         <div class="todo-transfer-overlay" x-show="todoTransferId" x-cloak @click.self="closeTodoTransfer()" @keydown.escape.stop="closeTodoTransfer()">
             <div class="todo-transfer" role="dialog" aria-modal="true" :aria-label="t('addons.todoTransfer')" @keydown.tab="trapTodoDialogFocus($event)">
                 <h3 x-text="t('addons.todoTransferNamed', { name: todoTransferName })"></h3>

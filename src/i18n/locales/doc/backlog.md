@@ -1,5 +1,8 @@
 # Locale catalog backlog
 
+- [ ] Review Todo Recurring Pause/Resume and Delete icons, retention choices, and the `{count}` archive-deletion warning in all four languages at the narrowest Settings width. Check full accessible names for long user task names and that the revised series confirmation and archive confirmation remain readable without clipping.
+
+
 ## Timer auto-hide review (2026-12-28)
 
 - [ ] Review both Timer Appearance labels and accessible names at the minimum Settings width in all four languages; the key check cannot establish visual fit or wording quality.

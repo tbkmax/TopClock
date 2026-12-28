@@ -1,0 +1,5 @@
+<template x-if="addon.kind === 'todo'"><div class="todo-retention-settings">
+    <label class="todo-display-choice"><span x-text="t('addons.todoRetention')"></span>
+        <select :value="todoRetentionChoice" x-dropdown="todoRetentionChoice" @change="proposeTodoRetention($event.target.value)"><option value="never" x-text="t('addons.todoRetentionNever')"></option><option value="week" x-text="t('addons.todoRetentionWeek')"></option><option value="month" x-text="t('addons.todoRetentionMonth')"></option><option value="year" x-text="t('addons.todoRetentionYear')"></option></select>
+    </label>
+</div></template>

@@ -2,6 +2,10 @@
 
 ## 2026-12-28
 
+- Recurring series expose Edit, reversible Pause/Resume, and Delete through the existing Settings-to-native series route. Delete converts retained task instances to independent one-time tasks and refreshes the shared snapshot. The square permanent Stop action was removed. The registered views omit their two new explanatory helper lines; task and retention storage paths are unchanged.
+
+- Todo now registers a separate Archive retention Preferences card and passes future-scoped recurring edits to the existing editor. Task snapshots and the display instance still use their previous paths; retention and series state live in `todo.db`.
+
 - Timer's registered Appearance view gained a conditional default-off finished auto-hide switch. Its existing display contract handles the 30-second hide and Snooze or Stop hold without changing shared host routing or paired layout.
 
 ## 2026-12-27

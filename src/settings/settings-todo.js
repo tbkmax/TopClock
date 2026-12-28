@@ -1,4 +1,5 @@
 import { DEFAULT_TODO_SORT, queryTodos } from '../addons/todo-query.js';
+import { invoke } from '@tauri-apps/api/core';
 
 const sortKey = (id) => id == null ? 'none' : id;
 const readSorts = () => { try { return JSON.parse(localStorage.getItem('topclock-todo-sorts') || '{}'); } catch { return {}; } };
@@ -10,6 +11,54 @@ let tagManageTrigger = null;
 let todoDeleteTrigger = null;
 
 export const todoMethods = {
+    async refreshTodoSeries() {
+        const request = ++this.todoSeriesRequest;
+        try {
+            const rows = await invoke('get_todo_series');
+            if (request === this.todoSeriesRequest) this.todoSeries = rows;
+        } catch (error) { this.error = String(error); }
+    },
+    openTodoRecurring() {
+        this.addonPageSection = 'recurring';
+        this.refreshTodoSeries();
+    },
+    async manageTodoSeries(series, action) {
+        if (action === 'remove' && !window.confirm(this.t('addons.todoSeriesRemoveConfirm', { name: series.name }))) return;
+        this.todoSeriesBusy = series.id;
+        try {
+            const rows = await invoke('manage_todo_series', { id: series.id, action });
+            this.todoSeriesRequest++;
+            this.todoSeries = rows;
+        } catch (error) { this.error = String(error); }
+        finally { this.todoSeriesBusy = null; }
+    },
+    async editTodoSeries(series) {
+        if (!series.edit_task_id) return;
+        try { await this.todoStore.openEditor(series.edit_task_id, null, true); }
+        catch (error) { this.error = String(error); }
+    },
+    async proposeTodoRetention(value) {
+        this.todoRetentionChoice = value;
+        try {
+            const count = await invoke('preview_todo_retention', { retention: value });
+            if (count > 0 && value !== this.todoRetention) {
+                this.todoRetentionPending = { value, count };
+                this.$nextTick(() => this.$refs.todoRetentionCancel?.focus());
+            } else await this.saveTodoRetention(value, false);
+        } catch (error) { this.error = String(error); this.todoRetentionChoice = this.todoRetention; }
+    },
+    cancelTodoRetention() {
+        this.todoRetentionPending = null;
+        this.todoRetentionChoice = this.todoRetention;
+    },
+    async saveTodoRetention(value, confirmed) {
+        try {
+            this.todoRetention = await invoke('set_todo_retention', { retention: value, confirmed });
+            this.todoRetentionChoice = this.todoRetention;
+            this.todoRetentionPending = null;
+            if (this.todoArchiveOpen) await this.refreshTodoArchive();
+        } catch (error) { this.error = String(error); this.todoRetentionChoice = this.todoRetention; }
+    },
     get todoProjects() { return this.todoStore?.snapshot.projects || []; },
     get todoTags() { return this.todoStore?.snapshot.tags || []; },
     get todoDependencies() { return this.todoStore?.snapshot.dependencies || []; },

@@ -2,6 +2,10 @@
 
 ## 2026-12-28
 
+- Added matched series Delete labels and confirmations in all four languages; the confirmation now states that retained tasks become one-time tasks. Removed the unused permanent Stop label and prompt, plus the two gray helper messages from Recurring and Archive retention; Pause/Resume labels, task names, and saved language values are unchanged.
+
+- Added matched Todo Recurring, series action/status, retention option, and first-deletion confirmation strings in English, Simplified Chinese, Traditional Chinese, and Japanese. Saved language choices and task text are unchanged.
+
 - Renamed the existing Timer visibility control to Show only after Start and added the finished auto-hide switch label in all four languages. Saved language choices are unchanged.
 
 ## 2026-12-27

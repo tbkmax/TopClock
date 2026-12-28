@@ -1,5 +1,8 @@
 # Settings workflows
 
+Todo Settings retention choice → native preview → if expired rows exist, Settings-root confirmation with Cancel, Escape, and backdrop paths → confirmed native save and cleanup → archive refresh. Recurring tab → native series list → pause/resume/remove or future-scoped editor. Remove confirms, hides and deactivates the rule, converts all its occurrences into independent one-time tasks, and publishes a refreshed task snapshot. A resume uses native generation and its existing >20 missed-task Keep/Skip review. Previously stopped rules retain a Delete control. The child-page choice and dialog state are transient; `todo.db` stores retention and series state. See [native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md).
+
+
 ## Progress names and controls (2026-12-27)
 
 Committing a Daily time name saves it with the range; an unnamed range displays a localized numbered fallback in Controls. Progress wheel edits update seconds on the selected instance before Start, while Start/Pause/Reset use the existing Progress action route.
@@ -50,14 +53,14 @@ sequenceDiagram
     User->>Editor: Add instance
     Editor-->>Settings: New instance ID
     Settings-->>User: Show icon child and inspector
-    User->>Settings: Select Todo Tasks or Settings, or Timer Controls or Settings
+    User->>Settings: Select Todo Tasks, Recurring, or Settings; or Timer Controls or Settings
     User->>Settings: Return to Add-ons overview
     User->>Editor: Remove instance
     Editor-->>Settings: Updated instance list
     Settings-->>User: Remove sidebar child
 ```
 
-The overview retains rail ordering, pairing, switches, removal, and the Add catalog. Its centered content scrolls in the full-width rail, placing the scrollbar at the Settings edge; “+ Add” opens the same catalog from the overview heading. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; Todo Settings keeps the existing On-top Display options and Appearance save path. Timer Controls keeps its existing actions and session display; Timer Settings keeps the countdown-only preset card and Appearance. Other add-ons keep their registered inspector cards without new sections.
+The overview retains rail ordering, pairing, switches, removal, and the Add catalog. Its centered content scrolls in the full-width rail, placing the scrollbar at the Settings edge; “+ Add” opens the same catalog from the overview heading. `openAddonPage(id)` selects an installed ID and opens its existing inspector. Removing an instance clears its child page if open. Todo Tasks uses the existing store and focused editor; Recurring reads native series and Todo Settings retains On-top Display and Appearance alongside the new retention card. Timer Controls keeps its existing actions and session display; Timer Settings keeps the countdown-only preset card and Appearance. Other add-ons keep their registered inspector cards without new sections.
 
 Native select → shared dropdown trigger and floating choice panel → native `change` → existing Settings handler or model → serialized save when that setting requires one. Region search follows its existing specialized picker flow.
 

@@ -1,5 +1,8 @@
 # Todo window UI backlog
 
+- [ ] Open future-scoped Edit from the Recurring tab, change a series, and confirm future occurrences update while completed history stays. Open a normal task Edit to confirm one-occurrence default, then check focus, Escape, and hidden/reopened editor behavior on Windows.
+
+
 - [ ] In a live editor, complete a linked prerequisite while editing another task, then reopen and save the dependent task. Confirm the completed task is absent from Depends on, its saved link remains in the graph, and Undo makes it eligible again.
 
 - [ ] In the native 500×600 editor, check Add and Edit in all four languages: section summaries, saved values after collapse/reopen, recurrence scope and disabled controls, long dependency names, dropdown placement, scrolling, keyboard focus, and fixed Save visibility.

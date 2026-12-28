@@ -1,5 +1,8 @@
 # Frontend add-on host workflows
 
+Todo Settings → registered retention card → native preview → Settings confirmation if existing rows are eligible → native save and cleanup. Todo Recurring → native series list → reversible pause/resume or removal, or future-scoped edit through [todo-store.js](../todo-store.js) and the focused editor. Remove hides the rule, resets every retained task to one-time, and emits the normal `todos-changed` snapshot; cleanup emits the same event when it deletes archives. [Native workflow](../../../src-tauri/src/addons/doc/workflow_diagram.md) owns the database transitions.
+
+
 ## Progress settings and display (2026-12-27)
 
 Name edits save through the Progress editor and remain visible in the Daily time Controls grid. The clock displays the selected range's bar without a name. The Progress countdown wheel edits duration before Start and native Progress actions manage the session.

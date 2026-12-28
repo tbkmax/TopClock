@@ -1,5 +1,5 @@
 //! Project, tag, dependency and order operations for the local Todo database.
-use super::todo::{TodoDatabase, TodoTask};
+use super::todo::{now_ms, TodoDatabase, TodoTask};
 use crate::state::ClockState;
 use rusqlite::{params, OptionalExtension, Transaction};
 use serde::Serialize;
@@ -73,6 +73,11 @@ fn check_project(tx: &Transaction<'_>, project_id: Option<&str>) -> Result<(), S
     Ok(())
 }
 fn delete_with_rewire(tx: &Transaction<'_>, id: &str) -> Result<(), String> {
+    // A deleted task can be the final unfinished member of an archived group.
+    // Remember its former neighbors before removing the edges.
+    tx.execute("UPDATE todo_task SET archive_had_links=1 WHERE id IN
+        (SELECT prerequisite_id FROM todo_dependency WHERE dependent_id=?1
+         UNION SELECT dependent_id FROM todo_dependency WHERE prerequisite_id=?1)", [id]).map_err(error)?;
     let mut parents = tx
         .prepare("SELECT prerequisite_id FROM todo_dependency WHERE dependent_id=?1")
         .map_err(error)?;
@@ -385,6 +390,7 @@ impl TodoDatabase {
         tx.execute("DELETE FROM todo_project WHERE id=?1", [id])
             .map_err(error)?;
         tx.commit().map_err(error)?;
+        self.refresh_archive_ready(now_ms())?;
         self.snapshot()
     }
     fn create_tag(

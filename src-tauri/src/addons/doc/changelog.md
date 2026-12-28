@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- Added Todo archive retention and recurring-series controls through schema 8. Never remains the retention default; week, calendar month, and calendar year choices apply after a linked group's final completion or deletion. Existing linked history starts aging on first observation after upgrade; older standalone completions retain their completion dates. Pause is reversible; confirmed Delete hides and deactivates the rule, clears future dependency templates, and converts every existing occurrence to a one-time task while preserving task data and links. Schema 8 repairs tasks left repeating after series removal in schema 7; older series stay visible. The separate permanent Stop command was removed from Recurring; previously stopped rows remain visible for deletion. No user migration step is required. Builds supporting only schema 7 or earlier cannot reopen the upgraded `todo.db`; back it up before downgrading.
+
 - Accepted the optional default-off Timer finish auto-hide Boolean without resetting a running session. Countdown completion now saves its deadline and notification ID; matching Snooze or Stop holds the finished display until Reset. Older Timer settings and sessions remain readable.
 
 ## 2026-12-27

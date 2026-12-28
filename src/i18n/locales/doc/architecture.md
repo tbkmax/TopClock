@@ -1,5 +1,8 @@
 # Bundled locale catalogs
 
+The four catalogs contain Todo Recurring tab, series status/action, Archive retention choice, and deletion-confirmation messages. The series Delete action has a `{name}` label and confirmation that existing tasks stay as one-time tasks. Pause/Resume labels remain for the reversible icon toggle; the unused permanent Stop label and prompt, along with the Recurring and retention helper sentences, no longer have keys. `{name}` and `{count}` remain named placeholders, and icon actions use the same translated strings for titles and accessible names. No language setting or native database value is translated on disk; see [localization rules](../../doc/architecture.md#adding-or-changing-text).
+
+
 ## Timer auto-hide labels (2026-12-28)
 
 All four catalogs call the existing Timer visibility control “Show only after Start” and add `addons.hideFinishedAfter30Seconds` for the conditional, default-off switch. The keys are view labels only and do not change stored language settings.

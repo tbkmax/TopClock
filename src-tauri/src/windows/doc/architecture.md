@@ -1,5 +1,8 @@
 # Window and tray architecture
 
+The [Todo editor command](../window_commands.rs) now accepts an optional `edit_future` request flag. The Recurring tab supplies it when opening an active occurrence; other callers keep the one-occurrence default. The window, focus, and click-through policies are unchanged. See [Todo editor UI](../../../../src/addons/todo-ui/doc/architecture.md).
+
+
 The [Todo panel registry](../addon_panel.rs) now points to the bundled [windows/addon-panel.html](../../../../windows/addon-panel.html) page. Its panel label, click-through policy, geometry, and readiness state remain unchanged.
 
 `show_settings` now reports a successful Settings open to the [tutorial](../../tutorial/doc/architecture.md), including tray and menu routes. The tutorial module owns its separate window; Settings fitting, tray action routing, and clock positions remain in this folder.

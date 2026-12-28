@@ -1,5 +1,29 @@
 # Native add-on workflows
 
+## Todo retention and recurring controls (2026-12-28)
+
+```mermaid
+sequenceDiagram
+    participant Settings
+    participant Todo as todo_recurrence.rs / todo_retention.rs
+    participant DB as todo.db
+    Settings->>Todo: Preview retention choice
+    Todo->>DB: Record group eligibility; count expired rows
+    alt Existing rows would be deleted
+        Todo-->>Settings: Count for confirmation
+        Settings->>Todo: Confirm and save choice
+    else No immediate deletion
+        Settings->>Todo: Save choice
+    end
+    Todo->>DB: Save preference; prune eligible groups
+    Todo-->>Settings: todos-changed after deletion
+    Settings->>Todo: Pause, resume, or remove series
+    Todo->>DB: Remove rule and future templates; detach existing tasks
+    Todo-->>Settings: todos-changed with one-time task instances
+```
+
+The [retention service](../todo_retention.rs) checks connected occurrence groups on completion and each worker pass. An unfinished member clears the group's clock; completed groups retain the first durable ready time. Deleting the final unfinished member starts the clock. The worker checks every minute and after a preference save. Pause keeps the rule visible and Resume uses existing generation, including its Keep/Skip notice above 20 missed occurrences. Remove hides and deactivates the rule, clears future link templates, and converts every generated instance to a one-time task without removing task or occurrence-link rows. The same conversion repairs previously removed series at schema 8 migration. Previously stopped rules remain visible for removal. The diagram omits the separate JSON display settings path.
+
 ## Progress names and controls (2026-12-27)
 
 Settings saves validate each Progress range's optional name. A previously saved name-visibility Boolean is accepted for compatibility and has no display effect. Existing unnamed ranges remain untouched on disk and receive their Controls fallback in the frontend.

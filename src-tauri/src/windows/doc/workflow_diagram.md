@@ -1,5 +1,8 @@
 # Window and tray workflow
 
+Recurring row Edit → `open_todo_editor(id, edit_future=true)` → existing focused editor request → the editor preselects This and future. Ordinary task actions omit the flag and preselect This occurrence. No new window is created; [Todo editor workflow](../../../../src/addons/todo-ui/doc/workflow_diagram.md) owns the field and save path.
+
+
 When reconciliation creates a Todo panel, [addon_panel.rs](../addon_panel.rs) loads `windows/addon-panel.html` from the Vite bundle before the existing ready, position, and modifier flows. The configured menu, Settings, and editor windows likewise load `windows/*.html` paths.
 
 After Settings is shown, fitted, and focused, `show_settings` sends `open-settings` to the tutorial WebView. The guide uses it only on its Open Settings step. Existing tray, menu, shortcut, and palette routes still converge on the same helper.

@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+- Registered Todo's separate Archive retention card without changing its visual instance options or on-clock task rendering. Existing saved Todo add-on settings remain compatible.
+
 - Added a default-off finished-countdown auto-hide option under Timer's existing visibility switch. The row hides 30 seconds after the deadline, while Pause and a Snooze or Stop hold remain visible; old finished sessions without a timestamp retain their visible state.
 
 ## 2026-12-27

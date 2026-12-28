@@ -41,6 +41,12 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
             assert.match(html, /saveCounterRename\(profile, \$event\.currentTarget\)/);
             assert.match(html, /cancelCounterRename\(\$event\.currentTarget\)/);
             assert.match(html, /class="todo-settings todo-management"/);
+            assert.match(html, /class="todo-recurring"/);
+            assert.match(html, /class="todo-retention-settings"/);
+            assert.match(html, /class="todo-series-remove"[^>]*@click="manageTodoSeries\(series, 'remove'\)"/);
+            assert.match(html, /@click="manageTodoSeries\(series, series\.paused \? 'resume' : 'pause'\)"/);
+            assert.doesNotMatch(html, /manageTodoSeries\(series, 'stop'\)|series\.paused \? '▶' : 'Ⅱ'/);
+            assert.doesNotMatch(html, /todoSeriesHint|todoRetentionHint/);
             assert.match(html, /id="addon-layout-rail"/);
             assert.match(html, /class="addon-select-button"/);
             assert.match(html, /class="addon-rail-remove"/);
@@ -56,7 +62,7 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
     assert.deepEqual(addonDefinitions.filter(({ chartViewKey }) => chartViewKey).map(({ kind }) => kind), []);
     assert.deepEqual(addonDefinitions.filter(({ appearanceViewKey }) => appearanceViewKey).map(({ kind }) => kind), ['timer', 'progress', 'counter']);
     assert.deepEqual(addonDefinitions.filter(({ behaviorViewKey }) => behaviorViewKey).map(({ kind }) => kind), ['counter']);
-    assert.deepEqual(addonDefinitions.filter(({ preferencesViewKey }) => preferencesViewKey).map(({ kind }) => kind), ['timer', 'progress']);
+    assert.deepEqual(addonDefinitions.filter(({ preferencesViewKey }) => preferencesViewKey).map(({ kind }) => kind), ['timer', 'progress', 'todo']);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'progress').preferencesVisible({ options: { mode: 'countdown' } }), true);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'progress').preferencesVisible({ options: { mode: 'date' } }), false);
     assert.equal(addonDefinitions.find(({ kind }) => kind === 'counter').settingsViewKey, 'counter-workbench');

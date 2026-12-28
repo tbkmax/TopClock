@@ -1,5 +1,8 @@
 # Bundled view backlog
 
+- [ ] At narrow Settings widths and in all four languages, check Recurring row wrapping, icon targets and names, pause/resume/delete states, previously stopped rows, empty state, and retention choice. Confirm the series removal prompt explains that retained tasks become one-time; confirm the first archive-deletion dialog keeps focus, supports Escape and backdrop cancel, and never clips. Inspect Tasks and Appearance afterward for layout regressions.
+
+
 ## Timer auto-hide layout (2026-12-28)
 
 - [ ] Check both Timer Appearance rows at minimum and default Settings widths in all four languages, including the conditional row, keyboard focus, screen reader names, and saved state after restart.

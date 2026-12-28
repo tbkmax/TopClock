@@ -43,6 +43,7 @@ pub(crate) struct TodoTask {
 pub(crate) struct TodoEditorRequest {
     pub(crate) task: Option<TodoTask>,
     pub(crate) project_id: Option<String>,
+    pub(crate) edit_future: bool,
 }
 
 #[derive(Deserialize)]
@@ -80,7 +81,7 @@ fn no_status() -> String { "no".into() }
 fn no_repeat() -> String {
     "none".into()
 }
-fn now_ms() -> i64 {
+pub(crate) fn now_ms() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
@@ -88,6 +89,13 @@ fn now_ms() -> i64 {
 }
 fn db_error(error: impl std::fmt::Display) -> String {
     format!("Todo database: {error}")
+}
+pub(crate) fn detach_series_tasks(connection: &Connection, series_id: &str) -> Result<(), String> {
+    connection.execute("UPDATE todo_task SET series_id=id,repeat_kind='none',repeat_days='[]',
+        repeat_end_date=NULL,anchor_day=NULL,
+        recurrence_head=CASE WHEN completed_at_ms IS NULL THEN 1 ELSE 0 END
+        WHERE series_id=?1", [series_id]).map_err(db_error)?;
+    Ok(())
 }
 fn parse_date(text: &str) -> Result<NaiveDate, String> {
     if text.len() != 10 {
@@ -227,14 +235,14 @@ impl TodoDatabase {
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent).map_err(db_error)?;
         }
-        let connection = Connection::open(path).map_err(db_error)?;
+        let mut connection = Connection::open(path).map_err(db_error)?;
         connection
             .execute_batch("PRAGMA busy_timeout=5000;")
             .map_err(db_error)?;
         let version: i64 = connection
             .query_row("PRAGMA user_version", [], |row| row.get(0))
             .map_err(db_error)?;
-        if version > 5 {
+        if version > 8 {
             return Err(format!(
                 "Todo database schema {version} is newer than this build"
             ));
@@ -323,6 +331,33 @@ impl TodoDatabase {
             connection.execute_batch("BEGIN IMMEDIATE;
                 ALTER TABLE todo_task ADD COLUMN overdue_notice_sent INTEGER NOT NULL DEFAULT 0;
                 PRAGMA user_version=5; COMMIT;").map_err(db_error)?;
+        }
+        if version < 6 {
+            connection.execute_batch("BEGIN IMMEDIATE;
+                ALTER TABLE todo_task ADD COLUMN archive_ready_at_ms INTEGER;
+                ALTER TABLE todo_task ADD COLUMN archive_had_links INTEGER NOT NULL DEFAULT 0;
+                UPDATE todo_task SET archive_had_links=1 WHERE id IN
+                    (SELECT prerequisite_id FROM todo_dependency UNION SELECT dependent_id FROM todo_dependency);
+                ALTER TABLE todo_series ADD COLUMN paused INTEGER NOT NULL DEFAULT 0;
+                CREATE TABLE todo_preferences (id INTEGER PRIMARY KEY CHECK(id=1),
+                    archive_retention TEXT NOT NULL DEFAULT 'never');
+                INSERT INTO todo_preferences(id) VALUES(1);
+                CREATE INDEX todo_archive_ready ON todo_task(archive_ready_at_ms);
+                PRAGMA user_version=6; COMMIT;").map_err(db_error)?;
+        }
+        if version < 7 {
+            connection.execute_batch("BEGIN IMMEDIATE;
+                ALTER TABLE todo_series ADD COLUMN removed INTEGER NOT NULL DEFAULT 0;
+                PRAGMA user_version=7; COMMIT;").map_err(db_error)?;
+        }
+        if version < 8 {
+            let tx = connection.transaction().map_err(db_error)?;
+            let removed = tx.prepare("SELECT id FROM todo_series WHERE removed=1").map_err(db_error)?
+                .query_map([], |row| row.get::<_, String>(0)).map_err(db_error)?
+                .collect::<rusqlite::Result<Vec<_>>>().map_err(db_error)?;
+            for id in removed { detach_series_tasks(&tx, &id)?; }
+            tx.execute_batch("PRAGMA user_version=8;").map_err(db_error)?;
+            tx.commit().map_err(db_error)?;
         }
         Ok(Self { connection })
     }
@@ -413,6 +448,7 @@ impl TodoDatabase {
             else { parse_date(due)?.day() };
         let days = serde_json::to_string(&input.repeat_days).map_err(db_error)?;
         let tags = serde_json::to_string(&input.tags).map_err(db_error)?;
+        self.refresh_archive_ready(now_ms())?;
         let tx = self.connection.transaction().map_err(db_error)?;
         let old_due = previous.due_date.as_deref().ok_or("Repeating Todo has no due date")?;
         if previous.repeat_kind != "none" {
@@ -435,7 +471,7 @@ impl TodoDatabase {
                 ON CONFLICT(id) DO UPDATE SET last_generated=excluded.last_generated,start_date=excluded.start_date,
                 end_date=excluded.end_date,name=excluded.name,description=excluded.description,project_id=excluded.project_id,
                 due_time=excluded.due_time,priority=excluded.priority,tags=excluded.tags,notify_overdue=excluded.notify_overdue,
-                repeat_kind=excluded.repeat_kind,repeat_days=excluded.repeat_days,anchor_day=excluded.anchor_day,active=1",
+                repeat_kind=excluded.repeat_kind,repeat_days=excluded.repeat_days,anchor_day=excluded.anchor_day,active=1,removed=0",
                 params![previous.series_id,due,input.repeat_end_date,input.name,input.description,input.project_id,
                     input.due_time,input.priority,tags,input.notify_overdue,input.repeat_kind,days,anchor]).map_err(db_error)?;
         }
@@ -456,6 +492,7 @@ impl TodoDatabase {
         let previous = self.active(id)?;
         if previous.repeat_kind == "none" { return Err("This Todo does not repeat".into()); }
         let due = previous.due_date.as_deref().ok_or("Repeating Todo has no due date")?;
+        self.refresh_archive_ready(now_ms())?;
         let tx = self.connection.transaction().map_err(db_error)?;
         tx.execute("UPDATE todo_series SET active=0 WHERE id=?1",[&previous.series_id]).map_err(db_error)?;
         tx.execute("DELETE FROM todo_series_dependency WHERE prerequisite_series_id=?1 OR dependent_series_id=?1",[&previous.series_id]).map_err(db_error)?;
@@ -515,6 +552,7 @@ pub(crate) fn create_todo(
 ) -> Result<TodoSnapshot, String> {
     let mut db = state.todo_db.lock().unwrap();
     db.create(input)?;
+    db.refresh_archive_ready(now_ms())?;
     drop(db);
     if let Err(error)=super::todo_recurrence::generate_now(&app,state.inner()) { eprintln!("Todo generation after create failed: {error}"); }
     let db=state.todo_db.lock().unwrap();
@@ -536,6 +574,7 @@ pub(crate) fn update_todo(
         _ => return Err("Invalid Todo edit scope".into()),
     }
     let current = db.active(&id)?;
+    db.refresh_archive_ready(now_ms())?;
     let changed_due = previous.due_date != current.due_date || previous.due_time != current.due_time || !current.notify_overdue;
     let snapshot = emit_snapshot(&app, &db)?;
     drop(db);
@@ -554,6 +593,7 @@ pub(crate) fn complete_todo(
 ) -> Result<TodoSnapshot, String> {
     let mut db = state.todo_db.lock().unwrap();
     db.complete(&id)?;
+    db.refresh_archive_ready(now_ms())?;
     let snapshot = emit_snapshot(&app, &db)?;
     drop(db);
     crate::notifications::cancel_todo_overdue(&app,state.inner(),&id,true)?;
@@ -567,6 +607,7 @@ pub(crate) fn uncomplete_todo(
 ) -> Result<TodoSnapshot, String> {
     let mut db = state.todo_db.lock().unwrap();
     db.uncomplete(&id)?;
+    db.refresh_archive_ready(now_ms())?;
     emit_snapshot(&app, &db)
 }
 #[tauri::command]
@@ -582,6 +623,7 @@ pub(crate) fn delete_todo(
         "future" => { db.delete_future(&id)?; db.snapshot()? }
         _ => return Err("Invalid Todo delete scope".into()),
     };
+    db.refresh_archive_ready(now_ms())?;
     let _ = app.emit("todos-changed", &snapshot);
     drop(db);
     crate::notifications::cancel_todo_overdue(&app,state.inner(),&id,false)?;

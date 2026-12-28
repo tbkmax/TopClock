@@ -118,6 +118,12 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
     addonHost: null,
     todoStore: null,
     todoArchive: [],
+    todoSeries: [],
+    todoSeriesRequest: 0,
+    todoSeriesBusy: null,
+    todoRetention: 'never',
+    todoRetentionChoice: 'never',
+    todoRetentionPending: null,
     todoArchiveOpen: false,
     todoArchiveMinute: -1,
     todoArchiveRequest: 0,
@@ -187,7 +193,7 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         if (['timer', 'progress'].includes(addon.kind)) return [
             ...(this.addonHasPreferences(addon) ? ['preferences'] : []), 'appearance',
         ];
-        if (addon.kind === 'todo') return ['options', 'appearance'];
+        if (addon.kind === 'todo') return ['options', 'preferences', 'appearance'];
         return [
             ...(this.addonHasChart(addon.kind) ? ['chart'] : []),
             ...(this.addonHasManagement(addon.kind) ? ['management'] : []),
@@ -269,8 +275,13 @@ Alpine.data('settingsApp', () => composeSettingsMethods({
         this.todoStore = createTodoStore({ reactive: Alpine.reactive, onChange: () => {
             this.updateSettingsTime();
             if (this.todoArchiveOpen) this.refreshTodoArchive();
+            if (this.addonPageSection === 'recurring') this.refreshTodoSeries();
         } });
         await this.todoStore.start();
+        try {
+            this.todoRetention = await invoke('get_todo_retention');
+            this.todoRetentionChoice = this.todoRetention;
+        } catch (error) { this.error = String(error); }
         this.hotkeyErrors = await invoke('get_hotkey_errors');
         this.appVersion = await getVersion().catch(() => '0.0.0');
         this.isPackaged = await invoke('is_packaged').catch((error) => {

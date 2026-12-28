@@ -2,7 +2,7 @@
                     <div class="addon-workspace" :class="{ 'addon-overview': addonPageId === null, 'addon-detail': addonPageId !== null }">
                         <div class="addon-inspector" x-show="addonPageId !== null || catalogOpen || settings.addons.length === 0" x-cloak>
                             <template x-for="addon in selectedAddon() ? [selectedAddon()] : []" :key="addon.id">
-                                <div class="addon-inspector-content" :class="{ 'todo-task-page': addon.kind === 'todo' && addonPageSection === 'main', 'timer-control-page': addon.kind === 'timer' && addonPageSection === 'main', 'counter-control-page': addon.kind === 'counter' && addonPageSection === 'main', 'progress-control-page': addon.kind === 'progress' && addonPageSection === 'main' }" :id="`addon-inspector-${addon.id}`" x-show="addonPageId === addon.id && !catalogOpen">
+                                <div class="addon-inspector-content" :class="{ 'todo-task-page': addon.kind === 'todo' && ['main', 'recurring'].includes(addonPageSection), 'timer-control-page': addon.kind === 'timer' && addonPageSection === 'main', 'counter-control-page': addon.kind === 'counter' && addonPageSection === 'main', 'progress-control-page': addon.kind === 'progress' && addonPageSection === 'main' }" :id="`addon-inspector-${addon.id}`" x-show="addonPageId === addon.id && !catalogOpen">
                                     <div class="addon-inspector-heading">
                                         <div class="addon-inspector-heading-copy"><button type="button" class="addon-back-button" @click="selectTab('addons')" x-text="t('tab.addons')"></button><h1 x-text="localizedAddonName(addon)"></h1></div>
                                         <div class="addon-inspector-bulk-actions" x-show="!addonHasSettingsTab(addon.kind) || addonPageSection === 'settings'">
@@ -12,6 +12,7 @@
                                     </div>
                                     <nav class="addon-detail-tabs" x-show="addonHasSettingsTab(addon.kind)" :aria-label="localizedAddonName(addon)">
                                         <button type="button" :class="{ active: addonPageSection === 'main' }" :aria-current="addonPageSection === 'main' ? 'page' : null" @click="addonPageSection = 'main'" x-text="t(addon.kind === 'todo' ? 'addons.todoTasks' : 'addons.controls')"></button>
+                                        <button type="button" x-show="addon.kind === 'todo'" :class="{ active: addonPageSection === 'recurring' }" :aria-current="addonPageSection === 'recurring' ? 'page' : null" @click="openTodoRecurring()" x-text="t('addons.todoRecurring')"></button>
                                         <button type="button" :class="{ active: addonPageSection === 'settings' }" :aria-current="addonPageSection === 'settings' ? 'page' : null" @click="addonPageSection = 'settings'" x-text="t('app.settings')"></button>
                                     </nav>
                                     <template x-if="addonHasChart(addon.kind)">
@@ -21,8 +22,8 @@
                                         </section>
                                     </template>
                                     <template x-if="addonHasManagement(addon.kind) && addon.kind !== 'counter'">
-                                        <section class="addon-inspector-block addon-inspector-management" x-show="addon.kind !== 'todo' || addonPageSection === 'main'" :class="{ 'is-collapsed': addon.kind !== 'todo' && !isInspectorSectionOpen(addon.id, 'management') }" :aria-labelledby="`addon-management-${addon.id}`">
-                                            <h2 :id="`addon-management-${addon.id}`"><button type="button" class="addon-inspector-toggle" :aria-expanded="isInspectorSectionOpen(addon.id, 'management')" :aria-controls="`addon-management-body-${addon.id}`" @click="toggleInspectorSection(addon.id, 'management')"><span x-text="t(addonManagementTitleKey(addon.kind))"></span><span class="addon-inspector-chevron" aria-hidden="true">⌄</span></button></h2>
+                                        <section class="addon-inspector-block addon-inspector-management" x-show="addon.kind !== 'todo' || ['main', 'recurring'].includes(addonPageSection)" :class="{ 'is-collapsed': addon.kind !== 'todo' && !isInspectorSectionOpen(addon.id, 'management') }" :aria-labelledby="`addon-management-${addon.id}`">
+                                            <h2 :id="`addon-management-${addon.id}`"><button type="button" class="addon-inspector-toggle" :aria-expanded="isInspectorSectionOpen(addon.id, 'management')" :aria-controls="`addon-management-body-${addon.id}`" @click="toggleInspectorSection(addon.id, 'management')"><span x-text="t(addon.kind === 'todo' && addonPageSection === 'recurring' ? 'addons.todoRecurring' : addonManagementTitleKey(addon.kind))"></span><span class="addon-inspector-chevron" aria-hidden="true">⌄</span></button></h2>
                                             <div class="addon-inspector-reveal" :id="`addon-management-body-${addon.id}`" :aria-hidden="addon.kind !== 'todo' && !isInspectorSectionOpen(addon.id, 'management')" :inert="addon.kind !== 'todo' && !isInspectorSectionOpen(addon.id, 'management')"><div class="addon-inspector-reveal-inner"><div class="addon-management-specific"><!-- addon-view:management-types --></div></div></div>
                                         </section>
                                     </template>

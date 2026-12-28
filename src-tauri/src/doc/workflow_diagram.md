@@ -1,5 +1,8 @@
 # Rust workflows
 
+At startup `lib.rs` opens and migrates `todo.db` before starting the Todo worker; schema 8 repairs task instances belonging to previously removed series. The worker checks archive eligibility and pruning each minute, independently of the display instance; retention commands can preview and save the policy immediately. The Recurring tab calls series commands through the same database lock. A successful cleanup or series removal emits the existing `todos-changed` snapshot. See [add-on workflow](../addons/doc/workflow_diagram.md).
+
+
 ## Timer finish visibility (2026-12-28)
 
 Main monitor normalizes completion and saves its deadline with a pending notice ID → popup Snooze or Stop saves a matching Timer visibility hold before acknowledgment → `timer-state-changed` refreshes clock displays. A switch edit uses the ordinary settings transaction; Reset clears the hold. See the [add-on](../addons/doc/workflow_diagram.md) and [notification](../notifications/doc/workflow_diagram.md) workflows.

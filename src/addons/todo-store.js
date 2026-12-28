@@ -40,6 +40,6 @@ export function createTodoStore({ reactive, onChange = () => {} }) {
         move: (id, projectId, connected = true) => readOrWrite(() => invoke('move_todo_to_project', { id, projectId, connected })),
         reorder: (projectId, ids) => readOrWrite(() => invoke('reorder_todos', { projectId, ids })),
         archive: () => invoke('get_todo_archive'),
-        openEditor: (id = null, projectId = null) => invoke('open_todo_editor', { id, projectId }),
+        openEditor: (id = null, projectId = null, editFuture = false) => invoke('open_todo_editor', { id, projectId, editFuture }),
     };
 }

@@ -341,7 +341,19 @@
 .todo-task-page .addon-inspector-management .addon-inspector-reveal-inner { overflow:visible; }
 .todo-task-page .todo-settings-list { max-height:none; overflow:visible; border:1px solid #30343a; border-radius:12px; background:#171a1f; color:#d9dcdf; }
 .todo-task-page .todo-management .todo-settings-list { padding:0; }
+.todo-task-page .todo-recurring .todo-settings-list { padding:0; }
 .todo-task-page .todo-management .todo-settings-task { grid-template-columns:48px minmax(0,1fr) auto; column-gap:16px; row-gap:12px; padding:20px 24px; }
+.todo-task-page .todo-recurring .todo-series-row { grid-template-columns:48px minmax(0,1fr) auto; column-gap:16px; row-gap:12px; padding:20px 24px; }
+.todo-series-icon { display:grid; place-items:center; width:48px; height:48px; color:#faff69; }
+.todo-series-icon svg,.todo-series-row .todo-row-actions svg { width:20px; height:20px; }
+.todo-series-row .todo-row-actions button { display:grid; place-items:center; border:0; border-radius:8px; background:#24282d; color:#e6e6e6; cursor:pointer; }
+.todo-series-row .todo-row-actions button:hover,.todo-series-row .todo-row-actions button:focus-visible { color:#faff69; }
+.todo-series-row .todo-row-actions .todo-series-remove:hover,.todo-series-row .todo-row-actions .todo-series-remove:focus-visible { color:#ef4444; }
+.todo-series-row .todo-row-actions button:focus-visible { outline:2px solid #faff69; outline-offset:2px; }
+.todo-series-row .todo-row-actions button:disabled { opacity:.5; cursor:wait; }
+.todo-retention-settings { display:flex; flex-direction:column; gap:16px; padding:4px; }
+.todo-retention-settings .todo-display-choice { font-size:14px; }
+.todo-retention-settings .dropdown-trigger { min-height:48px; }
 .todo-task-page .todo-management .todo-check { width:48px; height:48px; align-items:start; padding-top:2px; color:#c5c9ce; }
 .todo-task-page .todo-task-main .todo-settings-name { font-size:16px; line-height:24px; font-weight:650; }
 .todo-task-page .todo-task-support { gap:8px; color:#adb3bb; font-size:13px; line-height:20px; }
@@ -381,5 +393,6 @@
     .todo-task-page .todo-search-toolbar { grid-template-columns:minmax(0,1fr) 48px; }
     .todo-task-page .todo-search-wrap { grid-column:1/-1; }
     .todo-task-page .todo-management .todo-settings-task { padding-inline:20px; }
+    .todo-task-page .todo-recurring .todo-series-row { padding-inline:20px; }
     .todo-task-page .todo-row-actions { flex-wrap:wrap; justify-content:flex-end; max-width:104px; }
 }

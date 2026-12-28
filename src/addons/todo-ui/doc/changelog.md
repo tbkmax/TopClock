@@ -1,5 +1,10 @@
 # Todo window UI changelog
 
+### 2026-12-28 - Preselect future recurrence edits
+
+- Editing from the Recurring tab opens the existing Todo editor with This and future selected. Other task edits still default to one occurrence; saved task format and window behavior are unchanged.
+
+
 ### 2026-12-27 - Hide completed Todo prerequisite choices
 
 - Depends on now offers only unfinished tasks in the same project. Saved links to completed tasks remain in the related-task graph and editor draft.
