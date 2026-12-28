@@ -1,5 +1,9 @@
 # Clock page workflow
 
+## Clock tick (2026-12-28)
+
+Every 200 ms → refresh the current time, live add-on displays, opacity input, and any Counter Today day/second change. Rebuild digit parts when the displayed second or settings change, or when the current number animation expires; otherwise retain the prior digit array. Settings preview and the Ctrl-click format toggle invalidate the digits immediately. The existing native resize observer responds only to actual rendered size changes.
+
 ## Progress names and controls (2026-12-27)
 
 Display selects the current Daily time row and supplies one bar and optional percentage. Range names remain in Settings Controls and do not affect clock layout.

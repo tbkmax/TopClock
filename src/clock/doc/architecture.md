@@ -1,5 +1,9 @@
 # Clock page architecture
 
+## Clock tick work (2026-12-28)
+
+[main.js](../main.js) retains the 200 ms tick for live add-ons, opacity, and local-day rollover. It rebuilds the clock digit parts only when the second changes, clock settings change, or a number-change mark expires. The add-on display path uses one traversal and one shared tick context, while each visible add-on still receives a fresh display at the original cadence. Rust continues owning click-through and window lifecycle.
+
 ## Progress range names and countdown (2026-12-27)
 
 The Progress clock row shows one selected Daily time bar and optional percentage. Range names stay in Settings Controls; the bar's accessible label keeps the selected time interval.

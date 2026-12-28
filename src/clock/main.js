@@ -53,6 +53,9 @@ Alpine.data('clockApp', () => ({
     progressCompletionUntil: {},
     previousNumbers: {},
     numberActiveUntil: {},
+    clockRenderedSecond: null,
+    clockAnimationUntil: 0,
+    clockPartsDirty: true,
     settings: null,
     systemLocale: 'en',
     language: 'en',
@@ -93,11 +96,9 @@ Alpine.data('clockApp', () => ({
             }),
             listen('clock-settings-changed', (event) => {
                 this.applySettings(event.payload);
-                this.updateClock();
             }),
             listen('clock-settings-preview', (event) => {
                 this.applySettings(event.payload);
-                this.updateClock();
             }),
             listen('addon-panel-needs-anchor', () => {
                 this.lastPanelAnchor = '';
@@ -123,7 +124,6 @@ Alpine.data('clockApp', () => ({
         while (!this.settings) {
             try {
                 this.applySettings(await invoke('get_settings'));
-                this.updateClock();
                 return;
             } catch (error) {
                 if (!reportedError) {
@@ -137,6 +137,7 @@ Alpine.data('clockApp', () => ({
 
     applySettings(settings) {
         this.settings = settings;
+        this.clockPartsDirty = true;
         this.refreshCounterToday();
         this.syncLanguage();
         this.updateClock();
@@ -257,43 +258,60 @@ Alpine.data('clockApp', () => ({
 
     updateClock() {
         const now = new Date();
+        const nowMs = now.getTime();
         if (this.counterTodayDayStart != null) {
             const start = new Date(now);
             start.setHours(0, 0, 0, 0);
             if (start.getTime() !== this.counterTodayDayStart) this.refreshCounterToday();
         }
-        if (this.counterTodaySnapshot && this.counterTodaySecond !== Math.floor(now.getTime() / 1000)) {
-            const live = this.counterSession?.running ? counterValue(this.counterSession, now.getTime()) : null;
+        const second = Math.floor(nowMs / 1000);
+        if (this.counterTodaySnapshot && this.counterTodaySecond !== second) {
+            const live = this.counterSession?.running ? counterValue(this.counterSession, nowMs) : null;
             this.counterTodayChange = counterDayChange(
-                counterRunPoints(this.counterTodaySnapshot, now.getTime(), live), now.getTime()).change;
-            this.counterTodaySecond = Math.floor(now.getTime() / 1000);
+                counterRunPoints(this.counterTodaySnapshot, nowMs, live), nowMs).change;
+            this.counterTodaySecond = second;
         }
-        this.currentTimeMs = now.getTime();
-        const result = markChangedNumbers(
-            timeParts(now, this.settings || { time_layout: 'hms', twenty_four_hour: true }),
-            this.previousNumbers,
-            this.numberActiveUntil,
-            now.getTime(),
-        );
-        this.parts = result.parts;
-        this.previousNumbers = result.numbers;
-        this.numberActiveUntil = result.activeUntil;
-        this.renderedAddons = (this.settings?.addons || []).filter((addon) => addon.kind !== 'todo' && addonVisible(addon, this.isInteractionActive)).map((addon) => {
-            const display = displayAddon(addon, now, this.settings, {
-                timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
-                counterSession: this.counterSession,
-                counterTodayChange: this.counterTodayChange,
-                language: this.language,
-            });
-            markCountdownCompletion(display, addon, this.progressPreviousPercent, this.progressCompletionUntil, now.getTime());
+        this.currentTimeMs = nowMs;
+        if (this.clockPartsDirty || this.clockRenderedSecond !== second
+            || (this.clockAnimationUntil && nowMs >= this.clockAnimationUntil)) {
+            const result = markChangedNumbers(
+                timeParts(now, this.settings || { time_layout: 'hms', twenty_four_hour: true }),
+                this.previousNumbers,
+                this.numberActiveUntil,
+                nowMs,
+            );
+            this.parts = result.parts;
+            this.previousNumbers = result.numbers;
+            this.numberActiveUntil = result.activeUntil;
+            this.clockRenderedSecond = second;
+            this.clockPartsDirty = false;
+            this.clockAnimationUntil = 0;
+            for (const until of Object.values(result.activeUntil)) {
+                if (until > nowMs && (!this.clockAnimationUntil || until < this.clockAnimationUntil)) {
+                    this.clockAnimationUntil = until;
+                }
+            }
+        }
+        const displayContext = {
+            timerSession: this.timerSession, progressTimerSessions: this.progressTimerSessions,
+            counterSession: this.counterSession,
+            counterTodayChange: this.counterTodayChange,
+            language: this.language,
+        };
+        const renderedAddons = [];
+        for (const addon of this.settings?.addons || []) {
+            if (addon.kind === 'todo' || !addonVisible(addon, this.isInteractionActive)) continue;
+            const display = displayAddon(addon, now, this.settings, displayContext);
+            markCountdownCompletion(display, addon, this.progressPreviousPercent, this.progressCompletionUntil, nowMs);
             if (display.parts) {
-                const animation = markChangedNumbers(display.parts, this.addonPreviousNumbers[addon.id], this.addonNumberActiveUntil[addon.id], now.getTime());
+                const animation = markChangedNumbers(display.parts, this.addonPreviousNumbers[addon.id], this.addonNumberActiveUntil[addon.id], nowMs);
                 display.parts = animation.parts;
                 this.addonPreviousNumbers[addon.id] = animation.numbers;
                 this.addonNumberActiveUntil[addon.id] = animation.activeUntil;
             }
-            return display;
-        }).filter((addon) => !addon.hidden);
+            if (!display.hidden) renderedAddons.push(display);
+        }
+        this.renderedAddons = renderedAddons;
     },
 
     renderedLayout() { return displayLayout(this.renderedAddons, this.settings?.addon_pairs); },
@@ -344,6 +362,7 @@ Alpine.data('clockApp', () => ({
         }
         if (this.isInteractionActive && this.settings) {
             this.settings.twenty_four_hour = !this.settings.twenty_four_hour;
+            this.clockPartsDirty = true;
             invoke('update_settings', { settings: this.settings }).catch(console.error);
             this.updateClock();
         }

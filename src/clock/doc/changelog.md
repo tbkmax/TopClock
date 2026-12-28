@@ -1,5 +1,9 @@
 # Clock page changelog
 
+## 2026-12-28
+
+- Avoided rebuilding clock digit parts on unchanged 200 ms ticks while retaining immediate setting changes and the end of number animations. Visible add-ons continue updating at the same cadence, with fewer temporary arrays per tick.
+
 ## 2026-12-27
 
 - Kept Daily time range names in Settings Controls; the single clock bar has no name overlay or visibility switch.

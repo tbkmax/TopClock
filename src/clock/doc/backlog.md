@@ -1,5 +1,9 @@
 # Clock page backlog
 
+## Clock tick acceptance (2026-12-28)
+
+- [ ] In a native build, check second transitions, number animation expiry, format toggle, settings preview and rollback, Timer/Counter/Progress, Ctrl interaction, position restore, and multiple displays. Compare CPU and WebView memory with an equivalent prior build before claiming a measured performance improvement; see [FIX9](../../../doc/FIX.md#fix9-avoid-redundant-clock-digit-rendering).
+
 ## Progress live review (2026-12-27)
 
 - [ ] Check the single Progress bar at several font, add-on size, and thickness settings, including mixed DPI, Ctrl click-through, and window position restore; confirm no range name is drawn.
