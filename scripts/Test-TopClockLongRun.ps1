@@ -29,8 +29,8 @@ $run = [ordered]@{
 $metadata = Join-Path $capture 'run.json'
 $run | ConvertTo-Json | Set-Content -LiteralPath $metadata -Encoding UTF8
 Write-Host "Capture folder $capture"
-Write-Host "Leave this window and the updated clock running for $Hours hours."
-Write-Host 'A status line appears at startup and every five minutes. Samples are saved every 30 seconds.'
+Write-Host "Leave this window and the measured clock running for $Hours hours."
+Write-Host "A status line appears at startup and every five minutes. Samples are saved every $IntervalSeconds seconds."
 Write-Host 'Use the clock normally. Record unusual behavior and approximate times in notes.txt.'
 Write-Host 'To finish early, create an empty file named STOP in the capture folder.'
 Write-Host 'If the terminal is closed or Windows restarts, the saved CSV can be used to regenerate the report.'
@@ -67,5 +67,6 @@ try {
         Write-Warning $run.EventError
     }
     $run | ConvertTo-Json | Set-Content -LiteralPath $metadata -Encoding UTF8
-    & (Join-Path $scriptFolder 'New-TopClockMemoryReport.ps1') -CaptureDirectory $capture
+    $warmupMinutes = [int][math]::Min(10, [math]::Floor($Hours * 12))
+    & (Join-Path $scriptFolder 'New-TopClockMemoryReport.ps1') -CaptureDirectory $capture -WarmupMinutes $warmupMinutes
 }

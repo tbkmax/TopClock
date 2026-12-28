@@ -1,7 +1,8 @@
+use super::progress::progress_countdown_entries;
 use crate::{
     addons::{
-        apply_action, apply_progress_preset, apply_timer_menu_change, progress_countdown_options,
-        timer_options, ActionTarget, TimerMenuChange, TimerSession,
+        apply_action, apply_progress_preset, apply_timer_menu_change, timer_options, ActionTarget,
+        TimerMenuChange, TimerSession,
     },
     config::store::save_config,
     state::ClockState,
@@ -104,24 +105,27 @@ pub(crate) fn normalize_finished_timer(window: &WebviewWindow, state: &Arc<Clock
     }
     let mut config = state.config.lock().unwrap();
     if let Some((mode, duration)) = timer_options(&config.settings.addons) {
-        let mode = mode.to_owned();
-        let prior_session = config.timer_session.clone();
-        let prior_pending = config.pending_timer_notification_ids.clone();
-        if config.timer_session.normalize(epoch_ms(), &mode, duration) {
-            let notification_id = Uuid::new_v4().to_string();
-            config.timer_session.completion_notification_id = Some(notification_id.clone());
-            config.pending_timer_notification_ids.push(notification_id);
-            match save_config(&state.settings_path, &config) {
-                Ok(()) => {}
-                Err(error) => {
-                    config.timer_session = prior_session;
-                    config.pending_timer_notification_ids = prior_pending;
-                    eprintln!("Unable to save completed timer: {error}");
+        let now_ms = epoch_ms();
+        if config.timer_session.countdown_due(now_ms, mode, duration) {
+            let mode = mode.to_owned();
+            let prior_session = config.timer_session.clone();
+            let prior_pending = config.pending_timer_notification_ids.clone();
+            if config.timer_session.normalize(now_ms, &mode, duration) {
+                let notification_id = Uuid::new_v4().to_string();
+                config.timer_session.completion_notification_id = Some(notification_id.clone());
+                config.pending_timer_notification_ids.push(notification_id);
+                match save_config(&state.settings_path, &config) {
+                    Ok(()) => {}
+                    Err(error) => {
+                        config.timer_session = prior_session;
+                        config.pending_timer_notification_ids = prior_pending;
+                        eprintln!("Unable to save completed timer: {error}");
+                    }
                 }
+                let _ = window
+                    .app_handle()
+                    .emit("timer-state-changed", &config.timer_session);
             }
-            let _ = window
-                .app_handle()
-                .emit("timer-state-changed", &config.timer_session);
         }
     }
     let pending = config.pending_timer_notification_ids.clone();
@@ -166,11 +170,11 @@ pub(crate) fn normalize_finished_progress_timers(window: &WebviewWindow, state: 
         return;
     }
     let mut config = state.config.lock().unwrap();
-    let durations = progress_countdown_options(&config.settings.addons);
     let now_ms = epoch_ms();
     let mut changed = false;
-    for (id, duration) in durations {
-        if let Some(session) = config.progress_timer_sessions.get_mut(&id) {
+    let config = &mut *config;
+    for (id, duration) in progress_countdown_entries(&config.settings.addons) {
+        if let Some(session) = config.progress_timer_sessions.get_mut(id) {
             changed |= session.normalize(now_ms, "countdown", duration);
         }
     }

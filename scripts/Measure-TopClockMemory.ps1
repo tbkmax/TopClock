@@ -35,7 +35,7 @@ while ($true) {
     $webviews = @()
     if (!$clock.HasExited) {
         # Discover new renderers and discard exited ones at every sample.
-        $candidates = @(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" -Property ProcessId,ParentProcessId,CreationDate,PrivatePageCount)
+        $candidates = @(Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" -Property ProcessId,ParentProcessId,CreationDate,PrivatePageCount,KernelModeTime,UserModeTime,CommandLine)
         $parents = @{ $clock.Id = $clock.StartTime }
         do {
             $children = @($candidates | Where-Object {
@@ -48,10 +48,25 @@ while ($true) {
     }
     $hostBytes = $null
     $webviewBytes = $null
+    $hostCpuSeconds = $null
+    $webviewCpuSeconds = $null
+    $webviewProcessMetrics = $null
     $totalBytes = $null
     if (!$clock.HasExited) {
         $hostBytes = $clock.PrivateMemorySize64
         $webviewBytes = [long](($webviews | Measure-Object -Property PrivatePageCount -Sum).Sum)
+        $hostCpuSeconds = [math]::Round($clock.TotalProcessorTime.TotalSeconds, 3)
+        $webviewProcessMetrics = @($webviews | ForEach-Object {
+            $role = 'browser'
+            if ($_.CommandLine -match '(?:^|\s)--type=([^\s]+)') { $role = $matches[1] }
+            [pscustomobject]@{
+                Pid = [int]$_.ProcessId
+                Role = $role
+                PrivateBytes = [long]$_.PrivatePageCount
+                CpuSeconds = [math]::Round(([double]$_.KernelModeTime + [double]$_.UserModeTime) / 10000000, 3)
+            }
+        })
+        $webviewCpuSeconds = [math]::Round([double](($webviewProcessMetrics | Measure-Object -Property CpuSeconds -Sum).Sum), 3)
         $totalBytes = $hostBytes + $webviewBytes
     } else {
         $status = 'Exited'
@@ -64,11 +79,14 @@ while ($true) {
         ExecutableSha256 = $clockHash
         Status = $status
         HostPrivateBytes = $hostBytes
+        HostCpuSeconds = $hostCpuSeconds
         HostHandles = if ($status -eq 'Running') { $clock.HandleCount } else { $null }
         HostThreads = if ($status -eq 'Running') { $clock.Threads.Count } else { $null }
         WebViewProcesses = $webviews.Count
         WebViewPids = ($webviews.ProcessId | Sort-Object) -join ';'
         WebViewPrivateBytes = $webviewBytes
+        WebViewCpuSeconds = $webviewCpuSeconds
+        WebViewProcessMetrics = if ($status -eq 'Running') { ConvertTo-Json -InputObject $webviewProcessMetrics -Compress } else { $null }
         TotalPrivateBytes = $totalBytes
     }
     if ($firstSample) {

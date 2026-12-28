@@ -1,5 +1,9 @@
 # Native input changelog
 
+### 2026-12-28 - Correct position ownership in workflow
+
+- The workflow diagram now shows that frontend drag and layout save clock position. The native 30 ms poll still owns click-through and calls add-on completion checks; no input behavior changed.
+
 ### 2026-12-11 - Allow direct notification actions
 
 - Removed notification popups from the modifier proximity and `ctrl-state` paths. The clock monitor still maintains their display-corner position and ordinary click input after a WebView show.

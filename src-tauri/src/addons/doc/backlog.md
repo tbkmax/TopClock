@@ -1,5 +1,7 @@
 # Native add-on backlog
 
+- [ ] After the completion-poll allocation change, verify live Timer finish/pending notice publication and several independent Progress countdowns, including pause, restart, failed save, and a second display. Compare host CPU with the same build and workload before claiming a measured performance gain; Rust tests cover the shared due predicate and existing completion state.
+
 ## Todo retention live acceptance (2026-12-28)
 
 - [ ] In a disposable profile, confirm Recurring Pause/Resume is reversible and Delete hides an active or previously stopped rule after confirmation, converts active and archived occurrences to independent one-time tasks, keeps due dates, completion state, and occurrence links, and prevents further generation after reopening. Upgrade a disposable schema 7 database with an already removed rule and confirm its tasks are repaired.

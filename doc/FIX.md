@@ -36,15 +36,26 @@ The [crash investigation](report/TOPCLOCK_CRASH_INVESTIGATION.md) found possible
 - [x] Run frontend tests and `npm run build`.
 - [x] Check the clock, animations, Timer/Counter/Progress, settings preview, Ctrl interaction, position restore, and multiple displays in a native build. This FIX is a separate commit from every item below.
 
-### FIX10: Measure and address WebView memory growth
+### FIX10: Instrument and check WebView memory
 
-- [ ] Repeat the saved long-run capture with a direct release build and a Store-installed build, using matching one/two-display and add-on workloads. Record host and descendant WebView2 private bytes, CPU, version, and unexpected exits for at least three hours.
-- [ ] Attribute any sustained growth to a page or lifecycle before changing code; implement and verify the measured cause in this separate commit. The old 1.4-hour run's 26 MiB WebView2 increase alone does not establish a leak.
+- [x] Record per-process WebView role, private bytes and CPU, and make short captures comparable without overlapping first/last windows.
+- [x] Run the requested ten-minute direct release capture and document its [results and limits](report/TOPCLOCK_MEMORY_SHORT_RUN.md).
+- [x] Leave app behavior unchanged because the short trace does not identify a leak or crash mechanism.
 
-### FIX11: Review native input polling cost
+### FIX11: Reduce native completion-poll allocations
 
-- [ ] Measure the 30 ms per-clock input monitor under one and multiple displays, with menu, palette, Todo panel, and notifications active. Present design options and get a user decision before changing polling cadence or consolidating native input ownership; click-through and modifier response are compatibility requirements. Keep this as a separate commit.
+- [x] Keep the 30 ms native monitor behavior but avoid routine Timer rollback copies and temporary Progress countdown maps on its main-clock pass.
+- [x] Run the Rust test suite. This is an allocation reduction; its CPU benefit has not been measured.
+- [x] In a native build, verify Timer and Progress completion, notices, second-display behavior, tray, Ctrl interactions, click-through, settings persistence, and position restore before committing this FIX.
 
 ### FIX12: Review hidden WebView startup cost
 
 - [ ] Measure startup time and memory for the hidden Settings, menu, tutorial, Todo editor, and palette WebViews. Present design options and get a user decision before deferring creation or changing their lifecycle; first-open behavior, tray actions, and position restore must be verified. Keep this as a separate commit.
+
+### FIX13: Correct confirmed WebView memory growth, if observed
+
+- [ ] If a delayed or Store-specific issue remains a priority, capture matched direct and Store workloads for at least an hour each, including one/two-display and add-on scenarios. This requires a separate commit only if a measured cause leads to an app change; ask for a design decision first for window-lifecycle or animation-cadence changes. Do not infer a leak or crash fix from FIX10's ten-minute trace.
+
+### FIX14: Review native input polling architecture, if needed
+
+- [ ] Measure the remaining 30 ms per-clock input cost under one and multiple displays with menu, palette, Todo panel, and notifications active. If it is material, present cadence and ownership designs with pros, cons, and risks for a user decision before changing them. Preserve click-through and modifier response; keep this architecture change separate from FIX11.

@@ -44,7 +44,7 @@ This is a read-only report; it does not modify project files. Eligibility and ex
 
 ## Runtime measurement
 
-The [long-run launcher](../Test-TopClockLongRun.ps1) creates a dated run directory and delegates sampling to the flow below. A `STOP` file ends sampling on the next iteration. On return or failure, it records the end state, requests local Windows events since startup of the test, and calls the [report generator](../New-TopClockMemoryReport.ps1). The generator reads completed CSV rows and metadata, flags coverage problems, estimates memory trends, then writes HTML, JSON and a ZIP. After a forced terminal close, the same generator reads the available rows from the saved directory; the previous `Running` state identifies an interrupted capture.
+The [long-run launcher](../Test-TopClockLongRun.ps1) creates a dated run directory and delegates sampling to the flow below. A `STOP` file ends sampling on the next iteration. On return or failure, it records the end state, requests local Windows events since startup of the test, and calls the [report generator](../New-TopClockMemoryReport.ps1). The generator reads completed CSV rows and metadata, flags coverage problems, estimates host/WebView and process-role memory trends, then writes HTML, JSON and a ZIP. Short runs use a reduced warmup and separate first/last quarters for comparison. After a forced terminal close, the same generator reads the available rows from the saved directory; the previous `Running` state identifies an interrupted capture.
 
 ```mermaid
 sequenceDiagram
@@ -56,8 +56,8 @@ sequenceDiagram
     Sampler->>OS: Attach to one TopClock process
     loop Until duration expires or process exits
         Sampler->>OS: Read host counters and discover WebView2 descendants
-        OS-->>Sampler: Private memory and process identity
-        Sampler->>CSV: Append timestamped sample
+        OS-->>Sampler: Private memory, CPU time, WebView role and process identity
+        Sampler->>CSV: Append timestamped sample and sanitized per-process metrics
     end
 ```
 

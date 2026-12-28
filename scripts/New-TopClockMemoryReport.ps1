@@ -43,7 +43,7 @@ for ($i = 1; $i -lt $valid.Count; $i++) {
 }
 if ($gapCount) { $findings.Add("$gapCount long sampling gaps occurred. Sleep/resume or a stalled sampler can affect the trend.") }
 if ($duration -lt 3600 -or $settled.Count -lt 10) {
-    $findings.Add('Limited coverage. Collect at least one hour with ten usable samples after warmup; eight hours is the default target.')
+    $findings.Add('Limited coverage. Collect at least one hour with ten usable samples after warmup; three hours is the default target.')
 }
 
 function Get-Median($Values) {
@@ -59,8 +59,9 @@ foreach ($column in @('HostPrivateBytes', 'WebViewPrivateBytes', 'TotalPrivateBy
     if ($settled.Count -lt 2) { continue }
     $firstTime = [double]$settled[0].ElapsedSeconds
     $lastTime = [double]$settled[-1].ElapsedSeconds
-    $firstWindow = @($settled | Where-Object { [double]$_.ElapsedSeconds -le $firstTime + 900 })
-    $lastWindow = @($settled | Where-Object { [double]$_.ElapsedSeconds -ge $lastTime - 900 })
+    $windowSeconds = [math]::Min(900.0, ($lastTime - $firstTime) / 4)
+    $firstWindow = @($settled | Where-Object { [double]$_.ElapsedSeconds -le $firstTime + $windowSeconds })
+    $lastWindow = @($settled | Where-Object { [double]$_.ElapsedSeconds -ge $lastTime - $windowSeconds })
     $firstMedian = Get-Median @($firstWindow | ForEach-Object { [double]$_.$column / 1MB })
     $lastMedian = Get-Median @($lastWindow | ForEach-Object { [double]$_.$column / 1MB })
     $times = @($settled | ForEach-Object { ([double]$_.ElapsedSeconds - $firstTime) / 3600 })
@@ -86,6 +87,49 @@ foreach ($column in @('HostPrivateBytes', 'WebViewPrivateBytes', 'TotalPrivateBy
     }
     if ($duration -ge 3600 -and $slope -gt 5 -and $lastMedian - $firstMedian -gt 20) {
         $findings.Add("$column increased by more than 20 MiB between window medians with a fitted trend above 5 MiB/hour. Review for sustained growth.")
+    }
+}
+$roleSamples = @()
+$roleNames = New-Object 'System.Collections.Generic.HashSet[string]'
+$roleParseFailed = $false
+foreach ($sample in $settled) {
+    if ([string]::IsNullOrWhiteSpace($sample.WebViewProcessMetrics)) { continue }
+    try {
+        $processes = ConvertFrom-Json -InputObject $sample.WebViewProcessMetrics
+        $roleBytes = @{}
+        foreach ($process in $processes) {
+            if ([string]::IsNullOrWhiteSpace($process.Role)) { continue }
+            $role = [string]$process.Role
+            $null = $roleNames.Add($role)
+            if (!$roleBytes.ContainsKey($role)) { $roleBytes[$role] = [long]0 }
+            $roleBytes[$role] += [long]$process.PrivateBytes
+        }
+        $roleSamples += [pscustomobject]@{ ElapsedSeconds = [double]$sample.ElapsedSeconds; RoleBytes = $roleBytes }
+    } catch {
+        $roleParseFailed = $true
+    }
+}
+if ($roleParseFailed) { $findings.Add('Some per-process WebView metrics could not be parsed; role breakdown is incomplete.') }
+$roleTrends = @()
+if ($roleSamples.Count -ge 2) {
+    $roleFirst = $roleSamples[0].ElapsedSeconds
+    $roleLast = $roleSamples[-1].ElapsedSeconds
+    $roleWindowSeconds = [math]::Min(900.0, ($roleLast - $roleFirst) / 4)
+    foreach ($role in @($roleNames | Sort-Object)) {
+        $firstValues = @($roleSamples | Where-Object { $_.ElapsedSeconds -le $roleFirst + $roleWindowSeconds } |
+            ForEach-Object { [double]$_.RoleBytes[$role] / 1MB })
+        $lastValues = @($roleSamples | Where-Object { $_.ElapsedSeconds -ge $roleLast - $roleWindowSeconds } |
+            ForEach-Object { [double]$_.RoleBytes[$role] / 1MB })
+        $allValues = @($roleSamples | ForEach-Object { [double]$_.RoleBytes[$role] / 1MB })
+        $firstMedian = Get-Median $firstValues
+        $lastMedian = Get-Median $lastValues
+        $roleTrends += [pscustomobject]@{
+            Role = $role
+            FirstMedianMiB = [math]::Round($firstMedian, 2)
+            LastMedianMiB = [math]::Round($lastMedian, 2)
+            ChangeMiB = [math]::Round($lastMedian - $firstMedian, 2)
+            PeakMiB = [math]::Round(($allValues | Measure-Object -Maximum).Maximum, 2)
+        }
     }
 }
 $eventCount = $null
@@ -116,6 +160,7 @@ $summary = [ordered]@{
     WebViewProcessesLast = $null
     WebViewProcessesPeak = $null
     Trends = $trends
+    RoleTrends = $roleTrends
     Findings = @($findings.ToArray())
 }
 if ($valid.Count) {
@@ -152,6 +197,9 @@ $findingHtml = ($findings | ForEach-Object { '<li>' + (Escape-Html $_) + '</li>'
 $trendHtml = ($trends | ForEach-Object {
     '<tr><td>' + (Escape-Html $_.Metric) + '</td><td>' + $_.FirstMedianMiB + '</td><td>' + $_.LastMedianMiB + '</td><td>' + $_.ChangeMiB + '</td><td>' + $_.PeakMiB + '</td><td>' + $_.SlopeMiBPerHour + '</td></tr>'
 }) -join ''
+$roleHtml = ($roleTrends | ForEach-Object {
+    '<tr><td>' + (Escape-Html $_.Role) + '</td><td>' + $_.FirstMedianMiB + '</td><td>' + $_.LastMedianMiB + '</td><td>' + $_.ChangeMiB + '</td><td>' + $_.PeakMiB + '</td></tr>'
+}) -join ''
 $notes = ''
 if (Test-Path -LiteralPath (Join-Path $capture 'notes.txt')) { $notes = Get-Content -LiteralPath (Join-Path $capture 'notes.txt') -Raw }
 $html = @"
@@ -168,7 +216,10 @@ Host handles $($summary.HostHandlesFirst) to $($summary.HostHandlesLast). Larges
 <h2>Total private memory</h2>$svg
 <h2>Memory after $WarmupMinutes minutes of warmup</h2>
 <table><thead><tr><th>Process group</th><th>First median MiB</th><th>Last median MiB</th><th>Change MiB</th><th>Peak MiB</th><th>Trend MiB/hour</th></tr></thead><tbody>$trendHtml</tbody></table>
-<p>Medians use the first and last 15 minutes after warmup. Trend uses a linear fit across all post-warmup samples. Short captures can have overlapping median windows. The chart is downsampled for large captures; memory.csv retains every sample.</p>
+<h2>WebView process roles</h2>
+<table><thead><tr><th>Role</th><th>First median MiB</th><th>Last median MiB</th><th>Change MiB</th><th>Peak MiB</th></tr></thead><tbody>$roleHtml</tbody></table>
+<p>Role totals group descendant processes by their sanitized WebView2 command role; they do not identify individual app pages. The CSV retains per-PID private bytes and cumulative CPU seconds without storing process command lines.</p>
+<p>Medians use the first and last 15 minutes after warmup, or the first and last quarter of shorter captures. Trend uses a linear fit across all post-warmup samples. The chart is downsampled for large captures; memory.csv retains every sample.</p>
 <p>Review flags use a measured duration of at least one hour, median growth above 20 MiB, and a fitted slope above 5 MiB/hour. These are investigation thresholds. Caching, workload changes and sleep can affect them. A quiet capture supports stability for this build, workload, machine and duration. Confirming the original Store incidents requires reproducing their conditions or matching failure details.</p>
 <p>Windows event collection $(Escape-Html $run.EventCollection). Matching events $(Escape-Html $eventCount). Coverage includes events mentioning TopClock; WebView-only events may require additional investigation.</p>
 <h2>Test notes</h2><pre>$(Escape-Html $notes)</pre>

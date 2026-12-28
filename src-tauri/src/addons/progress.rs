@@ -2,7 +2,9 @@ use super::{instance::AddonInstance, session::TimerSession};
 use serde_json::{Map, Value};
 use std::collections::HashMap;
 
-pub(crate) fn progress_countdown_options(addons: &[AddonInstance]) -> HashMap<String, u64> {
+pub(crate) fn progress_countdown_entries(
+    addons: &[AddonInstance],
+) -> impl Iterator<Item = (&str, u64)> {
     addons
         .iter()
         .filter(|addon| {
@@ -11,10 +13,15 @@ pub(crate) fn progress_countdown_options(addons: &[AddonInstance]) -> HashMap<St
         })
         .filter_map(|addon| {
             Some((
-                addon.id.clone(),
+                addon.id.as_str(),
                 addon.options.get("countdown_seconds")?.as_u64()?,
             ))
         })
+}
+
+pub(crate) fn progress_countdown_options(addons: &[AddonInstance]) -> HashMap<String, u64> {
+    progress_countdown_entries(addons)
+        .map(|(id, duration)| (id.to_owned(), duration))
         .collect()
 }
 

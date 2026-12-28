@@ -47,9 +47,6 @@ sequenceDiagram
         Monitor->>Window: Set WS_EX_TRANSPARENT state
     end
     Monitor-->>Window: ctrl-state and proximity events
-    opt Position settles after drag
-        Monitor->>Config: Save display-relative position
-    end
 ```
 
-The monitor also invokes Timer completion checks. Menu dismissal and palette cancellation have their own paths in [interaction.rs](../interaction.rs) and [palette.rs](../palette.rs); the diagram focuses on the clock's pass-through invariant.
+The frontend drag/layout path saves display-relative clock position; the monitor does not. The monitor also invokes Timer and Progress completion checks. Menu dismissal and palette cancellation have their own paths in [interaction.rs](../interaction.rs) and [palette.rs](../palette.rs); the diagram focuses on the clock's pass-through invariant.

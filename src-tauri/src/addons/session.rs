@@ -53,8 +53,12 @@ impl TimerSession {
         })
     }
 
+    pub(crate) fn countdown_due(&self, now_ms: u64, mode: &str, duration_seconds: u64) -> bool {
+        self.running && mode == "countdown" && self.elapsed(now_ms) >= duration_seconds * 1000
+    }
+
     pub(crate) fn normalize(&mut self, now_ms: u64, mode: &str, duration_seconds: u64) -> bool {
-        if self.running && mode == "countdown" && self.elapsed(now_ms) >= duration_seconds * 1000 {
+        if self.countdown_due(now_ms, mode, duration_seconds) {
             let duration_ms = duration_seconds * 1000;
             let overdue_ms = self.elapsed(now_ms) - duration_ms;
             self.finished_at_ms = Some(now_ms.saturating_sub(overdue_ms));

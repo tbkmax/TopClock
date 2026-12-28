@@ -1,5 +1,9 @@
 # Native add-on workflows
 
+## Main monitor completion pass (2026-12-28)
+
+Every 30 ms, the main monitor checks the current Timer and each borrowed Progress countdown entry. A Timer that is not due skips rollback copies; when it is due, the shared session normalization, save, pending-notification publication, and event path run as before. Progress reads configured IDs without a temporary map, then normalizes its existing sessions and saves only after a change. Other clock monitors return before these main-only completion checks.
+
 ## Todo retention and recurring controls (2026-12-28)
 
 ```mermaid

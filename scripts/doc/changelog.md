@@ -1,5 +1,9 @@
 # Scripts changelog
 
+## 2026-12-28
+
+- The memory sampler now records host and descendant WebView CPU time plus per-WebView PID, process role, private bytes, and CPU time. It keeps command lines out of the CSV. The report groups memory by WebView process role and uses nonoverlapping first/last windows for short captures. Existing memory columns remain compatible with older captures. Corrected the long-run status text and the report's default-duration guidance to the current three-hour default.
+
 ## Added
 
 ### 2026-12-26 - Validate guide action hints
