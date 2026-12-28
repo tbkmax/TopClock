@@ -60,3 +60,98 @@
 .combine-guide p{margin:0;color:#bdbdbd;font-size:14px}
 @media(max-width:1050px){.combine-guide .howto-list{grid-template-columns:1fr}}
 @media(max-width:700px){.combine-guide{padding:22px 18px}}
+
+/* Website reading rhythm: 8px layout steps, 4px type steps, and room for text to wrap. */
+.header-inner{min-height:80px;gap:32px}
+.main-nav{gap:8px}
+.main-nav a{display:inline-flex;align-items:center;min-height:48px;padding:12px 16px;line-height:24px}
+.button{min-height:48px;padding:12px 20px;gap:12px;line-height:24px}
+.button-large{min-height:56px;padding:16px 24px}
+.text-link{min-height:48px}
+.hero-actions{gap:16px;margin-top:40px}
+.hero-lead,.page-hero>p{line-height:32px}
+.hero-note{margin-top:24px;line-height:20px}
+.section-heading p,.image-copy p,.cta-panel p{line-height:28px}
+.step-card{padding:32px}
+.step-card p,.feature-band p{line-height:24px}
+.guide-content{max-width:72ch;min-width:0}
+.guide-section{padding:8px 0 64px;margin-bottom:64px}
+.guide-section p,.addon-intro p{line-height:28px;margin:0 0 24px}
+.guide-section h2{margin:16px 0 24px}
+.guide-section h3{margin:40px 0 16px}
+.section-nav{gap:4px}
+.section-nav a{display:flex;align-items:center;min-height:48px;padding:8px 12px;line-height:24px;border-radius:8px}
+.section-nav a:hover,.section-nav a:focus-visible{background:#1a1a1a}
+.control-list{margin:32px 0}
+.control-list>div{grid-template-columns:minmax(200px,240px) minmax(0,1fr);gap:24px;padding:24px}
+.control-list p{line-height:24px}
+.callout{align-items:flex-start;padding:24px;line-height:24px;margin:32px 0}
+.howto-list{gap:24px;margin:24px 0 32px}
+.howto-list li{min-height:48px;padding-left:64px;line-height:24px}
+.howto-list li:before{width:40px;height:40px;top:0}
+.addon-jump{gap:16px;padding-block:16px 32px}
+.addon-jump a{align-items:center;min-height:56px;padding:16px 24px;line-height:24px}
+.addon-guide{gap:32px;padding:48px 0 56px}
+.addon-guide h2{margin-bottom:24px}
+.addon-guide p{font-size:16px;line-height:28px;margin-bottom:24px}
+.addon-guide .guide-tip{padding:24px;line-height:24px;margin-top:32px}
+.addon-example{min-height:112px;padding:24px}
+.mode-guides{gap:24px;margin:32px 0}
+.mode-guides>div{padding:24px}
+.mode-guides h3{margin-bottom:16px}
+.version-layout{grid-template-columns:240px minmax(0,1fr);gap:64px}
+.version-aside p{font-size:15px;line-height:24px;color:#aaa;margin-top:24px}
+.version-card{padding:48px 0 48px 48px}
+.version-card h2{margin:24px 0 16px}
+.version-card p{max-width:66ch;font-size:16px;line-height:28px;margin-bottom:24px}
+.version-card>a{display:inline-flex;align-items:center;min-height:48px;line-height:24px}
+.version-meta{gap:16px;flex-wrap:wrap;line-height:20px}
+.version-meta .version-badge{padding:8px 12px}
+.footer-links{gap:8px 16px}
+.footer-links a{display:inline-flex;align-items:center;min-height:48px;padding:8px;line-height:24px}
+@media(max-width:1050px){
+  .header-inner{gap:16px}
+  .main-nav a{padding-inline:12px}
+  .addon-guide{grid-template-columns:120px minmax(0,1fr)}
+  .version-layout{grid-template-columns:200px minmax(0,1fr);gap:32px}
+}
+@media(max-width:700px){
+  .shell{width:min(calc(100% - 32px),560px)}
+  .header-inner{min-height:64px;gap:8px;padding-block:8px}
+  .main-nav{gap:0}
+  .main-nav a{justify-content:center;min-height:48px;padding:12px 8px;font-size:14px;line-height:24px}
+  .hero{padding-block:64px;gap:40px}
+  .hero-actions{gap:16px;margin-top:32px}
+  .step-card{padding:24px}
+  .page-hero{padding-block:64px 48px}
+  .guide-layout{gap:40px;padding-block:40px 64px}
+  .section-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:32px}
+  .section-nav strong{grid-column:1/-1;margin-bottom:8px}
+  .section-nav a{min-width:0;padding:8px 12px;background:#171717;border:1px solid #303030}
+  .guide-section{padding-bottom:48px;margin-bottom:48px}
+  .control-list>div{grid-template-columns:1fr;gap:12px;padding:24px}
+  .callout{display:grid;gap:8px}
+  .callout span{margin:0}
+  .addon-jump{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .addon-jump a{padding:12px 16px}
+  .addon-guide{grid-template-columns:1fr;gap:16px;padding:48px 0}
+  .addon-guide .addon-example{grid-column:1}
+  .addon-guide p{font-size:16px}
+  .version-layout{grid-template-columns:1fr;gap:32px;padding-block:48px 80px}
+  .version-card{padding:40px 0}
+  .version-card h2{font-size:36px}
+  .map-key{gap:24px}
+  .map-key li{line-height:24px}
+  .settings-map figcaption{font-size:14px;line-height:24px}
+  .map-titlebar{flex-wrap:wrap;font-size:11px;line-height:16px}
+  .map-sidebar>div,.map-panel>small,.map-dashboard-title>strong,.map-callout,.map-addon-name strong,.map-addon-name small,.map-catalog,.map-catalog>div{font-size:11px}
+  .map-dashboard-title{flex-wrap:wrap}
+  .map-dashboard-title .map-catalog{white-space:normal;font-size:11px}
+  .map-callout.map-edit{font-size:11px}
+}
+@media(max-width:420px){
+  .main-nav a{min-width:48px;padding-inline:4px;font-size:14px}
+  .hero-lead,.page-hero>p{line-height:28px}
+  .addon-jump{grid-template-columns:1fr}
+  .howto-list li{padding-left:56px}
+}

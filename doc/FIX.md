@@ -26,7 +26,7 @@
 - [x] for TODO add-on the background shade will be cut (also for sub menu) fix this
 - [x] when TODO add-on is on and in 'Only show while holding Interaction Modifier' mod every time press ctrl will cause reposition for clock (because of some longer text? tested word: 'TopClock Fix8') (after release ctrl will back to original position)
 
-## Performance follow-up (one FIX per commit)
+## Performance follow-up (each code fix is a separate commit; evidence-only reviews need no commit)
 
 The [crash investigation](report/TOPCLOCK_CRASH_INVESTIGATION.md) found possible CPU, memory, and startup costs, but no proven crash cause. Compare direct release and Store builds under the same workload where possible. Do not label an optimization a Partner Center crash fix without matching failure evidence.
 
@@ -50,12 +50,16 @@ The [crash investigation](report/TOPCLOCK_CRASH_INVESTIGATION.md) found possible
 
 ### FIX12: Review hidden WebView startup cost
 
-- [ ] Measure startup time and memory for the hidden Settings, menu, tutorial, Todo editor, and palette WebViews. Present design options and get a user decision before deferring creation or changing their lifecycle; first-open behavior, tray actions, and position restore must be verified. Keep this as a separate commit.
+- [x] Record a short direct-build startup process and memory trace, and map the hidden windows' first-open dependencies. The trace does not attribute bytes to individual pages or establish time to first paint.
+- [x] Choose [option A](report/TOPCLOCK_STARTUP_WEBVIEW_DECISION.md): keep eager creation. The unmeasured startup saving does not justify added first-open latency or lifecycle risk. No application code change is needed for this item.
 
 ### FIX13: Correct confirmed WebView memory growth, if observed
 
-- [ ] If a delayed or Store-specific issue remains a priority, capture matched direct and Store workloads for at least an hour each, including one/two-display and add-on scenarios. This requires a separate commit only if a measured cause leads to an app change; ask for a design decision first for window-lifecycle or animation-cadence changes. Do not infer a leak or crash fix from FIX10's ten-minute trace.
+- [x] Defer an app-code change: FIX10's ten-minute trace found no confirmed sustained leak or crash mechanism, and the older run's unexplained step is not a controlled comparison.
+- [ ] Reopen only if a delayed or Store-specific issue is observed. Capture matched direct and Store workloads for at least an hour each, including one/two-display and add-on scenarios. Ask for a design decision before a window-lifecycle or animation-cadence change; commit any measured fix separately.
 
 ### FIX14: Review native input polling architecture, if needed
 
-- [ ] Measure the remaining 30 ms per-clock input cost under one and multiple displays with menu, palette, Todo panel, and notifications active. If it is material, present cadence and ownership designs with pros, cons, and risks for a user decision before changing them. Preserve click-through and modifier response; keep this architecture change separate from FIX11.
+- [x] Review the [idle CPU measurements and native poll paths](report/TOPCLOCK_INPUT_POLL_REVIEW.md). The whole native host averaged 2.33% of one core in the current one-minute sample, setting an upper bound on the poll's idle cost in that workload.
+- [x] Keep the 30 ms input cadence and per-clock ownership. A speculative change could impair click-through or short modifier/menu interactions for a small unproven CPU saving.
+- [ ] Reopen only if an affected workload shows material native-host CPU use. Profile that workload and present cadence/ownership options, pros, cons, and risks before changing the architecture.
