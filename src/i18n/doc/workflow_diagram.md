@@ -1,5 +1,9 @@
 # Frontend localization workflow
 
+## Timer auto-hide names (2026-12-28)
+
+Timer Appearance → `t()` → matched visibility labels in the four catalogs → visible row titles and switch accessible names. The build-time localization gate verifies key parity; native narrow-width layout remains a live check.
+
 ## Progress settings and display (2026-12-27)
 
 Lookup provides the fallback range name in Controls; user-entered names remain persisted content. Build-time catalog checks keep Progress controls and accessibility labels aligned in all languages.

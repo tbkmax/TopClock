@@ -1,5 +1,9 @@
 # Rust application backlog
 
+## Timer finish visibility (2026-12-28)
+
+- [ ] Live-check Timer completion, 30-second hide, Snooze or Stop hold, restart, popup copy races, tray, Ctrl interactions, settings persistence, and position restore with a disposable Windows profile.
+
 ## Progress live review (2026-12-27)
 
 - [ ] Confirm Progress name readback, restart, and failed-save behavior in a disposable Windows profile; check that a saved legacy `show_range_name` field does not reject the file.

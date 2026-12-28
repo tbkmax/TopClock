@@ -1,5 +1,9 @@
 # Frontend localization changelog
 
+## 2026-12-28
+
+- Updated the Timer visibility label and added the finished auto-hide label in all four catalogs, using each label for its switch accessible name.
+
 ## 2026-12-27
 
 - Added matched Progress range naming and countdown wheel strings in all four supported languages.

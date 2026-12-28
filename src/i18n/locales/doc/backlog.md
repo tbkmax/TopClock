@@ -1,5 +1,9 @@
 # Locale catalog backlog
 
+## Timer auto-hide review (2026-12-28)
+
+- [ ] Review both Timer Appearance labels and accessible names at the minimum Settings width in all four languages; the key check cannot establish visual fit or wording quality.
+
 ## Progress live review (2026-12-27)
 
 - [ ] Review long translated fallback names and wheel labels at narrow Settings widths.

@@ -1,5 +1,9 @@
 # Rust application changelog
 
+## 2026-12-28
+
+- Timer completion now saves its deadline and matching notification ID so the new optional display rule survives restart. Snooze or Stop saves a visibility hold and broadcasts Timer state; native window and input behavior is unchanged.
+
 ## 2026-12-27
 
 - Extended native Progress validation for optional range names; a previously saved name-visibility Boolean remains accepted but inert so existing settings need no migration.

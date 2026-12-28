@@ -1,5 +1,9 @@
 # Native notification changelog
 
+### 2026-12-28 - Hold finished Timer after an action
+
+- A matching Timer Snooze or Stop now holds the finished on-clock value visible until Reset when auto-hide is selected. The action saves and broadcasts the Timer session without changing the notification's existing acknowledgment or snooze rules.
+
 ### 2026-12-13 - Improve Todo List
 
 - The shared notification database stores an optional subject for Todo overdue messages. Todo publishes one task-ID keyed overdue notice and one actionable missed-batch notice. The existing service queue and popup gate remain authoritative; the inbox Review command redelivers only a pending batch.

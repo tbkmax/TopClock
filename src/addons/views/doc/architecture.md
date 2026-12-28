@@ -10,7 +10,7 @@ The Progress Controls grid has an inline editable Name column. Its countdown fac
 
 ## Timer Appearance switch (2026-12-24)
 
-[timer-appearance.html](../timer-appearance.html) contributes a translated Show from Start until Reset switch through Timer's registered Appearance view. It uses the [shared row contract](../../../../doc/design/ADDON_APPEARANCE.md), calls `editAddonOption` with a Boolean, and shows an absent option as off. The Timer Controls face and countdown-only presets card remain separate.
+[timer-appearance.html](../timer-appearance.html) contributes Show only after Start and, when enabled, Hide 30 seconds after finish through Timer's registered Appearance view. Each uses the [shared row contract](../../../../doc/design/ADDON_APPEARANCE.md), calls `editAddonOption` with a Boolean, and treats an absent option as off. The second row is conditional so it cannot be mistaken for an independent always-visible behavior. The Timer Controls face and countdown-only presets card remain separate.
 
 ## Counter Appearance controls (2026-12-23)
 

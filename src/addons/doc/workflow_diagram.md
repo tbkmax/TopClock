@@ -14,7 +14,7 @@ Editor task snapshot and archive → `availableTodoPrerequisites` checks project
 
 ## Timer optional display visibility (2026-12-24)
 
-Registered Appearance switch → Settings option edit → native settings save → all clock hosts receive settings → Timer display returns `hidden` until Start and after Reset when the option is on. Native session events make Pause and finish remain visible. Menu, Settings, and shortcut actions use the same host and native commands even while the clock row is absent.
+Registered Appearance switches → Settings option edits → native settings save → all clock hosts receive settings → Timer display returns `hidden` until Start and after Reset when Show only after Start is on. If the conditional finished auto-hide switch is also on, the running deadline or saved finish time hides the row after 30 seconds; a matching Snooze or Stop session event restores it until Reset. Pause remains visible. Menu, Settings, and shortcut actions use the same host and native commands while the row is absent.
 
 ## Counter Today only (2026-12-23)
 

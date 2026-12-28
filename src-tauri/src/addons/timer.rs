@@ -26,11 +26,15 @@ pub(crate) fn timer_options(addons: &[AddonInstance]) -> Option<(&str, u64)> {
 }
 
 pub(super) fn valid_options(options: &Map<String, Value>) -> bool {
-    (options.len() == 2
-        || (options.len() == 3
-            && options
-                .get("show_after_start")
-                .is_some_and(Value::is_boolean)))
+    (2..=4).contains(&options.len())
+        && options.keys().all(|key| {
+            matches!(
+                key.as_str(),
+                "mode" | "duration_seconds" | "show_after_start" | "hide_finished_after_30_seconds"
+            )
+        })
+        && options.get("show_after_start").is_none_or(Value::is_boolean)
+        && options.get("hide_finished_after_30_seconds").is_none_or(Value::is_boolean)
         && matches!(
             options.get("mode").and_then(Value::as_str),
             Some("countdown" | "stopwatch")
@@ -83,6 +87,11 @@ mod tests {
         assert!(valid_options(options.as_object().unwrap()));
         options["show_after_start"] = serde_json::json!(true);
         assert!(valid_options(options.as_object().unwrap()));
+        options["hide_finished_after_30_seconds"] = serde_json::json!(false);
+        assert!(valid_options(options.as_object().unwrap()));
+        options["hide_finished_after_30_seconds"] = serde_json::json!("false");
+        assert!(!valid_options(options.as_object().unwrap()));
+        options.as_object_mut().unwrap().remove("hide_finished_after_30_seconds");
         options["show_after_start"] = serde_json::json!("true");
         assert!(!valid_options(options.as_object().unwrap()));
         options.as_object_mut().unwrap().remove("show_after_start");
@@ -100,6 +109,41 @@ mod tests {
         let before = session.clone();
         assert!(!reconcile_settings(&old, &new, &mut session).unwrap());
         assert!(session == before);
+        new[0].options["hide_finished_after_30_seconds"] = serde_json::json!(true);
+        assert!(!reconcile_settings(&old, &new, &mut session).unwrap());
+        assert!(session == before);
+    }
+
+    #[test]
+    fn completion_visibility_hold_targets_only_its_notification() {
+        let mut session = TimerSession::default();
+        apply_action(&mut session, "toggle", 1_000, "countdown", 5).unwrap();
+        assert!(session.normalize(7_000, "countdown", 5));
+        assert_eq!(session.finished_at_ms, Some(6_000));
+        session.completion_notification_id = Some("current".into());
+        assert!(!session.hold_finished_for_notification("old"));
+        assert!(session.hold_finished_for_notification("current"));
+        assert!(!session.hold_finished_for_notification("current"));
+        apply_action(&mut session, "reset", 8_000, "countdown", 5).unwrap();
+        assert_eq!(session.finished_at_ms, None);
+        assert!(!session.hold_finished_visible);
+        assert!(!session.hold_finished_for_notification("current"));
+    }
+
+    #[test]
+    fn older_timer_session_defaults_new_visibility_state_off() {
+        let old = serde_json::json!({
+            "running": false, "elapsed_ms": 300_000, "started_at_ms": null,
+            "finished": true, "has_started": true
+        });
+        let session: TimerSession = serde_json::from_value(old).unwrap();
+        assert_eq!(session.finished_at_ms, None);
+        assert_eq!(session.completion_notification_id, None);
+        assert!(!session.hold_finished_visible);
+        let saved = serde_json::to_value(session).unwrap();
+        assert!(saved.get("finished_at_ms").is_none());
+        assert!(saved.get("completion_notification_id").is_none());
+        assert!(saved.get("hold_finished_visible").is_none());
     }
 }
 

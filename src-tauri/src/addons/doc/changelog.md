@@ -1,5 +1,9 @@
 # Native add-on changelog
 
+## 2026-12-28
+
+- Accepted the optional default-off Timer finish auto-hide Boolean without resetting a running session. Countdown completion now saves its deadline and notification ID; matching Snooze or Stop holds the finished display until Reset. Older Timer settings and sessions remain readable.
+
 ## 2026-12-27
 
 - Validated optional Progress range names. Retained acceptance of a previously saved name-visibility Boolean as an inert compatibility field, without migrating existing settings.

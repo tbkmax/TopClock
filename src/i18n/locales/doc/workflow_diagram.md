@@ -1,5 +1,9 @@
 # Locale catalog workflow
 
+## Timer auto-hide labels (2026-12-28)
+
+Timer Appearance renders `addons.showAfterStart` and, when enabled, `addons.hideFinishedAfter30Seconds` through `t()`. The same translated strings supply the visible titles and switch accessible names; the localization check verifies all four catalogs.
+
 ## Progress names and controls (2026-12-27)
 
 Locale lookup supplies the numbered fallback for unnamed Daily time rows in Settings Controls. Renamed values persist as user content. The Progress wheel reads translated labels from each catalog.

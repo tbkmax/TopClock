@@ -1,5 +1,9 @@
 # Add-on test backlog
 
+## Timer live review (2026-12-28)
+
+- [ ] Check actual WebView visibility and native notification action ordering for Snooze and Stop; pure display tests cannot verify cross-window event delivery or window bounds.
+
 ## Progress live review (2026-12-27)
 
 - [ ] Validate the corresponding WebView geometry and native interactions on Windows; pure tests cannot measure actual pixels or focus behavior.

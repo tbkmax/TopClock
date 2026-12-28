@@ -169,7 +169,29 @@ pub(crate) fn notification_action(
     } else {
         None
     };
-    service.acknowledge(&id, snooze)?;
+    if notice.kind == "timer" && matches!(action.as_str(), "snooze" | "stop") {
+        let mut config = state.config.lock().unwrap();
+        let prior_session = config.timer_session.clone();
+        if config.timer_session.hold_finished_for_notification(&id) {
+            if let Err(error) = save_config(&state.settings_path, &config) {
+                config.timer_session = prior_session;
+                return Err(error);
+            }
+            if let Err(error) = service.acknowledge(&id, snooze) {
+                config.timer_session = prior_session;
+                save_config(&state.settings_path, &config)?;
+                return Err(error);
+            }
+            let session = config.timer_session.clone();
+            drop(config);
+            let _ = app.emit("timer-state-changed", session);
+        } else {
+            drop(config);
+            service.acknowledge(&id, snooze)?;
+        }
+    } else {
+        service.acknowledge(&id, snooze)?;
+    }
     hide_popups(&app);
     drop(service);
     changed(&app);

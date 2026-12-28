@@ -10,7 +10,7 @@ Settings ticker time and the selected Progress session → `progressDisplay` →
 
 ## Timer optional on-top visibility (2026-12-24)
 
-Timer Appearance switch → `show_after_start` in the instance options → normal Settings save → clock settings event → Timer definition returns `hidden` only before the first Start or after Reset. The existing `has_started` session flag keeps a zero-elapsed Pause visible; elapsed or finished state covers older saved sessions. Paused and completed rows remain in the clock layout, including when paired. The Settings control face and Timer menu are separate from this display rule.
+Timer Appearance switches → optional Boolean instance options → normal Settings save → clock settings event → Timer definition returns `hidden` before Start or after Reset when `show_after_start` is on. With `hide_finished_after_30_seconds` also on, it uses the running deadline or saved finish time to hide 30 seconds after completion. A matching Snooze or Stop session hold keeps the finished row visible. The existing `has_started` flag keeps a zero-elapsed Pause visible; older finished sessions without a timestamp remain visible. The Settings control face and Timer menu are separate from this display rule.
 
 ## Counter Today only (2026-12-23)
 

@@ -1,5 +1,9 @@
 # Bundled locale catalogs
 
+## Timer auto-hide labels (2026-12-28)
+
+All four catalogs call the existing Timer visibility control “Show only after Start” and add `addons.hideFinishedAfter30Seconds` for the conditional, default-off switch. The keys are view labels only and do not change stored language settings.
+
 ## Progress range names and countdown (2026-12-27)
 
 All four catalogs provide Progress range name labels, numbered fallback names, rename and validation controls, and Progress countdown wheel terms. Progress wheel messages use their own keys so Timer wording can evolve independently.

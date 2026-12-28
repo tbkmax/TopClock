@@ -1,6 +1,10 @@
 # Native notification service
 
-The popup builder in [popup.rs](../popup.rs) loads [windows/notification.html](../../../../windows/notification.html) from the Vite bundle. Notification storage, priority, actions, and native window permissions are unchanged.
+## Timer finish visibility (2026-12-28)
+
+[commands.rs](../commands.rs) still acknowledges a popup's Snooze or Stop through the notification service. For a notice matching the current finished Timer session, it first saves a Timer visibility hold in `settings.json`, then acknowledges in SQLite, and emits `timer-state-changed` after both succeed. If the SQLite action fails, it restores the previous Timer session. Older or stale Timer notices do not change the current session. The existing service-before-config lock order is retained. The two files do not share a database transaction; the [backlog](backlog.md) tracks crash-boundary verification.
+
+The popup builder in [popup.rs](../popup.rs) loads [windows/notification.html](../../../../windows/notification.html) from the Vite bundle. Notification storage, priority, and native window permissions are unchanged; Timer popup Snooze and Stop additionally save the current Timer's display hold as described above.
 
 Counter is a producer beside Timer. [mod.rs](../mod.rs) stores its AFK prompt in the local inbox and gives a priority question the popup slot. On timely return, `announce_priority_resolution` commits the result before emitting `notification-resolved`; the native worker holds the popup briefly for its result transition, then `finish_priority` hides it and restores an interrupted notice. The Counter popup is taller and clips its own content without an internal scrollbar. It reads saved grace minutes and the return choice for its countdown and copy; native Counter policy owns the deadline and response. The prompt is visible even under sound-only mode; no Windows toast is used.
 

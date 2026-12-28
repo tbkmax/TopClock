@@ -314,6 +314,7 @@ mod tests {
             started_at_ms: Some(1_000),
             finished: false,
             has_started: true,
+            ..TimerSession::default()
         };
         assert!(update_timer_menu_change(
             &mut config,
@@ -406,6 +407,7 @@ mod tests {
                 started_at_ms: None,
                 finished: false,
                 has_started: true,
+                ..TimerSession::default()
             },
         );
         config.progress_timer_sessions.insert(
@@ -416,6 +418,7 @@ mod tests {
                 started_at_ms: Some(1_000),
                 finished: false,
                 has_started: true,
+                ..TimerSession::default()
             },
         );
         assert!(

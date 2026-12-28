@@ -6,7 +6,7 @@
 
 ## Timer visibility option (2026-12-24)
 
-[timer.rs](../timer.rs) accepts an optional Boolean `show_after_start` in Timer instance options. New frontend instances save false; older instances without the field remain valid and behave as off. The preference changes frontend clock visibility only, so `timer_options` still returns mode and duration and a switch edit does not reconcile or reset `TimerSession`. Start, Pause, completion, and Reset retain their existing durable action and event paths.
+[timer.rs](../timer.rs) accepts optional Boolean `show_after_start` and `hide_finished_after_30_seconds` Timer instance options. New frontend instances save false for both; older instances without them remain valid and behave as off. `timer_options` still returns mode and duration, so a switch edit does not reconcile or reset `TimerSession`. [session.rs](../session.rs) saves the actual countdown deadline as `finished_at_ms` when it normalizes, plus the completion notice ID and a visibility hold. [runtime.rs](../runtime.rs) assigns that ID with the pending publication ID. A matching Snooze or Stop can hold the finished Timer visible until Reset; an old notice cannot hold a later run. Older finished sessions without a timestamp stay visible. Progress uses the shared session calculation but does not set a completion notice ID or use these display fields.
 
 ## Todo panel background option (2026-12-23)
 

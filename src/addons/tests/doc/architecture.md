@@ -1,5 +1,9 @@
 # Add-on test architecture
 
+## Timer finish visibility (2026-12-28)
+
+[timer.test.js](../timer.test.js) checks the default-off option, the exact 30-second boundary, a saved hold after Snooze or Stop, legacy missing finish times, Pause, Reset, and a running deadline before the native finish event. [registry.test.js](../registry.test.js) checks the assembled Appearance fragment includes both translated controls. Native session transitions are tested in [Rust](../../../../src-tauri/src/addons/doc/architecture.md).
+
 ## Progress range names and countdown (2026-12-27)
 
 `progress.test.js` covers range name fallback and editing in Controls, countdown wheel parts and session locking, and the name-free single clock bar.

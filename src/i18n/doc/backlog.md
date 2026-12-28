@@ -1,5 +1,9 @@
 # Frontend localization backlog
 
+## Timer visibility labels (2026-12-28)
+
+- [ ] Check the two Timer Appearance names in all four native Settings languages at minimum width, including the conditional row and keyboard focus.
+
 ## Progress live review (2026-12-27)
 
 - [ ] Review translated Progress names and countdown controls in native WebViews at narrow and default widths.

@@ -20,6 +20,7 @@ test('bundled add-on views reject unknown slots and never use runtime HTML injec
             assert.match(html, /@change="editAddonOption\(addon, 'format'/);
             assert.match(html, /t\('addons.counterTodayOnly'\)/);
             assert.match(html, /t\('addons.showAfterStart'\)/);
+            assert.match(html, /t\('addons.hideFinishedAfter30Seconds'\)/);
             const cardOrder = ['addon-inspector-management"', 'addon-inspector-options"', 'addon-inspector-appearance"']
                 .map((name) => html.indexOf(name));
             assert.ok(cardOrder.every((position) => position >= 0));

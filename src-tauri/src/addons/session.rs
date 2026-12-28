@@ -8,9 +8,30 @@ pub(crate) struct TimerSession {
     pub(crate) finished: bool,
     #[serde(default)]
     pub(crate) has_started: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) finished_at_ms: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) completion_notification_id: Option<String>,
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) hold_finished_visible: bool,
+}
+
+fn is_false(value: &bool) -> bool {
+    !value
 }
 
 impl TimerSession {
+    pub(crate) fn hold_finished_for_notification(&mut self, id: &str) -> bool {
+        if !self.finished
+            || self.hold_finished_visible
+            || self.completion_notification_id.as_deref() != Some(id)
+        {
+            return false;
+        }
+        self.hold_finished_visible = true;
+        true
+    }
+
     pub(crate) fn progress_duration_locked(&self) -> bool {
         self.has_started && !self.finished
     }
@@ -34,8 +55,11 @@ impl TimerSession {
 
     pub(crate) fn normalize(&mut self, now_ms: u64, mode: &str, duration_seconds: u64) -> bool {
         if self.running && mode == "countdown" && self.elapsed(now_ms) >= duration_seconds * 1000 {
+            let duration_ms = duration_seconds * 1000;
+            let overdue_ms = self.elapsed(now_ms) - duration_ms;
+            self.finished_at_ms = Some(now_ms.saturating_sub(overdue_ms));
             self.running = false;
-            self.elapsed_ms = duration_seconds * 1000;
+            self.elapsed_ms = duration_ms;
             self.started_at_ms = None;
             self.finished = true;
             return true;

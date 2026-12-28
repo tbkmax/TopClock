@@ -108,9 +108,9 @@ pub(crate) fn normalize_finished_timer(window: &WebviewWindow, state: &Arc<Clock
         let prior_session = config.timer_session.clone();
         let prior_pending = config.pending_timer_notification_ids.clone();
         if config.timer_session.normalize(epoch_ms(), &mode, duration) {
-            config
-                .pending_timer_notification_ids
-                .push(Uuid::new_v4().to_string());
+            let notification_id = Uuid::new_v4().to_string();
+            config.timer_session.completion_notification_id = Some(notification_id.clone());
+            config.pending_timer_notification_ids.push(notification_id);
             match save_config(&state.settings_path, &config) {
                 Ok(()) => {}
                 Err(error) => {

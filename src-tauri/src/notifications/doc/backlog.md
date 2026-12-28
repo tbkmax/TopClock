@@ -1,5 +1,9 @@
 # Native notification backlog
 
+## Timer finish visibility acceptance (2026-12-28)
+
+- [ ] In a running app, finish a Timer, wait until its row hides, then Snooze or Stop and confirm it reappears on every display until Reset. Check two popup copies, a stale old notice after a new run, restart, and failure between the JSON hold save and SQLite acknowledgment. The cross-file crash boundary has no atomic transaction.
+
 ## Service refactor live acceptance
 
 - [ ] **Verify the new service gate in a running app.** With a disposable profile, publish Timer and Counter alerts during two-display delivery, delete or acknowledge an active item, run Clear all while Timer publication is pending, then disconnect both displays and restart. Confirm one action per alert, restored priority ordering, no orphan popup, and durable inbox state. Rust tests cover the service's reservation and preemption transitions, but cannot prove WebView timing or cross-file crash boundaries. Preserve the current command and event names, SQLite format, and popup behavior; priority is high before release because the gate now owns the window handshake.

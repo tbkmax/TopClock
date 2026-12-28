@@ -1,5 +1,9 @@
 # Bundled view changelog
 
+## 2026-12-28
+
+- Timer Appearance gained a default-off Hide 30 seconds after finish switch below Show only after Start. The second row appears only when the first switch is on; both retain the shared Appearance row layout and Boolean save path.
+
 ## 2026-12-27
 
 - Added inline Daily time names in Controls and independent Progress countdown controls. The clock bar remains name-free.

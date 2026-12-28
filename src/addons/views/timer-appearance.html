@@ -6,3 +6,11 @@
             @click="editAddonOption(addon, 'show_after_start', addon.options.show_after_start !== true)"><span></span></button>
     </div>
 </template>
+<template x-if="addon.kind === 'timer' && addon.options.show_after_start === true">
+    <div class="setting-row addon-appearance-row">
+        <div class="control-title" x-text="t('addons.hideFinishedAfter30Seconds')"></div>
+        <button type="button" class="switch" role="switch" :aria-checked="addon.options.hide_finished_after_30_seconds === true"
+            :class="{ on: addon.options.hide_finished_after_30_seconds === true }" :aria-label="t('addons.hideFinishedAfter30Seconds')"
+            @click="editAddonOption(addon, 'hide_finished_after_30_seconds', addon.options.hide_finished_after_30_seconds !== true)"><span></span></button>
+    </div>
+</template>

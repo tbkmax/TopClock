@@ -14,7 +14,7 @@ The registered [Progress view](../views/progress.html) groups direct icon-led mo
 
 ## Timer display visibility contribution (2026-12-24)
 
-Timer registers `timer-appearance` through the existing allowlisted Appearance slot. Its definition reads the optional `show_after_start` instance option and returns `hidden` from the normal display contract until the native session starts; the host's action and menu routes do not depend on clock visibility. The clock already removes hidden display results before paired layout. See the [Timer definition](../builtins/doc/architecture.md) and [view](../views/doc/architecture.md).
+Timer registers `timer-appearance` through the existing allowlisted Appearance slot. Its definition reads optional `show_after_start` and `hide_finished_after_30_seconds` instance options and returns `hidden` through the normal display contract before Start or 30 seconds after a finished countdown when both switches are on. A saved native Snooze or Stop hold keeps the finished row visible until Reset. The host's action and menu routes do not depend on clock visibility; the clock already removes hidden results before paired layout. See the [Timer definition](../builtins/doc/architecture.md) and [view](../views/doc/architecture.md).
 
 ## Counter Today only (2026-12-23)
 

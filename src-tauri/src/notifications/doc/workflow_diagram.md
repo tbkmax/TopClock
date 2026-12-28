@@ -1,5 +1,9 @@
 # Notification workflows
 
+## Timer finish visibility (2026-12-28)
+
+Timer popup Snooze or Stop → check its active notice ID → compare it with the finished Timer's saved completion ID → save the Timer visibility hold → acknowledge and optionally schedule a snooze in SQLite → emit Timer state and notification events. A failed Timer save leaves the popup active; a failed SQLite action restores the prior Timer session. A stale notice has no visibility effect.
+
 On popup creation, [popup.rs](../popup.rs) loads `windows/notification.html` before sending the existing notice events. [service.rs](../service.rs) reserves the active ID before that call so the WebView can read the notice. Delivery, acknowledgment, and dismissal continue through the same native service.
 
 A Counter question is inserted in `notifications.db`, takes the active popup, and shows a countdown using the saved grace duration. Changing that duration during a question updates the countdown and native deadline. On timely return, the result is written to SQLite before `notification-resolved` changes the visible question into a confirmation. After up to 1.3 seconds, the popup closes and an interrupted Timer alert is restored if still unacknowledged. A return under Continue records Continued; a return under Stop records Returned stopped; expiry closes immediately with Stopped. Startup marks orphaned AFK questions Canceled so stale instructions do not remain in the inbox.

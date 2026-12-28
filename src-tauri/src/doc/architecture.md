@@ -1,5 +1,9 @@
 # Rust application architecture
 
+## Timer finish visibility (2026-12-28)
+
+The [native Timer session](../addons/doc/architecture.md) saves completion time and a matching notification ID for the optional auto-hide display rule. The [notification command](../notifications/doc/architecture.md) saves a visibility hold on matching Snooze or Stop before acknowledging the alert. The existing `timer-state-changed` event updates all clock WebViews; no window, input, tray, or shortcut contract changed.
+
 ## Progress names and countdown (2026-12-27)
 
 The native Progress validator permits optional range names. It also tolerates a previously saved Boolean `show_range_name` as an inert compatibility field, preserving old settings and the separate Progress session map. New frontend instances do not create that field. Timer validation and commands remain independent.

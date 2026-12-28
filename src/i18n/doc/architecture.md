@@ -1,5 +1,9 @@
 # Frontend localization architecture
 
+## Timer auto-hide names (2026-12-28)
+
+The [four catalogs](../locales/doc/architecture.md) name the existing Timer visibility switch Show only after Start and provide a new complete label for the conditional finished auto-hide switch. Both visible and accessible names read the same keys; no dynamic key family or saved language value changed.
+
 ## Progress names and countdown (2026-12-27)
 
 Progress's range names use a localized numbered fallback for old and new unnamed ranges in the Controls grid. Countdown wheel labels have matching keys in all four catalogs. The clock does not display range names.

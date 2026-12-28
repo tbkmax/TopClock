@@ -1,5 +1,9 @@
 # Locale catalog changelog
 
+## 2026-12-28
+
+- Renamed the existing Timer visibility control to Show only after Start and added the finished auto-hide switch label in all four languages. Saved language choices are unchanged.
+
 ## 2026-12-27
 
 - Added matched Progress range name and countdown wheel strings in English, Japanese, Simplified Chinese, and Traditional Chinese.

@@ -10,7 +10,7 @@ Icon-led mode button → `setProgressMode` → existing Settings save. The [buil
 
 ## Timer Appearance visibility switch (2026-12-24)
 
-Timer Settings → Appearance card → registered `timer-appearance.html` switch → `editAddonOption(addon, 'show_after_start', boolean)` → ordinary Settings save. The clock receives the committed option and filters the Timer definition's `hidden` result before row layout; the Settings Controls face remains visible for Start and Reset.
+Timer Settings → Appearance card → registered `timer-appearance.html` visibility switch → `editAddonOption(addon, 'show_after_start', boolean)` → ordinary Settings save. When on, a second row edits `hide_finished_after_30_seconds` through that same path. The clock receives both options and filters the Timer definition's `hidden` result before row layout; the Settings Controls face remains visible for Start and Reset.
 
 ## Appearance row composition (2026-12-23)
 

@@ -1,10 +1,14 @@
 # Native add-on backlog
 
+## Timer finish visibility live review (2026-12-28)
+
+- [ ] Test finish-time persistence, matching versus stale notice IDs, Snooze/Stop holds, Reset, failed JSON or SQLite saves, and restart with a disposable native profile. Confirm Progress sessions and Timer actions remain independent.
+
 ## Progress live review (2026-12-27)
 
 - [ ] Read back named and unnamed Progress ranges after restart and failed saves in a disposable native profile; confirm legacy `show_range_name` does not invalidate the profile.
 
-- [ ] Check Timer `show_after_start` persistence with legacy and new instances, restart after Start/Pause/finish, a switch edit during a run, and failed-save readback in a disposable native profile. Confirm its session does not reset and other add-on options remain valid.
+- [ ] Check both Timer visibility option fields with legacy and new instances, a switch edit during a run, and failed-save readback in a disposable native profile. Confirm neither edit resets the session and other add-on options remain valid; the finish visibility checklist above covers restart and notification actions.
 
 - [ ] Check optional Todo background option persistence with an older instance, a new instance, invalid values, and failed-save readback in a disposable Windows profile. Confirm task data, panel placement, and click-through remain unchanged; Rust validation does not establish WebView rendering.
 

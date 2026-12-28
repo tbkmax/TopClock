@@ -1,5 +1,9 @@
 # Built-in definitions changelog
 
+## 2026-12-28
+
+- Added a default-off finished-countdown auto-hide option under Timer's existing visibility switch. The row hides 30 seconds after the deadline, while Pause and a Snooze or Stop hold remain visible; old finished sessions without a timestamp retain their visible state.
+
 ## 2026-12-27
 
 - Daily time Controls gained optional names and localized numbered fallbacks. Added an independent Progress countdown wheel and ring. Timer code was not changed.

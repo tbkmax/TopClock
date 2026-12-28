@@ -1,5 +1,9 @@
 # Add-on test workflow
 
+## Timer finish visibility (2026-12-28)
+
+Create a Timer with the two visibility switches → pass fixed dates and sessions to `displayAddon` → assert default visibility, the 29,999/30,000 ms boundary, held visibility, and legacy behavior. No real clock or notification popup is started by these tests.
+
 ## Progress names and controls (2026-12-27)
 
 Run the focused Progress test after changing the display calculation, editor methods, appearance options, or countdown wheel. It checks one selected Daily time row and the option's independent per-instance behavior.

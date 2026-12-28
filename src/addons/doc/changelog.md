@@ -1,5 +1,9 @@
 # Frontend add-on host changelog
 
+## 2026-12-28
+
+- Timer's registered Appearance view gained a conditional default-off finished auto-hide switch. Its existing display contract handles the 30-second hide and Snooze or Stop hold without changing shared host routing or paired layout.
+
 ## 2026-12-27
 
 - Added Progress range names and separate Progress countdown controls without changing Timer code or host action contracts.

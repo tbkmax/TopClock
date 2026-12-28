@@ -1,5 +1,9 @@
 # Add-on test changelog
 
+## 2026-12-28
+
+- Added fixed-time Timer display cases for default-off auto-hide, the 30-second boundary, native-event lag, Pause, Reset, and durable hold or missing legacy finish times.
+
 ## 2026-12-27
 
 - Extended Progress coverage for named Controls ranges, countdown wheel edits, session locks, and the name-free clock bar.

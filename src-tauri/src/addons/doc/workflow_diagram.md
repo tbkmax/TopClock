@@ -6,7 +6,7 @@ Settings saves validate each Progress range's optional name. A previously saved 
 
 ## Timer visibility settings validation (2026-12-24)
 
-Settings save → `valid_addons` → Timer `valid_options`: require mode and duration, and accept only an optional Boolean `show_after_start`. The normal settings transaction saves and broadcasts the preference without changing the native session. The clock's Timer definition decides whether to hide its row from the saved option and session snapshot; native Timer commands remain unchanged.
+Settings save → `valid_addons` → Timer `valid_options`: require mode and duration, and accept optional Boolean `show_after_start` and `hide_finished_after_30_seconds`. The normal settings transaction saves and broadcasts either preference without changing the native session. On countdown completion, normalization records the exact deadline; the main monitor saves a matching notice ID with the session and pending publication. A matching Snooze or Stop later saves a visibility hold and emits `timer-state-changed`; Reset clears the fields. The clock's Timer definition decides whether to hide its row from options, time, and session snapshot; native Timer actions remain unchanged.
 
 Todo On-top Display slider → Settings save → [registry validation](../registry.rs) accepts optional integer 0–100 → JSON settings event → Todo panel updates its background. No Todo database transaction or window command participates in this visual preference.
 

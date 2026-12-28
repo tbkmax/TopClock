@@ -1,5 +1,9 @@
 # Rust workflows
 
+## Timer finish visibility (2026-12-28)
+
+Main monitor normalizes completion and saves its deadline with a pending notice ID → popup Snooze or Stop saves a matching Timer visibility hold before acknowledgment → `timer-state-changed` refreshes clock displays. A switch edit uses the ordinary settings transaction; Reset clears the hold. See the [add-on](../addons/doc/workflow_diagram.md) and [notification](../notifications/doc/workflow_diagram.md) workflows.
+
 ## Progress settings and display (2026-12-27)
 
 A Progress settings save checks optional range names; unnamed old ranges remain valid. A previously saved `show_range_name` Boolean is accepted but has no display effect. Frontend-only wheel interactions still dispatch the existing Progress action and settings paths.

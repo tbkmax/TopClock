@@ -64,6 +64,35 @@ test('Opt-in Timer display stays visible from first Start until Reset', () => {
     assert.equal(timerAddon.editor.setOption(timer, 'show_after_start', 'true'), false);
 });
 
+test('Finished Timer auto-hide is default off and holds after Snooze or Stop', () => {
+    const timer = createAddon('timer');
+    const finishedAtMs = 1_000_000;
+    const hidden = (nowMs, session) => displayAddon(timer, new Date(nowMs), {}, { timerSession: session }).hidden;
+    const finished = { running: false, elapsed_ms: 300_000, finished: true, finished_at_ms: finishedAtMs };
+    timer.options.show_after_start = true;
+    assert.equal(timer.options.hide_finished_after_30_seconds, false);
+    assert.equal(hidden(finishedAtMs + 30_000, finished), false);
+    assert.equal(timerAddon.editor.setOption(timer, 'hide_finished_after_30_seconds', true), true);
+    assert.equal(hidden(finishedAtMs + 29_999, finished), false);
+    assert.equal(hidden(finishedAtMs + 30_000, finished), true);
+    assert.equal(hidden(finishedAtMs + 30_000, { ...finished, hold_finished_visible: true }), false);
+    assert.equal(hidden(finishedAtMs + 30_000, { ...finished, finished_at_ms: null }), false);
+    assert.equal(hidden(finishedAtMs + 30_000, { running: false, elapsed_ms: 1_000, has_started: true }), false);
+    assert.equal(hidden(finishedAtMs + 30_000, null), true);
+    timer.options.show_after_start = false;
+    assert.equal(hidden(finishedAtMs + 30_000, finished), false);
+    assert.equal(timerAddon.editor.setOption(timer, 'hide_finished_after_30_seconds', 'true'), false);
+});
+
+test('Running Timer completion uses its deadline before the native finish event', () => {
+    const timer = createAddon('timer');
+    timer.options.show_after_start = true;
+    timer.options.hide_finished_after_30_seconds = true;
+    const session = { running: true, elapsed_ms: 0, started_at_ms: 1_000, has_started: true };
+    assert.equal(displayAddon(timer, new Date(330_999), {}, { timerSession: session }).hidden, false);
+    assert.equal(displayAddon(timer, new Date(331_000), {}, { timerSession: session }).hidden, true);
+});
+
 test('Typing a wheel value updates one duration part within bounds', () => {
     const [hours, minutes, seconds] = TIMER_WHEEL_UNITS;
     assert.equal(setTimerDurationPart(300, hours, '87'), 313500);

@@ -13,13 +13,17 @@ When an Appearance control changes, append a dated expansion note with the contr
 
 ## Expansion notes
 
+### 2026-12-28 — Timer finished auto-hide
+
+Timer places Hide 30 seconds after finish directly below Show only after Start, after the shared Modifier only and Text size rows. The second switch appears only when the first is on and is off by default. Both labels can wrap at narrow Settings widths while their switches remain right aligned; no row layout exception is needed.
+
 ### 2026-12-26 — Progress bar presentation
 
 Progress adds Bar length, Bar thickness, and Show percentage after the shared Modifier only and Text size rows. The two sliders and switch use the existing option setters and shared row spacing. At narrow Settings widths, labels can wrap while controls remain right aligned. No row layout exception is needed; the percentage switch is the final row.
 
 ### 2026-12-24 — Timer display visibility
 
-Timer adds Show from Start until Reset after the shared Modifier only and Text size rows. Its label wraps at narrow Settings widths while the switch remains on the right. The row uses the shared spacing and divider rules without an exception; the switch is off for new and older Timers.
+Timer added its first visibility switch after the shared Modifier only and Text size rows. The control was renamed Show only after Start on 2026-12-28 when the conditional finish switch was added. Its label wraps at narrow Settings widths while the switch remains on the right. The row uses the shared spacing and divider rules without an exception; the switch is off for new and older Timers.
 
 ### 2026-12-23 — Shared Appearance rows
 
